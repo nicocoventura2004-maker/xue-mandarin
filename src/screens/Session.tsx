@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { WORD_BY_ID } from '../data/hsk3'
 import { Icon } from '../components/icons'
+import { FeedbackButton } from '../components/Feedback'
+import { logAction, setPage, useFeedbackOpen } from '../lib/feedback'
 import { Hanzi, Ring } from '../components/ui'
 import { IntroCard } from '../exercises/IntroCard'
 import { ReadCard } from '../exercises/ReadCard'
@@ -10,6 +12,8 @@ import { TraceCard } from '../exercises/TraceCard'
 import { SpeakCard } from '../exercises/SpeakCard'
 import { buildSession, enabledFacets, introduce, markKnown, nextNewWords, review, Rating, type Grade, type QueueItem } from '../lib/srs'
 import { bumpDay, cardKey, FACET_INFO, getState, requestPersistence } from '../lib/store'
+
+const GRADE_NAMES: Record<number, string> = { [Rating.Again]: 'À revoir', [Rating.Hard]: 'Difficile', [Rating.Good]: 'Bien', [Rating.Easy]: 'Facile' }
 
 type Item = QueueItem & { uid: number }
 let uidSeq = 1
@@ -38,6 +42,17 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
   }
   useEffect(() => () => logTime(), [])
 
+  // Panneau feedback ouvert : la session est en pause, le temps passé ne compte pas
+  const feedbackOpen = useFeedbackOpen()
+  useEffect(() => {
+    if (!feedbackOpen) return
+    const pausedAt = Date.now()
+    return () => {
+      startedAt.current += Date.now() - pausedAt
+      setElapsed(Date.now() - startedAt.current)
+    }
+  }, [feedbackOpen])
+
   const current = queue[0]
 
   function advance(nextQueue: Item[]) {
@@ -53,6 +68,7 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
 
   function onGrade(g: Grade) {
     if (!current || current.kind !== 'card') return
+    logAction(`note ${GRADE_NAMES[g]} (${current.wordId}, ${FACET_INFO[current.facet].label})`)
     const next = review(cardKey(current.wordId, current.facet), g)
     setTally((t) => ({ ...t, cards: t.cards + 1, good: t.good + (g >= Rating.Good ? 1 : 0) }))
     const rest = queue.slice(1)
@@ -98,8 +114,19 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
 
   const progress = Math.min(1, elapsed / budget)
   const remaining = queue.length
+  const ended = finished || !current
 
-  if (finished || !current) {
+  useEffect(() => {
+    if (finished || !current) setPage('Fin de session', { state: { cartes: tally.cards, reussies: tally.good, motsNouveaux: tally.learned.length } })
+    else
+      setPage('Session', {
+        word: current.wordId,
+        exercise: current.kind === 'intro' ? 'Découverte' : FACET_INFO[current.facet].label,
+        state: { cartesRestantes: remaining },
+      })
+  }, [ended, current?.uid])
+
+  if (ended) {
     return (
       <Summary
         tally={tally}
@@ -127,6 +154,7 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
           {current.kind === 'card' && <span className="dot" style={{ background: FACET_INFO[current.facet].color }} />}
           {remaining}
         </div>
+        <FeedbackButton />
       </header>
       <main className="session-main" key={current.uid}>
         {current.kind === 'intro' && <IntroCard word={word} onLearn={onLearn} onKnown={onKnown} />}
@@ -157,6 +185,7 @@ function Summary({
   const rate = tally.cards ? Math.round((tally.good / tally.cards) * 100) : 0
   return (
     <div className="summary fade-in">
+      <FeedbackButton floating />
       <div className="summary-emoji">🎉</div>
       <h1>Session terminée</h1>
       <p className="muted">太棒了！ Tài bàng le ! Excellent travail.</p>

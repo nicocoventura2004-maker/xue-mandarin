@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { FeedbackButton, FeedbackHost } from './components/Feedback'
 import { Icon } from './components/icons'
+import { setPage } from './lib/feedback'
 import { Home } from './screens/Home'
 import { Library } from './screens/Library'
 import { Session } from './screens/Session'
@@ -19,26 +21,34 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('home')
   const [session, setSession] = useState<{ extraNew: number } | null>(null)
 
-  if (session) {
-    return <Session extraNew={session.extraNew} onExit={() => setSession(null)} />
-  }
+  useEffect(() => {
+    if (!session) setPage(TABS.find((t) => t.id === tab)!.label)
+  }, [tab, session])
 
   return (
-    <div className="app">
-      <div className="content">
-        {tab === 'home' && <Home onStart={(extraNew = 0) => setSession({ extraNew })} />}
-        {tab === 'library' && <Library />}
-        {tab === 'stats' && <Stats />}
-        {tab === 'settings' && <Settings />}
-      </div>
-      <nav className="tabbar">
-        {TABS.map((t) => (
-          <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>
-            <Icon name={t.icon} size={24} />
-            <span>{t.label}</span>
-          </button>
-        ))}
-      </nav>
-    </div>
+    <>
+      {session ? (
+        <Session extraNew={session.extraNew} onExit={() => setSession(null)} />
+      ) : (
+        <div className="app">
+          <FeedbackButton floating />
+          <div className="content">
+            {tab === 'home' && <Home onStart={(extraNew = 0) => setSession({ extraNew })} />}
+            {tab === 'library' && <Library />}
+            {tab === 'stats' && <Stats />}
+            {tab === 'settings' && <Settings />}
+          </div>
+          <nav className="tabbar">
+            {TABS.map((t) => (
+              <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>
+                <Icon name={t.icon} size={24} />
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </nav>
+        </div>
+      )}
+      <FeedbackHost />
+    </>
   )
 }

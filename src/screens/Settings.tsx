@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { canRecognize, canSpeak, speak } from '../lib/speech'
+import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback } from '../lib/feedback'
+import { canSend, sendReport } from '../lib/feedbackSend'
 import { exportState, FACET_INFO, FACETS, importState, resetState, setState, useAppState, type Settings as S } from '../lib/store'
 
 export function Settings() {
@@ -114,6 +116,8 @@ export function Settings() {
         </section>
       )}
 
+      <FeedbackPanelSettings />
+
       <section className="panel">
         <h2>Sauvegarde</h2>
         <p className="muted small">Tes progrès sont stockés sur ce téléphone. Exporte-les de temps en temps.</p>
@@ -157,5 +161,64 @@ export function Settings() {
         Données de tracé : Make Me a Hanzi (Arphic Public License) · Répétition espacée : FSRS
       </p>
     </div>
+  )
+}
+
+function FeedbackPanelSettings() {
+  const fb = useFeedback()
+  const [note, setNote] = useState('')
+  const [busy, setBusy] = useState(false)
+  const fresh = sinceReport(fb).length
+  const waiting = unsent().length
+
+  async function report() {
+    setBusy(true)
+    const r = await sendReport()
+    setBusy(false)
+    setNote(
+      r === 'email'
+        ? 'Rapport envoyé par e-mail.'
+        : r === 'partage'
+          ? 'Rapport partagé.'
+          : r === 'copie'
+            ? 'Rapport copié : colle-le dans un message.'
+            : 'Rapport non envoyé.',
+    )
+  }
+
+  return (
+    <section className="panel">
+      <h2>Feedback</h2>
+      <p className="muted small">
+        Touche la bulle en haut à droite de chaque page pour signaler un bug, du chinois faux ou une idée.
+      </p>
+      <div className="fb-count">
+        <div>
+          <b>{fb.items.length}</b>
+          <span>au total</span>
+        </div>
+        <div>
+          <b>{fresh}</b>
+          <span>depuis le dernier rapport</span>
+        </div>
+        {canSend() && (
+          <div>
+            <b>{waiting}</b>
+            <span>en attente d’envoi</span>
+          </div>
+        )}
+      </div>
+      {fresh >= REPORT_THRESHOLD && <p className="small fb-nudge">{fresh} feedbacks en attente : c’est le moment d’envoyer le rapport.</p>}
+      <button className={'btn btn-block ' + (fresh >= REPORT_THRESHOLD ? 'btn-primary' : 'btn-ghost')} disabled={busy || !fb.items.length} onClick={report}>
+        {busy ? 'Envoi…' : 'Envoyer le rapport'}
+      </button>
+      {note && <p className="small center">{note}</p>}
+      {fb.items.length > 0 && (
+        <details className="fb-preview">
+          <summary className="muted small">Voir le rapport</summary>
+          <pre>{buildReport(fresh ? sinceReport(fb) : fb.items)}</pre>
+        </details>
+      )}
+    </section>
   )
 }

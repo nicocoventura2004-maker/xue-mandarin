@@ -1,6 +1,6 @@
 # Plan Xué 学
 
-Version du 15 décembre 2026. L'étape 0 est codée. Le reste est à faire.
+Version du 15 décembre 2026. Les étapes 0 et 1 sont en ligne. L'étape 1 attend le tableau Google et un essai sur un vrai iPhone.
 
 ## 1. Objectif
 
@@ -16,7 +16,7 @@ Une app iPhone pour apprendre le mandarin du nouveau HSK 3, en leçons courtes :
 | Format métro, une ville par niveau | **Validé**, détails en partie 6 |
 | Relecture du chinois | **Validé** : Claude et des agents IA, méthode en partie 5 |
 | Niveaux 1 et 2 | **Proposé** : test de niveau, partie 7 |
-| Stockage des feedbacks | **Choisi** : Google Sheet, Supabase en secours, partie 4 |
+| Stockage des feedbacks | **Codé** : Google Sheet (à brancher, voir `apps-script/LISEZMOI.md`), Supabase en secours, partie 4 |
 | Style et mascotte | **En attente** du moodboard |
 
 ## 3. Point de départ
@@ -155,8 +155,8 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 
 | Étape | Contenu | Terminé quand |
 |---|---|---|
-| 0. Fondations (codée, à publier) | Identifiants stables, reprise de la progression, tests, `CLAUDE.md`, contrôles avant publication | Une sauvegarde actuelle s'importe sans perte, les tests passent |
-| 1. Feedback | Bouton, contexte, file hors ligne, tableau, rapport | Un feedback envoyé d'un vrai iPhone arrive dans le tableau et le rapport par e-mail |
+| 0. Fondations (en ligne) | Identifiants stables, reprise de la progression, tests, `CLAUDE.md`, contrôles avant publication | Une sauvegarde actuelle s'importe sans perte, les tests passent |
+| 1. Feedback (en ligne, tableau à brancher) | Bouton, contexte, file hors ligne, tableau, rapport | Un feedback envoyé d'un vrai iPhone arrive dans le tableau et le rapport par e-mail |
 | 2. Contenu | 499 mots, 96 points de grammaire, sources, vérification | Aucun mot officiel manquant, chaque fiche a une source et un statut |
 | 3. Leçons et métro | Stations, plan, trajet du jour, mode silencieux | Une station se fait en entier hors ligne et reprend après fermeture |
 | 4. Test de niveau | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |

@@ -1,5 +1,5 @@
 // Pinyin : écrire le pinyin avec les tons grâce au clavier intégré. Corrigé automatiquement.
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { Word } from '../data/hsk3'
 import { AudioButton, Hanzi, Pinyin } from '../components/ui'
 import { PinyinKeyboard, emptyInput, inputText, type PinyinInput } from '../components/PinyinKeyboard'
@@ -8,10 +8,16 @@ import { speak } from '../lib/speech'
 import { FACET_INFO } from '../lib/store'
 import { Rating, type Grade } from '../lib/srs'
 import { Prompt, ResultPanel, type Verdict } from './common'
+import { noteState } from '../lib/feedback'
 
 export function PinyinCard({ word, cardKey, onGrade }: { word: Word; cardKey: string; onGrade: (g: Grade) => void }) {
   const [input, setInput] = useState<PinyinInput>(emptyInput)
   const [verdict, setVerdict] = useState<(Verdict & { perSyl: (boolean | null)[] }) | null>(null)
+
+  useEffect(
+    () => noteState({ saisie: inputText(input), attendu: joinSyllables(word.syl), resultat: verdict?.title ?? null }),
+    [input, verdict, word],
+  )
 
   const submit = useCallback(() => {
     if (verdict) return

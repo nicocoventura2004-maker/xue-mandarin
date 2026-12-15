@@ -4,9 +4,12 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // BASE_PATH lets the app live under a sub-path (e.g. GitHub Pages: /xue/)
 const base = process.env.BASE_PATH || '/'
+// Version affichée dans les feedbacks : version du paquet + commit publié
+const version = `${process.env.npm_package_version ?? '1'}+${process.env.GITHUB_SHA?.slice(0, 7) ?? 'local'}`
 
 export default defineConfig({
   base,
+  define: { __APP_VERSION__: JSON.stringify(version) },
   server: { host: true, port: 5173 },
   plugins: [
     react(),

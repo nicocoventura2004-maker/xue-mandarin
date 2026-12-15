@@ -4,7 +4,7 @@ PWA en français pour apprendre le mandarin HSK 3 sur iPhone. Vite, React, TypeS
 
 ## Commandes
 - `npm run dev` : lancer l'app (port 5173)
-- `npm test` : tests (contenu, pinyin, sauvegarde, session)
+- `npm test` : tests (contenu, pinyin, sauvegarde, session, feedback et script Google)
 - `npm run typecheck` puis `npm run build`
 
 Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests passent.
@@ -15,6 +15,8 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/lib/migrate.ts` : lecture des anciennes sauvegardes
 - `src/lib/srs.ts` : révisions (FSRS) et file de la session
 - `src/exercises/`, `src/screens/` : exercices et pages
+- `src/lib/feedback.ts` : feedbacks (contexte, file locale `xue:feedback`, rapport) ; `src/lib/feedbackSend.ts` : seul fichier qui envoie sur le réseau
+- `src/config.ts` : adresse du script Google des feedbacks ; `apps-script/` : ce script et son mode d'emploi
 
 ## Règles
 - Ne jamais perdre la progression : elle n'existe que sur le téléphone. Tout changement de format passe par `migrate.ts`, avec un test.

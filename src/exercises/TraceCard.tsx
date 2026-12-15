@@ -1,5 +1,5 @@
 // Tracé : écrire les caractères de mémoire, trait par trait, dans le bon ordre.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Word } from '../data/hsk3'
 import { AudioButton, Pinyin } from '../components/ui'
 import { StrokeWriter, type QuizResult } from '../components/StrokeWriter'
@@ -7,6 +7,7 @@ import { Icon } from '../components/icons'
 import { FACET_INFO, getState } from '../lib/store'
 import { Rating, type Grade } from '../lib/srs'
 import { Prompt, ResultPanel, type Verdict } from './common'
+import { noteState } from '../lib/feedback'
 
 export function TraceCard({ word, cardKey, onGrade }: { word: Word; cardKey: string; onGrade: (g: Grade) => void }) {
   const chars = [...word.hanzi]
@@ -19,6 +20,19 @@ export function TraceCard({ word, cardKey, onGrade }: { word: Word; cardKey: str
   const [reveal, setReveal] = useState(0)
   const [gaveUp, setGaveUp] = useState(false)
   const [verdict, setVerdict] = useState<Verdict | null>(null)
+
+  useEffect(
+    () =>
+      noteState({
+        caractere: chars[idx],
+        position: `${idx + 1}/${chars.length}`,
+        erreurs: results.reduce((a, r) => a + r.mistakes, 0),
+        modele: outline,
+        abandon: gaveUp,
+        resultat: verdict?.title ?? null,
+      }),
+    [idx, results, outline, gaveUp, verdict],
+  )
 
   const size = Math.min(260, Math.round((Math.min(window.innerWidth, 480) - 64) * 0.8))
 

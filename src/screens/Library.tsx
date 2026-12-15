@@ -1,5 +1,5 @@
 // Lexique : tous les mots HSK 3 par thème, recherche, fiche détaillée avec entraînement libre.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { LESSONS, WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
 import { Icon } from '../components/icons'
 import { AudioButton, Example, Hanzi, Pinyin } from '../components/ui'
@@ -7,6 +7,7 @@ import { StrokeWriter } from '../components/StrokeWriter'
 import { joinSyllables, stripTones, toneOf } from '../lib/pinyin'
 import { formatInterval, introduce, markKnown, wordLevel } from '../lib/srs'
 import { cardKey, FACET_INFO, FACETS, useAppState } from '../lib/store'
+import { logAction, setWhere } from '../lib/feedback'
 
 const LEVELS = ['Nouveau', 'En cours', 'Jeune', 'Solide']
 
@@ -14,6 +15,11 @@ export function Library() {
   const s = useAppState()
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (open) logAction(`fiche ${open}`)
+    setWhere({ word: open ?? undefined, exercise: open ? 'Fiche du mot' : undefined, state: undefined })
+  }, [open])
 
   const query = q.trim().toLowerCase()
   const match = (w: Word) => {

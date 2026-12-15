@@ -7,6 +7,7 @@ import { canRecognize, judgeSpeech, listen, speak, startRecording, type Listenin
 import { FACET_INFO } from '../lib/store'
 import { Rating, type Grade } from '../lib/srs'
 import { GradeBar, Prompt, ResultPanel, type Verdict } from './common'
+import { noteState } from '../lib/feedback'
 
 type Phase = 'idle' | 'listening' | 'done'
 
@@ -22,6 +23,11 @@ export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; card
   const [peeked, setPeeked] = useState(false)
   const listening = useRef<Listening | null>(null)
   const recording = useRef<Recording | null>(null)
+
+  useEffect(
+    () => noteState({ reconnaissance: recognize, etape: phase, entendu: heard, essais: tries, erreur: error || null, resultat: verdict?.title ?? null }),
+    [recognize, phase, heard, tries, error, verdict],
+  )
 
   useEffect(
     () => () => {

@@ -6,10 +6,13 @@ import { speak } from '../lib/speech'
 import { FACET_INFO, useAppState } from '../lib/store'
 import type { Grade } from '../lib/srs'
 import { GradeBar, Prompt } from './common'
+import { noteState } from '../lib/feedback'
 
 export function ReadCard({ word, cardKey, onGrade }: { word: Word; cardKey: string; onGrade: (g: Grade) => void }) {
   const [shown, setShown] = useState(false)
   const { settings } = useAppState()
+
+  useEffect(() => noteState({ reponseAffichee: shown }), [shown])
 
   useEffect(() => {
     if (shown && settings.autoAudio) speak(word.tts ?? word.hanzi)
