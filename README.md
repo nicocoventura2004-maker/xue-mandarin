@@ -4,15 +4,17 @@ Web app installable sur iPhone (PWA) pour apprendre le chinois par l'écrit : li
 
 ## Ce qu'il y a dedans
 
-- **301 mots HSK 3** (programme 2012) répartis en 13 thèmes, chacun avec une traduction française et une phrase d'exemple.
-- **4 exercices par mot**, planifiés séparément par FSRS :
-  - **Lecture** : voir les caractères, se souvenir du son et du sens, se noter avec les 4 boutons Anki.
-  - **Pinyin** : clavier intégré avec touches de ton (ā á ǎ à), correction automatique syllabe par syllabe (ton neutre et sandhi de 一 gérés).
-  - **Tracé** : écrire le caractère trait par trait (Hanzi Writer), avec le modèle la première fois, puis de mémoire.
+- **Le métro de Chengdu** : 6 lignes, 87 stations. Une station est une leçon d'environ 3 minutes : un mini-dialogue, quelques mots, un point de grammaire, des questions.
+- **Le programme officiel du HSK 3** (révision de novembre 2025) : les 500 mots et les 96 points de grammaire, avec la source et le statut de chaque fiche.
+- **Des révisions espacées** (algorithme FSRS, comme Anki), avec 4 exercices par mot :
+  - **Lecture** : voir les caractères, se souvenir du son et du sens, se noter avec 4 boutons.
+  - **Pinyin** : clavier intégré avec touches de ton (ā á ǎ à), correction syllabe par syllabe.
+  - **Tracé** : écrire trait par trait les 250 caractères du programme.
   - **Oral** : reconnaissance vocale en chinois, plus l'enregistrement de ta voix pour la comparer au modèle.
-- **Session guidée** : révisions dues et nouveaux mots en alternance, arrêt au bout du temps choisi (10 min par défaut).
-- Couleurs des tons partout : 1 rouge, 2 orange, 3 vert, 4 bleu, neutre gris.
-- Lexique avec recherche, fiche de chaque mot, entraînement libre au tracé, statistiques, mode sombre, export et import de la progression.
+- **Mode silencieux**, usage sans réseau, reprise au même endroit si on ferme l'app.
+- Lexique avec recherche, statistiques, mode sombre, export et import de la progression, bouton feedback sur chaque page.
+
+Pour reprendre le développement : `PLAN.md` (état, décisions, suite) et `CLAUDE.md` (commandes, fichiers, règles).
 
 ## Lancer en local
 
@@ -21,6 +23,8 @@ npm install
 npm run dev
 npm test
 ```
+
+Node 24 ou plus récent.
 
 ## Mettre sur iPhone
 
@@ -32,6 +36,9 @@ Les progrès sont stockés sur le téléphone (localStorage). Pense à exporter 
 
 ## Crédits
 
+- Traductions : [CFDICT](https://chine.in/mandarin/dictionnaire/CFDICT/) (CC BY-SA 3.0)
+- Phrases d'exemple : [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR), les autres sont rédigées par IA et signalées
+- Liste officielle : programme HSK 3.0, via [hsk-2025-data](https://github.com/chelsea6502/hsk-2025-data)
 - Données de tracé : [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) via `hanzi-writer-data` (Arphic Public License)
 - Tracé : [Hanzi Writer](https://hanziwriter.org) (MIT)
 - Répétition espacée : [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT)

@@ -3,3 +3,6 @@ dist
 public/strokes
 public/strokes.json
 .claude
+phrases.txt
+# Documents personnels du propriétaire : le dépôt est public
+moodboard*.pdf

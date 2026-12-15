@@ -1,11 +1,13 @@
 # Xué 学
 
-PWA en français pour apprendre le mandarin HSK 3 sur iPhone. Vite, React, TypeScript, sans serveur. Feuille de route : `PLAN.md`.
+PWA en français pour apprendre le mandarin HSK 3 sur iPhone. Vite, React, TypeScript, sans serveur. **Commencer par `PLAN.md`, partie 0** : état du projet, accès, méthode et pièges connus.
 
 ## Commandes
 - `npm run dev` : lancer l'app (port 5173)
 - `npm test` : tests (contenu, pinyin, sauvegarde, session, feedback et script Google)
 - `npm run typecheck` puis `npm run build`
+- `npm run phrases` : toutes les phrases chinoises avec leur pinyin, à relire (`npm run phrases -- 得` pour filtrer)
+- `npm run verif` : avant de publier, simule dans Chrome la mise à jour depuis la version en ligne, le hors ligne et les petits écrans
 
 Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests passent.
 
@@ -13,10 +15,13 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/data/hsk3.ts` : mots, une ligne par mot, format décrit en tête du fichier
 - `src/data/officiel.ts` : listes officielles (500 mots, 250 caractères à écrire, 96 points de grammaire), ne pas modifier à la main
 - `src/data/grammaire.ts` : les 96 points de grammaire ; `src/lib/programme.ts` : mots au programme et caractères à tracer
+- `src/data/metro.ts` : lignes, stations et dialogues (format en tête du fichier) ; `src/lib/metro.ts` : trajet du jour, étapes d'une station, score
+- `src/screens/Metro.tsx` : plan ; `src/screens/Lesson.tsx` : déroulé d'une station ; `src/screens/Session.tsx` : révisions seulement
+- `src/lib/phrase.ts` : pinyin des phrases entières, avec les exceptions (得, 地, 还…). Toute nouvelle phrase est à relire avec son pinyin
 - `src/lib/store.ts` : état et sauvegarde (localStorage, clé `xue:v2`)
 - `src/lib/migrate.ts` : lecture des anciennes sauvegardes
 - `src/lib/srs.ts` : révisions (FSRS) et file de la session
-- `src/lib/update.ts` : mises à jour automatiques, jamais pendant une session
+- `src/lib/update.ts` : mises à jour automatiques, jamais pendant une session ou une station
 - `src/exercises/`, `src/screens/` : exercices et pages
 - `src/components/Tiger.tsx` : mascotte (humeurs, animations en fin de `src/styles.css`) ; `src/components/Scenery.tsx` : soleil et collines
 - `src/lib/strokes.ts` : tracés des caractères ; `Brush` dans `src/components/ui.tsx` : caractères au pinceau, clé en rouge. `public/strokes.json` est généré par `scripts/copy-strokes.mjs`
@@ -24,11 +29,20 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/lib/feedback.ts` : feedbacks (contexte, file locale `xue:feedback`, rapport) ; `src/lib/feedbackSend.ts` : seul fichier qui envoie sur le réseau
 - `src/config.ts` : adresse du script Google des feedbacks ; `apps-script/` : ce script et son mode d'emploi
 
+## Travailler avec le propriétaire
+- Répondre en français, avec des mots simples et des phrases courtes. Donner une recommandation plutôt qu'une longue liste d'options.
+- L'app est pour son amie, pas pour lui.
+- Plan court et validation avant une grosse étape. Petite correction claire : la faire directement.
+- Vérifier soi-même (tests, navigateur, captures) avant de dire que c'est fini, et dire ce qui n'a pas été vérifié.
+- Commit et push seulement sur demande. **Demander avant chaque push** : il publie aussitôt. Pousser sur `origin`, jamais sur `amie`.
+- Tenir `PLAN.md` à jour à la fin de chaque étape.
+
 ## Règles
 - Ne jamais perdre la progression : elle n'existe que sur le téléphone. Tout changement de format passe par `migrate.ts`, avec un test.
 - L'identifiant d'un mot est son premier champ (`阿姨`, `只1`, `只2`). Ne jamais le renommer une fois publié. Ne jamais modifier `legacy-ids.ts`.
 - L'adresse de l'app ne change pas : le stockage du téléphone y est lié.
 - Le dépôt est public : aucune adresse e-mail, aucun mot de passe, aucune clé secrète.
+- L'identifiant d'une station (`matin`, `terminus-1a`) ne change plus une fois publié. Chaque mot au programme et chaque point de grammaire est dans une seule station (testé).
 - Contenu chinois : programme HSK officiel de novembre 2025, sources citées (voir `PLAN.md`, partie 5). Chaque fiche a une source et un statut (sourcé, relu, à relire, douteux) ; « sourcé » seulement sans IA ; aucune fiche « à relire » publiée.
 - Tout doit marcher hors ligne et à 375 px de large.
 - Textes en français, simples, sans tiret cadratin.
