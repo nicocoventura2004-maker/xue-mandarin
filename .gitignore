@@ -6,3 +6,6 @@ public/strokes.json
 phrases.txt
 # Documents personnels du propriétaire : le dépôt est public
 moodboard*.pdf
+# Clé Azure pour fabriquer les sons, et essais de voix
+azure.env
+essais-voix

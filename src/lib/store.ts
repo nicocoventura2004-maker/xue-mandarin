@@ -25,7 +25,14 @@ export type SCard = {
   last_review?: number
 }
 
-export type DayStat = { reviews: number; correct: number; ms: number; newWords: number }
+export type DayStat = {
+  reviews: number
+  correct: number
+  ms: number
+  newWords: number
+  /** cartes déjà sues revues dans « Réviser » ce jour-là (absent dans les anciennes sauvegardes : 0) */
+  revues?: number
+}
 
 export type Settings = {
   minutes: number
@@ -182,6 +189,7 @@ export function bumpDay(patch: Partial<DayStat>) {
           correct: cur.correct + (patch.correct ?? 0),
           ms: cur.ms + (patch.ms ?? 0),
           newWords: cur.newWords + (patch.newWords ?? 0),
+          revues: (cur.revues ?? 0) + (patch.revues ?? 0),
         },
       },
     }

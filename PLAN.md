@@ -43,7 +43,8 @@ Le propriétaire colle le rapport. Chaque entrée indique la page, le mot, l'exe
 - **iOS garde l'app en mémoire :** la rouvrir ne recharge pas la page. `update.ts` cherche donc une mise à jour à chaque retour dans l'app, et l'applique tout de suite, sauf pendant une session, une station ou un feedback.
 - **Un fichier de tracé par caractère** rendait l'installation très lente : tout est réuni dans `strokes.json`, généré avant `dev` et `build`. Un caractère affiché au pinceau hors du vocabulaire doit être ajouté à la liste de `scripts/copy-strokes.mjs`.
 - **pinyin-pro se trompe** sur 得, 地, 还, 长, 只, 干, 没, 教, 种 et sur des tons neutres. Les corrections sont dans `src/lib/phrase.ts`, avec des tests.
-- **Synthèse vocale :** elle lit parfois mal un caractère isolé à plusieurs lectures. Le champ 6 de `hsk3.ts` fait lire un homophone.
+- **Voix :** les sons sont enregistrés à l'avance avec une voix Azure (`npm run voix`, un mp3 par texte dans `public/audio`), puis gardés hors ligne par l'app en arrière-plan. S'il manque un son, l'app prend la voix du téléphone, bien moins bonne. Offre gratuite Azure : 20 sons par minute, le script attend tout seul. La voix lit parfois mal un caractère isolé à plusieurs lectures : le champ 6 de `hsk3.ts` fait lire un homophone.
+- **Safari et le son :** un son ne peut jouer qu'après un premier toucher. L'app débloque son lecteur au premier toucher, avec un son vide.
 - **Étages chinois :** 八层 est le septième étage français.
 - **« Montre-moi » compte comme une erreur.** Une question ratée ne revient qu'une fois dans une station, sinon on pouvait rester coincé.
 - **Effets React :** ne pas renvoyer le résultat de `scrollTo`, certains navigateurs donnent une promesse que React refuse.
@@ -132,6 +133,7 @@ L'app est hébergée sur GitHub Pages, qui n'a pas de serveur. Un script Google 
 | Traductions | [CFDICT](https://chine.in/mandarin/dictionnaire/CFDICT/) (français), [CC-CEDICT](https://cc-cedict.org/wiki/) (anglais) | CC BY-SA : citer la source, partager sous la même licence |
 | Phrases d'exemple | [Tatoeba](https://tatoeba.org/en/downloads), sinon rédigées par IA et signalées | CC BY 2.0 FR : citer la source |
 | Grammaire (explications, exemples, exercices) | Rédigée pour l'app à partir de la liste officielle des 96 points | Aucune copie |
+| Voix | Microsoft Azure, voix neuronale, sons générés pour l'app | Sons générés avec le compte Azure du propriétaire |
 | Tracé des caractères | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | Arphic Public License, déjà citée |
 
 **À vérifier une fois :** la version en tableaux n'a pas été comparée ligne à ligne au PDF officiel, que l'environnement de Claude ne peut pas télécharger. Les tests s'appuient sur elle.

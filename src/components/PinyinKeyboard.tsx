@@ -3,7 +3,9 @@ import { useEffect, useRef } from 'react'
 import { applyTone, stripTones, type Tone } from '../lib/pinyin'
 import { Icon } from './icons'
 
-const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnmü']
+// Disposition AZERTY, comme le clavier français de l'iPhone ; ü à la place de l'apostrophe.
+const ROWS = ['azertyuiop', 'qsdfghjklm', 'wxcvbnü']
+const AZERTY_TONS = ['&', 'é', '"', "'"]
 const TONES: { t: Tone; mark: string; label: string }[] = [
   { t: 1, mark: 'ā', label: '1' },
   { t: 2, mark: 'á', label: '2' },
@@ -70,7 +72,8 @@ export function PinyinKeyboard({ value, onChange, onSubmit, disabled }: Props) {
     apply(k)
   }
 
-  // Clavier physique (pratique sur ordinateur) : chiffres 1-4 = tons, v = ü
+  // Clavier physique (pratique sur ordinateur) : chiffres 1-4 = tons, v = ü.
+  // En AZERTY sans Maj, la rangée des chiffres donne & é " ' ( : mêmes rôles.
   useEffect(() => {
     if (disabled) return
     const onKey = (e: KeyboardEvent) => {
@@ -80,7 +83,8 @@ export function PinyinKeyboard({ value, onChange, onSubmit, disabled }: Props) {
       if (/^[a-z]$/.test(k)) mapped = k === 'v' ? 'ü' : k
       else if (k === 'ü') mapped = 'ü'
       else if (/^[1-4]$/.test(k)) mapped = 'tone' + k
-      else if (k === '5' || k === ' ') mapped = 'space'
+      else if (AZERTY_TONS.includes(k)) mapped = 'tone' + (AZERTY_TONS.indexOf(k) + 1)
+      else if (k === '5' || k === '(' || k === ' ') mapped = 'space'
       else if (k === 'backspace') mapped = 'back'
       else if (k === 'enter') {
         e.preventDefault()

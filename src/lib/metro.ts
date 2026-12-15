@@ -2,7 +2,7 @@
 import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
 import { ARRET_BY_ID, LIGNES, type Arret, type Ligne } from '../data/metro'
-import { inProgram } from './programme'
+import { A_ECRIRE, inProgram } from './programme'
 import { wordFacets } from './srs'
 import { bumpDay, dayKey, getState, setState, type AppState, type Lesson } from './store'
 
@@ -66,13 +66,20 @@ export type Etape = { encore: boolean } & (
   | { kind: 'grammaire'; n: number }
   | { kind: 'exercice'; n: number }
   | { kind: 'question'; type: Question; word: Word }
+  // Nouveau déroulé (format 2)
+  | { kind: 'scene' }
+  | { kind: 'ecrire'; char: string }
+  | { kind: 'ordre'; ligne: number }
+  | { kind: 'fin' }
 )
 
 /** Étape écrite dans la sauvegarde : « dialogue », « mot:阿姨 », « grammaire:27 », « sens:阿姨 », « !sens:阿姨 ». */
 export function lireEtape(cle: string): Etape | null {
   const encore = cle.startsWith('!')
   const [kind, id] = cle.slice(encore ? 1 : 0).split(':')
-  if (kind === 'dialogue') return { encore, kind }
+  if (kind === 'dialogue' || kind === 'scene' || kind === 'fin') return { encore, kind }
+  if (kind === 'ecrire') return id && A_ECRIRE.has(id) ? { encore, kind, char: id } : null
+  if (kind === 'ordre') return Number.isInteger(Number(id)) ? { encore, kind, ligne: Number(id) } : null
   if (kind === 'grammaire' || kind === 'exercice') return POINT_BY_N[Number(id)] ? { encore, kind, n: Number(id) } : null
   const word = WORD_BY_ID[id]
   if (!word) return null
@@ -102,7 +109,40 @@ function questions(s: AppState, ids: string[]): string[] {
   })
 }
 
+/** Caractères à écrire d'une station : ceux des 250 qui sont dans ses mots, deux au plus. */
+export function caracteresAEcrire(arret: Arret): string[] {
+  return [...new Set(arret.words.flatMap((id) => [...WORD_BY_ID[id].hanzi].filter((c) => A_ECRIRE.has(c))))].slice(0, 2)
+}
+
+/** Ordre fixe des questions du nouveau déroulé : comprendre, puis produire. */
+const QUESTIONS_V2: Question[] = ['ecoute', 'pinyin', 'retrouver', 'pinyin']
+
+/**
+ * Nouveau déroulé : écouter la scène, découvrir les mots, écrire 1 ou 2 caractères,
+ * la grammaire vue dans la scène, des questions dans un ordre fixe, le tracé de mémoire,
+ * remettre une réplique dans l'ordre, et réécouter la scène.
+ */
+function etapesV2(s: AppState, arret: Arret): string[] {
+  const ecrire = caracteresAEcrire(arret)
+  const motsAEcrire = arret.words.filter((id) => ecrire.some((c) => WORD_BY_ID[id].hanzi.includes(c)))
+  const ordre = arret.dialogue.findIndex((r) => r.blocs)
+  return [
+    'scene',
+    ...arret.words.filter((id) => !s.introduced[id]).map((id) => `mot:${id}`),
+    ...ecrire.map((c) => `ecrire:${c}`),
+    ...arret.grammaire.map((n) => `grammaire:${n}`),
+    ...arret.words.map((id, i) => {
+      const type = QUESTIONS_V2[i % QUESTIONS_V2.length]
+      return type === 'pinyin' && !wordFacets(s, id).includes('pinyin') ? `sens:${id}` : `${type}:${id}`
+    }),
+    ...motsAEcrire.map((id) => `trace:${id}`),
+    ...(ordre >= 0 ? [`ordre:${ordre}`] : []),
+    'fin',
+  ]
+}
+
 export function etapes(s: AppState, arret: Arret): string[] {
+  if (arret.format === 2) return etapesV2(s, arret)
   if (arret.type === 'correspondance') return questions(s, melange(arret.words).slice(0, TEST_CORRESPONDANCE))
   if (arret.type === 'terminus')
     return melange([
@@ -145,7 +185,8 @@ export function avancer(ms: number, ok?: boolean, appris?: string): Fin | null {
   const encore = cle.startsWith('!')
   const compte = ok !== undefined && !encore
   // Une seule seconde chance, pour ne jamais rester coincé : les révisions ramèneront le mot
-  if (ok === false && !encore && arret.type !== 'terminus') reste.push('!' + cle.replace('grammaire:', 'exercice:'))
+  // Une question ratée revient une fois, avant la scène finale s'il y en a une
+  if (ok === false && !encore && arret.type !== 'terminus') reste.splice(reste.at(-1) === 'fin' ? -1 : reste.length, 0, '!' + cle.replace('grammaire:', 'exercice:'))
   const next: Lesson = {
     ...l,
     steps: reste,

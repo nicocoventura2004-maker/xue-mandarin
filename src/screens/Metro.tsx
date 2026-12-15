@@ -40,7 +40,7 @@ function trace(points: Point[]): string {
 
 const sousTitre = (a: Arret, ligne: Ligne) => {
   if (a.type === 'terminus') return 'Test de la ligne'
-  if (a.type === 'correspondance') return `Vers la ligne ${LIGNE_BY_ID[a.lignes.find((l) => l !== ligne.id)!].numero}, facultatif`
+  if (a.type === 'correspondance') return `Vers la ligne ${LIGNE_BY_ID[a.lignes.find((l) => l !== ligne.id)!].code}, facultatif`
   const nom = WORD_BY_ID[a.words[0]]
   return `${nom.hanzi} ${joinSyllables(nom.syl)}`
 }
@@ -87,7 +87,7 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
         </p>
         <h1 className="screen-title">{ligne.fr}</h1>
         <p className="muted">
-          Ligne {ligne.numero} · {ligne.pinyin}
+          Ligne {ligne.code} · {ligne.pinyin}
         </p>
       </header>
       <div className="lignes" role="tablist" aria-label="Lignes">
@@ -95,7 +95,7 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
           const a = avancement(s, l)
           return (
             <button key={l.id} ref={l.id === ligneId ? puce : undefined} role="tab" aria-selected={l.id === ligneId} className={'ligne' + (l.id === ligneId ? ' on' : '')} onClick={() => { setLigneId(l.id); setChoisi(null) }}>
-              <b>{l.numero}</b>
+              <b>{l.code}</b>
               {l.branche || l.fr}
               <small>
                 {a.faits}/{a.total}

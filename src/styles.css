@@ -2379,3 +2379,150 @@ h2 {
   background: linear-gradient(transparent, var(--bg) 24px);
   pointer-events: none;
 }
+
+/* Nouveau déroulé de station (leçon type) */
+.scene-ecoute {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 18px 0 8px;
+}
+.scene-consigne {
+  font: 400 22px/1.3 var(--serif);
+  text-align: center;
+  text-wrap: balance;
+}
+.scene-play {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+}
+.scene-play:active {
+  transform: scale(0.94);
+}
+.scene-bulles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.scene-bulle {
+  height: 30px;
+  width: 62%;
+  border-radius: 16px 16px 16px 6px;
+  background: var(--surface);
+}
+.scene-bulle.b {
+  align-self: flex-end;
+  width: 48%;
+  border-radius: 16px 16px 6px 16px;
+}
+.ecrire-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ecrire-py {
+  font-size: 26px;
+  font-weight: 600;
+}
+.ecrire-etapes {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.ecrire-etape {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.ecrire-etape.fait {
+  background: var(--good);
+}
+.ecrire-etape.on {
+  background: var(--accent);
+}
+.ordre-fr {
+  font: 400 21px/1.3 var(--serif);
+  text-align: center;
+  text-wrap: balance;
+  padding: 8px 0 14px;
+}
+.ordre-ligne {
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 2px dashed var(--line);
+  margin-bottom: 16px;
+}
+.ordre-ligne.ok {
+  border: 2px solid var(--good);
+}
+.ordre-ligne.ko {
+  border: 2px solid var(--bad);
+}
+.ordre-pioche {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.ordre-bloc {
+  min-height: 48px;
+  padding: 6px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 24px;
+  box-shadow: 0 2px 0 var(--line);
+}
+.ordre-bloc:disabled {
+  opacity: 0.25;
+}
+.ordre-ligne .ordre-bloc:disabled {
+  opacity: 1;
+}
+.fin-tete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.fin-tete h1 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.fin-tete p {
+  font-size: 14px;
+}
+.fin-tete > div {
+  flex: 1;
+}
+.fin-mots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.fin-mot {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 14px;
+}
+.fin-mot b {
+  font-size: 18px;
+  font-weight: 500;
+}

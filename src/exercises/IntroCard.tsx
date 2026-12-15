@@ -1,14 +1,15 @@
 // Découverte d'un nouveau mot : sens, son, ordre des traits, exemple.
 import { useEffect, useState } from 'react'
 import type { Word } from '../data/hsk3'
-import { AudioButton, Example, Hanzi, Pinyin } from '../components/ui'
+import { AudioButton, Example, Hanzi, Phrase, Pinyin } from '../components/ui'
 import { StrokeWriter } from '../components/StrokeWriter'
 import { autoSpeak } from '../lib/speech'
 import { useStrokes } from '../lib/strokes'
 import { toneOf, TONE_NAMES } from '../lib/pinyin'
 import { Icon } from '../components/icons'
 
-export function IntroCard({ word, onLearn, onKnown }: { word: Word; onLearn: () => void; onKnown?: () => void }) {
+/** `exemple` : la réplique de la scène où le mot apparaît, à la place de l'exemple du lexique. */
+export function IntroCard({ word, onLearn, onKnown, exemple }: { word: Word; onLearn: () => void; onKnown?: () => void; exemple?: { zh: string; fr: string; voix: string } }) {
   const chars = [...word.hanzi]
   const [replay, setReplay] = useState(0)
   const strokes = useStrokes()
@@ -56,8 +57,8 @@ export function IntroCard({ word, onLearn, onKnown }: { word: Word; onLearn: () 
         ))}
       </div>
 
-      <div className="section-label">Exemple</div>
-      <Example word={word} open />
+      <div className="section-label">{exemple ? 'Dans la scène' : 'Exemple'}</div>
+      {exemple ? <Phrase zh={exemple.zh} fr={exemple.fr} marks={[word.hanzi]} voix={exemple.voix} /> : <Example word={word} open />}
 
       <div className="intro-actions">
         {onKnown && (

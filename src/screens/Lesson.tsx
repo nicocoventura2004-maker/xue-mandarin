@@ -8,13 +8,15 @@ import { Brush, Phrase } from '../components/ui'
 import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID } from '../data/hsk3'
 import { ARRET_BY_ID, LIGNE_BY_ID, type Arret } from '../data/metro'
-import { GapChoice, WordChoice } from '../exercises/ChoiceCard'
+import { GapChoice, TrouChoice, WordChoice } from '../exercises/ChoiceCard'
+import { EcrireCard, FinScene, OrdreCard, Scene } from '../exercises/StationCards'
 import { IntroCard } from '../exercises/IntroCard'
 import { PinyinCard } from '../exercises/PinyinCard'
 import { TraceCard } from '../exercises/TraceCard'
 import { logAction, setPage, useFeedbackOpen } from '../lib/feedback'
 import { avancer, lireEtape, retirerMot, SEUIL, trajetDuJour, type Fin } from '../lib/metro'
 import { joinSyllables } from '../lib/pinyin'
+import { voixReplique } from '../lib/audio'
 import { autoSpeak } from '../lib/speech'
 import { introduce, markKnown, Rating, review, type Grade } from '../lib/srs'
 import { cardKey, getState, requestPersistence, useAppState } from '../lib/store'
@@ -86,9 +88,14 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
       </header>
       <main className="session-main" key={uid}>
         {etape.kind === 'dialogue' && <Dialogue arret={arret} onNext={() => suite()} />}
+        {etape.kind === 'scene' && <Scene arret={arret} onNext={() => suite()} />}
+        {etape.kind === 'ecrire' && <EcrireCard char={etape.char} arret={arret} onDone={() => suite()} />}
+        {etape.kind === 'ordre' && <OrdreCard arret={arret} ligne={etape.ligne} onDone={suite} />}
+        {etape.kind === 'fin' && <FinScene arret={arret} onNext={() => suite()} />}
         {etape.kind === 'mot' && (
           <IntroCard
             word={etape.word}
+            exemple={arret.format === 2 ? dansLaScene(arret, etape.word.hanzi) : undefined}
             onLearn={() => {
               introduce(etape.word.id)
               suite(undefined, etape.word.id)
@@ -100,13 +107,13 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
             }}
           />
         )}
-        {etape.kind === 'grammaire' && <Grammaire n={etape.n} onDone={suite} />}
+        {etape.kind === 'grammaire' && <Grammaire n={etape.n} arret={arret} onDone={suite} />}
         {etape.kind === 'exercice' && <GapChoice n={etape.n} onDone={suite} />}
         {etape.kind === 'question' &&
           (etape.type === 'pinyin' ? (
             <PinyinCard word={etape.word} cardKey={cardKey(etape.word.id, 'pinyin')} onGrade={note('pinyin', etape.word.id)} />
           ) : etape.type === 'trace' ? (
-            <TraceCard word={etape.word} cardKey={cardKey(etape.word.id, 'trace')} onGrade={note('trace', etape.word.id)} />
+            <TraceCard word={etape.word} cardKey={cardKey(etape.word.id, 'trace')} onGrade={note('trace', etape.word.id)} memoire={arret.format === 2} />
           ) : (
             <WordChoice
               word={etape.word}
@@ -127,21 +134,21 @@ function Dialogue({ arret, onNext }: { arret: Arret; onNext: () => void }) {
   const [open, setOpen] = useState(false)
   const nom = WORD_BY_ID[arret.words[0]]
   useEffect(() => {
-    autoSpeak(arret.dialogue.map((r) => r.zh).join(' '))
+    autoSpeak(arret.dialogue.map((r, i) => ({ texte: r.zh, voix: voixReplique(i) })))
   }, [arret])
   return (
     <div className="card station">
       <div className="station-head">
         <p className="muted small">
-          Ligne {LIGNE_BY_ID[arret.lignes[0]].numero} · {LIGNE_BY_ID[arret.lignes[0]].fr}
+          Ligne {LIGNE_BY_ID[arret.lignes[0]].code} · {LIGNE_BY_ID[arret.lignes[0]].fr}
         </p>
         <Brush text={nom.hanzi} size={[...nom.hanzi].length > 3 ? 62 : 80} />
         <p className="station-py">{joinSyllables(nom.syl)}</p>
         <h1>{arret.titre}</h1>
       </div>
       <div className="dialogue">
-        {arret.dialogue.map((r) => (
-          <Phrase key={r.zh} zh={r.zh} fr={r.fr} marks={motsDe(arret)} open={open} />
+        {arret.dialogue.map((r, i) => (
+          <Phrase key={r.zh} zh={r.zh} fr={r.fr} marks={motsDe(arret)} open={open} voix={voixReplique(i)} />
         ))}
       </div>
       <button className="link-btn" onClick={() => setOpen((o) => !o)}>
@@ -155,17 +162,38 @@ function Dialogue({ arret, onNext }: { arret: Arret; onNext: () => void }) {
   )
 }
 
-function Grammaire({ n, onDone }: { n: number; onDone: (ok: boolean) => void }) {
+/** Première réplique de la scène qui contient le mot, même coupé en deux (洗个澡 pour 洗澡). */
+function dansLaScene(arret: Arret, hanzi: string) {
+  const coupe = new RegExp([...hanzi].join('.?'))
+  const i = arret.dialogue.findIndex((r) => coupe.test(r.zh))
+  return i < 0 ? undefined : { zh: arret.dialogue[i].zh, fr: arret.dialogue[i].fr, voix: voixReplique(i) }
+}
+
+function Grammaire({ n, arret, onDone }: { n: number; arret: Arret; onDone: (ok: boolean) => void }) {
   const [exercice, setExercice] = useState(false)
   const p = POINT_BY_N[n]
+  // Nouveau déroulé : la règle se voit d'abord dans la scène, et l'exercice est la réplique à trou
+  const i = arret.format === 2 ? arret.dialogue.findIndex((r) => r.trou) : -1
+  const r = arret.dialogue[i]
   useEffect(() => {
     if (exercice) window.scrollTo(0, 0)
   }, [exercice])
-  if (exercice) return <GapChoice n={n} onDone={onDone} />
+  if (exercice)
+    return r?.trou ? (
+      <TrouChoice n={n} {...r.trou} fr={r.fr} titre={p.titre} voix={voixReplique(i)} onDone={onDone} />
+    ) : (
+      <GapChoice n={n} onDone={onDone} />
+    )
   return (
     <div className="card gram">
       <div className="intro-badge">Grammaire</div>
       <h1>{p.titre}</h1>
+      {r && (
+        <>
+          <div className="section-label">Dans la scène</div>
+          <Phrase zh={r.zh} fr={r.fr} marks={r.trou ? [r.trou.choix[0]] : []} voix={voixReplique(i)} />
+        </>
+      )}
       <p className="gram-txt">{p.explication}</p>
       {p.exemples.map((e) => (
         <Phrase key={e.zh} zh={e.zh} fr={e.fr} />

@@ -33,6 +33,11 @@ export default function App() {
     setSession({ station: id, n: Date.now() })
   }
   const sortir = () => setSession(null)
+
+  // Leçon type du nouveau déroulé, à valider : ?demo dans l'adresse
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has('demo')) monter('demo-matin')
+  }, [])
   const reglages = () => setTab('settings')
 
   // Chaque page s'ouvre en haut, même si la précédente était défilée

@@ -10,7 +10,8 @@ import { Prompt, ResultPanel, type Verdict } from './common'
 import { noteState } from '../lib/feedback'
 import { tracePositions } from '../lib/programme'
 
-export function TraceCard({ word, cardKey, onGrade }: { word: Word; cardKey: string; onGrade: (g: Grade) => void }) {
+/** `memoire` : sans le modèle, même la première fois (le caractère vient d'être appris dans la station). */
+export function TraceCard({ word, cardKey, onGrade, memoire = false }: { word: Word; cardKey: string; onGrade: (g: Grade) => void; memoire?: boolean }) {
   const all = [...word.hanzi]
   // Seuls les caractères du programme d'écriture sont à tracer ; les autres sont donnés
   const [positions] = useState(() => {
@@ -19,7 +20,7 @@ export function TraceCard({ word, cardKey, onGrade }: { word: Word; cardKey: str
   })
   const chars = positions.map((i) => all[i])
   // Première fois : on trace avec le modèle en transparence
-  const [firstTime] = useState(() => (getState().cards[cardKey]?.reps ?? 0) === 0)
+  const [firstTime] = useState(() => !memoire && (getState().cards[cardKey]?.reps ?? 0) === 0)
   const [outline, setOutline] = useState(firstTime)
   const [idx, setIdx] = useState(0)
   const [results, setResults] = useState<QuizResult[]>([])

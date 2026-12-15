@@ -69,14 +69,14 @@ export function Pinyin({ syl, size = 22, marks }: { syl: string[]; size?: number
   )
 }
 
-export function AudioButton({ text, size = 48, label }: { text: string; size?: number; label?: string }) {
+export function AudioButton({ text, voix, size = 48, label }: { text: string; voix?: string; size?: number; label?: string }) {
   return (
     <button
       className="audio-btn"
       style={{ width: size, height: size }}
       onClick={(e) => {
         e.stopPropagation()
-        speak(text)
+        speak(text, voix)
       }}
       aria-label={label ?? 'Écouter'}
     >
@@ -86,7 +86,7 @@ export function AudioButton({ text, size = 48, label }: { text: string; size?: n
 }
 
 /** Phrase chinoise avec son audio : `marks` surligne des mots, `open` montre pinyin et traduction. */
-export function Phrase({ zh, fr, marks = [], open = true }: { zh: string; fr: string; marks?: string[]; open?: boolean }) {
+export function Phrase({ zh, fr, marks = [], open = true, voix }: { zh: string; fr: string; marks?: string[]; open?: boolean; voix?: string }) {
   const parts = useMemo(() => {
     if (!marks.length) return [zh]
     const sorted = [...marks].sort((a, b) => b.length - a.length)
@@ -97,7 +97,7 @@ export function Phrase({ zh, fr, marks = [], open = true }: { zh: string; fr: st
     <div className="example">
       <div className="example-row">
         <p className="example-zh">{parts.map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : p))}</p>
-        <AudioButton text={zh} size={36} label="Écouter la phrase" />
+        <AudioButton text={zh} voix={voix} size={36} label="Écouter la phrase" />
       </div>
       {open && (
         <>

@@ -12,9 +12,9 @@ import { Rating } from '../lib/srs'
 import { useAppState } from '../lib/store'
 import { Prompt, ResultPanel, type Verdict } from './common'
 
-type Option = { id: string; label: string; ok: boolean }
+export type Option = { id: string; label: string; ok: boolean }
 
-function Choices({ options, picked, onPick, big = false }: { options: Option[]; picked: string | null; onPick: (o: Option) => void; big?: boolean }) {
+export function Choices({ options, picked, onPick, big = false }: { options: Option[]; picked: string | null; onPick: (o: Option) => void; big?: boolean }) {
   return (
     <div className={'choices' + (big ? ' choices-big' : '') + (options.length === 3 && options.every((o) => o.label.length < 4) ? ' choices-3' : '')}>
       {options.map((o) => (
@@ -83,11 +83,17 @@ export function WordChoice({ word, arret, type, onDone }: { word: Word; arret: A
 /** Phrase à compléter d'un point de grammaire. */
 export function GapChoice({ n, onDone }: { n: number; onDone: (ok: boolean) => void }) {
   const { exercice, titre } = POINT_BY_N[n]
-  const [options] = useState<Option[]>(() => melange(exercice.choix.map((label, i) => ({ id: label, label, ok: i === 0 }))))
-  const [picked, setPicked] = useState<string | null>(null)
-  const ok = picked === exercice.choix[0]
-  const complete = exercice.phrase.replace(TROU, exercice.choix[0])
   const [avant, apres] = exercice.phrase.split(TROU)
+  return <TrouChoice n={n} avant={avant} apres={apres} choix={exercice.choix} fr={exercice.fr} titre={titre} onDone={onDone} />
+}
+
+/** Phrase à trou : `choix[0]` est la bonne réponse. `voix` : celle de la réplique, dans une scène. */
+export function TrouChoice({ n, avant, apres, choix, fr, titre, voix, onDone }: { n: number; avant: string; apres: string; choix: string[]; fr: string; titre: string; voix?: string; onDone: (ok: boolean) => void }) {
+  const exercice = { choix, fr }
+  const [options] = useState<Option[]>(() => melange(choix.map((label, i) => ({ id: label, label, ok: i === 0 }))))
+  const [picked, setPicked] = useState<string | null>(null)
+  const ok = picked === choix[0]
+  const complete = avant + choix[0] + apres
 
   useEffect(() => noteState({ grammaire: n, reponse: picked }), [n, picked])
 
@@ -106,7 +112,7 @@ export function GapChoice({ n, onDone }: { n: number; onDone: (ok: boolean) => v
           <p className="example-fr">{exercice.fr}</p>
         </div>
       ) : (
-        <Phrase zh={complete} fr={exercice.fr} marks={[exercice.choix[0]]} />
+        <Phrase zh={complete} fr={exercice.fr} marks={[exercice.choix[0]]} voix={voix} />
       )}
       <Choices
         options={options}
@@ -114,7 +120,7 @@ export function GapChoice({ n, onDone }: { n: number; onDone: (ok: boolean) => v
         big
         onPick={(o) => {
           setPicked(o.id)
-          autoSpeak(complete)
+          autoSpeak(voix ? [{ texte: complete, voix }] : complete)
         }}
       />
       {picked !== null && <ResultPanel verdict={verdictDe(ok, titre)} onGrade={() => onDone(ok)} />}

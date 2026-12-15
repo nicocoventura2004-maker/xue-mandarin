@@ -1,9 +1,153 @@
-// Audio : synthèse vocale (modèle), reconnaissance vocale et enregistrement.
+// Audio : voix modèle (sons enregistrés, sinon voix du téléphone), reconnaissance vocale et enregistrement.
 import { pinyin } from 'pinyin-pro'
+import { CACHE_AUDIO, fichierAudio, sonsAudio, VOIX, type Son } from './audio'
+import { addFeedback } from './feedback'
 import { stripTones } from './pinyin'
 import { getState } from './store'
 
-// ——— Synthèse vocale ———
+// ——— Sons enregistrés ———
+
+let connus: Set<string> | null = null
+const estConnu = (texte: string, voix: string) => (connus ??= new Set(sonsAudio().map((s) => fichierAudio(s.texte, s.voix)))).has(fichierAudio(texte, voix))
+const urlAudio = (texte: string, voix: string) => `${import.meta.env.BASE_URL}audio/${fichierAudio(texte, voix)}`
+
+// Un seul lecteur pour toute l'app : sur iPhone, une fois débloqué par un toucher, il peut jouer seul ensuite.
+let lecteur: HTMLAudioElement | null = null
+let urlEnCours: string | null = null
+// Chaque lecture prend un numéro : une lecture plus récente, ou stopSpeaking, interrompt les précédentes.
+let jeton = 0
+
+function getLecteur() {
+  if (!lecteur && typeof Audio !== 'undefined') lecteur = new Audio()
+  return lecteur
+}
+
+// Son vide de 50 ms, joué au premier toucher pour débloquer le lecteur (exigence de Safari sur iPhone).
+function silence(): string {
+  const n = 400
+  const v = new DataView(new ArrayBuffer(44 + n))
+  const ecrire = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
+  ecrire(0, 'RIFF'); v.setUint32(4, 36 + n, true); ecrire(8, 'WAVEfmt '); v.setUint32(16, 16, true)
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true)
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); ecrire(36, 'data'); v.setUint32(40, n, true)
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128)
+  return URL.createObjectURL(new Blob([v.buffer], { type: 'audio/wav' }))
+}
+
+if (typeof window !== 'undefined') {
+  const debloquer = () => {
+    const l = getLecteur()
+    if (!l || l.src) return
+    l.src = silence()
+    l.play().catch(() => {})
+  }
+  window.addEventListener('pointerdown', debloquer, { once: true, capture: true })
+}
+
+// Termine la lecture en cours (la promesse de speak se résout).
+let finEnCours: ((ok: boolean) => void) | null = null
+function arreterEnregistre() {
+  finEnCours?.(true)
+  lecteur?.pause()
+}
+
+/**
+ * Le son d'un texte, depuis le cache s'il y est, sinon depuis le réseau (et il est gardé).
+ * « absent » : le serveur n'a pas ce son ; null : pas de réseau ou autre souci passager.
+ */
+async function sonDe(texte: string, voix: string): Promise<Blob | 'absent' | null> {
+  const url = urlAudio(texte, voix)
+  try {
+    const cache = 'caches' in window ? await caches.open(CACHE_AUDIO) : null
+    const garde = await cache?.match(url)
+    if (garde) return await garde.blob()
+    const r = await fetch(url)
+    // Un fichier absent donne une erreur 404, ou la page de l'app en mode dev.
+    if (r.status === 404 || (r.ok && !(r.headers.get('content-type') ?? '').includes('audio'))) return 'absent'
+    if (!r.ok) return null
+    await cache?.put(url, r.clone())
+    return await r.blob()
+  } catch {
+    return null
+  }
+}
+
+// Texte lu avec la voix du téléphone faute de son Azure : noté une fois en feedback,
+// pour fabriquer le son (npm run voix) à la prochaine mise à jour.
+const CLE_MANQUANTS = 'xue:sons-manquants'
+function noterSonManquant(texte: string, voix: string) {
+  try {
+    const notes: string[] = JSON.parse(localStorage.getItem(CLE_MANQUANTS) ?? '[]')
+    const id = fichierAudio(texte, voix)
+    if (notes.includes(id)) return
+    localStorage.setItem(CLE_MANQUANTS, JSON.stringify([...notes, id].slice(-200)))
+    addFeedback('bug', `Son manquant, lu avec la voix du téléphone : « ${texte.trim()} » (voix ${voix}). À faire avec npm run voix.`)
+  } catch {
+    /* stockage indisponible : tant pis pour la note */
+  }
+}
+
+/** Joue le son enregistré ; renvoie false s'il n'existe pas ou ne peut pas être lu. */
+async function jouerEnregistre(texte: string, voix: string, n: number, rate: number): Promise<boolean> {
+  const l = getLecteur()
+  if (!l) return false
+  if (!estConnu(texte, voix)) {
+    noterSonManquant(texte, voix)
+    return false
+  }
+  const son = await sonDe(texte, voix)
+  if (son === 'absent') noterSonManquant(texte, voix)
+  if (!son || son === 'absent') return false
+  if (n !== jeton) return true
+  if (urlEnCours) URL.revokeObjectURL(urlEnCours)
+  urlEnCours = URL.createObjectURL(son)
+  return new Promise((resolve) => {
+    const fin = (ok: boolean) => {
+      if (finEnCours !== fin) return
+      finEnCours = null
+      l.onended = l.onerror = null
+      resolve(ok)
+    }
+    finEnCours = fin
+    l.onended = () => fin(true)
+    l.onerror = () => fin(false)
+    l.src = urlEnCours!
+    // Safari remet la vitesse à zéro à chaque changement de source : la régler après.
+    l.defaultPlaybackRate = l.playbackRate = rate
+    // Lecture refusée (pas encore de toucher) : la voix du téléphone le serait aussi, on n'insiste pas.
+    l.play().catch((e: DOMException) => fin(e?.name === 'NotAllowedError' || e?.name === 'AbortError'))
+  })
+}
+
+/** Télécharge en arrière-plan les sons pas encore gardés, pour qu'ils marchent hors ligne. */
+export async function startAudioPrefetch() {
+  if (typeof window === 'undefined' || !('caches' in window)) return
+  await new Promise((r) => setTimeout(r, 4000))
+  try {
+    const cache = await caches.open(CACHE_AUDIO)
+    const voulus = new Set(sonsAudio().map((s) => new URL(urlAudio(s.texte, s.voix), location.href).href))
+    const gardes = new Set((await cache.keys()).map((r) => r.url))
+    // Sons d'une ancienne voix ou d'un texte retiré : ils ne servent plus.
+    for (const u of gardes) if (!voulus.has(u)) await cache.delete(u)
+    const aFaire = [...voulus].filter((u) => !gardes.has(u))
+    const suivant = async (): Promise<void> => {
+      const u = aFaire.shift()
+      if (!u || !navigator.onLine) return
+      try {
+        const r = await fetch(u)
+        if (r.ok && (r.headers.get('content-type') ?? '').includes('audio')) await cache.put(u, r)
+      } catch {
+        /* réessayé au prochain lancement */
+      }
+      return suivant()
+    }
+    await Promise.all([suivant(), suivant(), suivant()])
+  } catch {
+    /* pas de cache disponible : les sons viendront du réseau */
+  }
+}
+
+// ——— Voix du téléphone, en secours ———
 
 let zhVoice: SpeechSynthesisVoice | null = null
 
@@ -21,32 +165,57 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 }
 
 export function canSpeak() {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window
+  return typeof window !== 'undefined' && ('speechSynthesis' in window || typeof Audio !== 'undefined')
 }
 
-export function speak(text: string, rate?: number): Promise<void> {
+function parler(text: string, rate: number): Promise<void> {
   return new Promise((resolve) => {
-    if (!canSpeak()) return resolve()
-    speechSynthesis.cancel()
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return resolve()
     const u = new SpeechSynthesisUtterance(text)
     u.lang = 'zh-CN'
     if (!zhVoice) pickVoice()
     if (zhVoice) u.voice = zhVoice
-    u.rate = rate ?? getState().settings.rate
+    u.rate = rate
     u.onend = () => resolve()
     u.onerror = () => resolve()
     speechSynthesis.speak(u)
   })
 }
 
+// ——— Lecture ———
+
+/** Lit un texte : le son enregistré s'il existe, sinon la voix du téléphone. Interrompt la lecture précédente. */
+export function speak(text: string, voix = VOIX): Promise<void> {
+  stopSpeaking()
+  const n = jeton
+  const vitesse = getState().settings.rate
+  return jouerEnregistre(text, voix, n, vitesse).then((ok) => (ok || n !== jeton ? undefined : parler(text, vitesse)))
+}
+
+/** Lit plusieurs textes à la suite, avec une courte pause (dialogue d'une station). */
+export async function speakAll(textes: (string | Son)[]) {
+  for (const [i, t] of textes.entries()) {
+    if (i) {
+      const n = jeton
+      await new Promise((r) => setTimeout(r, 600))
+      if (n !== jeton) return
+    }
+    const n = jeton + 1
+    await (typeof t === 'string' ? speak(t) : speak(t.texte, t.voix))
+    if (n !== jeton) return
+  }
+}
+
 export function stopSpeaking() {
-  if (canSpeak()) speechSynthesis.cancel()
+  jeton++
+  arreterEnregistre()
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) speechSynthesis.cancel()
 }
 
 /** Son joué sans que l'utilisateur le demande : jamais en mode silencieux. */
-export function autoSpeak(text: string) {
+export function autoSpeak(text: string | Son[]) {
   const { autoAudio, silent } = getState().settings
-  if (autoAudio && !silent) speak(text)
+  if (autoAudio && !silent) speakAll(typeof text === 'string' ? [text] : text)
 }
 
 // ——— Reconnaissance vocale ———

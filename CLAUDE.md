@@ -7,6 +7,7 @@ PWA en français pour apprendre le mandarin HSK 3 sur iPhone. Vite, React, TypeS
 - `npm test` : tests (contenu, pinyin, sauvegarde, session, feedback et script Google)
 - `npm run typecheck` puis `npm run build`
 - `npm run phrases` : toutes les phrases chinoises avec leur pinyin, à relire (`npm run phrases -- 得` pour filtrer)
+- `npm run voix` : fait les sons Azure qui manquent dans `public/audio` (clé dans `azure.env`, jamais versionné). À relancer après tout changement de texte chinois, sinon un test échoue
 - `npm run verif` : avant de publier, simule dans Chrome la mise à jour depuis la version en ligne, le hors ligne et les petits écrans
 
 Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests passent.
@@ -21,6 +22,7 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/lib/store.ts` : état et sauvegarde (localStorage, clé `xue:v2`)
 - `src/lib/migrate.ts` : lecture des anciennes sauvegardes
 - `src/lib/srs.ts` : révisions (FSRS) et file de la session
+- `src/lib/audio.ts` : voix Azure, liste des textes lus, nom des fichiers son ; `src/lib/speech.ts` : lecture (son enregistré, sinon voix du téléphone), cache hors ligne, reconnaissance vocale
 - `src/lib/update.ts` : mises à jour automatiques, jamais pendant une session ou une station
 - `src/exercises/`, `src/screens/` : exercices et pages
 - `src/components/Tiger.tsx` : mascotte (humeurs, animations en fin de `src/styles.css`) ; `src/components/Scenery.tsx` : soleil et collines

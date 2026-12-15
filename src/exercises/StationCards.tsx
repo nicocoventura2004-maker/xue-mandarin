@@ -1,0 +1,273 @@
+// Étapes du nouveau déroulé de station : la scène, écrire un caractère, remettre une réplique dans l'ordre, la fin.
+import { useEffect, useMemo, useState } from 'react'
+import { Icon } from '../components/icons'
+import { StrokeWriter, type QuizResult } from '../components/StrokeWriter'
+import { Tiger } from '../components/Tiger'
+import { Brush, Phrase } from '../components/ui'
+import { WORD_BY_ID, WORDS } from '../data/hsk3'
+import { LIGNE_BY_ID, type Arret } from '../data/metro'
+import { voixReplique } from '../lib/audio'
+import { noteState } from '../lib/feedback'
+import { melange } from '../lib/metro'
+import { joinSyllables, toneOf } from '../lib/pinyin'
+import { autoSpeak, canSpeak, speakAll, stopSpeaking } from '../lib/speech'
+import { Rating } from '../lib/srs'
+import { useAppState } from '../lib/store'
+import { Prompt, ResultPanel, type Verdict } from './common'
+
+const motsDe = (a: Arret) => a.words.map((id) => WORD_BY_ID[id].hanzi)
+const sonsDe = (a: Arret) => a.dialogue.map((r, i) => ({ texte: r.zh, voix: voixReplique(i) }))
+
+/** Les répliques, en bulles ; `open` montre pinyin et traduction. */
+function Repliques({ arret, open }: { arret: Arret; open: boolean }) {
+  return (
+    <div className="dialogue">
+      {arret.dialogue.map((r, i) => (
+        <Phrase key={r.zh} zh={r.zh} fr={r.fr} marks={motsDe(arret)} open={open} voix={voixReplique(i)} />
+      ))}
+    </div>
+  )
+}
+
+/** 1. La scène : d'abord l'écouter sans texte, puis la lire. */
+export function Scene({ arret, onNext }: { arret: Arret; onNext: () => void }) {
+  const { silent } = useAppState().settings
+  const sonore = canSpeak() && !silent
+  const [texte, setTexte] = useState(!sonore)
+  const [open, setOpen] = useState(false)
+  const nom = WORD_BY_ID[arret.words[0]]
+  useEffect(() => noteState({ scene: texte ? 'texte' : 'écoute' }), [texte])
+  useEffect(() => {
+    if (sonore) autoSpeak(sonsDe(arret))
+    return () => stopSpeaking()
+  }, [arret, sonore])
+
+  return (
+    <div className="card station">
+      <div className="station-head">
+        <p className="muted small">
+          Ligne {LIGNE_BY_ID[arret.lignes[0]].code} · {LIGNE_BY_ID[arret.lignes[0]].fr}
+        </p>
+        <Brush text={nom.hanzi} size={[...nom.hanzi].length > 3 ? 62 : 80} />
+        <h1>{arret.titre}</h1>
+      </div>
+      {texte ? (
+        <>
+          <Repliques arret={arret} open={open} />
+          <button className="link-btn" onClick={() => setOpen((o) => !o)}>
+            {open ? 'Cacher le pinyin et la traduction' : 'Voir le pinyin et la traduction'}
+          </button>
+        </>
+      ) : (
+        <div className="scene-ecoute">
+          <p className="scene-consigne">Écoute la scène. Que se passe-t-il ?</p>
+          <button className="scene-play" onClick={() => speakAll(sonsDe(arret))} aria-label="Réécouter la scène">
+            <Icon name="speaker" size={44} />
+          </button>
+          <div className="scene-bulles" aria-hidden>
+            {arret.dialogue.map((r, i) => (
+              <span key={r.zh} className={'scene-bulle' + (i % 2 ? ' b' : '')} />
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="spacer" />
+      {texte ? (
+        <button className="btn btn-primary btn-block" onClick={onNext}>
+          Découvrir les mots
+        </button>
+      ) : (
+        <button className="btn btn-primary btn-block" onClick={() => setTexte(true)}>
+          Voir le texte
+        </button>
+      )}
+    </div>
+  )
+}
+
+type Phase = 'regarde' | 'guide' | 'memoire' | 'fait'
+
+/** 3. Écrire un caractère : le regarder se tracer, le tracer sur le modèle, puis de mémoire. */
+export function EcrireCard({ char, arret, onDone }: { char: string; arret: Arret; onDone: () => void }) {
+  const mot = WORD_BY_ID[arret.words.find((id) => WORD_BY_ID[id].hanzi.includes(char)) ?? ''] ?? WORDS.find((w) => w.hanzi === char)
+  const i = mot ? [...mot.hanzi].indexOf(char) : -1
+  const py = mot && i >= 0 ? mot.syl[i] : ''
+  const [phase, setPhase] = useState<Phase>('regarde')
+  const [rejouer, setRejouer] = useState(0)
+  const [indice, setIndice] = useState(0)
+  const [erreurs, setErreurs] = useState(0)
+  useEffect(() => noteState({ caractere: char, phase, erreurs }), [char, phase, erreurs])
+  const size = Math.min(240, Math.round((Math.min(window.innerWidth, 480) - 64) * 0.75))
+
+  const fini = (r: QuizResult) => {
+    setErreurs((e) => e + r.mistakes)
+    setTimeout(() => setPhase(phase === 'guide' ? 'memoire' : 'fait'), 500)
+  }
+  const consigne = {
+    regarde: 'Regarde l’ordre des traits',
+    guide: 'Trace-le sur le modèle',
+    memoire: 'Maintenant, de mémoire',
+    fait: 'Bien écrit !',
+  }[phase]
+
+  return (
+    <div className="card exercise trace-ex">
+      <Prompt facet="Écrire" color="var(--c-trace)">
+        {consigne}
+      </Prompt>
+      <div className="ecrire-tete">
+        <span className={`ecrire-py t${toneOf(py)}`}>{py}</span>
+        {mot && (
+          <span className="muted">
+            dans {mot.hanzi} · {mot.fr.split(' ; ')[0]}
+          </span>
+        )}
+      </div>
+      <div className="ecrire-etapes" aria-hidden>
+        {(['regarde', 'guide', 'memoire'] as Phase[]).map((p, k) => (
+          <span key={p} className={'ecrire-etape' + (p === phase ? ' on' : (['regarde', 'guide', 'memoire', 'fait'] as Phase[]).indexOf(phase) > k ? ' fait' : '')} />
+        ))}
+      </div>
+      <div className="trace-area">
+        <StrokeWriter
+          key={`${char}-${phase}-${rejouer}`}
+          char={char}
+          size={size}
+          mode={phase === 'regarde' ? 'animate' : phase === 'fait' ? 'static' : 'quiz'}
+          outline={phase === 'guide'}
+          radical
+          hintSignal={indice}
+          onQuizDone={fini}
+        />
+      </div>
+      {phase === 'regarde' ? (
+        <>
+          <button className="link-btn" onClick={() => setRejouer((n) => n + 1)}>
+            <Icon name="replay" size={14} /> Revoir
+          </button>
+          <div className="spacer" />
+          <button className="btn btn-primary btn-block" onClick={() => setPhase('guide')}>
+            À moi de tracer
+          </button>
+        </>
+      ) : phase === 'fait' ? (
+        <>
+          <p className="muted center">{erreurs ? `${erreurs} trait${erreurs > 1 ? 's' : ''} à reprendre : il reviendra dans les révisions.` : 'Aucune erreur.'}</p>
+          <div className="spacer" />
+          <button className="btn btn-primary btn-block" onClick={onDone}>
+            Continuer
+          </button>
+        </>
+      ) : (
+        <div className="trace-tools" style={{ gridTemplateColumns: '1fr 1fr' }}>
+          <button className="tool-btn" onClick={() => setIndice((n) => n + 1)}>
+            <Icon name="bulb" size={18} />
+            Indice
+          </button>
+          <button className="tool-btn" onClick={() => setPhase('regarde')}>
+            <Icon name="play" size={18} />
+            Revoir l'ordre
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Remettre une réplique dans l'ordre, à partir de sa traduction. */
+export function OrdreCard({ arret, ligne, onDone }: { arret: Arret; ligne: number; onDone: (ok: boolean) => void }) {
+  const r = arret.dialogue[ligne]
+  const blocs = r.blocs ?? [r.zh]
+  // Indices des blocs : le même bloc peut revenir deux fois dans une phrase
+  const [pioche] = useState(() => {
+    let m = melange(blocs.map((_, i) => i))
+    while (blocs.length > 1 && m.every((x, i) => blocs[x] === blocs[i])) m = melange(m)
+    return m
+  })
+  const [pris, setPris] = useState<number[]>([])
+  const [verdict, setVerdict] = useState<Verdict | null>(null)
+  const reponse = pris.map((i) => blocs[i]).join('')
+  useEffect(() => noteState({ phrase: r.zh, reponse }), [r.zh, reponse])
+  const voix = voixReplique(ligne)
+
+  const verifier = () => {
+    const ok = reponse === blocs.join('')
+    autoSpeak([{ texte: r.zh, voix }])
+    setVerdict(ok ? { tone: 'good', title: 'Bien remis !', grade: Rating.Good } : { tone: 'bad', title: 'Pas tout à fait', detail: r.zh, grade: Rating.Again })
+  }
+
+  return (
+    <div className="card exercise">
+      <Prompt facet="Phrase" color="var(--c-pinyin)">
+        Remets la réplique dans l'ordre
+      </Prompt>
+      <p className="ordre-fr">{r.fr}</p>
+      <div className={'ordre-ligne' + (verdict ? (verdict.tone === 'good' ? ' ok' : ' ko') : '')} lang="zh">
+        {pris.map((i, k) => (
+          <button key={k} className="ordre-bloc" disabled={!!verdict} onClick={() => setPris(pris.filter((_, j) => j !== k))}>
+            {blocs[i]}
+          </button>
+        ))}
+        {!pris.length && <span className="muted small">Touche les blocs dans l’ordre</span>}
+      </div>
+      {verdict ? (
+        <Phrase zh={r.zh} fr={r.fr} marks={motsDe(arret)} voix={voix} />
+      ) : (
+        <div className="ordre-pioche" lang="zh">
+          {pioche.map((i) => (
+            <button key={i} className="ordre-bloc" disabled={pris.includes(i)} onClick={() => setPris([...pris, i])}>
+              {blocs[i]}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="spacer" />
+      {verdict ? (
+        <ResultPanel verdict={verdict} onGrade={() => onDone(verdict.tone === 'good')} />
+      ) : (
+        <button className="btn btn-primary btn-block" disabled={pris.length < blocs.length} onClick={verifier}>
+          Vérifier
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** Dernière étape : réécouter la scène, sans traduction. */
+export function FinScene({ arret, onNext }: { arret: Arret; onNext: () => void }) {
+  const [open, setOpen] = useState(false)
+  const mots = useMemo(() => arret.words.map((id) => WORD_BY_ID[id]), [arret])
+  useEffect(() => {
+    autoSpeak(sonsDe(arret))
+    return () => stopSpeaking()
+  }, [arret])
+  return (
+    <div className="card station">
+      <div className="fin-tete">
+        <Tiger mood="content" size={64} />
+        <div>
+          <h1>Réécoute la scène</h1>
+          <p className="muted">Tu la comprends maintenant, sans traduction ?</p>
+        </div>
+        <button className="audio-btn" style={{ width: 44, height: 44 }} onClick={() => speakAll(sonsDe(arret))} aria-label="Réécouter la scène">
+          <Icon name="speaker" size={22} />
+        </button>
+      </div>
+      <Repliques arret={arret} open={open} />
+      <button className="link-btn" onClick={() => setOpen((o) => !o)}>
+        {open ? 'Cacher la traduction' : 'Vérifier avec la traduction'}
+      </button>
+      <div className="fin-mots">
+        {mots.map((w) => (
+          <span key={w.id} className="fin-mot">
+            <b lang="zh">{w.hanzi}</b> {joinSyllables(w.syl)}
+          </span>
+        ))}
+      </div>
+      <div className="spacer" />
+      <button className="btn btn-primary btn-block" onClick={onNext}>
+        J’ai compris
+      </button>
+    </div>
+  )
+}

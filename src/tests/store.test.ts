@@ -118,6 +118,27 @@ describe('session', () => {
     expect(dueItems(getState(), Date.now() + 86_400_000).map((i) => i.facet).sort()).toEqual(['pinyin', 'read', 'speak'])
   })
 
+  it('limite les révisions à 60 par jour, sauf les cartes en apprentissage', async () => {
+    const { getState, setState, dueItems, review, dayKey, LIMITE_JOUR, WORDS } = { ...(await boot()), ...(await import('../data/hsk3')) }
+    const mots = WORDS.slice(0, 40).map((w) => w.id)
+    const sue = { ...card(5), due: Date.now() - 86_400_000 }
+    const appris = { ...sue, state: 1 }
+    setState((s) => ({
+      ...s,
+      introduced: Object.fromEntries(mots.map((id) => [id, '2026-12-01'])),
+      cards: Object.fromEntries(mots.flatMap((id, i) => ['read', 'pinyin'].map((f) => [`${id}:${f}`, i === 0 ? appris : sue]))),
+      // ancienne sauvegarde : pas de compteur « revues » pour aujourd'hui
+      days: { [dayKey()]: { reviews: 5, correct: 5, ms: 0, newWords: 0 } },
+    }))
+    const avant = dueItems(getState())
+    expect(avant.length).toBe(LIMITE_JOUR + 2)
+    review(`${mots[5]}:read`, 3)
+    expect(getState().days[dayKey()].revues).toBe(1)
+    expect(dueItems(getState()).length).toBe(LIMITE_JOUR + 2 - 1)
+    setState((s) => ({ ...s, days: { [dayKey()]: { ...s.days[dayKey()], revues: 500 } } }))
+    expect(dueItems(getState()).map((i) => i.wordId)).toEqual([mots[0], mots[0]])
+  })
+
   it('garde l’oral pour plus tard en mode silencieux', async () => {
     const { getState, setState, introduce, dueItems } = await boot()
     introduce('阿姨')

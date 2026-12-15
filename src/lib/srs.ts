@@ -72,7 +72,8 @@ export function review(key: string, grade: Grade): SCard {
   const c = s.cards[key] ?? emptyCard()
   const next = fromCard(scheduler.next(toCard(c), new Date(), grade).card)
   setState((st) => ({ ...st, cards: { ...st.cards, [key]: next } }))
-  bumpDay({ reviews: 1, correct: grade >= Rating.Good ? 1 : 0 })
+  // Une carte déjà sue (pas en apprentissage) compte dans la limite du jour
+  bumpDay({ reviews: 1, correct: grade >= Rating.Good ? 1 : 0, revues: c.state === State.Review ? 1 : 0 })
   return next
 }
 
@@ -123,6 +124,9 @@ function knownWords(s: AppState): string[] {
   return Object.keys(s.introduced).filter((id) => WORD_BY_ID[id])
 }
 
+/** Révisions par jour, au plus : après une pause, la pile attend le lendemain au lieu de décourager. */
+export const LIMITE_JOUR = 60
+
 /**
  * Cartes à revoir. Les mots découverts aujourd'hui reviennent demain : la station les a déjà fait
  * pratiquer. En mode silencieux, l'oral est gardé pour plus tard.
@@ -142,7 +146,10 @@ export function dueItems(s: AppState, now = Date.now()): QueueItem[] {
   }
   // Les cartes en apprentissage d'abord, puis les révisions les plus en retard
   items.sort((a, b) => Number(b.learning) - Number(a.learning) || a.due - b.due)
-  return spreadWords(items.map((i) => i.item))
+  // Les cartes en cours d'apprentissage passent toujours ; les autres, 60 par jour, les plus en retard d'abord
+  let reste = Math.max(0, LIMITE_JOUR - (s.days[today]?.revues ?? 0))
+  const retenus = items.filter((i) => i.learning || reste-- > 0)
+  return spreadWords(retenus.map((i) => i.item))
 }
 
 /** Évite d'enchaîner deux cartes du même mot. */

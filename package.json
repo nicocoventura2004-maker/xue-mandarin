@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "verif": "node scripts/verif-maj.mjs",
-    "phrases": "node scripts/phrases.mjs"
+    "phrases": "node scripts/phrases.mjs",
+    "voix": "node scripts/voix.mjs"
   },
   "keywords": [],
   "author": "",

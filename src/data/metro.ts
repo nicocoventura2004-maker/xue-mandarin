@@ -5,6 +5,10 @@
 // Une station : = identifiant | titre | mots (identifiants de hsk3.ts) | points de grammaire
 //               puis les deux répliques du dialogue : phrase chinoise | traduction
 //
+// Nouveau format (leçon type, à valider) : dialogue de 4 répliques qui contient les mots et la grammaire.
+//   [个/的/们] : le trou de l'exercice de grammaire, bonne réponse en premier ;
+//   des espaces : les blocs de la phrase à remettre dans l'ordre.
+//
 // Le premier mot d'une station lui donne son nom chinois.
 // L'identifiant d'une station publiée ne change jamais : la progression y est attachée.
 // Dialogues rédigés par IA, puis relus (voir PLAN.md, partie 5).
@@ -296,8 +300,40 @@ const CORRESPONDANCES: [string, string, string, string][] = [
   ['corr-ville', 'Ville et nature', 'environnement', 'ville'],
 ]
 
-export type Replique = { zh: string; fr: string }
-export type Ligne = { id: string; numero: number; hanzi: string; pinyin: string; fr: string; branche: string; arrets: string[] }
+export type Replique = {
+  zh: string
+  fr: string
+  /** blocs de la phrase à remettre dans l'ordre, s'il y en a */
+  blocs?: string[]
+  /** trou de grammaire : texte avant et après, choix (le bon en premier) */
+  trou?: { avant: string; apres: string; choix: string[] }
+}
+
+/** Lit une réplique brute : retire les marques de trou et de blocs. */
+export function lireReplique(brut: string, fr: string): Replique {
+  const r: Replique = { zh: brut, fr }
+  const m = brut.match(/\[([^\]]+)\]/)
+  if (m) {
+    const choix = m[1].split('/')
+    const [avant, apres] = brut.split(m[0])
+    r.trou = { avant: avant.replace(/ /g, ''), apres: apres.replace(/ /g, ''), choix }
+    r.zh = avant + choix[0] + apres
+  }
+  if (r.zh.includes(' ')) r.blocs = r.zh.split(' ').filter(Boolean)
+  r.zh = r.zh.replace(/ /g, '')
+  return r
+}
+export type Ligne = {
+  id: string
+  numero: number
+  /** nom affiché : le numéro, avec la lettre de la branche s'il y en a une (1A, 1B, 2…) */
+  code: string
+  hanzi: string
+  pinyin: string
+  fr: string
+  branche: string
+  arrets: string[]
+}
 export type Arret = {
   id: string
   type: 'station' | 'correspondance' | 'terminus'
@@ -307,6 +343,8 @@ export type Arret = {
   words: string[]
   grammaire: number[]
   dialogue: Replique[]
+  /** 2 : nouveau déroulé de station (leçon type) */
+  format?: 2
 }
 
 export const VILLE = { nom: 'Chengdu', hanzi: '成都', niveau: 'HSK 3' }
@@ -318,7 +356,7 @@ function parse() {
     if (!line.trim()) continue
     if (line.startsWith('# ')) {
       const [id, numero, hanzi, pinyin, fr, branche = ''] = line.slice(2).split('|')
-      lignes.push({ id, numero: Number(numero), hanzi, pinyin, fr, branche, arrets: [] })
+      lignes.push({ id, numero: Number(numero), code: id.toUpperCase(), hanzi, pinyin, fr, branche, arrets: [] })
     } else if (line.startsWith('= ')) {
       const [id, titre, words, points] = line.slice(2).split('|')
       const ligne = lignes[lignes.length - 1]
@@ -326,7 +364,7 @@ function parse() {
       ligne.arrets.push(id)
     } else {
       const [zh, fr] = line.split('|')
-      arrets[arrets.length - 1].dialogue.push({ zh, fr })
+      arrets[arrets.length - 1].dialogue.push(lireReplique(zh, fr))
     }
   }
 
@@ -367,5 +405,26 @@ function parse() {
 }
 
 export const { lignes: LIGNES, arrets: ARRETS } = parse()
-export const ARRET_BY_ID: Record<string, Arret> = Object.fromEntries(ARRETS.map((a) => [a.id, a]))
+
+/**
+ * Leçon type du nouveau déroulé, à valider avant de réécrire les stations.
+ * Hors du plan (aucune ligne ne la dessert) : on l'ouvre avec ?demo dans l'adresse.
+ */
+export const DEMO: Arret = {
+  id: 'demo-matin',
+  type: 'station',
+  lignes: ['1a'],
+  titre: 'Le matin',
+  words: ['起来', '洗澡', '刷', '牙刷'],
+  grammaire: [5],
+  format: 2,
+  dialogue: [
+    lireReplique('快起来！已经七点了。', 'Lève-toi vite ! Il est déjà sept heures.'),
+    lireReplique('我起来了。我先去洗[个/的/们]澡。', 'Je suis debout. Je vais d’abord prendre une douche.'),
+    lireReplique('洗完澡 别 忘了 刷牙。', 'Après la douche, n’oublie pas de te brosser les dents.'),
+    lireReplique('好的。可是我的牙刷在哪儿？', 'D’accord. Mais où est ma brosse à dents ?'),
+  ],
+}
+
+export const ARRET_BY_ID: Record<string, Arret> = Object.fromEntries([...ARRETS, DEMO].map((a) => [a.id, a]))
 export const LIGNE_BY_ID: Record<string, Ligne> = Object.fromEntries(LIGNES.map((l) => [l.id, l]))

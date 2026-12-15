@@ -4,6 +4,7 @@ import App from './App'
 import { CrashGuard } from './components/Feedback'
 import { startFeedbackCapture } from './lib/feedback'
 import { startFeedbackSync } from './lib/feedbackSend'
+import { startAudioPrefetch } from './lib/speech'
 import { startUpdates } from './lib/update'
 import './fonts.css'
 import './styles.css'
@@ -11,6 +12,7 @@ import './styles.css'
 startUpdates()
 startFeedbackCapture()
 startFeedbackSync()
+startAudioPrefetch()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

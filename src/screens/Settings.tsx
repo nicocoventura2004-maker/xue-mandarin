@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { PHRASE_ESSAI } from '../lib/audio'
 import { canRecognize, canSpeak, speak } from '../lib/speech'
 import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback, VERSION } from '../lib/feedback'
 import { canSend, sendReport } from '../lib/feedbackSend'
@@ -91,7 +92,7 @@ export function Settings() {
             onChange={(e) => set({ rate: Number(e.target.value) })}
           />
         </div>
-        <button className="btn btn-ghost btn-block" onClick={() => speak('你好，我们一起学习中文吧！')}>
+        <button className="btn btn-ghost btn-block" onClick={() => speak(PHRASE_ESSAI)}>
           Tester la voix
         </button>
         <p className="muted small">
