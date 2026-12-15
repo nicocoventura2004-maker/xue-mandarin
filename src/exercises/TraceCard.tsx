@@ -8,9 +8,16 @@ import { FACET_INFO, getState } from '../lib/store'
 import { Rating, type Grade } from '../lib/srs'
 import { Prompt, ResultPanel, type Verdict } from './common'
 import { noteState } from '../lib/feedback'
+import { tracePositions } from '../lib/programme'
 
 export function TraceCard({ word, cardKey, onGrade }: { word: Word; cardKey: string; onGrade: (g: Grade) => void }) {
-  const chars = [...word.hanzi]
+  const all = [...word.hanzi]
+  // Seuls les caractères du programme d'écriture sont à tracer ; les autres sont donnés
+  const [positions] = useState(() => {
+    const p = tracePositions(word)
+    return p.length ? p : all.map((_, i) => i)
+  })
+  const chars = positions.map((i) => all[i])
   // Première fois : on trace avec le modèle en transparence
   const [firstTime] = useState(() => (getState().cards[cardKey]?.reps ?? 0) === 0)
   const [outline, setOutline] = useState(firstTime)
@@ -73,13 +80,22 @@ export function TraceCard({ word, cardKey, onGrade }: { word: Word; cardKey: str
         </div>
       </div>
 
-      {chars.length > 1 && (
+      {all.length > 1 && (
         <div className="trace-progress">
-          {chars.map((c, i) => (
-            <span key={i} className={'tp-dot' + (i < idx || verdict ? ' done' : i === idx ? ' active' : '')}>
-              {i < idx || verdict ? c : '?'}
-            </span>
-          ))}
+          {all.map((c, i) => {
+            const k = positions.indexOf(i)
+            if (k < 0)
+              return (
+                <span key={i} className="tp-dot given">
+                  {c}
+                </span>
+              )
+            return (
+              <span key={i} className={'tp-dot' + (k < idx || verdict ? ' done' : k === idx ? ' active' : '')}>
+                {k < idx || verdict ? c : '?'}
+              </span>
+            )
+          })}
         </div>
       )}
 

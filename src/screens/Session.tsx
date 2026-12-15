@@ -10,7 +10,7 @@ import { ReadCard } from '../exercises/ReadCard'
 import { PinyinCard } from '../exercises/PinyinCard'
 import { TraceCard } from '../exercises/TraceCard'
 import { SpeakCard } from '../exercises/SpeakCard'
-import { buildSession, enabledFacets, introduce, markKnown, nextNewWords, review, Rating, type Grade, type QueueItem } from '../lib/srs'
+import { buildSession, wordFacets, introduce, markKnown, nextNewWords, review, Rating, type Grade, type QueueItem } from '../lib/srs'
 import { bumpDay, cardKey, FACET_INFO, getState, requestPersistence } from '../lib/store'
 
 const GRADE_NAMES: Record<number, string> = { [Rating.Again]: 'À revoir', [Rating.Hard]: 'Difficile', [Rating.Good]: 'Bien', [Rating.Easy]: 'Facile' }
@@ -105,8 +105,7 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
       // Plus rien à réviser : on ajoute quelques mots nouveaux
       const s = getState()
       const ids = nextNewWords(s, 3)
-      const facets = enabledFacets(s)
-      q = ids.flatMap((id) => [{ kind: 'intro', wordId: id } as QueueItem, ...facets.map((f) => ({ kind: 'card', wordId: id, facet: f }) as QueueItem)]).map(tag)
+      q = ids.flatMap((id) => [{ kind: 'intro', wordId: id } as QueueItem, ...wordFacets(s, id).map((f) => ({ kind: 'card', wordId: id, facet: f }) as QueueItem)]).map(tag)
     }
     setQueue(q)
     setFinished(!q.length)

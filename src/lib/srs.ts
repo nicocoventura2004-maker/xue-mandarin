@@ -1,6 +1,7 @@
 // Répétition espacée (FSRS, l'algorithme d'Anki) + construction de la session du jour.
 import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from 'ts-fsrs'
 import { WORDS, WORD_BY_ID } from '../data/hsk3'
+import { inProgram, tracePositions } from './programme'
 import {
   FACETS,
   bumpDay,
@@ -111,16 +112,21 @@ export function enabledFacets(s: AppState): Facet[] {
   return FACETS.filter((f) => s.settings.facets[f])
 }
 
+/** Exercices d'un mot : le tracé seulement s'il contient un des 250 caractères à écrire. */
+export function wordFacets(s: AppState, wordId: string): Facet[] {
+  const w = WORD_BY_ID[wordId]
+  return enabledFacets(s).filter((f) => f !== 'trace' || (w && tracePositions(w).length > 0))
+}
+
 /** Mots découverts qui existent encore dans le contenu (un mot retiré garde ses cartes, sans être proposé). */
 function knownWords(s: AppState): string[] {
   return Object.keys(s.introduced).filter((id) => WORD_BY_ID[id])
 }
 
 export function dueItems(s: AppState, now = Date.now()): QueueItem[] {
-  const facets = enabledFacets(s)
   const items: { item: QueueItem; due: number; learning: boolean }[] = []
   for (const wordId of knownWords(s)) {
-    for (const facet of facets) {
+    for (const facet of wordFacets(s, wordId)) {
       const c = s.cards[cardKey(wordId, facet)]
       if (c && isDue(c, now)) {
         items.push({
@@ -143,7 +149,7 @@ export function newWordsLeftToday(s: AppState): number {
 }
 
 export function nextNewWords(s: AppState, n: number): string[] {
-  return WORDS.filter((w) => !s.introduced[w.id])
+  return WORDS.filter((w) => !s.introduced[w.id] && inProgram(w))
     .slice(0, n)
     .map((w) => w.id)
 }
@@ -168,12 +174,11 @@ function spreadWords(items: QueueItem[]): QueueItem[] {
 export function buildSession(s: AppState, extraNew = 0): QueueItem[] {
   const due = dueItems(s)
   const newIds = nextNewWords(s, newWordsLeftToday(s) + extraNew)
-  const facets = enabledFacets(s)
   // Nouveaux mots : découverte, puis ses exercices étalés et entremêlés avec les autres mots
   const slotted: { slot: number; item: QueueItem }[] = []
   newIds.forEach((wordId, i) => {
     slotted.push({ slot: i * 2.2, item: { kind: 'intro', wordId } })
-    facets.forEach((facet, j) => slotted.push({ slot: i * 2.2 + 1 + j * 2.4, item: { kind: 'card', wordId, facet } }))
+    wordFacets(s, wordId).forEach((facet, j) => slotted.push({ slot: i * 2.2 + 1 + j * 2.4, item: { kind: 'card', wordId, facet } }))
   })
   slotted.sort((a, b) => a.slot - b.slot)
   const fresh = spreadWords(slotted.map((s) => s.item))
@@ -197,11 +202,10 @@ export function wordOf(item: QueueItem) {
 export type Progress = { introduced: number; mature: number; total: number; dueNow: number }
 
 export function progress(s: AppState): Progress {
-  const facets = enabledFacets(s)
   let mature = 0
-  const known = knownWords(s)
+  const known = knownWords(s).filter((id) => inProgram(WORD_BY_ID[id]))
   for (const id of known) {
-    const ok = facets.every((f) => {
+    const ok = wordFacets(s, id).every((f) => {
       const c = s.cards[cardKey(id, f)]
       return c && c.state === State.Review && c.scheduled_days >= 7
     })
@@ -210,7 +214,7 @@ export function progress(s: AppState): Progress {
   return {
     introduced: known.length,
     mature,
-    total: WORDS.length,
+    total: WORDS.filter(inProgram).length,
     dueNow: dueItems(s).length,
   }
 }
@@ -218,7 +222,7 @@ export function progress(s: AppState): Progress {
 /** Niveau d'un mot : 0 nouveau, 1 en apprentissage, 2 jeune, 3 solide */
 export function wordLevel(s: AppState, wordId: string): 0 | 1 | 2 | 3 {
   if (!s.introduced[wordId]) return 0
-  const days = enabledFacets(s).map((f) => s.cards[cardKey(wordId, f)]?.scheduled_days ?? 0)
+  const days = wordFacets(s, wordId).map((f) => s.cards[cardKey(wordId, f)]?.scheduled_days ?? 0)
   const min = Math.min(...days)
   if (min >= 21) return 3
   if (min >= 3) return 2

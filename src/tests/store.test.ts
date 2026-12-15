@@ -99,11 +99,12 @@ describe('session', () => {
   })
 
   it('introduit le nombre de mots choisi, la découverte avant les exercices', async () => {
-    const { getState, buildSession } = await boot()
+    const { getState, buildSession, wordFacets } = await boot()
     const q = buildSession(getState())
     const intros = q.filter((i) => i.kind === 'intro')
     expect(intros).toHaveLength(5)
-    expect(q).toHaveLength(5 + 5 * 4)
+    const exercises = intros.reduce((n, i) => n + wordFacets(getState(), i.wordId).length, 0)
+    expect(q).toHaveLength(5 + exercises)
     for (const { wordId } of intros) expect(q.findIndex((i) => i.wordId === wordId)).toBe(q.findIndex((i) => i.kind === 'intro' && i.wordId === wordId))
   })
 
@@ -114,5 +115,28 @@ describe('session', () => {
     const c = getState().cards['阿姨:read']
     expect(c.reps).toBe(1)
     expect(c.due).toBeGreaterThan(Date.now() + 86_400_000)
+  })
+})
+
+describe('programme officiel', () => {
+  it('ne propose le tracé que pour les mots qui ont un caractère à écrire', async () => {
+    const { wordFacets, getState } = await boot()
+    const { tracePositions } = await import('../lib/programme')
+    const { WORD_BY_ID } = await import('../data/hsk3')
+    // 冰激凌 : seul 冰 est au programme d'écriture
+    expect(tracePositions(WORD_BY_ID['冰激凌'])).toEqual([0])
+    expect(wordFacets(getState(), '冰激凌')).toContain('trace')
+    const none = Object.values(WORD_BY_ID).find((w) => tracePositions(w).length === 0)!
+    expect(wordFacets(getState(), none.id)).not.toContain('trace')
+  })
+
+  it('ne propose pas comme nouveaux les mots hors programme, mais garde leurs révisions', async () => {
+    const { nextNewWords, dueItems, getState, introduce } = await boot()
+    const { WORDS } = await import('../data/hsk3')
+    const out = WORDS.filter((w) => !['1', '2', '3'].includes(w.level)).map((w) => w.id)
+    expect(out.length).toBeGreaterThan(0)
+    expect(nextNewWords(getState(), 10_000).filter((id) => out.includes(id))).toEqual([])
+    introduce(out[0])
+    expect(dueItems(getState()).some((it) => it.wordId === out[0])).toBe(true)
   })
 })

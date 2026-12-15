@@ -8,7 +8,7 @@ export const FACETS: Facet[] = ['read', 'pinyin', 'trace', 'speak']
 export const FACET_INFO: Record<Facet, { label: string; short: string; color: string; hint: string }> = {
   read: { label: 'Lecture', short: 'Lire', color: 'var(--c-read)', hint: 'Reconnaître le mot écrit' },
   pinyin: { label: 'Pinyin', short: 'Pinyin', color: 'var(--c-pinyin)', hint: 'Écrire le pinyin avec les tons' },
-  trace: { label: 'Tracé', short: 'Tracer', color: 'var(--c-trace)', hint: 'Tracer les caractères de mémoire' },
+  trace: { label: 'Tracé', short: 'Tracer', color: 'var(--c-trace)', hint: 'Tracer de mémoire les 250 caractères du programme' },
   speak: { label: 'Oral', short: 'Dire', color: 'var(--c-speak)', hint: 'Prononcer le mot' },
 }
 

@@ -1723,3 +1723,10 @@ h2 {
   background: color-mix(in srgb, var(--bad) 15%, transparent);
   color: var(--bad);
 }
+
+/* Caractère donné (hors des 250 à écrire) */
+.tp-dot.given {
+  background: none;
+  outline: 1px dashed var(--outline);
+  color: var(--ink-2);
+}

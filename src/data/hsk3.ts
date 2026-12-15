@@ -188,7 +188,7 @@ const RAW = `
 提高|tí gāo|améliorer, élever|多听多说可以提高口语水平。|Écouter et parler beaucoup permet d'améliorer son oral.||3|ia|à relire
 努力|nǔ lì|faire des efforts ; travailleur|只要努力，就一定能学好。|Si on fait des efforts, on y arrivera forcément.||3|ia|à relire
 认真|rèn zhēn|sérieux, consciencieux|他学习非常认真。|Il étudie très sérieusement.||3|ia|à relire
-聪明|cōng ming|intelligent|这个孩子又聪明又可爱。|Cet enfant est à la fois intelligent et mignon.||3|ia|à relire
+聪明|cōng míng|intelligent|这个孩子又聪明又可爱。|Cet enfant est à la fois intelligent et mignon.||3|ia|à relire
 明白|míng bai|comprendre ; clair|你明白我的意思吗？|Tu comprends ce que je veux dire ?||3|ia|à relire
 了解|liǎo jiě|connaître, comprendre (en profondeur)|我想多了解一下中国文化。|Je voudrais mieux connaître la culture chinoise.||3|ia|à relire
 记得|jì de|se souvenir de|你还记得我们第一次见面吗？|Tu te souviens encore de notre première rencontre ?||2|ia|à relire
@@ -416,7 +416,7 @@ const RAW = `
 ## Notions utiles
 影响|yǐng xiǎng|influence ; influencer|天气会影响我们的心情。|La météo influence notre humeur.||3|ia|à relire
 作用|zuò yòng|effet, rôle|这个药没什么作用。|Ce médicament n'a pas beaucoup d'effet.||4|ia|à relire
-关系|guān xi|relation ; lien|我们的关系很好。|Nous avons de très bonnes relations.||3|ia|à relire
+关系|guān xì|relation ; lien|我们的关系很好。|Nous avons de très bonnes relations.||3|ia|à relire
 变化|biàn huà|changement ; changer|这几年北京的变化很大。|Pékin a beaucoup changé ces dernières années.||3|ia|à relire
 机会|jī huì|occasion, opportunité|这是一个很好的机会。|C'est une très bonne occasion.||3|ia|à relire
 办法|bàn fǎ|moyen, solution|我们一起想想办法吧。|Réfléchissons ensemble à une solution.||3|ia|à relire
