@@ -234,7 +234,7 @@ const RAW = `
 结婚|jié hūn|se marier|他们去年结婚了。|Ils se sont mariés l'année dernière.||3|ia|à relire
 结束|jié shù|finir, se terminer|比赛几点结束？|À quelle heure se termine le match ?||3|ia|à relire
 完成|wán chéng|achever, terminer|我终于完成了今天的作业。|J'ai enfin terminé mes devoirs d'aujourd'hui.||3|ia|à relire
-聊天|liáo tiān|bavarder, discuter|我们一边喝茶一边聊天。|On discute tout en buvant du thé.|||ia|à relire
+聊天|liáo tiān|bavarder, discuter|我们一边喝茶一边聊天。|On discute tout en buvant du thé.||3|ia|à relire
 拿|ná|prendre, tenir|你手里拿的是什么？|Qu'est-ce que tu tiens dans la main ?||2|ia|à relire
 请假|qǐng jià|demander un congé|我明天要请假去看医生。|Demain, je prends un congé pour aller chez le médecin.||3|ia|à relire
 迟到|chí dào|être en retard|对不起，我迟到了。|Désolé, je suis en retard.||3|ia|à relire

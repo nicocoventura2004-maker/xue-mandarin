@@ -65,14 +65,19 @@ describe('programme officiel HSK 3', () => {
   it('contient les 500 mots du niveau 3', () => {
     expect(OFFICIEL_NIVEAU3).toHaveLength(500)
     const missing = OFFICIEL_NIVEAU3.filter(
-      (o) => !WORDS.some((w) => w.level === '3' && w.hanzi === o.mot.replace(/\d+$/, '') && toneless(w.syl.join('')) === toneless(o.pinyin)),
+      (o) => {
+        // 聊天儿 (officiel) = 聊天 (app) : même mot, avec ou sans le 儿 de Pékin
+        const mot = o.mot.replace(/\d+$/, '')
+        const forms = [[mot, toneless(o.pinyin)], [mot.replace(/儿$/, ''), toneless(o.pinyin).replace(/r$/, '')]]
+        return !WORDS.some((w) => w.level === '3' && forms.some(([h, p]) => w.hanzi === h && toneless(w.syl.join('')) === p))
+      },
     )
     expect(missing.map((o) => `${o.mot} ${o.pinyin}`)).toEqual([])
   })
 
   it('ne marque niveau 3 que des mots du programme', () => {
     const extra = WORDS.filter(
-      (w) => w.level === '3' && !OFFICIEL_NIVEAU3.some((o) => o.mot.replace(/\d+$/, '') === w.hanzi),
+      (w) => w.level === '3' && !OFFICIEL_NIVEAU3.some((o) => [w.hanzi, w.hanzi + '儿'].includes(o.mot.replace(/\d+$/, ''))),
     )
     expect(extra.map((w) => w.id)).toEqual([])
   })

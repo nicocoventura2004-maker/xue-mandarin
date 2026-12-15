@@ -1,0 +1,199 @@
+fam|爱人|ài ren|époux, épouse|她爱人是一名医生。|Son mari est médecin.||3|cfdict,ia|à relire
+adj|安全|ān quán|sûr ; sécurité|你在一个安全的地方。|Tu es en lieu sûr.||3|cfdict,tatoeba:469314|sourcé
+ecole|班级|bān jí|classe (groupe d'élèves)|我们班级有三十个学生。|Notre classe compte trente élèves.||3|cfdict,ia|à relire
+maison|搬家|bān jiā|déménager|我下个月要搬家了。|Je déménage le mois prochain.||3|cfdict,tatoeba:425566|sourcé
+verbes|办|bàn|faire, s'occuper de (une affaire)|这件事我来办吧。|Je vais m'occuper de cette affaire.||3|cfdict,ia|à relire
+temps|半天|bàn tiān|une demi-journée ; un bon moment|我等了你半天了！|Ça fait un bon moment que je t'attends !||3|cfdict,ia|à relire
+verbes|帮助|bāng zhù|aider ; aide|你需要我们的帮助吗？|As-tu besoin de notre aide ?||3|cfdict,tatoeba:427638|sourcé
+loisirs|报纸|bào zhǐ|journal (quotidien)|在那儿看报纸的男人是我叔叔。|L'homme qui lit le journal là-bas est mon oncle.||3|cfdict,tatoeba:336724|sourcé
+ville|北|běi|nord|风从北边来。|Le vent souffle du nord.||3|cfdict,tatoeba:2456086|sourcé
+ecole|笔记|bǐ jì|notes (prises en cours)|上课的时候，他认真地记笔记。|En cours, il prend des notes avec sérieux.||3|cfdict,ia|à relire
+liaison|比如|bǐ rú|par exemple|我喜欢水果，比如苹果和香蕉。|J'aime les fruits, par exemple les pommes et les bananes.||3|cfdict,ia|à relire
+verbes|变|biàn|changer|人应该明白世界在变。|Il faut comprendre que le monde change.||3|cfdict,tatoeba:389825|sourcé
+notions|遍|biàn|fois (une action faite en entier)|请再说一遍。|Répète encore une fois, s'il te plaît.||3|cfdict,tatoeba:2977822|sourcé
+verbes|变成|biàn chéng|devenir, se transformer en|这些绿叶到秋天变成红色或黄色。|Ces feuilles vertes deviennent rouges ou jaunes en automne.||3|cfdict,tatoeba:392236|sourcé
+loisirs|表演|biǎo yǎn|jouer, se produire ; spectacle|孩子们在晚会上表演了一个节目。|Les enfants ont présenté un numéro à la soirée.||3|cfdict,ia|à relire
+notions|别的|bié de|autre, d'autres|再想别的办法吧。|Cherchons un autre moyen.||3|cfdict,tatoeba:10511443|sourcé
+nature|冰|bīng|glace (eau gelée)|下周可能会结冰。|Il se peut qu'il gèle la semaine prochaine.||3|cfdict,tatoeba:501377|sourcé
+repas|冰激凌|bīng jī líng|glace (dessert)|给我留点冰激凌。|Garde-moi un peu de glace.||3|cfdict,tatoeba:1662245|sourcé
+corps|病人|bìng rén|malade, patient|医生每天早上去看病人。|Le médecin passe voir les malades chaque matin.||3|cfdict,ia|à relire
+liaison|不但|bú dàn|non seulement|她不但漂亮，而且聪明。|Elle est non seulement belle, mais aussi intelligente.||3|cfdict,tatoeba:333469|sourcé
+verbes|不见|bú jiàn|disparaître, être introuvable|我的手机不见了！|Mon téléphone a disparu !||3|cfdict,ia|à relire
+notions|不用|bú yòng|pas besoin de|你不用再为我担心了。|Tu n'as plus à t'inquiéter pour moi.||3|cfdict,tatoeba:12686304|sourcé
+adj|不同|bù tóng|différent|你的方法和我的不同。|Ta méthode est différente de la mienne.||3|cfdict,tatoeba:345936|sourcé
+temps|不久|bù jiǔ|bientôt, peu de temps après|他不久就能游得很好了。|Il saura bientôt bien nager.||3|cfdict,tatoeba:389447|sourcé
+notions|不行|bù xíng|ça ne va pas, impossible|明天不行，后天可以吗？|Demain, ce n'est pas possible. Après-demain, ça te va ?||3|cfdict,ia|à relire
+nature|草地|cǎo dì|pelouse, prairie|我们坐在草地上吧。|Asseyons-nous sur l'herbe.||3|cfdict,tatoeba:796652|sourcé
+ecole|查|chá|chercher, vérifier|在你的词典查一查这个词。|Cherche ce mot dans ton dictionnaire.||3|cfdict,tatoeba:399270|sourcé
+notions|差不多|chà bu duō|presque, à peu près pareil|她差不多和你一样高。|Elle est presque aussi grande que toi.||3|cfdict,tatoeba:407293|sourcé
+repas|尝|cháng|goûter|你尝过那么好喝的汤吗？|As-tu déjà goûté une aussi bonne soupe ?||3|cfdict,tatoeba:799208|sourcé
+temps|常|cháng|souvent|他常来我家玩。|Il vient souvent jouer chez moi.||3|cfdict,ia|à relire
+adj|常见|cháng jiàn|courant, fréquent|这是一个很常见的问题。|C'est un problème très courant.||3|cfdict,ia|à relire
+adj|常用|cháng yòng|d'usage courant|这些是生活中常用的词。|Ce sont des mots courants dans la vie de tous les jours.||3|ia|à relire
+temps|常常|cháng cháng|souvent|我常常星期日去市中心。|Je vais souvent en centre-ville le dimanche.||3|cfdict,tatoeba:846103|sourcé
+ville|出发|chū fā|partir, se mettre en route|他明天出发去中国。|Il part pour la Chine demain.||3|cfdict,tatoeba:363883|sourcé
+fam|出生|chū shēng|naître|这是他出生的城市。|C'est la ville où il est né.||3|cfdict,tatoeba:782373|sourcé
+corps|出院|chū yuàn|sortir de l'hôpital|奶奶下个星期就能出院了。|Grand-mère pourra sortir de l'hôpital la semaine prochaine.||3|cfdict,ia|à relire
+ecole|初中|chū zhōng|collège|我弟弟今年上初中了。|Mon petit frère entre au collège cette année.||3|cfdict,ia|à relire
+nature|春天|chūn tiān|printemps|春天就要来了。|Le printemps est bientôt là.||3|cfdict,tatoeba:343938|sourcé
+notions|大概|dà gài|environ ; probablement|我大概懂了。|J'ai à peu près compris.||3|cfdict,tatoeba:333776|sourcé
+fam|大人|dà ren|adulte|你现在是大人了。|Tu es un adulte maintenant.||3|cfdict,tatoeba:471372|sourcé
+repas|大小|dà xiǎo|taille, dimension|这双鞋大小正合适。|Cette paire de chaussures est juste à la bonne taille.||3|cfdict,ia|à relire
+nature|大熊猫|dà xióng māo|panda géant|大熊猫很喜欢吃竹子。|Le panda géant adore manger du bambou.||3|cfdict,ia|à relire
+repas|大衣|dà yī|manteau|她穿了一件蓝色大衣。|Elle portait un manteau bleu.||3|cfdict,tatoeba:423409|sourcé
+notions|到处|dào chù|partout|我到处都找过了。|J'ai cherché partout.||3|cfdict,tatoeba:1313509|sourcé
+verbes|得1|dé|obtenir, gagner|他在比赛中得了第一名。|Il a remporté la première place au concours.|德|3|cfdict,ia|à relire
+verbes|得到|dé dào|obtenir, recevoir|我得到了一个好的工作机会。|J'ai reçu une bonne offre d'emploi.||3|cfdict,tatoeba:1325289|sourcé
+loisirs|得分|dé fēn|marquer des points ; score|他在比赛中得分最多。|C'est lui qui a marqué le plus de points pendant le match.||3|cfdict,ia|à relire
+liaison|的话|de huà|si (à la fin d'une condition)|如果你学习的话，这不难的。|Si tu étudies, ce n'est pas difficile.||3|cfdict,tatoeba:465924|sourcé
+verbes|得2|děi|devoir, falloir|太晚了，我得走了。|Il est tard, je dois y aller.||3|cfdict,ia|à relire
+nature|地2|dì|sol, terre|书掉在地上了。|Le livre est tombé par terre.|第|3|cfdict,ia|à relire
+ville|地点|dì diǎn|lieu, endroit (d'un rendez-vous, d'un événement)|请告诉我见面的时间和地点。|Dis-moi l'heure et le lieu du rendez-vous, s'il te plaît.||3|cfdict,ia|à relire
+maison|电|diàn|électricité|家里没有电了。|Il n'y a plus d'électricité à la maison.||3|cfdict,ia|à relire
+tech|电子书|diàn zǐ shū|livre électronique|我喜欢在手机上看电子书。|J'aime lire des livres électroniques sur mon téléphone.||3|cfdict,ia|à relire
+verbes|丢|diū|perdre (un objet)|我昨天丢了我的手表。|J'ai perdu ma montre hier.||3|cfdict,tatoeba:512443|sourcé
+ville|东北|dōng běi|nord-est|他是从东北来的。|Il vient du nord-est.||3|cfdict,ia|à relire
+ville|东方|dōng fāng|est ; l'Orient|太阳从东方出来。|Le soleil se lève à l'est.||3|cfdict,ia|à relire
+ville|东南|dōng nán|sud-est|我们的学校在城市的东南。|Notre école est au sud-est de la ville.||3|cfdict,ia|à relire
+nature|冬天|dōng tiān|hiver|冬天是我最喜欢的季节。|L'hiver est ma saison préférée.||3|cfdict,tatoeba:414622|sourcé
+verbes|懂得|dǒng de|comprendre, savoir|长大后你就会开始懂得这段话。|Quand tu seras grand, tu commenceras à comprendre ces paroles.||3|cfdict,tatoeba:389974|sourcé
+loisirs|动物园|dòng wù yuán|zoo|我昨天去了动物园。|Je suis allée au zoo hier.||3|cfdict,tatoeba:502847|sourcé
+repas|短裤|duǎn kù|short|夏天我常常穿短裤。|L'été, je porte souvent un short.||3|cfdict,ia|à relire
+ecole|对话|duì huà|dialogue ; dialoguer|我们来练习这个对话吧。|Entraînons-nous sur ce dialogue.||3|cfdict,ia|à relire
+tech|耳机|ěr jī|écouteurs, casque|他戴着耳机听音乐。|Il écoute de la musique avec ses écouteurs.||3|cfdict,ia|à relire
+verbes|发生|fā shēng|se produire, arriver|昨晚发生了一件奇怪的事。|Une chose étrange s'est passée hier soir.||3|cfdict,tatoeba:335502|sourcé
+verbes|发展|fā zhǎn|se développer|中国发展得太快了。|La Chine se développe trop vite.||3|cfdict,tatoeba:533405|sourcé
+repas|方便面|fāng biàn miàn|nouilles instantanées|没时间做饭，我就吃方便面。|Quand je n'ai pas le temps de cuisiner, je mange des nouilles instantanées.||3|cfdict,ia|à relire
+notions|方法|fāng fǎ|méthode, moyen|我想那是最好的方法。|Je pense que c'est la meilleure méthode.||3|cfdict,tatoeba:441501|sourcé
+ville|方向|fāng xiàng|direction|哪个方向是北？|Dans quelle direction est le nord ?||3|cfdict,tatoeba:392201|sourcé
+maison|房子|fáng zi|maison, logement|这是我年轻时候住的房子。|C'est la maison où j'habitais quand j'étais jeune.||3|cfdict,tatoeba:334790|sourcé
+ecole|放假|fàng jià|être en vacances|一个月后，我就放假了。|Dans un mois, je serai en vacances.||3|cfdict,tatoeba:799238|sourcé
+ecole|放学|fàng xué|sortir de l'école (fin des cours)|放学后，我经常踢足球。|Après les cours, je joue souvent au football.||3|cfdict,tatoeba:452618|sourcé
+verbes|分开|fēn kāi|séparer ; se séparer|请把这两种东西分开放。|Range ces deux sortes de choses séparément, s'il te plaît.||3|cfdict,ia|à relire
+nature|风|fēng|vent|昨天一点风也没有。|Il n'y avait pas du tout de vent hier.||3|cfdict,tatoeba:12420144|sourcé
+notions|封|fēng|(classificateur des lettres)|我收到了朋友的一封信。|J'ai reçu une lettre d'un ami.||3|cfdict,tatoeba:1582769|sourcé
+fam|夫妻|fū qī|mari et femme, couple|他们是一对很幸福的夫妻。|C'est un couple très heureux.||3|cfdict,ia|à relire
+travail|服务|fú wù|service ; servir|这家酒店服务很好。|Le service est excellent dans cet hôtel.||3|cfdict,tatoeba:9953258|sourcé
+verbes|该1|gāi|devoir (c'est le moment de)|你该上床了。|C'est l'heure d'aller au lit.||3|cfdict,ia|à relire
+emo|感到|gǎn dào|ressentir, se sentir|我说中文的时候，开始感到自在了。|Je commence à me sentir à l'aise quand je parle chinois.||3|cfdict,tatoeba:630656|sourcé
+verbes|干|gàn|faire (familier)|我在想我今天该干什么。|Je me demande ce que je devrais faire aujourd'hui.|赣|3|cfdict,tatoeba:335326|sourcé
+temps|刚|gāng|venir de, à l'instant|我打电话的时候，她刚回到家。|Elle venait de rentrer chez elle quand j'ai téléphoné.||3|cfdict,tatoeba:333836|sourcé
+temps|刚刚|gāng gāng|tout juste, venir de|我刚刚吃完早饭。|Je viens de finir mon petit-déjeuner.||3|cfdict,tatoeba:3667685|sourcé
+ville|高铁|gāo tiě|train à grande vitesse|坐高铁去上海只要五个小时。|En train à grande vitesse, il ne faut que cinq heures pour aller à Shanghai.||3|cfdict,ia|à relire
+travail|工作日|gōng zuò rì|jour ouvré, jour de travail|星期天不是我的工作日。|Le dimanche n'est pas un jour de travail pour moi.||3|cfdict,tatoeba:798388|sourcé
+nature|刮|guā|souffler (vent) ; raser|今天刮冷风。|Aujourd'hui, le vent est froid.||3|cfdict,tatoeba:332571|sourcé
+tech|关机|guān jī|éteindre (un appareil)|我电脑自动关机了。|Mon ordinateur s'est éteint tout seul.||3|cfdict,tatoeba:1511025|sourcé
+verbes|关注|guān zhù|suivre de près, s'intéresser à|他不太关注棒球。|Le baseball ne l'intéresse pas beaucoup.||3|cfdict,tatoeba:334854|sourcé
+loisirs|过节|guò jié|fêter une fête|春节的时候，我们全家一起过节。|À la fête du Printemps, toute la famille fait la fête ensemble.||3|cfdict,ia|à relire
+nature|海|hǎi|mer|和海比起来，我更喜欢山。|Je préfère la montagne à la mer.||3|cfdict,tatoeba:344211|sourcé
+notions|好多|hǎo duō|beaucoup de|这些天下了好多雪。|Ces derniers jours, il a beaucoup neigé.||3|cfdict,tatoeba:846710|sourcé
+temps|好久|hǎo jiǔ|longtemps|我好久没见到她了。|Ça fait très longtemps que je ne l'ai pas vue.||3|cfdict,tatoeba:345979|sourcé
+verbes|好像|hǎo xiàng|sembler, on dirait que|他好像十分高兴。|Il a l'air très content.||3|cfdict,tatoeba:439082|sourcé
+tech|号码|hào mǎ|numéro|你的电话号码是多少？|Quel est ton numéro de téléphone ?||3|cfdict,tatoeba:1216103|sourcé
+nature|河|hé|rivière, fleuve|一些孩子在河里游泳。|Quelques enfants se baignent dans la rivière.||3|cfdict,tatoeba:347072|sourcé
+adj|合适|hé shì|qui convient, adapté|这件衣服你穿很合适。|Ce vêtement te va très bien.||3|cfdict,ia|à relire
+ville|红绿灯|hóng lǜ dēng|feu de circulation|过马路的时候要看红绿灯。|Quand on traverse la rue, il faut regarder le feu.||3|cfdict,ia|à relire
+temps|后年|hòu nián|dans deux ans|他们打算后年结婚。|Ils prévoient de se marier dans deux ans.||3|cfdict,ia|à relire
+temps|后天|hòu tiān|après-demain|你后天有空吗？|Es-tu libre après-demain ?||3|cfdict,tatoeba:687045|sourcé
+maison|花园|huā yuán|jardin|我爸爸在花园里。|Mon père est dans le jardin.||3|cfdict,tatoeba:791652|sourcé
+loisirs|画家|huà jiā|peintre (artiste)|我姐姐想当画家。|Ma grande sœur veut devenir peintre.||3|cfdict,ia|à relire
+verbes|欢迎|huān yíng|bienvenue ; accueillir|欢迎来到我们家！|Bienvenue chez nous !||3|cfdict,tatoeba:469438|sourcé
+adj|黄色|huáng sè|jaune|办公室的门是黄色的。|La porte du bureau est jaune.||3|cfdict,tatoeba:397033|sourcé
+travail|会2|huì|réunion|下午的会几点开始？|À quelle heure commence la réunion de cet après-midi ?||3|cfdict,ia|à relire
+liaison|或|huò|ou|你可以坐地铁或坐公交车来。|Tu peux venir en métro ou en bus.||3|cfdict,ia|à relire
+repas|鸡|jī|poule, poulet|她买了一只鸡。|Elle a acheté un poulet.||3|cfdict,tatoeba:1325058|sourcé
+emo|急|jí|pressé ; urgent ; s'inquiéter|慢慢来，没那么急。|Prends ton temps, ce n'est pas si urgent.||3|cfdict,tatoeba:334399|sourcé
+verbes|记|jì|noter ; retenir|他把这记在他的笔记本上。|Il l'a noté dans son carnet.||3|cfdict,tatoeba:333745|sourcé
+nature|季|jì|saison|现在是雨季，常常下雨。|C'est la saison des pluies, il pleut souvent.||3|cfdict,ia|à relire
+verbes|加|jiā|ajouter ; plus|请再在我的茶里加点牛奶。|Un peu plus de lait dans mon thé, s'il te plaît.||3|cfdict,tatoeba:673272|sourcé
+ecole|假期|jià qī|vacances, congé|现在假期结束了。|Les vacances sont finies maintenant.||3|cfdict,tatoeba:502747|sourcé
+verbes|坚持|jiān chí|persévérer, tenir bon|学中文要每天坚持。|Pour apprendre le chinois, il faut s'y tenir chaque jour.||3|cfdict,ia|à relire
+ville|检票|jiǎn piào|contrôler les billets|上车前要先检票。|Avant de monter dans le train, il faut faire contrôler son billet.||3|ia|à relire
+ville|街|jiē|rue|街上有几百辆车。|Il y avait des centaines de voitures dans la rue.||3|cfdict,tatoeba:429169|sourcé
+notions|节|jié|(classificateur des cours) ; fête|午饭后我们还有两节课。|Après le déjeuner, nous avons encore deux cours.||3|cfdict,tatoeba:439087|sourcé
+fam|姐妹|jiě mèi|sœurs|我的两个姐妹都结婚了。|Mes deux sœurs sont mariées.||3|cfdict,tatoeba:346791|sourcé
+notions|斤|jīn|livre chinoise (500 g)|多少钱一斤？|Combien coûte la livre (500 g) ?||3|cfdict,tatoeba:420274|sourcé
+repas|酒|jiǔ|alcool, vin|我不知道他喝那么多酒。|Je ne savais pas qu'il buvait autant d'alcool.||3|cfdict,tatoeba:405195|sourcé
+notions|句|jù|(classificateur des phrases)|我想知道这句话的意思。|Je voudrais savoir ce que veut dire cette phrase.||3|cfdict,tatoeba:334097|sourcé
+tech|卡|kǎ|carte (bancaire, de membre…)|您有会员卡吗？|Avez-vous une carte de fidélité ?||3|cfdict,tatoeba:437263|sourcé
+nature|开花|kāi huā|fleurir|过两三天就要开花了。|Ça va fleurir dans deux ou trois jours.||3|cfdict,tatoeba:804893|sourcé
+travail|开会|kāi huì|être en réunion, tenir une réunion|我现在必须去开会。|Je dois aller en réunion maintenant.||3|cfdict,tatoeba:10275146|sourcé
+tech|开机|kāi jī|allumer (un appareil)|手机没电了，开不了机。|Le téléphone n'a plus de batterie, impossible de l'allumer.||3|ia|à relire
+emo|开心|kāi xīn|content, joyeux|你今天看上去很开心。|Tu as l'air content aujourd'hui.||3|cfdict,tatoeba:844114|sourcé
+verbes|看来|kàn lái|on dirait que, apparemment|看来火车不太可能准时到。|On dirait que le train ne va pas arriver à l'heure.||3|cfdict,tatoeba:408238|sourcé
+liaison|可|kě|mais|这个菜很好吃，可太贵了。|Ce plat est très bon, mais il est trop cher.||3|cfdict,ia|à relire
+liaison|可是|kě shì|mais|可是你从来没告诉过我。|Mais tu ne me l'as jamais dit.||3|cfdict,tatoeba:1138979|sourcé
+ecole|课本|kè běn|manuel scolaire|这本课本很好。|Ce manuel est très bien.||3|cfdict,tatoeba:475474|sourcé
+ecole|课文|kè wén|texte (d'une leçon)|请大家读一下第三课的课文。|Lisez tous le texte de la leçon 3, s'il vous plaît.||3|cfdict,ia|à relire
+repas|矿泉水|kuàng quán shuǐ|eau minérale|我要一瓶矿泉水。|Je voudrais une bouteille d'eau minérale.||3|cfdict,ia|à relire
+verbes|来自|lái zì|venir de|我来自法国，你呢？|Je viens de France, et toi ?||3|cfdict,tatoeba:10727087|sourcé
+fam|老人|lǎo rén|personne âgée|她把她的座位让给了一个老人。|Elle a laissé sa place à une personne âgée.||3|cfdict,tatoeba:847867|sourcé
+verbes|练|liàn|s'entraîner à|他每天都练写汉字。|Il s'entraîne tous les jours à écrire des caractères.||3|cfdict,ia|à relire
+adj|凉快|liáng kuai|frais (agréablement)|今天很凉快。|Il fait frais aujourd'hui.||3|cfdict,tatoeba:405263|sourcé
+verbes|聊|liáo|bavarder, discuter|我们聊了聊该做的事。|Nous avons discuté de ce que nous devions faire.||3|cfdict,tatoeba:644773|sourcé
+ecole|留学生|liú xué shēng|étudiant étranger|我们学校有很多留学生。|Il y a beaucoup d'étudiants étrangers dans notre école.||3|cfdict,ia|à relire
+maison|楼梯|lóu tī|escalier|他跑上了楼梯。|Il a monté l'escalier en courant.||3|cfdict,tatoeba:1323689|sourcé
+ville|路边|lù biān|bord de la route|他把车停在路边。|Il a garé la voiture au bord de la route.||3|cfdict,ia|à relire
+ville|路口|lù kǒu|carrefour|在十字路口右转。|Tourne à droite au carrefour.||3|cfdict,tatoeba:389828|sourcé
+ville|马路|mǎ lù|rue, route|我看见他穿过了马路。|Je l'ai vu traverser la rue.||3|cfdict,tatoeba:405046|sourcé
+notions|毛|máo|dixième de yuan (familier)|这个苹果三块五毛。|Cette pomme coûte trois yuans cinquante.||3|cfdict,ia|à relire
+notions|面前|miàn qián|devant, en face de|他在我面前坐了下来。|Il s'est assis devant moi.||3|cfdict,tatoeba:408492|sourcé
+notions|名单|míng dān|liste de noms|他的名字不在名单里。|Son nom n'est pas sur la liste.||3|cfdict,tatoeba:782335|sourcé
+fam|名人|míng rén|célébrité|他是我们城市的名人。|C'est une célébrité dans notre ville.||3|cfdict,ia|à relire
+ville|南方|nán fāng|le sud|南方的冬天不太冷。|Dans le sud, l'hiver n'est pas très froid.||3|cfdict,ia|à relire
+adj|难看|nán kàn|laid|她穿着一条很难看的裙子。|Elle portait une jupe très laide.||3|cfdict,tatoeba:343425|sourcé
+fam|男人|nán rén|homme|这是我见过的最高的男人了。|C'est l'homme le plus grand que j'aie jamais vu.||3|cfdict,tatoeba:334404|sourcé
+ecole|男生|nán shēng|garçon, élève (garçon)|他比其他男生高。|Il est plus grand que les autres garçons.||3|cfdict,tatoeba:783032|sourcé
+notions|难题|nán tí|problème difficile|他帮我解决了一个难题。|Il m'a aidé à résoudre un problème difficile.||3|cfdict,ia|à relire
+adj|难听|nán tīng|désagréable à entendre|这首歌真难听。|Cette chanson est vraiment désagréable à écouter.||3|cfdict,ia|à relire
+nature|牛|niú|vache, bœuf|草地上有几头牛。|Il y a quelques vaches dans le pré.||3|cfdict,ia|à relire
+fam|女人|nǚ rén|femme|我看见一个穿黑衣服的女人。|J'ai vu une femme habillée en noir.||3|cfdict,tatoeba:333954|sourcé
+ecole|女生|nǚ shēng|fille, élève (fille)|那个漂亮女生是我妹妹。|Cette jolie fille, c'est ma petite sœur.||3|cfdict,tatoeba:465927|sourcé
+verbes|爬|pá|grimper ; ramper|我看见一些猴子正在爬树。|J'ai vu des singes grimper à un arbre.||3|cfdict,tatoeba:426391|sourcé
+emo|怕|pà|avoir peur de|一开始我还真的有点怕。|Au début, j'avais vraiment un peu peur.||3|cfdict,tatoeba:398341|sourcé
+loisirs|拍照|pāi zhào|prendre une photo|我能在这里拍照吗？|Je peux prendre des photos ici ?||3|cfdict,tatoeba:334387|sourcé
+temps|平时|píng shí|d'habitude, en temps normal|今天他比平时起得早。|Aujourd'hui, il s'est levé plus tôt que d'habitude.||3|cfdict,tatoeba:1138977|sourcé
+verbes|起|qǐ|se lever|早上我起得很早。|Le matin, je me lève très tôt.||3|cfdict,ia|à relire
+ville|汽车|qì chē|voiture|他买不起汽车，更不要说买房子了。|Il n'a pas les moyens d'acheter une voiture, encore moins une maison.||3|cfdict,tatoeba:333902|sourcé
+ecole|铅笔|qiān bǐ|crayon|你身上有铅笔吗？|Tu as un crayon sur toi ?||3|cfdict,tatoeba:389824|sourcé
+temps|前年|qián nián|il y a deux ans|我们是前年认识的。|Nous nous sommes rencontrés il y a deux ans.||3|cfdict,ia|à relire
+temps|前天|qián tiān|avant-hier|我前天碰到了他。|Je l'ai croisé avant-hier.||3|cfdict,tatoeba:10350436|sourcé
+repas|请客|qǐng kè|inviter (payer pour les autres)|今天我来请客。|Aujourd'hui, c'est moi qui invite.||3|cfdict,tatoeba:420290|sourcé
+nature|秋天|qiū tiān|automne|现在是秋天。|C'est l'automne maintenant.||3|cfdict,tatoeba:503753|sourcé
+loisirs|球场|qiú chǎng|terrain de sport (ballon)|他们每个星期六去球场踢足球。|Ils vont jouer au foot sur le terrain tous les samedis.||3|cfdict,ia|à relire
+verbes|认得|rèn de|reconnaître, connaître|你还认得我吗？|Tu me reconnais encore ?||3|cfdict,ia|à relire
+maison|扫|sǎo|balayer|他在门口扫地。|Il balaie devant la porte.||3|cfdict,ia|à relire
+maison|沙发|shā fā|canapé|这个沙发很舒服。|Ce canapé est très confortable.||3|cfdict,tatoeba:10054257|sourcé
+nature|山|shān|montagne|我弟弟很喜欢拍山的照片。|Mon petit frère adore prendre des photos de montagnes.||3|cfdict,tatoeba:334390|sourcé
+repas|上衣|shàng yī|haut, veste|他穿着一件蓝色上衣。|Il portait une veste bleue.||3|cfdict,tatoeba:349937|sourcé
+repas|勺子|sháo zi|cuillère|把勺子给我。|Donne-moi la cuillère.||3|cfdict,tatoeba:430661|sourcé
+notions|身边|shēn biān|à côté de soi, auprès de|不管发生什么，我都会在你身边的。|Quoi qu'il arrive, je serai à tes côtés.||3|cfdict,tatoeba:423358|sourcé
+corps|身高|shēn gāo|taille (d'une personne)|他的身高是一米八。|Il mesure un mètre quatre-vingts.||3|cfdict,ia|à relire
+notions|声|shēng|son, voix|你可以大声说吗？我听不见。|Tu peux parler plus fort ? Je ne t'entends pas.||3|cfdict,tatoeba:452598|sourcé
+notions|生活|shēng huó|vie ; vivre|她说很满意她的生活。|Elle dit qu'elle est très satisfaite de sa vie.||3|cfdict,tatoeba:465922|sourcé
+ville|市|shì|ville ; marché|他在市中心工作。|Il travaille dans le centre-ville.||3|cfdict,ia|à relire
+ecole|室|shì|salle, pièce|我们的教室在二楼。|Notre salle de classe est au premier étage.||3|cfdict,ia|à relire
+verbes|收|shōu|recevoir ; ramasser|老师在收作业。|Le professeur ramasse les devoirs.||3|cfdict,ia|à relire
+verbes|收到|shōu dào|recevoir|我收到了您的信。|J'ai bien reçu votre lettre.||3|cfdict,tatoeba:334694|sourcé
+verbes|受|shòu|subir, recevoir|他在比赛中受伤了。|Il s'est blessé pendant le match.||3|cfdict,ia|à relire
+verbes|受到|shòu dào|recevoir, faire l'objet de|我受到了热烈欢迎。|J'ai reçu un accueil chaleureux.||3|cfdict,tatoeba:465873|sourcé
+maison|刷|shuā|brosser|我的儿子在刷牙。|Mon fils se brosse les dents.||3|cfdict,tatoeba:7781467|sourcé
+nature|四季|sì jì|les quatre saisons|一年四季，我最喜欢夏天，你呢？|Des quatre saisons, c'est l'été que je préfère. Et toi ?||3|cfdict,tatoeba:2301853|sourcé
+repas|糖|táng|sucre ; bonbon|咖啡里糖太多了。|Il y a trop de sucre dans le café.||3|cfdict,tatoeba:843479|sourcé
+loisirs|体育馆|tǐ yù guǎn|gymnase, salle de sport|我们学校新建了一个体育馆。|Notre école a construit un nouveau gymnase.||3|cfdict,ia|à relire
+verbes|跳|tiào|sauter|小狗高兴得跳了起来。|Le petit chien a sauté de joie.||3|cfdict,ia|à relire
+verbes|听说|tīng shuō|entendre dire|听说你有新女朋友了。|J'ai entendu dire que tu avais une nouvelle copine.||3|cfdict,tatoeba:432317|sourcé
+temps|挺|tǐng|assez, plutôt (familier)|我挺喜欢那个歌手的。|J'aime bien ce chanteur.||3|cfdict,tatoeba:395055|sourcé
+ville|外地|wài dì|ailleurs, une autre région|我在外地生活了很久。|J'ai longtemps vécu dans une autre région.||3|cfdict,tatoeba:9518534|sourcé
+repas|外卖|wài mài|plat à emporter, livraison de repas|今天不想做饭，我们叫外卖吧。|Je n'ai pas envie de cuisiner aujourd'hui, commandons à manger.||3|cfdict,ia|à relire
+ecole|外语|wài yǔ|langue étrangère|学一门外语是很难的。|Apprendre une langue étrangère, c'est difficile.||3|cfdict,tatoeba:613887|sourcé
+ville|晚点|wǎn diǎn|être en retard (train, avion)|对不起，火车晚点了。|Désolé, le train était en retard.||3|cfdict,tatoeba:750140|sourcé
+loisirs|晚会|wǎn huì|soirée (fête, spectacle)|晚会很成功。|La soirée a été un succès.||3|cfdict,tatoeba:335877|sourcé
+loisirs|网球|wǎng qiú|tennis|昨天我第一次打了网球。|Hier, j'ai joué au tennis pour la première fois.||3|cfdict,tatoeba:335891|sourcé
+tech|网站|wǎng zhàn|site internet|这个网站很有用。|Ce site internet est très utile.||3|cfdict,tatoeba:440111|sourcé
+maison|卫生间|wèi shēng jiān|toilettes, salle de bain|请问，卫生间在哪儿？|Excusez-moi, où sont les toilettes ?||3|cfdict,ia|à relire
+maison|屋子|wū zi|pièce ; maison|屋子的主人是谁？|À qui appartient cette maison ?||3|cfdict,tatoeba:335543|sourcé
+ville|西北|xī běi|nord-ouest|这个城市在中国的西北。|Cette ville se trouve dans le nord-ouest de la Chine.||3|cfdict,ia|à relire
+ville|西方|xī fāng|ouest ; l'Occident|很多西方人喜欢中国菜。|Beaucoup d'Occidentaux aiment la cuisine chinoise.||3|cfdict,ia|à relire
+repas|西瓜|xī guā|pastèque|咱们吃个西瓜吧！|Mangeons une pastèque !||3|cfdict,tatoeba:421379|sourcé
+ville|西南|xī nán|sud-ouest|我的老家在中国西南。|Ma région d'origine est dans le sud-ouest de la Chine.||3|cfdict,ia|à relire
