@@ -60,7 +60,7 @@ describe('contenu', () => {
 })
 
 describe('programme officiel HSK 3', () => {
-  const toneless = (s: string) => stripTones(s.normalize('NFC')).replace(/[\s'’]/g, '').toLowerCase()
+  const toneless = (s: string) => stripTones(s.normalize('NFC')).replace(/[\s'’-]/g, '').toLowerCase()
 
   it('contient les 500 mots du niveau 3', () => {
     expect(OFFICIEL_NIVEAU3).toHaveLength(500)

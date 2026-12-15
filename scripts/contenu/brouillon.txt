@@ -197,3 +197,65 @@ ville|西北|xī běi|nord-ouest|这个城市在中国的西北。|Cette ville s
 ville|西方|xī fāng|ouest ; l'Occident|很多西方人喜欢中国菜。|Beaucoup d'Occidentaux aiment la cuisine chinoise.||3|cfdict,ia|à relire
 repas|西瓜|xī guā|pastèque|咱们吃个西瓜吧！|Mangeons une pastèque !||3|cfdict,tatoeba:421379|sourcé
 ville|西南|xī nán|sud-ouest|我的老家在中国西南。|Ma région d'origine est dans le sud-ouest de la Chine.||3|cfdict,ia|à relire
+emo|喜爱|xǐ ài|aimer, apprécier|他小时候喜爱游泳。|Petit, il aimait nager.||3|cfdict,tatoeba:11294955|sourcé
+maison|洗衣机|xǐ yī jī|machine à laver|你把衣服从洗衣机里拿出来了吗？|As-tu sorti le linge de la machine à laver ?||3|cfdict,tatoeba:2300179|sourcé
+nature|夏天|xià tiān|été|今年夏天我要出国。|Cet été, je pars à l'étranger.||3|cfdict,tatoeba:472853|sourcé
+maison|箱子|xiāng zi|caisse, valise, boîte|这箱子是空的，里面什么也没有。|Cette caisse est vide, il n'y a rien dedans.||3|cfdict,tatoeba:332721|sourcé
+loisirs|相机|xiàng jī|appareil photo|出去玩别忘了带相机。|Quand tu pars en balade, n'oublie pas ton appareil photo.||3|cfdict,ia|à relire
+ville|小区|xiǎo qū|résidence, quartier d'habitation|他不住在我的小区。|Il n'habite pas dans ma résidence.||3|cfdict,tatoeba:408271|sourcé
+ecole|校园|xiào yuán|campus, cour de l'école|我们的校园很大，也很漂亮。|Notre campus est grand et très beau.||3|cfdict,ia|à relire
+repas|鞋|xié|chaussure|我的鞋太小了，我需要新的。|Mes chaussures sont trop petites, il m'en faut des neuves.||3|cfdict,tatoeba:408482|sourcé
+emo|心里|xīn lǐ|dans le cœur, au fond de soi|我把心里话说出来了。|J'ai dit ce que j'avais sur le cœur.||3|cfdict,tatoeba:900803|sourcé
+loisirs|新年|xīn nián|Nouvel An|新年的时候，我们全家一起吃饭。|Au Nouvel An, toute la famille mange ensemble.||3|cfdict,ia|à relire
+notions|信|xìn|lettre ; croire|我不知道是谁写了这封信。|Je ne sais pas qui a écrit cette lettre.||3|cfdict,tatoeba:408480|sourcé
+notions|行|xíng|d'accord, ça va ; capable|明天八点见，行不行？|On se voit demain à huit heures, ça te va ?|形|3|cfdict,ia|à relire
+ville|行李|xíng li|bagages|哪个是你的行李？|Laquelle est ta valise ?||3|cfdict,tatoeba:389811|sourcé
+emo|兴趣|xìng qù|intérêt (pour quelque chose)|一是很忙，二是没有兴趣。|D'abord je suis occupé, ensuite ça ne m'intéresse pas.||3|cfdict,tatoeba:347120|sourcé
+travail|休假|xiū jià|être en congé|我下个月休假，想去海边玩。|Je suis en congé le mois prochain, je veux aller à la mer.||3|cfdict,ia|à relire
+verbes|选|xuǎn|choisir|你可以在这两本书中选一本。|Tu peux choisir l'un de ces deux livres.||3|cfdict,tatoeba:1323991|sourcé
+ecole|学期|xué qī|semestre|这个学期我们有两次考试。|Ce semestre, nous avons deux examens.||3|cfdict,tatoeba:1416248|sourcé
+corps|牙|yá|dent|我牙疼，要去看医生。|J'ai mal aux dents, je dois aller chez le médecin.||3|cfdict,ia|à relire
+maison|牙刷|yá shuā|brosse à dents|我忘了带牙刷。|J'ai oublié d'apporter ma brosse à dents.||3|cfdict,ia|à relire
+nature|羊|yáng|mouton, chèvre|我们有两只羊。|Nous avons deux moutons.||3|cfdict,tatoeba:942068|sourcé
+verbes|养|yǎng|élever (un animal), nourrir|我家养了一只小狗。|Chez nous, on a un petit chien.||3|cfdict,ia|à relire
+notions|页|yè|page|这本书缺了两页。|Il manque deux pages à ce livre.||3|cfdict,tatoeba:335847|sourcé
+notions|一块儿|yí kuài r|ensemble|咱一块儿来唱首歌。|Chantons une chanson ensemble.||3|cfdict,tatoeba:12316272|sourcé
+notions|以上|yǐ shàng|plus de, au-dessus de|我有五个以上的朋友会说法语。|J'ai plus de cinq amis qui parlent français.||3|cfdict,tatoeba:1064594|sourcé
+notions|以外|yǐ wài|en dehors de, à part|除了中文以外，他还会说英语。|En plus du chinois, il parle aussi anglais.||3|cfdict,ia|à relire
+notions|以下|yǐ xià|moins de, en dessous de|六岁以下的孩子不用买票。|Les enfants de moins de six ans n'ont pas besoin de billet.||3|cfdict,ia|à relire
+tech|银行卡|yín háng kǎ|carte bancaire|可以用银行卡付钱吗？|Je peux payer par carte bancaire ?||3|cfdict,ia|à relire
+tech|邮件|yóu jiàn|e-mail ; courrier|他没有接电话，所以我给他发了封邮件。|Comme il ne répondait pas au téléphone, je lui ai envoyé un e-mail.||3|cfdict,tatoeba:461672|sourcé
+ville|游客|yóu kè|touriste|夏天这里有很多游客。|L'été, il y a beaucoup de touristes ici.||3|cfdict,ia|à relire
+tech|邮箱|yóu xiāng|boîte mail ; boîte aux lettres|请把你的邮箱地址写给我。|Écris-moi ton adresse e-mail, s'il te plaît.||3|cfdict,ia|à relire
+liaison|有关|yǒu guān|concernant, en rapport avec|他写了一本有关中国的书。|Il a écrit un livre sur la Chine.||3|cfdict,tatoeba:501289|sourcé
+adj|有用|yǒu yòng|utile|我的字典非常有用。|Mon dictionnaire est très utile.||3|cfdict,tatoeba:466235|sourcé
+loisirs|羽毛球|yǔ máo qiú|badminton|下课后我们去打羽毛球吧。|Après les cours, allons jouer au badminton.||3|cfdict,ia|à relire
+ecole|语言|yǔ yán|langue (langage)|中文是有四声的语言。|Le chinois est une langue à quatre tons.||3|cfdict,tatoeba:3667683|sourcé
+repas|雨衣|yǔ yī|imperméable|你最好穿一件雨衣。|Tu ferais mieux de mettre un imperméable.||3|cfdict,tatoeba:469272|sourcé
+verbes|遇见|yù jiàn|rencontrer (par hasard)|我在上学的路上遇见了她。|Je l'ai rencontrée sur le chemin de l'école.||3|cfdict,tatoeba:363870|sourcé
+ville|园|yuán|jardin, parc (dans 公园, 动物园…)|动物园和公园都在这条路上。|Le zoo et le parc sont tous les deux sur cette route.||3|cfdict,ia|à relire
+travail|员|yuán|(suffixe : personne qui fait un métier)|他不是歌手，但是个演员。|Il n'est pas chanteur, mais acteur.||3|cfdict,tatoeba:334209|sourcé
+loisirs|运动会|yùn dòng huì|rencontre sportive|我们学校下个月开运动会。|Notre école organise une rencontre sportive le mois prochain.||3|cfdict,ia|à relire
+loisirs|运动员|yùn dòng yuán|sportif, athlète|他是一名足球运动员。|Il est footballeur.||3|cfdict,ia|à relire
+fam|咱们|zán men|nous (toi et moi compris)|这里人太多了。咱们换个地方吧。|Il y a trop de monde ici. Allons ailleurs.||3|cfdict,tatoeba:775903|sourcé
+adj|脏|zāng|sale|把脏衣服拿去洗一洗！|Va laver les vêtements sales !||3|cfdict,tatoeba:419982|sourcé
+notions|怎么办|zěn me bàn|que faire ?|我该怎么办？|Qu'est-ce que je dois faire ?||3|cfdict,tatoeba:449697|sourcé
+notions|怎样|zěn yàng|comment|法语课上得怎样？|Comment s'est passé le cours de français ?||3|cfdict,tatoeba:393408|sourcé
+loisirs|照|zhào|photographier ; éclairer|这张照片是在北京照的。|Cette photo a été prise à Pékin.||3|cfdict,ia|à relire
+loisirs|照相|zhào xiàng|prendre une photo|我们在长城前面照相吧。|Prenons une photo devant la Grande Muraille.||3|cfdict,ia|à relire
+liaison|直到|zhí dào|jusqu'à|等在这儿直到我回来。|Attends ici jusqu'à ce que je revienne.||3|cfdict,tatoeba:461649|sourcé
+ecole|纸|zhǐ|papier|请给我一张能写字的纸。|Donne-moi une feuille pour écrire, s'il te plaît.||3|cfdict,tatoeba:1325036|sourcé
+temps|只能|zhǐ néng|ne pouvoir que|你一次只能做一件事。|Tu ne peux faire qu'une seule chose à la fois.||3|cfdict,tatoeba:352051|sourcé
+temps|只是|zhǐ shì|juste, seulement|我这么说只是开个玩笑。|Je disais ça juste pour plaisanter.||3|cfdict,tatoeba:1314327|sourcé
+liaison|只要|zhǐ yào|il suffit que, du moment que|你只要问就好了。|Il suffit de demander.||3|cfdict,tatoeba:843554|sourcé
+liaison|只有|zhǐ yǒu|seulement, il n'y a que|我的班不大，只有十一个学生。|Ma classe n'est pas grande, elle n'a que onze élèves.||3|cfdict,tatoeba:333612|sourcé
+notions|中|zhōng|milieu ; parmi|这朵花是所有花中最漂亮的。|Cette fleur est la plus belle de toutes.|钟|3|cfdict,tatoeba:343680|sourcé
+corps|住院|zhù yuàn|être hospitalisé|他病得很重，住院了。|Il est très malade, il a été hospitalisé.||3|cfdict,ia|à relire
+ecole|字典|zì diǎn|dictionnaire (de caractères)|我能用一下你的字典吗？|Je peux utiliser ton dictionnaire ?||3|cfdict,tatoeba:333296|sourcé
+ville|自行车|zì xíng chē|vélo|我有一辆红色的自行车。|J'ai un vélo rouge.||3|cfdict,tatoeba:6451981|sourcé
+notions|子|zi|(suffixe de nom : 孩子, 桌子…)|我结婚了，而且有两个孩子。|Je suis marié et j'ai deux enfants.||3|cfdict,tatoeba:334650|sourcé
+temps|总|zǒng|toujours|你为什么总来得这么晚？|Pourquoi arrives-tu toujours si tard ?||3|cfdict,tatoeba:9955898|sourcé
+corps|嘴|zuǐ|bouche|嘴里有东西的时候不准说话。|On ne parle pas la bouche pleine.||3|cfdict,tatoeba:335276|sourcé
+notions|最好|zuì hǎo|il vaut mieux ; le meilleur|天气冷，你最好多穿点儿衣服。|Il fait froid, tu ferais mieux de te couvrir.||3|cfdict,ia|à relire
+temps|最后|zuì hòu|à la fin ; dernier|我一直等到了最后一分钟。|J'ai attendu jusqu'à la dernière minute.||3|cfdict,tatoeba:770948|sourcé
+loisirs|做客|zuò kè|être invité chez quelqu'un|欢迎你来我家做客！|Tu es le bienvenu chez moi !||3|cfdict,ia|à relire
