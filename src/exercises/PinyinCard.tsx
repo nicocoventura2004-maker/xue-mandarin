@@ -56,25 +56,27 @@ export function PinyinCard({ word, cardKey, onGrade }: { word: Word; cardKey: st
         Écris le pinyin, avec les tons
       </Prompt>
       <div className="pinyin-q">
-        <Hanzi word={word} size={[...word.hanzi].length > 2 ? 52 : 64} colored={!!verdict} />
+        <Hanzi word={word} size={[...word.hanzi].length > 2 ? 64 : 88} radical={!!verdict} />
         <div className="pinyin-fr">{word.fr}</div>
       </div>
 
-      <div className={'pinyin-field' + (verdict ? ` pf-${verdict.tone}` : '')}>
-        {inputText(input) ? (
-          <span className="pf-text">
-            {input.done.map((seg, i) => (
-              <span key={i} className={`t${toneOf(seg)}`}>
-                {seg}
-              </span>
-            ))}
-            {input.current && <span>{input.current}</span>}
-          </span>
-        ) : (
-          <span className="ph">ex. : xué → x, u, e, puis la touche á</span>
-        )}
-        {!verdict && <span className="caret" />}
-      </div>
+      {(!verdict || inputText(input)) && (
+        <div className={'pinyin-field' + (verdict ? ` pf-${verdict.tone}` : '')}>
+          {inputText(input) ? (
+            <span className="pf-text">
+              {input.done.map((seg, i) => (
+                <span key={i} className={`t${toneOf(seg)}`}>
+                  {seg}
+                </span>
+              ))}
+              {input.current && <span>{input.current}</span>}
+            </span>
+          ) : (
+            <span className="ph">ex. : xué → x, u, e, puis la touche á</span>
+          )}
+          {!verdict && <span className="caret" />}
+        </div>
+      )}
 
       {verdict ? (
         <div className="fade-in">

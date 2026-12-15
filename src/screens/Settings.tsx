@@ -160,7 +160,7 @@ export function Settings() {
       <p className="muted small center credits">
         Traductions : CFDICT, chine-informations.com (CC BY-SA 3.0) · Phrases : Tatoeba, tatoeba.org (CC BY 2.0 FR) · Liste
         de mots : programme officiel HSK 3.0 (novembre 2025) · Données de tracé : Make Me a Hanzi (Arphic Public License) ·
-        Répétition espacée : FSRS
+        Répétition espacée : FSRS · Police : Source Serif 4 (SIL Open Font License)
       </p>
       <p className="muted small center">Version {VERSION.split('+').pop()}</p>
     </div>

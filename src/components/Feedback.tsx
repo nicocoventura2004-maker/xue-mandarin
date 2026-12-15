@@ -13,6 +13,7 @@ import {
 } from '../lib/feedback'
 import { canSend, flushFeedback } from '../lib/feedbackSend'
 import { Icon } from './icons'
+import { Tiger } from './Tiger'
 
 export function FeedbackButton({ floating = false }: { floating?: boolean }) {
   return (
@@ -76,7 +77,10 @@ export function FeedbackPanel({ onClose, initialType, context }: { onClose: () =
         </div>
 
         {done ? (
-          <p className="fb-done">{done}</p>
+          <div className="fb-done">
+            <Tiger mood="content" size={110} />
+            <p>{done}</p>
+          </div>
         ) : (
           <>
             <p className="muted small">Ici : {whereLine(ctx)}</p>
@@ -141,7 +145,7 @@ export class CrashGuard extends Component<{ children: ReactNode }, { error: Erro
     if (!error) return this.props.children
     return (
       <div className="crash">
-        <div className="summary-emoji">😵</div>
+        <Tiger mood="triste" size={150} />
         <h1>Oups, l’app a planté</h1>
         <p className="muted">Ta progression est enregistrée, rien n’est perdu.</p>
         <button className="btn btn-primary btn-block" onClick={() => this.setState({ report: true })}>

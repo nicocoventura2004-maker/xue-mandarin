@@ -107,7 +107,7 @@ export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; card
         Lis ce mot à voix haute
       </Prompt>
       <div className="big-hanzi">
-        <Hanzi word={word} size={[...word.hanzi].length > 2 ? 60 : 80} colored={phase === 'done'} />
+        <Hanzi word={word} size={[...word.hanzi].length > 2 ? 76 : 112} radical={phase === 'done'} />
       </div>
 
       {phase === 'done' ? (

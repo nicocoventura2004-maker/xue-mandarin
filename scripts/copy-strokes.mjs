@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const src = readFileSync(join(root, 'src/data/hsk3.ts'), 'utf8')
 const raw = src.slice(src.indexOf('const RAW = `') + 13, src.indexOf('`\n\nexport type Word'))
-const chars = new Set()
+// Caractères affichés au pinceau hors du vocabulaire (accueil, fin de session)
+const chars = new Set('早晚上下午好太棒了')
 for (const line of raw.split('\n')) {
   if (!line.trim() || line.startsWith('## ')) continue
   for (const c of line.split('|')[0]) if (/\p{Script=Han}/u.test(c)) chars.add(c)

@@ -1,10 +1,12 @@
 // Session guidée : révisions + nouveaux mots, arrêt automatique au bout du temps choisi.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { WORD_BY_ID } from '../data/hsk3'
 import { Icon } from '../components/icons'
 import { FeedbackButton } from '../components/Feedback'
 import { logAction, setPage, useFeedbackOpen } from '../lib/feedback'
-import { Hanzi, Ring } from '../components/ui'
+import { SummaryScenery } from '../components/Scenery'
+import { Tiger } from '../components/Tiger'
+import { Brush, Hanzi } from '../components/ui'
 import { IntroCard } from '../exercises/IntroCard'
 import { ReadCard } from '../exercises/ReadCard'
 import { PinyinCard } from '../exercises/PinyinCard'
@@ -115,6 +117,10 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
   const remaining = queue.length
   const ended = finished || !current
 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0) // accolades : certains navigateurs renvoient une promesse, que React refuse
+  }, [ended, current?.uid])
+
   useEffect(() => {
     if (finished || !current) setPage('Fin de session', { state: { cartes: tally.cards, reussies: tally.good, motsNouveaux: tally.learned.length } })
     else
@@ -183,48 +189,57 @@ function Summary({
 }) {
   const rate = tally.cards ? Math.round((tally.good / tally.cards) * 100) : 0
   return (
-    <div className="summary fade-in">
+    <div className="summary">
+      <div className="summary-head">
+        <Brush text="太棒了" size={64} />
+        <h1>Tài bàng le !</h1>
+        <p>Excellent, session terminée</p>
+      </div>
+      <div className="summary-scene">
+        <div className="summary-circle" />
+        <SummaryScenery />
+        <div className="summary-tiger">
+          <Tiger mood="content" size={222} />
+        </div>
+      </div>
+      <div className="summary-foot">
+        <div className="summary-stats">
+          <div>
+            <b>{tally.cards}</b>
+            <span>carte{tally.cards > 1 ? 's' : ''}</span>
+          </div>
+          <div>
+            <b>{tally.cards ? `${rate}%` : '–'}</b>
+            <span>réussite</span>
+          </div>
+          <div>
+            <b>{tally.learned.length}</b>
+            <span>nouveau{tally.learned.length > 1 ? 'x' : ''}</span>
+          </div>
+          <div>
+            <b>{Math.max(1, minutes)}</b>
+            <span>min</span>
+          </div>
+        </div>
+        {tally.learned.length > 0 && (
+          <div className="summary-words">
+            {tally.learned.map((id) => (
+              <span key={id} className="chip">
+                <Hanzi word={WORD_BY_ID[id]} size={22} /> <span className="chip-fr">{WORD_BY_ID[id].fr.split(/[;,]/)[0]}</span>
+              </span>
+            ))}
+          </div>
+        )}
+        <div className="summary-actions">
+          <button className="btn btn-primary btn-block" onClick={onExit}>
+            Terminer
+          </button>
+          <button className="btn btn-ghost btn-block" onClick={onMore}>
+            {hasMore ? 'Continuer 5 minutes' : 'Apprendre 3 mots de plus'}
+          </button>
+        </div>
+      </div>
       <FeedbackButton floating />
-      <div className="summary-emoji">🎉</div>
-      <h1>Session terminée</h1>
-      <p className="muted">太棒了！ Tài bàng le ! Excellent travail.</p>
-      <div className="summary-ring">
-        <Ring value={tally.cards ? tally.good / tally.cards : 0} size={150}>
-          <div className="ring-big">{rate}%</div>
-          <div className="ring-small">réussite</div>
-        </Ring>
-      </div>
-      <div className="summary-stats">
-        <div>
-          <b>{tally.cards}</b>
-          <span>cartes</span>
-        </div>
-        <div>
-          <b>{tally.learned.length}</b>
-          <span>mots nouveaux</span>
-        </div>
-        <div>
-          <b>{Math.max(1, minutes)}</b>
-          <span>min</span>
-        </div>
-      </div>
-      {tally.learned.length > 0 && (
-        <div className="summary-words">
-          {tally.learned.map((id) => (
-            <span key={id} className="chip">
-              <Hanzi word={WORD_BY_ID[id]} size={22} /> <span className="chip-fr">{WORD_BY_ID[id].fr.split(/[;,]/)[0]}</span>
-            </span>
-          ))}
-        </div>
-      )}
-      <div className="summary-actions">
-        <button className="btn btn-primary btn-block" onClick={onExit}>
-          Terminer
-        </button>
-        <button className="btn btn-ghost btn-block" onClick={onMore}>
-          {hasMore ? 'Continuer 5 minutes' : 'Apprendre 3 mots de plus'}
-        </button>
-      </div>
     </div>
   )
 }

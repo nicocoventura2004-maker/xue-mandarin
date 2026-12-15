@@ -4,7 +4,8 @@ import { LESSONS, WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
 import { Icon } from '../components/icons'
 import { AudioButton, Example, Hanzi, Pinyin } from '../components/ui'
 import { StrokeWriter } from '../components/StrokeWriter'
-import { joinSyllables, stripTones, toneOf } from '../lib/pinyin'
+import { Tiger } from '../components/Tiger'
+import { joinSyllables, stripTones } from '../lib/pinyin'
 import { formatInterval, introduce, markKnown, wordLevel } from '../lib/srs'
 import { cardKey, FACET_INFO, FACETS, useAppState } from '../lib/store'
 import { logAction, setWhere } from '../lib/feedback'
@@ -67,7 +68,12 @@ export function Library() {
           </section>
         )
       })}
-      {query && !WORDS.some(match) && <p className="muted center">Aucun mot trouvé.</p>}
+      {query && !WORDS.some(match) && (
+        <div className="empty">
+          <Tiger mood="curieux" size={120} />
+          <p className="muted">Aucun mot trouvé.</p>
+        </div>
+      )}
       {open && <WordSheet word={WORD_BY_ID[open]} onClose={() => setOpen(null)} />}
     </div>
   )
@@ -107,7 +113,7 @@ function WordSheet({ word, onClose }: { word: Word; onClose: () => void }) {
       </header>
       <div className="sheet-body">
         <div className="intro-top">
-          <Hanzi word={word} size={chars.length > 2 ? 56 : 72} />
+          <Hanzi word={word} size={chars.length > 3 ? 76 : chars.length > 2 ? 96 : 124} radical />
           <div className="intro-py">
             <Pinyin syl={word.syl} size={26} />
             <AudioButton text={word.tts ?? word.hanzi} size={44} />
@@ -132,7 +138,7 @@ function WordSheet({ word, onClose }: { word: Word; onClose: () => void }) {
             size={220}
             mode={mode}
             outline={outline}
-            color={`var(--t${toneOf(word.syl[ci])})`}
+            radical={mode === 'animate'}
             onQuizDone={(r) => setMsg(r.mistakes === 0 ? 'Parfait !' : `${r.mistakes} erreur${r.mistakes > 1 ? 's' : ''}`)}
           />
         </div>

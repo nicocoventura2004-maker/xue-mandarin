@@ -4,6 +4,7 @@ import type { Word } from '../data/hsk3'
 import { AudioButton, Example, Hanzi, Pinyin } from '../components/ui'
 import { StrokeWriter } from '../components/StrokeWriter'
 import { speak } from '../lib/speech'
+import { useStrokes } from '../lib/strokes'
 import { useAppState } from '../lib/store'
 import { toneOf, TONE_NAMES } from '../lib/pinyin'
 import { Icon } from '../components/icons'
@@ -12,6 +13,8 @@ export function IntroCard({ word, onLearn, onKnown }: { word: Word; onLearn: () 
   const { settings } = useAppState()
   const chars = [...word.hanzi]
   const [replay, setReplay] = useState(0)
+  const strokes = useStrokes()
+  const hasRadical = chars.some((c) => strokes?.[c]?.radStrokes?.length)
 
   useEffect(() => {
     if (settings.autoAudio) speak(word.tts ?? word.hanzi)
@@ -21,16 +24,15 @@ export function IntroCard({ word, onLearn, onKnown }: { word: Word; onLearn: () 
 
   return (
     <div className="card intro">
-      <div className="intro-badge">
-        <Icon name="sparkle" size={14} /> Nouveau mot
-      </div>
+      <div className="intro-badge">Nouveau mot</div>
       <div className="intro-top">
-        <Hanzi word={word} size={chars.length > 2 ? 54 : 68} />
+        <Hanzi word={word} size={chars.length > 3 ? 76 : chars.length > 2 ? 96 : chars.length > 1 ? 124 : 170} radical />
         <div className="intro-py">
           <Pinyin syl={word.syl} size={26} />
           <AudioButton text={word.tts ?? word.hanzi} size={44} />
         </div>
         <div className="intro-fr">{word.fr}</div>
+        {hasRadical && <p className="muted small rad-note">En rouge : la clé, la partie qui classe le caractère</p>}
       </div>
 
       <div className="section-label">
@@ -42,7 +44,7 @@ export function IntroCard({ word, onLearn, onKnown }: { word: Word; onLearn: () 
       <div className="stroke-row" key={replay}>
         {chars.map((c, i) => (
           <div key={c + i} className="stroke-col">
-            <StrokeWriter char={c} size={strokeSize} mode="animate" color={`var(--t${toneOf(word.syl[i])})`} />
+            <StrokeWriter char={c} size={strokeSize} mode="animate" radical />
             <span className={`stroke-py t${toneOf(word.syl[i])}`}>{word.syl[i]}</span>
           </div>
         ))}

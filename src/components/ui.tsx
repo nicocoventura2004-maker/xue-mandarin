@@ -4,32 +4,42 @@ import { pinyin } from 'pinyin-pro'
 import type { Word } from '../data/hsk3'
 import { joinSyllables, toneOf } from '../lib/pinyin'
 import { speak } from '../lib/speech'
+import { useStrokes } from '../lib/strokes'
 import { Icon } from './icons'
 
-/** Caractères colorés par ton, avec pinyin au-dessus en option. */
-export function Hanzi({
-  word,
-  size = 72,
-  colored = true,
-  ruby = false,
-}: {
-  word: Word
-  size?: number
-  colored?: boolean
-  ruby?: boolean
-}) {
-  const chars = [...word.hanzi]
+/** Caractères au pinceau, dessinés trait par trait. `radical` met la clé de chacun en rouge. */
+export function Brush({ text, size = 72, radical = false }: { text: string; size?: number; radical?: boolean }) {
+  const data = useStrokes()
   return (
-    <span className="hanzi" style={{ fontSize: size }}>
-      {chars.map((c, i) => {
-        const t = toneOf(word.syl[i] ?? '')
+    <span className="brush" style={{ fontSize: size }} role="img" aria-label={text}>
+      {[...text].map((c, i) => {
+        const s = data?.[c]
+        if (!s)
+          return (
+            <span key={i} className="brush-txt" style={{ visibility: data === undefined ? 'hidden' : undefined }}>
+              {c}
+            </span>
+          )
         return (
-          <span key={i} className={'hz' + (colored ? ` t${t}` : '')}>
-            {ruby && <span className={`ruby t${t}`}>{word.syl[i]}</span>}
-            {c}
-          </span>
+          <svg key={i} viewBox="0 0 1024 1024" width="1em" height="1em" fill="currentColor">
+            <g transform="translate(0,900) scale(1,-1)">
+              {s.strokes.map((d, k) => (
+                <path key={k} d={d} className={radical && s.radStrokes?.includes(k) ? 'rad' : undefined} />
+              ))}
+            </g>
+          </svg>
         )
       })}
+    </span>
+  )
+}
+
+/** Un mot : au pinceau quand il est affiché en grand, en caractères d'imprimerie sinon. */
+export function Hanzi({ word, size = 72, radical = false }: { word: Word; size?: number; radical?: boolean }) {
+  if (size >= 40) return <Brush text={word.hanzi} size={size} radical={radical} />
+  return (
+    <span className="hanzi" style={{ fontSize: size }}>
+      {word.hanzi}
     </span>
   )
 }
@@ -127,38 +137,5 @@ export function Pill({ color, children }: { color: string; children: ReactNode }
     <span className="pill" style={{ ['--pill' as string]: color }}>
       {children}
     </span>
-  )
-}
-
-export function Ring({ value, size = 120, stroke = 12, children }: { value: number; size?: number; stroke?: number; children?: ReactNode }) {
-  const r = (size - stroke) / 2
-  const c = 2 * Math.PI * r
-  const v = Math.max(0, Math.min(1, value))
-  return (
-    <div className="ring" style={{ width: size, height: size }}>
-      <svg width={size} height={size}>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--ring-track)" strokeWidth={stroke} fill="none" />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke="url(#ringGrad)"
-          strokeWidth={stroke}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={c * (1 - v)}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
-          style={{ transition: 'stroke-dashoffset .6s ease' }}
-        />
-        <defs>
-          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--accent)" />
-            <stop offset="100%" stopColor="var(--accent-2)" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div className="ring-inner">{children}</div>
-    </div>
   )
 }

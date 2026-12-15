@@ -1,29 +1,11 @@
 // Grille de tracé (米字格) autour de Hanzi Writer.
 import { useEffect, useRef } from 'react'
 import HanziWriter from 'hanzi-writer'
-
-const BASE = import.meta.env.BASE_URL
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let strokes: Promise<Record<string, any>> | null = null
-
-/** Tous les tracés sont dans un seul fichier, lu une fois au premier caractère affiché. */
-function loadStrokes() {
-  strokes ??= fetch(`${BASE}strokes.json`)
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('local'))))
-    .catch((e) => {
-      strokes = null // on réessaiera au prochain caractère
-      throw e
-    })
-  return strokes
-}
+import { loadChar } from '../lib/strokes'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function loadChar(char: string, onLoad: (d: any) => void, onError: (e?: unknown) => void) {
-  loadStrokes()
-    .then((all) => all[char] ?? Promise.reject(new Error('local')))
-    .catch(() => fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${encodeURIComponent(char)}.json`).then((r) => r.json()))
-    .then(onLoad, onError)
+function loadData(char: string, onLoad: (d: any) => void, onError: (e?: unknown) => void) {
+  loadChar(char).then(onLoad, onError)
 }
 
 function css(name: string, fallback: string) {
@@ -39,8 +21,8 @@ type Props = {
   mode: 'animate' | 'quiz' | 'static'
   /** afficher le modèle en gris pendant le quiz */
   outline?: boolean
-  /** couleur du trait (par ex. la couleur du ton) */
-  color?: string
+  /** dessine la clé du caractère en rouge */
+  radical?: boolean
   /** incrémenter pour demander un indice (quiz) ou rejouer l'animation */
   hintSignal?: number
   /** incrémenter pour abandonner : montre l'animation complète */
@@ -48,7 +30,7 @@ type Props = {
   onQuizDone?: (r: QuizResult) => void
 }
 
-export function StrokeWriter({ char, size, mode, outline = false, color, hintSignal = 0, revealSignal = 0, onQuizDone }: Props) {
+export function StrokeWriter({ char, size, mode, outline = false, radical = false, hintSignal = 0, revealSignal = 0, onQuizDone }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const writer = useRef<HanziWriter | null>(null)
   const nextStroke = useRef(0)
@@ -62,19 +44,18 @@ export function StrokeWriter({ char, size, mode, outline = false, color, hintSig
     nextStroke.current = 0
     hints.current = 0
     // Hanzi Writer interpole les couleurs : il lui faut une vraie valeur, pas var(--x)
-    const varName = color?.match(/^var\((--[\w-]+)\)$/)?.[1]
-    const stroke = varName ? css(varName, '#1C2024') : (color ?? css('--ink', '#1C2024'))
     const w = HanziWriter.create(host.current, char, {
       width: size,
       height: size,
       padding: Math.round(size * 0.06),
-      charDataLoader: loadChar,
+      charDataLoader: loadData,
       showCharacter: mode === 'static',
       showOutline: mode === 'animate' || outline,
-      strokeColor: stroke,
+      strokeColor: css('--ink', '#131211'),
+      ...(radical && { radicalColor: css('--red', '#E3261F') }),
       outlineColor: css('--outline', '#E4E6EE'),
-      drawingColor: css('--accent', '#7C5CFF'),
-      highlightColor: css('--accent-2', '#FF7AB6'),
+      drawingColor: css('--ink', '#131211'),
+      highlightColor: css('--red', '#E3261F'),
       drawingWidth: Math.max(14, size / 14),
       strokeAnimationSpeed: 1.4,
       delayBetweenStrokes: 180,
@@ -104,7 +85,7 @@ export function StrokeWriter({ char, size, mode, outline = false, color, hintSig
       }
       writer.current = null
     }
-  }, [char, size, mode, outline, color])
+  }, [char, size, mode, outline, radical])
 
   // Indice : surligne le trait attendu (quiz) ou rejoue l'animation
   useEffect(() => {

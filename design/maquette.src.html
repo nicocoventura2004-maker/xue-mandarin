@@ -1,0 +1,98 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Maquette Xué</title>
+<style>
+/*FONT*/
+:root{--r:#E3261F;--c:#F3EEE2;--k:#131211;--g:#8b8478;--y:#F5B921;--b:#2437D6}
+*{box-sizing:border-box;margin:0}body{width:1780px;background:#DED7C7;padding:50px;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--k)}
+h1,h2,h3,.s{font-family:"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.row{display:flex;gap:44px;justify-content:center}.ph{width:375px;height:780px;border-radius:44px;overflow:hidden;position:relative;background:var(--c);box-shadow:0 24px 50px #0003}
+.cap{text-align:center;margin:16px 0 0;font-size:16px;color:#5d574c}
+.pad{padding:30px 26px}.btn{display:flex;align-items:center;justify-content:space-between;height:62px;border-radius:31px;padding:0 26px;background:var(--r);color:#fff;font-size:18px;font-weight:600}
+.btn small{font-weight:400;font-size:14px}.k{background:var(--k)}.w{background:#fff;color:var(--k)}
+.abs{position:absolute}.mu{color:var(--g)}.sheet{background:var(--c);border-radius:36px;margin:46px 0 0;padding:34px 40px;display:flex;align-items:center;gap:26px}
+.mood{text-align:center;font-size:15px}.mood svg{display:block}
+</style><body><div id="app"></div><script>
+const HZ=/*HZ*/;
+const R='#E3261F',C='#F3EEE2',K='#131211',Y='#F5B921';
+// caractère dessiné trait par trait ; red = indices des traits en rouge
+const hz=(c,s,{red=[],col=K,hi=R}={})=>`<svg width="${s}" height="${s}" viewBox="0 0 1024 1024"><g transform="translate(0,900) scale(1,-1)">${HZ[c].strokes.map((d,i)=>`<path d="${d}" fill="${red==='all'||red.includes?.(i)?hi:col}"/>`).join('')}</g></svg>`
+const word=(w,s,o)=>`<span style="display:inline-flex">${[...w].map(c=>hz(c,s,o)).join('')}</span>`
+function tiger(m='content',s=150,o={}){
+ const body=o.body??R, ink=K
+ const dot=(x,y,dx=0,dy=0,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x+dx}" cy="${y+dy}" r="${r*.56}" fill="${ink}"/><circle cx="${x+dx+2.4}" cy="${y+dy-2.6}" r="2" fill="#fff"/>`
+ const arc=(x,y,u)=>`<path d="M${x-12} ${y} q12 ${u} 24 0" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>`
+ const E={content:arc(68,92,-16)+arc(132,92,-16),curieux:dot(68,88,3,-3,15)+dot(132,88,3,-3,15),ruse:dot(68,90,4,1)+arc(132,90,12),
+  fache:dot(68,92,3,2)+dot(132,92,-3,2)+`<path d="M50 70 L86 84 M150 70 L114 84" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>`,
+  triste:dot(68,92,0,4)+dot(132,92,0,4)+`<path d="M52 80 L80 71 M148 80 L120 71" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/><path d="M143 106 q10 14 0 19 q-10 -5 0 -19" fill="#fff"/>`,
+  dort:arc(68,90,12)+arc(132,90,12)}[m]
+ const M={content:`<path d="M83 118 q17 5 34 0 q-2 22 -17 22 q-15 0 -17 -22" fill="${ink}"/><path d="M91 133 q9 -7 18 0 q-4 7 -9 7 q-5 0 -9 -7" fill="${body}"/>`,
+  curieux:`<ellipse cx="100" cy="126" rx="6" ry="7" fill="${ink}"/>`,
+  ruse:`<path d="M82 120 q9 10 18 1 q10 10 22 -5" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`,
+  fache:`<path d="M80 131 q20 -18 40 0 z" fill="${ink}"/><path d="M87 127 l4 8 l4 -10 z M113 127 l-4 8 l-4 -10 z" fill="#fff"/>`,
+  triste:`<path d="M86 130 q14 -13 28 0" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`,
+  dort:`<ellipse cx="100" cy="125" rx="5" ry="4" fill="${ink}"/>`}[m]
+ const up=m==='content'
+ return `<svg width="${s}" height="${s*1.1}" viewBox="0 0 220 242" style="overflow:visible">
+ <path d="M140 212 C190 222 204 186 186 162" fill="none" stroke="${body}" stroke-width="17" stroke-linecap="round"/>
+ <path d="M168.6 204 L173 219.5 M181.5 195 L195.5 204.6" stroke="${ink}" stroke-width="7"/>
+ <path d="M186 172 C164 160 170 138 182 124 C183 134 190 133 190 112 C210 128 214 160 186 172Z" fill="${m==='triste'?'#8b8478':Y}"/>
+ <path d="M187 168 C176 161 179 150 187 142 C196 151 198 163 187 168Z" fill="#fff"/>
+ ${up?`<path d="M62 168 C34 164 22 146 20 128" fill="none" stroke="${body}" stroke-width="23" stroke-linecap="round"/><path d="M138 168 C158 164 160 150 162 136" fill="none" stroke="${body}" stroke-width="23" stroke-linecap="round"/>`:''}
+ <path d="M58 150 C44 190 48 226 62 228 L138 228 C152 226 156 190 142 150Z" fill="${body}"/>
+ <path d="M78 160 C70 190 76 216 100 216 C124 216 130 190 122 160Z" fill="${C}"/>
+ <path d="M50 186 l19 5 l-20 7z M51 206 l17 2 l-15 8z M150 186 l-19 5 l20 7z M149 206 l-17 2 l15 8z" fill="${ink}"/>
+ <rect x="54" y="214" width="38" height="20" rx="10" fill="${body}"/><rect x="108" y="214" width="38" height="20" rx="10" fill="${body}"/>
+ <path d="M67 222v9 M78 222v9 M121 222v9 M132 222v9" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+ ${up?'':`<path d="M66 172 q-4 22 12 30 M134 172 q4 22 -12 30" stroke="${body}" stroke-width="20" stroke-linecap="round" fill="none"/>`}
+ <path d="M28 52 C20 12 34 2 46 8 C60 14 70 24 76 34 Z M172 52 C180 12 166 2 154 8 C140 14 130 24 124 34Z" fill="${body}"/>
+ <path d="M38 44 C34 22 40 16 46 19 C54 23 60 30 64 36Z M162 44 C166 22 160 16 154 19 C146 23 140 30 136 36Z" fill="${ink}"/>
+ <path d="M100 22 C150 22 184 52 182 94 L194 104 L179 110 L186 124 L168 124 C154 144 130 152 100 152 C70 152 46 144 32 124 L14 124 L21 110 L6 104 L18 94 C16 52 50 22 100 22Z" fill="${body}"/>
+ <path d="M22 84 l24 6 l-25 7z M27 108 l19 -1 l-15 10z M178 84 l-24 6 l25 7z M173 108 l-19 -1 l15 10z" fill="${ink}"/>
+ <path d="M84 36 h32 M87 48 h26 M82 61 h36 M100 36 v25" stroke="${ink}" stroke-width="6.5" stroke-linecap="round"/>
+ <ellipse cx="100" cy="121" rx="35" ry="25" fill="${C}"/><path d="M90 103 h20 q-2 11 -10 12 q-8 -1 -10 -12z" fill="${ink}"/>
+ ${M}${E}
+ ${m==='dort'?`<g font-family="Georgia" font-size="26" fill="${ink}"><text x="176" y="52">z</text><text x="194" y="28" font-size="34">z</text></g>`:''}</svg>`}
+const defs=`<defs><pattern id="st" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="9" height="9" fill="${C}"/><rect width="9" height="4.6" fill="${K}"/></pattern>
+<pattern id="st2" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)"><rect width="11" height="11" fill="${K}"/><rect width="11" height="3" fill="${C}"/></pattern>
+<pattern id="dt" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${C}"/><circle cx="2.2" cy="2.2" r="1.5" fill="${K}"/><circle cx="6.7" cy="6.7" r="1.5" fill="${K}"/></pattern>
+<pattern id="wv" width="26" height="13" patternUnits="userSpaceOnUse"><rect width="26" height="13" fill="${R}"/><path d="M0 11 L13 3 L26 11" fill="none" stroke="${K}" stroke-width="4"/></pattern></defs>`
+const ph=(h,cap,st='')=>`<div><div class="ph" style="${st}">${h}</div><p class="cap">${cap}</p></div>`
+const chat=c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>`
+// 1 accueil
+const home=`<svg class="abs" style="left:0;bottom:0" width="375" height="470" viewBox="0 0 375 470">${defs}
+<circle cx="238" cy="165" r="112" fill="${R}"/>
+<path d="M0 262 C60 190 120 190 190 250 S320 300 375 232 V470 H0Z" fill="url(#dt)"/>
+<path d="M120 330 C200 230 290 220 375 290 V470 H120Z" fill="url(#st)"/>
+<path d="M0 320 C80 270 150 300 230 350 S340 370 375 356 V470 H0Z" fill="${K}"/></svg>
+<div class="pad"><div style="display:flex;justify-content:space-between;align-items:center"><b class="s" style="font-size:22px">Xué.</b>${chat(K)}</div>
+<div style="margin-top:34px">${word('下午好',58)}</div><h1 style="font-size:40px;line-height:1.1;margin-top:8px">Bon après-midi</h1><p class="mu" style="margin-top:10px;font-size:16px">12 mots à revoir, 5 nouveaux</p></div>
+<div class="abs" style="left:26px;bottom:172px">${tiger('content',158)}</div>
+<div class="abs" style="left:24px;right:24px;bottom:92px"><div class="btn">Commencer <small>10 min</small></div></div>
+<div class="abs" style="left:0;right:0;bottom:30px;display:flex;justify-content:space-around;color:#fff;font-size:13px;padding:0 14px"><b style="border-bottom:2px solid var(--r);padding-bottom:5px">Aujourd’hui</b><span>Métro</span><span>Lexique</span><span>Progrès</span></div>`
+// 2 métro
+const X=[[70,150],[70,235],[150,315],[260,315],[305,360],[305,440],[230,515],[120,515]]
+const st=(p,t,n,done,cur)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${cur?17:12}" fill="${done?K:C}" stroke="${cur?R:K}" stroke-width="${cur?7:5}" ${!done&&!cur?'opacity=".9"':''}/>`
+const metro=`<div class="pad" style="padding-bottom:0"><div style="display:flex;justify-content:space-between"><span class="mu">HSK 3</span>${chat(K)}</div><h1 style="font-size:34px;margin-top:6px">Vie quotidienne</h1><p class="mu" style="font-size:16px;margin-top:4px">Ligne 1 · rìcháng shēnghuó</p></div>
+<svg class="abs" style="left:0;top:120px" width="375" height="660" viewBox="0 0 375 660">${defs}
+<path d="M390 60 H275 L215 120 V400 L140 475" fill="none" stroke="url(#dt)" stroke-width="16"/><path d="M390 190 L345 235 V560" fill="none" stroke="url(#st)" stroke-width="16"/>
+<path d="M70 60 V210 L150 290 H260 L305 335 V400 L230 475 H60" fill="none" stroke="${K}" stroke-width="17" stroke-linejoin="round"/>
+<path d="M70 60 V210 L150 290 H205" fill="none" stroke="${R}" stroke-width="17" stroke-linejoin="round"/>
+${[[70,80],[70,172]].map(p=>st(p,0,0,1)).join('')}${st([150,290],0,0,0,1)}${[[260,290],[305,368],[230,475],[105,475]].map(p=>st(p)).join('')}
+<g font-family="Segoe UI" font-size="15" fill="${K}"><text x="98" y="78" font-weight="600">La famille</text><text x="98" y="96" fill="#8b8478" font-size="13">jiārén</text><text x="98" y="170" font-weight="600">La maison</text><text x="98" y="188" fill="#8b8478" font-size="13">fángzi</text>
+<text x="236" y="262">Les repas</text><text x="286" y="373" text-anchor="end" stroke="${C}" stroke-width="7" paint-order="stroke">Les courses</text><text x="230" y="508" text-anchor="middle">La santé</text><text x="105" y="508" text-anchor="middle">Le sport</text></g></svg>
+<div class="abs" style="left:104px;top:436px">${tiger('curieux',84)}</div>
+<div class="abs" style="left:18px;right:18px;bottom:20px;background:var(--k);color:#fff;border-radius:30px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between"><div><small style="opacity:.7">Prochaine station</small><h2 style="font-size:24px">Les vêtements</h2></div><div class="btn" style="height:48px;padding:0 20px;font-size:16px">Monter</div></div>`
+// 3 mot
+const mot=`<div class="pad" style="text-align:center;height:100%"><div style="display:flex;align-items:center;gap:16px"><span style="font-size:24px">×</span><div style="flex:1;height:5px;border-radius:3px;background:#1312111a"><div style="width:38%;height:5px;border-radius:3px;background:var(--r)"></div></div>${chat(K)}</div>
+<div style="margin-top:44px">${hz('家',262,{red:[0,1,2]})}</div><h1 style="font-size:40px;font-style:italic;margin-top:2px">jiā</h1><div style="width:150px;height:1px;background:#13121133;margin:14px auto"></div><p style="font-size:19px">maison, famille</p>
+<p class="mu" style="margin-top:14px;font-size:15px"><b style="color:var(--r)">宀</b> le toit, au-dessus de 豕, le cochon</p>
+<div style="margin-top:26px;background:#fff;border-radius:24px;padding:16px 18px;text-align:left"><div style="margin-left:-3px">${word('我家有四口人',34)}</div><p class="s" style="font-style:italic;font-size:16px">Wǒ jiā yǒu sì kǒu rén.</p><p class="mu">Nous sommes quatre dans ma famille.</p></div>
+<div class="abs" style="left:24px;right:24px;bottom:28px;display:flex;gap:12px"><div class="btn w" style="width:62px;padding:0;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></div><div class="btn k" style="flex:1;justify-content:center">Tracer</div></div></div>`
+// 4 réussite
+const ok=`<svg class="abs" style="left:0;top:0" width="375" height="780" viewBox="0 0 375 780">${defs}<circle cx="188" cy="390" r="150" fill="${C}"/><path d="M170 600 C250 480 320 480 375 520 V780 H170Z" fill="url(#st)"/><path d="M0 540 C90 490 190 505 250 560 S340 605 375 600 V780 H0Z" fill="${K}"/></svg>
+<div class="pad" style="color:#fff;text-align:center;position:relative"><div style="display:flex;justify-content:space-between"><span style="font-size:24px">×</span>${chat('#fff')}</div><div style="margin-top:22px">${word('太棒了',64,{col:'#fff'})}</div><h1 style="font-size:42px;line-height:1.1">Tài bàng le !</h1><p style="margin-top:8px;font-size:17px">Station terminée</p></div>
+<div class="abs" style="left:78px;top:282px">${tiger('content',222)}</div>
+<div class="abs" style="left:24px;right:24px;bottom:28px;color:#fff"><div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:22px">${[['17','mots vus'],['5','nouveaux'],['9 min','de travail']].map(a=>`<div><b class="s" style="font-size:30px">${a[0]}</b><br>${a[1]}</div>`).join('')}</div><div class="btn w" style="justify-content:center">Continuer</div></div>`
+app.innerHTML=`<div class="row">${ph(home,'1. Accueil')}${ph(metro,'2. Carte de métro')}${ph(mot,'3. Carte d’un mot')}${ph(ok,'4. Fin de station','background:var(--r)')}</div>
+<div class="sheet"><div style="width:330px"><div>${word('小虎',92)}</div><h1 style="font-size:40px">Xiǎo Hǔ</h1><p style="font-size:17px;margin-top:8px">« Petit tigre ». Il porte ${'王'} (wáng, « roi ») sur le front, comme les tigres des images chinoises. Sa queue est la flamme de la série de jours.</p></div>
+${[['content','bravo'],['curieux','à toi'],['ruse','indice'],['fache','encore raté'],['triste','série perdue'],['dort','à demain']].map(([m,t])=>`<div class="mood">${tiger(m,178)}<p style="margin-top:14px">${t}</p></div>`).join('')}</div>`
+</script></body></html>

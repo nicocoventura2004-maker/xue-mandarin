@@ -1,6 +1,6 @@
 # Plan Xué 学
 
-Version du 15 décembre 2026. Les étapes 0, 1 et 2 sont en ligne. Le tableau Google est branché et testé depuis un PC. Il reste à essayer l'envoi sur un vrai iPhone.
+Version du 15 décembre 2026. Les étapes 0, 1 et 2 sont en ligne. Les étapes 5 et 6 (mascotte et design) sont en ligne, sauf le plan du métro. Le tableau Google est branché et testé depuis un PC. Il reste à essayer l'envoi sur un vrai iPhone.
 
 ## 1. Objectif
 
@@ -20,7 +20,7 @@ Une app iPhone pour apprendre le mandarin du nouveau HSK 3, en leçons courtes :
 | Tracé | **Validé** : seulement les 250 caractères à savoir écrire, les autres caractères du mot sont affichés |
 | Examen | Aucun de prévu pour l'instant |
 | Stockage des feedbacks | **Codé** : Google Sheet (branché, voir `apps-script/LISEZMOI.md`), Supabase en secours, partie 4 |
-| Style et mascotte | **En attente** du moodboard |
+| Style et mascotte | **Validé** : maquette dans `design/maquette.png`, papier crème, encre, rouge, tigre qui porte une flamme |
 
 ## 3. Point de départ
 
@@ -122,7 +122,7 @@ Avec 499 mots, cela donne environ 85 stations. Certaines porteront deux points d
 
 - On change de ville après avoir réussi les terminus, puis un test final. La mascotte prend le train.
 - Les mots des villes passées restent dans les révisions, et on peut y retourner.
-- De vraies villes chinoises, par exemple Chengdu puis Shanghai, avec leurs couleurs. À choisir avec le moodboard.
+- De vraies villes chinoises, par exemple Chengdu puis Shanghai, avec leurs couleurs. À choisir.
 - Côté code : un fichier de contenu par ville. On termine HSK 3 avant de commencer HSK 4.
 
 ### Utilisable dans le métro
@@ -149,10 +149,10 @@ Tout mot raté pendant le test est à apprendre, quel que soit le score. Lire et
 
 ## 8. Mascotte
 
-À préparer avant le moodboard, avec un dessin provisoire :
-- ses réactions : accueil, réfléchit, bonne réponse, erreur, fête, dort, encourage après une absence ;
-- les endroits où elle apparaît : accueil, leçons, mini-tests, bilan, feedback ;
-- un format animé léger, qui marche sans réseau et respecte le réglage iOS « Réduire les animations ».
+Un petit tigre rouge, le signe 王 sur le front, une flamme au bout de la queue :
+- humeurs : content, curieux, rusé, fâché (erreur répétée), triste (série perdue, flamme grise), endormi (tout est fait) ;
+- endroits : accueil, exercices, bilan, lexique vide, feedback. Les leçons viendront à l'étape 3 ;
+- dessin SVG animé en CSS : marche sans réseau et respecte le réglage iOS « Réduire les animations ». Il saute quand on le touche.
 
 Le personnage doit être original, et ne pas ressembler à la chouette de Duolingo.
 
@@ -165,10 +165,10 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 | 2. Contenu (en ligne) | 500 mots, 96 points de grammaire, sources, vérification | Aucun mot officiel manquant, chaque fiche a une source et un statut |
 | 3. Leçons et métro | Stations, plan, trajet du jour, mode silencieux | Une station se fait en entier hors ligne et reprend après fermeture |
 | 4. Test de niveau | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |
-| 5. Mascotte | Réactions avec un dessin provisoire | Chaque réaction se déclenche au bon moment |
-| 6. Design | Moodboard, mascotte finale | Comparaison des écrans avec le moodboard |
+| 5. Mascotte (en ligne) | Humeurs et animations du tigre | Chaque réaction se déclenche au bon moment |
+| 6. Design (en ligne, plan du métro à faire avec l'étape 3) | Écrans, icône, modes clair et sombre | Comparaison des écrans avec la maquette |
 
-Le feedback passe en premier pour qu'elle puisse signaler les problèmes dès le début. Les étapes 0 à 5 n'ont pas besoin du moodboard. Chaque étape est validée avant publication.
+Le feedback passe en premier pour qu'elle puisse signaler les problèmes dès le début. Chaque étape est validée avant publication.
 
 ### Principaux fichiers concernés
 - `src/data/` : nouveau contenu, grammaire, stations, sources
@@ -193,5 +193,4 @@ Le feedback passe en premier pour qu'elle puisse signaler les problèmes dès le
 
 ## 12. Reste à décider
 
-1. Quand arrive le moodboard ?
-2. Quelles villes pour quels niveaux ?
+1. Quelles villes pour quels niveaux ?

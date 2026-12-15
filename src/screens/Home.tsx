@@ -1,6 +1,8 @@
 import { WORD_BY_ID } from '../data/hsk3'
 import { Icon } from '../components/icons'
-import { Hanzi, Ring } from '../components/ui'
+import { HomeScenery } from '../components/Scenery'
+import { Tiger } from '../components/Tiger'
+import { Brush, Hanzi } from '../components/ui'
 import { dueItems, newWordsLeftToday, nextNewWords, progress } from '../lib/srs'
 import { dayKey, FACET_INFO, FACETS, streak, useAppState } from '../lib/store'
 
@@ -29,104 +31,109 @@ export function Home({ onStart }: { onStart: (extraNew?: number) => void }) {
   })
 
   const hour = new Date().getHours()
-  const hello = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
-  const helloPy = hour < 12 ? 'Zǎoshang hǎo' : hour < 18 ? 'Xiàwǔ hǎo' : 'Wǎnshang hǎo'
+  const [hello, helloFr] = hour < 12 ? ['早上好', 'Bonjour'] : hour < 18 ? ['下午好', 'Bon après-midi'] : ['晚上好', 'Bonsoir']
+
+  // Le tigre dort quand tout est fait, et pleure si la série vient d'être perdue
+  const lost = st === 0 && Object.values(s.days).some((d) => d.reviews > 0)
+  const mood = lost ? 'triste' : allDone ? 'dort' : 'content'
+  const todo = [
+    due.length > 0 && `${due.length} carte${due.length > 1 ? 's' : ''} à revoir`,
+    newLeft > 0 && `${newLeft} mot${newLeft > 1 ? 's' : ''} nouveau${newLeft > 1 ? 'x' : ''}`,
+  ].filter(Boolean)
 
   return (
-    <div className="screen home">
-      <header className="home-head">
-        <div>
-          <div className="hello">{hello}</div>
-          <div className="hello-py">{helloPy} !</div>
-        </div>
-        <div className={'streak' + (st > 0 ? ' on' : '')}>
-          <Icon name="flame" size={18} fill />
-          <b>{st}</b> j
-        </div>
-      </header>
-
-      <section className="hero">
-        <Ring value={minutesToday / goal} size={124}>
-          <div className="ring-big">{Math.min(minutesToday, 99)}</div>
-          <div className="ring-small">/ {goal} min</div>
-        </Ring>
-        <div className="hero-right">
-          <div className="hero-title">{allDone ? 'Tout est à jour !' : 'Session du jour'}</div>
-          <div className="hero-line">
-            <span className="num">{due.length}</span> à revoir
-          </div>
-          <div className="hero-line">
-            <span className="num">{newLeft}</span> mot{newLeft > 1 ? 's' : ''} nouveau{newLeft > 1 ? 'x' : ''}
-          </div>
-        </div>
-      </section>
-
-      <button className="start-btn" onClick={() => onStart(allDone ? 3 : 0)}>
-        <span>{allDone ? 'Apprendre 3 mots de plus' : 'Commencer'}</span>
-        <span className="start-sub">{allDone ? 'bonus' : `≈ ${goal} min`}</span>
-      </button>
-
-      {due.length > 0 && (
-        <section className="facet-row">
-          {FACETS.filter((f) => s.settings.facets[f]).map((f) => (
-            <div key={f} className="facet-tile" style={{ ['--tile' as string]: FACET_INFO[f].color }}>
-              <b>{byFacet[f]}</b>
-              <span>{FACET_INFO[f].label}</span>
+    <div className="home">
+      <div className="home-hero">
+        <HomeScenery sun={minutesToday / goal} />
+        <div className="home-in">
+          <header className="home-head">
+            <span className="logo">Xué.</span>
+            <div className={'streak' + (st > 0 ? ' on' : '')}>
+              <Icon name="flame" size={18} fill />
+              <b>{st}</b> jour{st > 1 ? 's' : ''}
             </div>
-          ))}
-        </section>
-      )}
-
-      <section className="panel">
-        <div className="panel-head">
-          <h2>Cette semaine</h2>
+          </header>
+          <div className="home-hello">
+            <Brush text={hello} size={58} />
+            <h1>{helloFr}</h1>
+            <p>{allDone ? 'Tout est à jour, à demain !' : todo.join(', ')}</p>
+          </div>
+          <div className="home-tiger">
+            <Tiger mood={mood} size={158} flame={!lost} />
+          </div>
+          <button className="start-btn" onClick={() => onStart(allDone ? 3 : 0)}>
+            <span>{allDone ? 'Apprendre 3 mots de plus' : 'Commencer'}</span>
+            <span className="start-sub">{allDone ? 'bonus' : minutesToday > 0 ? `${Math.min(minutesToday, 99)} / ${goal} min` : `${goal} min`}</span>
+          </button>
         </div>
-        <div className="week">
-          {week.map((d, i) => (
-            <div key={i} className={'week-day' + (d.done ? ' done' : '') + (d.today ? ' today' : '')}>
-              <span className="week-dot">{d.done && <Icon name="check" size={14} />}</span>
-              <span className="week-label">{d.label}</span>
+      </div>
+
+      <div className="home-more">
+        {due.length > 0 && (
+          <section>
+            <h2>À revoir</h2>
+            <div className="facet-row">
+              {FACETS.filter((f) => s.settings.facets[f]).map((f) => (
+                <div key={f} className="facet-tile">
+                  <b>{byFacet[f]}</b>
+                  <span>{FACET_INFO[f].label}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        )}
 
-      <section className="panel">
-        <div className="panel-head">
-          <h2>HSK 3</h2>
-          <span className="muted small">
-            {p.introduced} / {p.total} mots
-          </span>
-        </div>
-        <div className="bar">
-          <div className="bar-fill learned" style={{ width: `${(p.introduced / p.total) * 100}%` }} />
-          <div className="bar-fill mature" style={{ width: `${(p.mature / p.total) * 100}%` }} />
-        </div>
-        <div className="legend">
-          <span>
-            <i className="lg learned" /> découverts {p.introduced}
-          </span>
-          <span>
-            <i className="lg mature" /> solides {p.mature}
-          </span>
-        </div>
-      </section>
-
-      {nextIds.length > 0 && (
-        <section className="panel">
+        <section>
           <div className="panel-head">
-            <h2>Prochains mots</h2>
+            <h2>Cette semaine</h2>
           </div>
-          <div className="next-words">
-            {nextIds.map((id) => (
-              <div key={id} className="next-word">
-                <Hanzi word={WORD_BY_ID[id]} size={26} />
-                <span>{WORD_BY_ID[id].fr.split(/[;,(]/)[0].trim()}</span>
+          <div className="week">
+            {week.map((d, i) => (
+              <div key={i} className={'week-day' + (d.done ? ' done' : '') + (d.today ? ' today' : '')}>
+                <span className="week-dot">{d.done && <Icon name="check" size={14} />}</span>
+                <span className="week-label">{d.label}</span>
               </div>
             ))}
           </div>
         </section>
-      )}
+
+        <section>
+          <div className="panel-head">
+            <h2>HSK 3</h2>
+            <span className="muted small">
+              {p.introduced} / {p.total} mots
+            </span>
+          </div>
+          <div className="bar">
+            <div className="bar-fill learned" style={{ width: `${(p.introduced / p.total) * 100}%` }} />
+            <div className="bar-fill mature" style={{ width: `${(p.mature / p.total) * 100}%` }} />
+          </div>
+          <div className="legend">
+            <span>
+              <i className="lg learned" /> découverts {p.introduced}
+            </span>
+            <span>
+              <i className="lg mature" /> solides {p.mature}
+            </span>
+          </div>
+        </section>
+
+        {nextIds.length > 0 && (
+          <section>
+            <div className="panel-head">
+              <h2>Prochains mots</h2>
+            </div>
+            <div className="next-words">
+              {nextIds.map((id) => (
+                <div key={id} className="next-word">
+                  <Hanzi word={WORD_BY_ID[id]} size={26} />
+                  <span>{WORD_BY_ID[id].fr.split(/[;,(]/)[0].trim()}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   )
 }

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import type { Word } from '../data/hsk3'
 import { AudioButton, Example, Hanzi, Pinyin } from '../components/ui'
+import { Tiger } from '../components/Tiger'
 import { speak } from '../lib/speech'
 import { FACET_INFO, useAppState } from '../lib/store'
 import type { Grade } from '../lib/srs'
@@ -21,10 +22,10 @@ export function ReadCard({ word, cardKey, onGrade }: { word: Word; cardKey: stri
   return (
     <div className="card exercise" onClick={() => !shown && setShown(true)}>
       <Prompt facet={FACET_INFO.read.label} color={FACET_INFO.read.color}>
-        Comment se lit ce mot, et que veut-il dire ?
+        Comment se lit ce mot, et que veut-il dire ?
       </Prompt>
       <div className="big-hanzi">
-        <Hanzi word={word} size={[...word.hanzi].length > 2 ? 64 : 84} colored={shown} />
+        <Hanzi word={word} size={[...word.hanzi].length > 3 ? 76 : [...word.hanzi].length > 2 ? 96 : [...word.hanzi].length > 1 ? 128 : 190} radical={shown} />
       </div>
       {shown ? (
         <div className="answer fade-in">
@@ -40,6 +41,9 @@ export function ReadCard({ word, cardKey, onGrade }: { word: Word; cardKey: stri
       ) : (
         <>
           <div className="spacer" />
+          <div className="read-tiger">
+            <Tiger mood="curieux" size={120} />
+          </div>
           <button className="btn btn-primary btn-block" onClick={() => setShown(true)}>
             Afficher la réponse
           </button>

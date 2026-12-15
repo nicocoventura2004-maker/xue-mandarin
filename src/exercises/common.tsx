@@ -1,7 +1,8 @@
 // Barre de notation façon Anki + panneau de résultat.
 import { useMemo, useState } from 'react'
 import { previewIntervals, Rating, type Grade } from '../lib/srs'
-import { Icon } from '../components/icons'
+import { getState } from '../lib/store'
+import { Tiger } from '../components/Tiger'
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
   { g: Rating.Again, label: 'À revoir', cls: 'g-again' },
@@ -29,14 +30,14 @@ export type Verdict = { tone: 'good' | 'mid' | 'bad'; title: string; detail?: st
 /** Résultat d'un exercice corrigé automatiquement : un bouton Continuer, et la note modifiable. */
 export function ResultPanel({ verdict, cardKey, onGrade }: { verdict: Verdict; cardKey: string; onGrade: (g: Grade) => void }) {
   const [adjust, setAdjust] = useState(false)
-  const icon = verdict.tone === 'good' ? 'check' : verdict.tone === 'mid' ? 'bulb' : 'replay'
+  // Le tigre réagit : bravo, presque, à toi ; il boude seulement si le mot a déjà été oublié avant
+  const [missedBefore] = useState(() => (getState().cards[cardKey]?.lapses ?? 0) > 0)
+  const mood = verdict.tone === 'good' ? 'content' : verdict.tone === 'mid' ? 'ruse' : missedBefore ? 'fache' : 'curieux'
   return (
     <div className={`result result-${verdict.tone}`}>
       <div className="result-head">
-        <span className="result-icon">
-          <Icon name={icon} size={20} />
-        </span>
-        <div>
+        <Tiger mood={mood} size={74} />
+        <div className="result-text">
           <div className="result-title">{verdict.title}</div>
           {verdict.detail && <div className="result-detail">{verdict.detail}</div>}
         </div>

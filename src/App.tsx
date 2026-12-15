@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { FeedbackButton, FeedbackHost } from './components/Feedback'
-import { Icon } from './components/icons'
 import { setPage, useFeedbackOpen } from './lib/feedback'
 import { setUpdateBusy } from './lib/update'
 import { Home } from './screens/Home'
@@ -11,16 +10,21 @@ import { Stats } from './screens/Stats'
 
 type Tab = 'home' | 'library' | 'stats' | 'settings'
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'home', label: 'Aujourd’hui', icon: 'home' },
-  { id: 'library', label: 'Lexique', icon: 'book' },
-  { id: 'stats', label: 'Progrès', icon: 'chart' },
-  { id: 'settings', label: 'Réglages', icon: 'gear' },
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'home', label: 'Aujourd’hui' },
+  { id: 'library', label: 'Lexique' },
+  { id: 'stats', label: 'Progrès' },
+  { id: 'settings', label: 'Réglages' },
 ]
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('home')
   const [session, setSession] = useState<{ extraNew: number } | null>(null)
+
+  // Chaque page s'ouvre en haut, même si la précédente était défilée
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0) // accolades : certains navigateurs renvoient une promesse, que React refuse
+  }, [tab, session])
 
   useEffect(() => {
     if (!session) setPage(TABS.find((t) => t.id === tab)!.label)
@@ -50,7 +54,6 @@ export default function App() {
           <nav className="tabbar">
             {TABS.map((t) => (
               <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>
-                <Icon name={t.icon} size={24} />
                 <span>{t.label}</span>
               </button>
             ))}
