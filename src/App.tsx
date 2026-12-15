@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { FeedbackButton, FeedbackHost } from './components/Feedback'
 import { Icon } from './components/icons'
-import { setPage } from './lib/feedback'
+import { setPage, useFeedbackOpen } from './lib/feedback'
+import { setUpdateBusy } from './lib/update'
 import { Home } from './screens/Home'
 import { Library } from './screens/Library'
 import { Session } from './screens/Session'
@@ -24,6 +25,14 @@ export default function App() {
   useEffect(() => {
     if (!session) setPage(TABS.find((t) => t.id === tab)!.label)
   }, [tab, session])
+
+  // Pas de mise à jour au milieu d'une session ou d'un feedback : elle attend la fin
+  const feedbackOpen = useFeedbackOpen()
+  const busy = !!session || feedbackOpen
+  useEffect(() => {
+    setUpdateBusy(busy)
+    return () => setUpdateBusy(false)
+  }, [busy])
 
   return (
     <>

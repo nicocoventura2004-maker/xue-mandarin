@@ -1,13 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { registerSW } from 'virtual:pwa-register'
 import App from './App'
 import { CrashGuard } from './components/Feedback'
 import { startFeedbackCapture } from './lib/feedback'
 import { startFeedbackSync } from './lib/feedbackSend'
+import { startUpdates } from './lib/update'
 import './styles.css'
 
-registerSW({ immediate: true })
+startUpdates()
 startFeedbackCapture()
 startFeedbackSync()
 

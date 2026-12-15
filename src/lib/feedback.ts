@@ -49,7 +49,7 @@ export const MAX_TEXT = 2000
 export const REPORT_THRESHOLD = 10
 
 declare const __APP_VERSION__: string
-const VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'
+export const VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'
 
 // ——— Contexte courant ———
 

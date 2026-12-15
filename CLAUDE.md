@@ -16,6 +16,7 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/lib/store.ts` : état et sauvegarde (localStorage, clé `xue:v2`)
 - `src/lib/migrate.ts` : lecture des anciennes sauvegardes
 - `src/lib/srs.ts` : révisions (FSRS) et file de la session
+- `src/lib/update.ts` : mises à jour automatiques, jamais pendant une session
 - `src/exercises/`, `src/screens/` : exercices et pages
 - `src/lib/feedback.ts` : feedbacks (contexte, file locale `xue:feedback`, rapport) ; `src/lib/feedbackSend.ts` : seul fichier qui envoie sur le réseau
 - `src/config.ts` : adresse du script Google des feedbacks ; `apps-script/` : ce script et son mode d'emploi

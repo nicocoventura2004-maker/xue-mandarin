@@ -1,4 +1,5 @@
 node_modules
 dist
 public/strokes
+public/strokes.json
 .claude

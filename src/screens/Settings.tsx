@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { canRecognize, canSpeak, speak } from '../lib/speech'
-import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback } from '../lib/feedback'
+import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback, VERSION } from '../lib/feedback'
 import { canSend, sendReport } from '../lib/feedbackSend'
 import { exportState, FACET_INFO, FACETS, importState, resetState, setState, useAppState, type Settings as S } from '../lib/store'
 
@@ -162,6 +162,7 @@ export function Settings() {
         de mots : programme officiel HSK 3.0 (novembre 2025) · Données de tracé : Make Me a Hanzi (Arphic Public License) ·
         Répétition espacée : FSRS
       </p>
+      <p className="muted small center">Version {VERSION.split('+').pop()}</p>
     </div>
   )
 }
