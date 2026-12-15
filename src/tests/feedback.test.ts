@@ -103,6 +103,16 @@ describe('envoi vers le script Google', () => {
     expect(body.items[0].text).toBe('x')
   })
 
+  it('envoie encore après un démarrage sans rien à envoyer', async () => {
+    const f = await boot({}, 'https://script.google.com/macros/s/test/exec')
+    vi.stubGlobal('fetch', vi.fn(async () => ({ json: async () => ({ ok: true }) })))
+    expect(await f.flushFeedback()).toBe(0)
+    f.addFeedback('bug', 'x')
+    expect(await f.flushFeedback()).toBe(1)
+    f.addFeedback('bug', 'y')
+    expect(await f.flushFeedback()).toBe(1)
+  })
+
   it('garde le feedback si le réseau échoue', async () => {
     const f = await boot({}, 'https://script.google.com/macros/s/test/exec')
     vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('Load failed'))))

@@ -1,6 +1,6 @@
 # Plan Xué 学
 
-Version du 15 décembre 2026. Les étapes 0, 1 et 2 sont en ligne. L'étape 1 attend le tableau Google et un essai sur un vrai iPhone.
+Version du 15 décembre 2026. Les étapes 0, 1 et 2 sont en ligne. Le tableau Google est branché et testé depuis un PC. Il reste à essayer l'envoi sur un vrai iPhone.
 
 ## 1. Objectif
 
@@ -19,7 +19,7 @@ Une app iPhone pour apprendre le mandarin du nouveau HSK 3, en leçons courtes :
 | Anciens mots hors programme | **Validé** : gardés en révision, jamais proposés comme nouveaux |
 | Tracé | **Validé** : seulement les 250 caractères à savoir écrire, les autres caractères du mot sont affichés |
 | Examen | Aucun de prévu pour l'instant |
-| Stockage des feedbacks | **Codé** : Google Sheet (à brancher, voir `apps-script/LISEZMOI.md`), Supabase en secours, partie 4 |
+| Stockage des feedbacks | **Codé** : Google Sheet (branché, voir `apps-script/LISEZMOI.md`), Supabase en secours, partie 4 |
 | Style et mascotte | **En attente** du moodboard |
 
 ## 3. Point de départ
@@ -161,7 +161,7 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 | Étape | Contenu | Terminé quand |
 |---|---|---|
 | 0. Fondations (en ligne) | Identifiants stables, reprise de la progression, tests, `CLAUDE.md`, contrôles avant publication | Une sauvegarde actuelle s'importe sans perte, les tests passent |
-| 1. Feedback (en ligne, tableau à brancher) | Bouton, contexte, file hors ligne, tableau, rapport | Un feedback envoyé d'un vrai iPhone arrive dans le tableau et le rapport par e-mail |
+| 1. Feedback (en ligne, à essayer sur iPhone) | Bouton, contexte, file hors ligne, tableau, rapport | Un feedback envoyé d'un vrai iPhone arrive dans le tableau et le rapport par e-mail |
 | 2. Contenu (en ligne) | 500 mots, 96 points de grammaire, sources, vérification | Aucun mot officiel manquant, chaque fiche a une source et un statut |
 | 3. Leçons et métro | Stations, plan, trajet du jour, mode silencieux | Une station se fait en entier hors ligne et reprend après fermeture |
 | 4. Test de niveau | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |

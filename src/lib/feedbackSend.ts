@@ -32,11 +32,12 @@ export function flushFeedback(): Promise<number> {
       }
     } catch (e) {
       logError(`envoi du feedback : ${(e as Error).message}`)
-    } finally {
-      flushing = null
     }
     return n
-  })()
+  })().finally(() => {
+    // Ici et pas dans la fonction : sans rien à envoyer, elle finit avant même que `flushing` soit rempli
+    flushing = null
+  })
   return flushing
 }
 
