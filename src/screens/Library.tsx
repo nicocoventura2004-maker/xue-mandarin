@@ -177,6 +177,9 @@ function WordSheet({ word, onClose }: { word: Word; onClose: () => void }) {
           ))}
         </div>
 
+        <div className="section-label">Origine</div>
+        <WordSource word={word} />
+
         {!introduced && (
           <div className="intro-actions">
             <button className="btn btn-ghost" onClick={() => markKnown(word.id)}>
@@ -187,6 +190,34 @@ function WordSheet({ word, onClose }: { word: Word; onClose: () => void }) {
             </button>
           </div>
         )}
+      </div>
+    </div>
+  )
+}
+
+const STATUS_TEXT: Record<Word['status'], string> = {
+  sourcé: 'Sourcé : tiré de dictionnaires et de phrases publiés',
+  relu: 'Rédigé par IA, puis relu et vérifié par IA',
+  'à relire': 'Rédigé par IA, pas encore vérifié',
+  douteux: 'Douteux : à vérifier, signale-le si tu vois une erreur',
+}
+
+function sourceLabel(s: string): string {
+  if (s === 'cfdict') return 'traduction : CFDICT'
+  if (s === 'ia') return 'rédigé par IA'
+  const t = s.match(/^tatoeba:(\d+)$/)
+  return t ? `exemple : Tatoeba n° ${t[1]}` : s
+}
+
+function WordSource({ word }: { word: Word }) {
+  return (
+    <div className="word-source">
+      <div>
+        <span className={`status-badge st-${word.status === 'à relire' ? 'arelire' : word.status === 'sourcé' ? 'source' : word.status}`}>{word.status}</span>
+        <span className="muted small">{STATUS_TEXT[word.status]}</span>
+      </div>
+      <div className="muted small">
+        {word.level ? `HSK 3.0 niveau ${word.level}` : 'Plus au programme du HSK 3.0'} · {word.sources.map(sourceLabel).join(' · ')}
       </div>
     </div>
   )

@@ -1690,3 +1690,36 @@ h2 {
   text-align: center;
   gap: 12px;
 }
+
+/* ——— Origine d'un mot ——— */
+.word-source {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 12px;
+}
+.word-source > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-badge {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.st-source,
+.st-relu {
+  background: color-mix(in srgb, var(--good) 15%, transparent);
+  color: var(--good);
+}
+.st-douteux {
+  background: color-mix(in srgb, var(--bad) 15%, transparent);
+  color: var(--bad);
+}

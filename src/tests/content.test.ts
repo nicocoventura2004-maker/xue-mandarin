@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { LEGACY_IDS } from '../data/legacy-ids'
-import { LESSONS, WORD_BY_ID, WORDS } from '../data/hsk3'
+import { LESSONS, STATUSES, WORD_BY_ID, WORDS } from '../data/hsk3'
+import { OFFICIEL_NIVEAU3 } from '../data/officiel'
 import { stripTones } from '../lib/pinyin'
 
 describe('contenu', () => {
@@ -39,5 +40,40 @@ describe('contenu', () => {
     const old = Object.values(LEGACY_IDS)
     expect(old).toHaveLength(301)
     expect(old.filter((id) => !WORD_BY_ID[id])).toEqual([])
+  })
+
+  it('indique un niveau, des sources et un statut valides', () => {
+    const bad = WORDS.filter(
+      (w) =>
+        !/^(|[1-6]|7-9)$/.test(w.level) ||
+        !w.sources.length ||
+        w.sources.some((x) => !/^(cfdict|ia|tatoeba:\d+)$/.test(x)) ||
+        !STATUSES.includes(w.status),
+    )
+    expect(bad.map((w) => `${w.id} ${w.level}|${w.sources}|${w.status}`)).toEqual([])
+  })
+
+  it('marque « sourcé » seulement ce qui vient de sources écrites', () => {
+    const bad = WORDS.filter((w) => w.status === 'sourcé' && w.sources.includes('ia'))
+    expect(bad.map((w) => w.id)).toEqual([])
+  })
+})
+
+describe('programme officiel HSK 3', () => {
+  const toneless = (s: string) => stripTones(s.normalize('NFC')).replace(/[\s'’]/g, '').toLowerCase()
+
+  it('contient les 500 mots du niveau 3', () => {
+    expect(OFFICIEL_NIVEAU3).toHaveLength(500)
+    const missing = OFFICIEL_NIVEAU3.filter(
+      (o) => !WORDS.some((w) => w.level === '3' && w.hanzi === o.mot.replace(/\d+$/, '') && toneless(w.syl.join('')) === toneless(o.pinyin)),
+    )
+    expect(missing.map((o) => `${o.mot} ${o.pinyin}`)).toEqual([])
+  })
+
+  it('ne marque niveau 3 que des mots du programme', () => {
+    const extra = WORDS.filter(
+      (w) => w.level === '3' && !OFFICIEL_NIVEAU3.some((o) => o.mot.replace(/\d+$/, '') === w.hanzi),
+    )
+    expect(extra.map((w) => w.id)).toEqual([])
   })
 })

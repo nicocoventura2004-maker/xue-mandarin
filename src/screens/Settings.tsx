@@ -158,7 +158,9 @@ export function Settings() {
       </section>
 
       <p className="muted small center credits">
-        Données de tracé : Make Me a Hanzi (Arphic Public License) · Répétition espacée : FSRS
+        Traductions : CFDICT, chine-informations.com (CC BY-SA 3.0) · Phrases : Tatoeba, tatoeba.org (CC BY 2.0 FR) · Liste
+        de mots : programme officiel HSK 3.0 (novembre 2025) · Données de tracé : Make Me a Hanzi (Arphic Public License) ·
+        Répétition espacée : FSRS
       </p>
     </div>
   )
