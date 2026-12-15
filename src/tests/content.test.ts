@@ -53,6 +53,10 @@ describe('contenu', () => {
     expect(bad.map((w) => `${w.id} ${w.level}|${w.sources}|${w.status}`)).toEqual([])
   })
 
+  it('a fait relire chaque fiche', () => {
+    expect(WORDS.filter((w) => w.status === 'à relire').map((w) => w.id)).toEqual([])
+  })
+
   it('marque « sourcé » seulement ce qui vient de sources écrites', () => {
     const bad = WORDS.filter((w) => w.status === 'sourcé' && w.sources.includes('ia'))
     expect(bad.map((w) => w.id)).toEqual([])
