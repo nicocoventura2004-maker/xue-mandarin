@@ -111,10 +111,15 @@ export function enabledFacets(s: AppState): Facet[] {
   return FACETS.filter((f) => s.settings.facets[f])
 }
 
+/** Mots découverts qui existent encore dans le contenu (un mot retiré garde ses cartes, sans être proposé). */
+function knownWords(s: AppState): string[] {
+  return Object.keys(s.introduced).filter((id) => WORD_BY_ID[id])
+}
+
 export function dueItems(s: AppState, now = Date.now()): QueueItem[] {
   const facets = enabledFacets(s)
   const items: { item: QueueItem; due: number; learning: boolean }[] = []
-  for (const wordId of Object.keys(s.introduced)) {
+  for (const wordId of knownWords(s)) {
     for (const facet of facets) {
       const c = s.cards[cardKey(wordId, facet)]
       if (c && isDue(c, now)) {
@@ -194,7 +199,8 @@ export type Progress = { introduced: number; mature: number; total: number; dueN
 export function progress(s: AppState): Progress {
   const facets = enabledFacets(s)
   let mature = 0
-  for (const id of Object.keys(s.introduced)) {
+  const known = knownWords(s)
+  for (const id of known) {
     const ok = facets.every((f) => {
       const c = s.cards[cardKey(id, f)]
       return c && c.state === State.Review && c.scheduled_days >= 7
@@ -202,7 +208,7 @@ export function progress(s: AppState): Progress {
     if (ok) mature++
   }
   return {
-    introduced: Object.keys(s.introduced).length,
+    introduced: known.length,
     mature,
     total: WORDS.length,
     dueNow: dueItems(s).length,

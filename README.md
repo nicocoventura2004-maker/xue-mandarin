@@ -19,6 +19,7 @@ Web app installable sur iPhone (PWA) pour apprendre le chinois par l'écrit : li
 ```bash
 npm install
 npm run dev
+npm test
 ```
 
 ## Mettre sur iPhone

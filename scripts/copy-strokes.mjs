@@ -10,7 +10,7 @@ const raw = src.slice(src.indexOf('const RAW = `') + 13, src.indexOf('`\n\nexpor
 const chars = new Set()
 for (const line of raw.split('\n')) {
   if (!line.trim() || line.startsWith('## ')) continue
-  for (const c of line.split('|')[0]) chars.add(c)
+  for (const c of line.split('|')[0]) if (/\p{Script=Han}/u.test(c)) chars.add(c)
 }
 const out = join(root, 'public/strokes')
 mkdirSync(out, { recursive: true })

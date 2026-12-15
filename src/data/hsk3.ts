@@ -2,6 +2,10 @@
 // Format : caractères | pinyin (une syllabe par caractère) | français | exemple | traduction | [texte lu par la synthèse vocale]
 // Le dernier champ sert pour les caractères à plusieurs lectures (还 huán, 长 zhǎng…) :
 // on fait lire un homophone pour que l'audio corresponde au bon pinyin.
+//
+// L'identifiant d'un mot est son premier champ : on peut donc ajouter, déplacer ou corriger des
+// lignes sans toucher à la progression. Deux mots qui s'écrivent pareil portent un numéro, comme
+// dans le programme officiel : 只1 (zhī) et 只2 (zhǐ). Ne jamais renommer un identifiant publié.
 
 const RAW = `
 ## Famille et personnes
@@ -260,7 +264,7 @@ const RAW = `
 条|tiáo|(classificateur des objets longs)|这条路很长。|Cette route est très longue.
 张|zhāng|(classificateur des objets plats)|请给我一张地图。|Donnez-moi une carte, s'il vous plaît.
 位|wèi|(classificateur poli pour les personnes)|这位是我们的新老师。|Voici notre nouveau professeur.
-只|zhī|(classificateur des animaux)|我家有两只猫。|Chez moi, il y a deux chats.|知
+只1|zhī|(classificateur des animaux)|我家有两只猫。|Chez moi, il y a deux chats.|知
 分|fēn|minute ; point ; centime|我考了九十分。|J'ai eu quatre-vingt-dix points à l'examen.
 刻|kè|quart d'heure|现在是三点一刻。|Il est trois heures et quart.
 
@@ -316,7 +320,7 @@ const RAW = `
 多么|duō me|comme, combien (exclamatif)|这里的风景多么美啊！|Que le paysage est beau ici !
 越|yuè|plus… plus…|雨越下越大。|La pluie tombe de plus en plus fort.
 几乎|jī hū|presque|我几乎每天都练习汉字。|Je m'entraîne aux caractères presque tous les jours.
-只|zhǐ|seulement|我只有一个妹妹。|Je n'ai qu'une petite sœur.|指
+只2|zhǐ|seulement|我只有一个妹妹。|Je n'ai qu'une petite sœur.|指
 还是|hái shi|ou (dans une question) ; toujours|你喝茶还是喝咖啡？|Tu bois du thé ou du café ?
 或者|huò zhě|ou (dans une affirmation)|周末我在家看书或者看电视。|Le week-end, je lis ou je regarde la télé chez moi.
 而且|ér qiě|de plus, en outre|这家饭馆的菜很好吃，而且不贵。|Les plats de ce restaurant sont délicieux, et en plus ce n'est pas cher.
@@ -333,6 +337,7 @@ const RAW = `
 `
 
 export type Word = {
+  /** identifiant stable : le mot lui-même, suivi d'un numéro en cas d'homographes */
   id: string
   hanzi: string
   /** une syllabe pinyin (avec diacritiques) par caractère */
@@ -359,12 +364,12 @@ function parse() {
       lessons.push(current)
       continue
     }
-    const [hanzi, py, fr, ex, exFr, tts] = line.split('|')
+    const [id, py, fr, ex, exFr, tts] = line.split('|')
+    const hanzi = id.replace(/\d+$/, '')
     const syl = py.split(' ')
     if (syl.length !== [...hanzi].length && import.meta.env.DEV) {
       console.warn('Syllabes ≠ caractères pour', hanzi, py)
     }
-    const id = 'w' + String(words.length + 1).padStart(3, '0')
     words.push({ id, hanzi, syl, fr, ex, exFr, tts: tts || undefined, lesson: current!.id })
     current!.wordIds.push(id)
   }

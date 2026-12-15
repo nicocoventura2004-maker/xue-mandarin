@@ -1,5 +1,6 @@
 // État persistant de l'app (localStorage) + petit store réactif.
 import { useSyncExternalStore } from 'react'
+import { migrate } from './migrate'
 
 export type Facet = 'read' | 'pinyin' | 'trace' | 'speak'
 export const FACETS: Facet[] = ['read', 'pinyin', 'trace', 'speak']
@@ -35,7 +36,7 @@ export type Settings = {
 }
 
 export type AppState = {
-  version: 1
+  version: 2
   cards: Record<string, SCard>
   /** mot -> date (AAAA-MM-JJ) de sa découverte */
   introduced: Record<string, string>
@@ -43,7 +44,11 @@ export type AppState = {
   settings: Settings
 }
 
-const KEY = 'xue:v1'
+const KEY = 'xue:v2'
+/** Sauvegarde de la première version : lue une fois pour la conversion, jamais effacée. */
+const OLD_KEY = 'xue:v1'
+/** Copie d'une sauvegarde illisible, pour pouvoir la récupérer à la main. */
+const BROKEN_KEY = 'xue:illisible'
 
 export const DEFAULT_SETTINGS: Settings = {
   minutes: 10,
@@ -54,20 +59,20 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 
 function fresh(): AppState {
-  return { version: 1, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS } }
+  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS } }
 }
 
 function load(): AppState {
+  let raw: string | null = null
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return fresh()
-    const parsed = JSON.parse(raw) as AppState
-    return {
-      ...fresh(),
-      ...parsed,
-      settings: { ...DEFAULT_SETTINGS, ...parsed.settings, facets: { ...DEFAULT_SETTINGS.facets, ...parsed.settings?.facets } },
-    }
+    raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY)
+    return raw ? migrate(JSON.parse(raw), fresh()) : fresh()
   } catch {
+    try {
+      if (raw) localStorage.setItem(BROKEN_KEY, raw)
+    } catch {
+      /* stockage bloqué */
+    }
     return fresh()
   }
 }
@@ -108,9 +113,8 @@ export function exportState(): string {
 }
 
 export function importState(json: string) {
-  const parsed = JSON.parse(json) as AppState
-  if (!parsed || parsed.version !== 1 || typeof parsed.cards !== 'object') throw new Error('Fichier invalide')
-  setState(() => ({ ...fresh(), ...parsed }))
+  const next = migrate(JSON.parse(json), fresh())
+  setState(() => next)
 }
 
 export function resetState() {
