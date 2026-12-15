@@ -3,22 +3,20 @@ import { useEffect, useState } from 'react'
 import type { Word } from '../data/hsk3'
 import { AudioButton, Example, Hanzi, Pinyin } from '../components/ui'
 import { StrokeWriter } from '../components/StrokeWriter'
-import { speak } from '../lib/speech'
+import { autoSpeak } from '../lib/speech'
 import { useStrokes } from '../lib/strokes'
-import { useAppState } from '../lib/store'
 import { toneOf, TONE_NAMES } from '../lib/pinyin'
 import { Icon } from '../components/icons'
 
 export function IntroCard({ word, onLearn, onKnown }: { word: Word; onLearn: () => void; onKnown?: () => void }) {
-  const { settings } = useAppState()
   const chars = [...word.hanzi]
   const [replay, setReplay] = useState(0)
   const strokes = useStrokes()
   const hasRadical = chars.some((c) => strokes?.[c]?.radStrokes?.length)
 
   useEffect(() => {
-    if (settings.autoAudio) speak(word.tts ?? word.hanzi)
-  }, [word, settings.autoAudio])
+    autoSpeak(word.tts ?? word.hanzi)
+  }, [word])
 
   const strokeSize = chars.length === 1 ? 168 : chars.length === 2 ? 132 : chars.length === 3 ? 96 : 74
 

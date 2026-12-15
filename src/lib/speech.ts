@@ -39,6 +39,16 @@ export function speak(text: string, rate?: number): Promise<void> {
   })
 }
 
+export function stopSpeaking() {
+  if (canSpeak()) speechSynthesis.cancel()
+}
+
+/** Son joué sans que l'utilisateur le demande : jamais en mode silencieux. */
+export function autoSpeak(text: string) {
+  const { autoAudio, silent } = getState().settings
+  if (autoAudio && !silent) speak(text)
+}
+
 // ——— Reconnaissance vocale ———
 
 type SR = {

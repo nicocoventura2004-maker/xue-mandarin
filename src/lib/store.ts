@@ -33,6 +33,22 @@ export type Settings = {
   facets: Record<Facet, boolean>
   rate: number
   autoAudio: boolean
+  /** mode silencieux : aucun son automatique, pas d'exercice oral */
+  silent: boolean
+}
+
+/** Station terminée : date et meilleur score. */
+export type StationDone = { at: number; good: number; total: number }
+
+/** Leçon en cours, enregistrée à chaque étape pour reprendre au même endroit (voir lib/metro.ts). */
+export type Lesson = {
+  station: string
+  steps: string[]
+  done: number
+  good: number
+  asked: number
+  learned: string[]
+  ms: number
 }
 
 export type AppState = {
@@ -42,6 +58,8 @@ export type AppState = {
   introduced: Record<string, string>
   days: Record<string, DayStat>
   settings: Settings
+  stations: Record<string, StationDone>
+  lesson: Lesson | null
 }
 
 const KEY = 'xue:v2'
@@ -56,10 +74,11 @@ export const DEFAULT_SETTINGS: Settings = {
   facets: { read: true, pinyin: true, trace: true, speak: true },
   rate: 0.8,
   autoAudio: true,
+  silent: false,
 }
 
 function fresh(): AppState {
-  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS } }
+  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, stations: {}, lesson: null }
 }
 
 function load(): AppState {

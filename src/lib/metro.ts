@@ -1,0 +1,209 @@
+// Leçons : ordre des stations, trajet du jour, déroulé d'une station et score.
+import { POINT_BY_N } from '../data/grammaire'
+import { WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
+import { ARRET_BY_ID, LIGNES, type Arret, type Ligne } from '../data/metro'
+import { inProgram } from './programme'
+import { wordFacets } from './srs'
+import { bumpDay, dayKey, getState, setState, type AppState, type Lesson } from './store'
+
+/** Part de bonnes réponses pour réussir un terminus. */
+export const SEUIL = 0.7
+const TEST_STATION = 5
+const TEST_CORRESPONDANCE = 8
+const TEST_TERMINUS = { mots: 7, grammaire: 3 }
+
+// ——— Plan ———
+
+export const estFait = (s: AppState, id: string) => !!s.stations[id]
+
+/** Arrêts dans l'ordre obligatoire : les correspondances sont facultatives. */
+const obligatoires = (l: Ligne) => l.arrets.filter((id) => ARRET_BY_ID[id].type !== 'correspondance')
+
+/** Prochain arrêt de la ligne, ou null si elle est terminée. */
+export function prochain(s: AppState, l: Ligne): Arret | null {
+  const id = obligatoires(l).find((x) => !estFait(s, x))
+  return id ? ARRET_BY_ID[id] : null
+}
+
+export function estOuvert(s: AppState, arret: Arret): boolean {
+  if (estFait(s, arret.id)) return true
+  const lignes = LIGNES.filter((l) => arret.lignes.includes(l.id))
+  if (arret.type !== 'correspondance') return prochain(s, lignes[0])?.id === arret.id
+  // Une correspondance ouvre quand la station qui la précède est faite sur les deux lignes
+  return lignes.every((l) => estFait(s, l.arrets[l.arrets.indexOf(arret.id) - 1]))
+}
+
+export function avancement(s: AppState, l: Ligne): { faits: number; total: number } {
+  const ids = obligatoires(l)
+  return { faits: ids.filter((id) => estFait(s, id)).length, total: ids.length }
+}
+
+/** Trajet du jour : la leçon en cours, sinon la ligne la moins avancée, en changeant de ligne à chaque fois. */
+export function trajetDuJour(s: AppState): Arret | null {
+  if (s.lesson && ARRET_BY_ID[s.lesson.station]) return ARRET_BY_ID[s.lesson.station]
+  const derniere = Object.entries(s.stations).sort((a, b) => b[1].at - a[1].at)[0]?.[0]
+  const restantes = LIGNES.filter((l) => prochain(s, l))
+  const autres = restantes.filter((l) => !ARRET_BY_ID[derniere]?.lignes.includes(l.id))
+  const part = (l: Ligne) => avancement(s, l).faits / avancement(s, l).total
+  const choix = (autres.length ? autres : restantes).sort((a, b) => part(a) - part(b))
+  return choix.length ? prochain(s, choix[0]) : null
+}
+
+export function stationAujourdhui(s: AppState): boolean {
+  const today = dayKey()
+  return Object.values(s.stations).some((x) => dayKey(x.at) === today)
+}
+
+// ——— Étapes ———
+
+export type Question = 'sens' | 'ecoute' | 'pinyin' | 'retrouver' | 'trace'
+const QUESTIONS: Question[] = ['sens', 'ecoute', 'pinyin', 'retrouver', 'trace']
+
+/** `encore` : étape déjà ratée une fois, elle ne compte plus dans le score. */
+export type Etape = { encore: boolean } & (
+  | { kind: 'dialogue' }
+  | { kind: 'mot'; word: Word }
+  | { kind: 'grammaire'; n: number }
+  | { kind: 'exercice'; n: number }
+  | { kind: 'question'; type: Question; word: Word }
+)
+
+/** Étape écrite dans la sauvegarde : « dialogue », « mot:阿姨 », « grammaire:27 », « sens:阿姨 », « !sens:阿姨 ». */
+export function lireEtape(cle: string): Etape | null {
+  const encore = cle.startsWith('!')
+  const [kind, id] = cle.slice(encore ? 1 : 0).split(':')
+  if (kind === 'dialogue') return { encore, kind }
+  if (kind === 'grammaire' || kind === 'exercice') return POINT_BY_N[Number(id)] ? { encore, kind, n: Number(id) } : null
+  const word = WORD_BY_ID[id]
+  if (!word) return null
+  if (kind === 'mot') return { encore, kind, word }
+  return QUESTIONS.includes(kind as Question) ? { encore, kind: 'question', type: kind as Question, word } : null
+}
+
+export function melange<T>(list: T[]): T[] {
+  const out = [...list]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
+/** Une question par mot, en variant les types ; pinyin et tracé suivent les réglages du mot. */
+function questions(s: AppState, ids: string[]): string[] {
+  return ids.map((id, i) => {
+    const facets = wordFacets(s, id)
+    for (let k = 0; k < QUESTIONS.length; k++) {
+      const type = QUESTIONS[(i + k) % QUESTIONS.length]
+      if ((type === 'pinyin' || type === 'trace') && !facets.includes(type)) continue
+      return `${type}:${id}`
+    }
+    return `sens:${id}`
+  })
+}
+
+export function etapes(s: AppState, arret: Arret): string[] {
+  if (arret.type === 'correspondance') return questions(s, melange(arret.words).slice(0, TEST_CORRESPONDANCE))
+  if (arret.type === 'terminus')
+    return melange([
+      ...questions(s, melange(arret.words).slice(0, TEST_TERMINUS.mots)),
+      ...melange(arret.grammaire).slice(0, TEST_TERMINUS.grammaire).map((n) => `exercice:${n}`),
+    ])
+  return [
+    'dialogue',
+    ...arret.words.filter((id) => !s.introduced[id]).map((id) => `mot:${id}`),
+    ...arret.grammaire.map((n) => `grammaire:${n}`),
+    ...questions(s, melange(arret.words).slice(0, TEST_STATION)),
+  ]
+}
+
+// ——— Leçon en cours ———
+
+/** Ouvre une station, ou reprend la leçon en cours si c'est la même. */
+export function ouvrir(id: string): Lesson {
+  const s = getState()
+  const cours = s.lesson?.station === id ? s.lesson : null
+  // Une étape dont le contenu a disparu avec une mise à jour est ignorée
+  const steps = cours?.steps.filter(lireEtape) ?? []
+  const lesson: Lesson =
+    cours && steps.length ? { ...cours, steps } : { station: id, steps: etapes(s, ARRET_BY_ID[id]), done: 0, good: 0, asked: 0, learned: [], ms: 0 }
+  setState((st) => ({ ...st, lesson }))
+  return lesson
+}
+
+export type Fin = { station: string; good: number; asked: number; learned: string[]; ms: number; reussi: boolean }
+
+/**
+ * Passe à l'étape suivante et enregistre. `ok` : réponse juste ou fausse, rien si l'étape n'est pas notée.
+ * Une question ratée revient à la fin de la leçon, sauf au terminus. Renvoie le bilan à la dernière étape.
+ */
+export function avancer(ms: number, ok?: boolean, appris?: string): Fin | null {
+  const l = getState().lesson
+  if (!l?.steps.length) return null
+  const [cle, ...reste] = l.steps
+  const arret = ARRET_BY_ID[l.station]
+  const encore = cle.startsWith('!')
+  const compte = ok !== undefined && !encore
+  // Une seule seconde chance, pour ne jamais rester coincé : les révisions ramèneront le mot
+  if (ok === false && !encore && arret.type !== 'terminus') reste.push('!' + cle.replace('grammaire:', 'exercice:'))
+  const next: Lesson = {
+    ...l,
+    steps: reste,
+    done: l.done + 1,
+    asked: l.asked + (compte ? 1 : 0),
+    good: l.good + (compte && ok ? 1 : 0),
+    learned: appris ? [...l.learned, appris] : l.learned,
+    ms: l.ms + ms,
+  }
+  bumpDay({ ms })
+  if (reste.length) {
+    setState((s) => ({ ...s, lesson: next }))
+    return null
+  }
+  const { good, asked } = next
+  const reussi = arret.type !== 'terminus' || good / asked >= SEUIL
+  setState((s) => {
+    if (!reussi) return { ...s, lesson: null }
+    const old = s.stations[arret.id]
+    const garde = old && old.good / Math.max(1, old.total) > good / Math.max(1, asked)
+    return { ...s, lesson: null, stations: { ...s.stations, [arret.id]: garde ? { ...old, at: Date.now() } : { at: Date.now(), good, total: asked } } }
+  })
+  return { station: arret.id, good, asked, learned: next.learned, ms: next.ms, reussi }
+}
+
+/** Mot déjà connu : ses questions n'ont plus lieu d'être. */
+export function retirerMot(id: string) {
+  setState((s) => (s.lesson ? { ...s, lesson: { ...s.lesson, steps: s.lesson.steps.filter((k, i) => i === 0 || !k.endsWith(`:${id}`)) } } : s))
+}
+
+// ——— Choix proposés ———
+
+const VIDES = new Set(['dans', 'avec', 'pour', 'quelque', 'chose', 'quelqu', 'classificateur', 'être', 'avoir', 'faire', 'une', 'les', 'des'])
+
+function termes(w: Word): Set<string> {
+  return new Set((w.fr.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((t) => !VIDES.has(t)))
+}
+
+/** Deux mots qu'on pourrait confondre de bonne foi : caractère, son ou mot français en commun. */
+export function proches(a: Word, b: Word): boolean {
+  if ([...a.hanzi].some((c) => b.hanzi.includes(c))) return true
+  if (a.syl.join('') === b.syl.join('')) return true
+  const ta = termes(a)
+  return [...termes(b)].some((t) => ta.has(t))
+}
+
+/** Sens court, pour un bouton de réponse. */
+export function sensCourt(w: Word): string {
+  return w.fr.split(' ; ')[0]
+}
+
+/** Quatre réponses dans le désordre, sans deux réponses défendables. Les mots de la station passent d'abord. */
+export function choixPour(word: Word, arret: Arret): Word[] {
+  const reserve = [...melange(arret.words.map((id) => WORD_BY_ID[id])), ...melange(WORDS.filter(inProgram))]
+  const out = [word]
+  for (const w of reserve) {
+    if (out.length === 4) break
+    if (!out.some((x) => x.id === w.id || proches(x, w))) out.push(w)
+  }
+  return melange(out)
+}

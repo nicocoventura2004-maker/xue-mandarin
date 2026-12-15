@@ -1,10 +1,11 @@
+import { Icon } from '../components/icons'
 import { WORDS } from '../data/hsk3'
 import { FACET_INFO, FACETS, cardKey, dayKey, streak, useAppState } from '../lib/store'
 import { wordLevel } from '../lib/srs'
 
 const WEEKS = 15
 
-export function Stats() {
+export function Stats({ onSettings }: { onSettings: () => void }) {
   const s = useAppState()
   const days = Object.values(s.days)
   const totalReviews = days.reduce((a, d) => a + d.reviews, 0)
@@ -38,7 +39,12 @@ export function Stats() {
 
   return (
     <div className="screen stats">
-      <h1 className="screen-title">Progrès</h1>
+      <div className="title-row">
+        <h1 className="screen-title">Progrès</h1>
+        <button className="fb-btn" onClick={onSettings} aria-label="Réglages">
+          <Icon name="gear" size={20} />
+        </button>
+      </div>
 
       <div className="stat-grid">
         <div className="stat">

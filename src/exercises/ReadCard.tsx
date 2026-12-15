@@ -3,21 +3,20 @@ import { useEffect, useState } from 'react'
 import type { Word } from '../data/hsk3'
 import { AudioButton, Example, Hanzi, Pinyin } from '../components/ui'
 import { Tiger } from '../components/Tiger'
-import { speak } from '../lib/speech'
-import { FACET_INFO, useAppState } from '../lib/store'
+import { autoSpeak } from '../lib/speech'
+import { FACET_INFO } from '../lib/store'
 import type { Grade } from '../lib/srs'
 import { GradeBar, Prompt } from './common'
 import { noteState } from '../lib/feedback'
 
 export function ReadCard({ word, cardKey, onGrade }: { word: Word; cardKey: string; onGrade: (g: Grade) => void }) {
   const [shown, setShown] = useState(false)
-  const { settings } = useAppState()
 
   useEffect(() => noteState({ reponseAffichee: shown }), [shown])
 
   useEffect(() => {
-    if (shown && settings.autoAudio) speak(word.tts ?? word.hanzi)
-  }, [shown, word, settings.autoAudio])
+    if (shown) autoSpeak(word.tts ?? word.hanzi)
+  }, [shown, word])
 
   return (
     <div className="card exercise" onClick={() => !shown && setShown(true)}>

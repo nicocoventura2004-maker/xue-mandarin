@@ -1,32 +1,39 @@
-// Session guidée : révisions + nouveaux mots, arrêt automatique au bout du temps choisi.
+// Session de révision : arrêt automatique au bout du temps choisi. Les mots nouveaux s'apprennent en station.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { WORD_BY_ID } from '../data/hsk3'
 import { Icon } from '../components/icons'
 import { FeedbackButton } from '../components/Feedback'
 import { logAction, setPage, useFeedbackOpen } from '../lib/feedback'
-import { SummaryScenery } from '../components/Scenery'
-import { Tiger } from '../components/Tiger'
-import { Brush, Hanzi } from '../components/ui'
-import { IntroCard } from '../exercises/IntroCard'
+import { bilan, EndScreen } from '../components/EndScreen'
+import { SilentButton } from '../components/SilentButton'
 import { ReadCard } from '../exercises/ReadCard'
 import { PinyinCard } from '../exercises/PinyinCard'
 import { TraceCard } from '../exercises/TraceCard'
 import { SpeakCard } from '../exercises/SpeakCard'
-import { buildSession, wordFacets, introduce, markKnown, nextNewWords, review, Rating, type Grade, type QueueItem } from '../lib/srs'
-import { bumpDay, cardKey, FACET_INFO, getState, requestPersistence } from '../lib/store'
+import { stationAujourdhui, trajetDuJour } from '../lib/metro'
+import { dueItems, review, Rating, type Grade, type QueueItem } from '../lib/srs'
+import { bumpDay, cardKey, FACET_INFO, getState, requestPersistence, useAppState } from '../lib/store'
 
 const GRADE_NAMES: Record<number, string> = { [Rating.Again]: 'À revoir', [Rating.Hard]: 'Difficile', [Rating.Good]: 'Bien', [Rating.Easy]: 'Facile' }
+
+/** Minutes gardées pour la station du jour. */
+const MIN_STATION = 4
+/** Au-delà de ce nombre de cartes en attente, on révise avant d'apprendre du nouveau. */
+const BEAUCOUP = 60
 
 type Item = QueueItem & { uid: number }
 let uidSeq = 1
 const tag = (q: QueueItem): Item => ({ ...q, uid: uidSeq++ })
 
-export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: () => void }) {
-  const [queue, setQueue] = useState<Item[]>(() => buildSession(getState(), extraNew).map(tag))
-  const [budget, setBudget] = useState(() => getState().settings.minutes * 60_000)
+export function Session({ onExit, onStation }: { onExit: () => void; onStation: (id: string) => void }) {
+  const [queue, setQueue] = useState<Item[]>(() => dueItems(getState()).map(tag))
+  const [budget, setBudget] = useState(() => {
+    const s = getState()
+    return Math.max(3, s.settings.minutes - (stationAujourdhui(s) ? 0 : MIN_STATION)) * 60_000
+  })
   const [elapsed, setElapsed] = useState(0)
   const [finished, setFinished] = useState(false)
-  const [tally, setTally] = useState({ cards: 0, good: 0, learned: [] as string[] })
+  const [tally, setTally] = useState({ cards: 0, good: 0 })
   const startedAt = useRef(Date.now())
   const logged = useRef(0)
 
@@ -69,48 +76,33 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
   }
 
   function onGrade(g: Grade) {
-    if (!current || current.kind !== 'card') return
+    if (!current) return
     logAction(`note ${GRADE_NAMES[g]} (${current.wordId}, ${FACET_INFO[current.facet].label})`)
     const next = review(cardKey(current.wordId, current.facet), g)
-    setTally((t) => ({ ...t, cards: t.cards + 1, good: t.good + (g >= Rating.Good ? 1 : 0) }))
+    setTally((t) => ({ cards: t.cards + 1, good: t.good + (g >= Rating.Good ? 1 : 0) }))
     const rest = queue.slice(1)
     // Carte encore en apprentissage (revient dans moins de 20 min) : elle repasse dans cette session
     if (next.due - Date.now() < 20 * 60_000) {
       const at = Math.min(rest.length, g === Rating.Again ? 3 : 6)
-      rest.splice(at, 0, tag({ kind: 'card', wordId: current.wordId, facet: current.facet }))
+      rest.splice(at, 0, tag({ wordId: current.wordId, facet: current.facet }))
     }
     advance(rest)
   }
 
-  function onLearn() {
-    if (!current) return
-    introduce(current.wordId)
-    setTally((t) => ({ ...t, learned: [...t.learned, current.wordId] }))
-    advance(queue.slice(1))
-  }
-
-  function onKnown() {
-    if (!current) return
-    markKnown(current.wordId)
-    advance(queue.slice(1).filter((q) => q.wordId !== current.wordId))
-  }
-
   function skipSpeaking() {
     // On retire l'oral pour le reste de la session
-    advance(queue.slice(1).filter((q) => !(q.kind === 'card' && q.facet === 'speak')))
+    advance(queue.slice(1).filter((q) => q.facet !== 'speak'))
   }
 
+  // Mode silencieux activé en route : l'oral attendra
+  const { silent } = useAppState().settings
+  useEffect(() => {
+    if (silent) setQueue((q) => q.filter((x) => x.facet !== 'speak'))
+  }, [silent])
+
   function keepGoing(minutes: number) {
-    setBudget((b) => Math.max(b, Date.now() - startedAt.current) + minutes * 60_000)
-    let q = queue
-    if (!q.length) {
-      // Plus rien à réviser : on ajoute quelques mots nouveaux
-      const s = getState()
-      const ids = nextNewWords(s, 3)
-      q = ids.flatMap((id) => [{ kind: 'intro', wordId: id } as QueueItem, ...wordFacets(s, id).map((f) => ({ kind: 'card', wordId: id, facet: f }) as QueueItem)]).map(tag)
-    }
-    setQueue(q)
-    setFinished(!q.length)
+    setBudget(Math.max(budget, Date.now() - startedAt.current) + minutes * 60_000)
+    setFinished(false)
   }
 
   const progress = Math.min(1, elapsed / budget)
@@ -122,29 +114,42 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
   }, [ended, current?.uid])
 
   useEffect(() => {
-    if (finished || !current) setPage('Fin de session', { state: { cartes: tally.cards, reussies: tally.good, motsNouveaux: tally.learned.length } })
+    if (finished || !current) setPage('Fin de session', { state: { cartes: tally.cards, reussies: tally.good } })
     else
       setPage('Session', {
         word: current.wordId,
-        exercise: current.kind === 'intro' ? 'Découverte' : FACET_INFO[current.facet].label,
+        exercise: FACET_INFO[current.facet].label,
         state: { cartesRestantes: remaining },
       })
   }, [ended, current?.uid])
 
   if (ended) {
+    const s = getState()
+    const next = trajetDuJour(s)
+    // Après les révisions, la station du jour ; s'il reste beaucoup de cartes, elles passent avant
+    const station = next && (!stationAujourdhui(s) || !remaining) && remaining <= BEAUCOUP
+    const suite = station
+      ? { label: `Station : ${next.titre}`, onClick: () => onStation(next.id) }
+      : remaining > 0
+        ? { label: 'Continuer 5 minutes', onClick: () => keepGoing(5) }
+        : undefined
+    const finir = { label: 'Terminer', onClick: onExit }
+    const avant = suite && !stationAujourdhui(s)
     return (
-      <Summary
-        tally={tally}
-        minutes={Math.round(elapsed / 60000)}
-        hasMore={remaining > 0}
-        onMore={() => keepGoing(5)}
-        onExit={onExit}
+      <EndScreen
+        hanzi="太棒了"
+        title="Tài bàng le !"
+        subtitle="Révisions terminées"
+        stats={bilan(tally.cards, tally.good, 0, elapsed, 'carte').filter((x) => x.label !== 'nouveau')}
+        learned={[]}
+        primary={avant ? suite : finir}
+        secondary={avant ? finir : suite}
       />
     )
   }
 
   const word = WORD_BY_ID[current.wordId]
-  const key = current.kind === 'card' ? cardKey(current.wordId, current.facet) : ''
+  const key = cardKey(current.wordId, current.facet)
 
   return (
     <div className="session">
@@ -156,90 +161,20 @@ export function Session({ extraNew = 0, onExit }: { extraNew?: number; onExit: (
           <div className="session-bar-fill" style={{ width: `${progress * 100}%` }} />
         </div>
         <div className="session-meta">
-          {current.kind === 'card' && <span className="dot" style={{ background: FACET_INFO[current.facet].color }} />}
+          <span className="dot" style={{ background: FACET_INFO[current.facet].color }} />
           {remaining}
         </div>
+        <SilentButton />
         <FeedbackButton />
       </header>
       <main className="session-main" key={current.uid}>
-        {current.kind === 'intro' && <IntroCard word={word} onLearn={onLearn} onKnown={onKnown} />}
-        {current.kind === 'card' && current.facet === 'read' && <ReadCard word={word} cardKey={key} onGrade={onGrade} />}
-        {current.kind === 'card' && current.facet === 'pinyin' && <PinyinCard word={word} cardKey={key} onGrade={onGrade} />}
-        {current.kind === 'card' && current.facet === 'trace' && <TraceCard word={word} cardKey={key} onGrade={onGrade} />}
-        {current.kind === 'card' && current.facet === 'speak' && (
+        {current.facet === 'read' && <ReadCard word={word} cardKey={key} onGrade={onGrade} />}
+        {current.facet === 'pinyin' && <PinyinCard word={word} cardKey={key} onGrade={onGrade} />}
+        {current.facet === 'trace' && <TraceCard word={word} cardKey={key} onGrade={onGrade} />}
+        {current.facet === 'speak' && (
           <SpeakCard word={word} cardKey={key} onGrade={onGrade} onSkip={skipSpeaking} />
         )}
       </main>
-    </div>
-  )
-}
-
-function Summary({
-  tally,
-  minutes,
-  hasMore,
-  onMore,
-  onExit,
-}: {
-  tally: { cards: number; good: number; learned: string[] }
-  minutes: number
-  hasMore: boolean
-  onMore: () => void
-  onExit: () => void
-}) {
-  const rate = tally.cards ? Math.round((tally.good / tally.cards) * 100) : 0
-  return (
-    <div className="summary">
-      <div className="summary-head">
-        <Brush text="太棒了" size={64} />
-        <h1>Tài bàng le !</h1>
-        <p>Excellent, session terminée</p>
-      </div>
-      <div className="summary-scene">
-        <div className="summary-circle" />
-        <SummaryScenery />
-        <div className="summary-tiger">
-          <Tiger mood="content" size={222} />
-        </div>
-      </div>
-      <div className="summary-foot">
-        <div className="summary-stats">
-          <div>
-            <b>{tally.cards}</b>
-            <span>carte{tally.cards > 1 ? 's' : ''}</span>
-          </div>
-          <div>
-            <b>{tally.cards ? `${rate}%` : '–'}</b>
-            <span>réussite</span>
-          </div>
-          <div>
-            <b>{tally.learned.length}</b>
-            <span>nouveau{tally.learned.length > 1 ? 'x' : ''}</span>
-          </div>
-          <div>
-            <b>{Math.max(1, minutes)}</b>
-            <span>min</span>
-          </div>
-        </div>
-        {tally.learned.length > 0 && (
-          <div className="summary-words">
-            {tally.learned.map((id) => (
-              <span key={id} className="chip">
-                <Hanzi word={WORD_BY_ID[id]} size={22} /> <span className="chip-fr">{WORD_BY_ID[id].fr.split(/[;,]/)[0]}</span>
-              </span>
-            ))}
-          </div>
-        )}
-        <div className="summary-actions">
-          <button className="btn btn-primary btn-block" onClick={onExit}>
-            Terminer
-          </button>
-          <button className="btn btn-ghost btn-block" onClick={onMore}>
-            {hasMore ? 'Continuer 5 minutes' : 'Apprendre 3 mots de plus'}
-          </button>
-        </div>
-      </div>
-      <FeedbackButton floating />
     </div>
   )
 }

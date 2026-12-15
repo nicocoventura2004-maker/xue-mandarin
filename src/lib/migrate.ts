@@ -31,6 +31,8 @@ export function migrate(data: unknown, defaults: AppState): AppState {
     cards,
     introduced,
     days: saved.days ?? {},
+    stations: isObject(saved.stations) ? saved.stations : {},
+    lesson: isObject(saved.lesson) && Array.isArray(saved.lesson.steps) ? saved.lesson : null,
     settings: {
       ...defaults.settings,
       ...saved.settings,

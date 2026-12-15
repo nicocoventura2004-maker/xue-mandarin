@@ -1,7 +1,7 @@
 // Petits composants d'affichage partagés.
 import { useMemo, type ReactNode } from 'react'
-import { pinyin } from 'pinyin-pro'
 import type { Word } from '../data/hsk3'
+import { phrasePinyin } from '../lib/phrase'
 import { joinSyllables, toneOf } from '../lib/pinyin'
 import { speak } from '../lib/speech'
 import { useStrokes } from '../lib/strokes'
@@ -85,51 +85,33 @@ export function AudioButton({ text, size = 48, label }: { text: string; size?: n
   )
 }
 
-/** Phrase d'exemple : le mot étudié est surligné, pinyin et traduction sur demande. */
-export function Example({ word, open }: { word: Word; open: boolean }) {
+/** Phrase chinoise avec son audio : `marks` surligne des mots, `open` montre pinyin et traduction. */
+export function Phrase({ zh, fr, marks = [], open = true }: { zh: string; fr: string; marks?: string[]; open?: boolean }) {
   const parts = useMemo(() => {
-    const i = word.ex.indexOf(word.hanzi)
-    if (i < 0) return [word.ex, '', '']
-    return [word.ex.slice(0, i), word.hanzi, word.ex.slice(i + word.hanzi.length)]
-  }, [word])
-  const py = useMemo(() => {
-    // Syllabe par syllabe, en fusionnant l'erhua (哪儿 → nǎr, pas nǎ ér)
-    const parts: string[] = []
-    const all = pinyin(word.ex, { type: 'all' })
-    for (let i = 0; i < all.length; i++) {
-      const t = all[i]
-      const prev = parts.length - 1
-      if (t.origin === '儿' && prev >= 0 && /[哪这那点会玩边]/.test(all[i - 1]?.origin ?? '')) {
-        parts[prev] += 'r'
-      } else parts.push(t.isZh ? t.pinyin : t.origin)
-    }
-    const raw = parts.join(' ')
-    const PUNCT: Record<string, string> = { '，': ',', '。': '.', '！': ' !', '？': ' ?', '、': ',', '：': ' :', '；': ' ;' }
-    const s = raw
-      .replace(/\s*([，。！？、：；])\s*/g, (_, p: string) => PUNCT[p] + ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .replace(/([.!?]\s+)(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase())
-    return s.charAt(0).toUpperCase() + s.slice(1)
-  }, [word])
+    if (!marks.length) return [zh]
+    const sorted = [...marks].sort((a, b) => b.length - a.length)
+    return zh.split(new RegExp(`(${sorted.join('|')})`))
+  }, [zh, marks.join('|')])
+  const py = useMemo(() => phrasePinyin(zh), [zh])
   return (
     <div className="example">
       <div className="example-row">
-        <p className="example-zh">
-          {parts[0]}
-          {parts[1] && <mark>{parts[1]}</mark>}
-          {parts[2]}
-        </p>
-        <AudioButton text={word.ex} size={36} label="Écouter la phrase" />
+        <p className="example-zh">{parts.map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : p))}</p>
+        <AudioButton text={zh} size={36} label="Écouter la phrase" />
       </div>
       {open && (
         <>
           <p className="example-py">{py}</p>
-          <p className="example-fr">{word.exFr}</p>
+          <p className="example-fr">{fr}</p>
         </>
       )}
     </div>
   )
+}
+
+/** Phrase d'exemple d'un mot, le mot étudié surligné. */
+export function Example({ word, open }: { word: Word; open: boolean }) {
+  return <Phrase zh={word.ex} fr={word.exFr} marks={[word.hanzi]} open={open} />
 }
 
 export function Pill({ color, children }: { color: string; children: ReactNode }) {

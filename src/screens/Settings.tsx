@@ -36,15 +36,7 @@ export function Settings() {
             ))}
           </div>
         </div>
-        <div className="setting">
-          <span>Mots nouveaux par jour</span>
-          <div className="stepper">
-            <button onClick={() => set({ newPerDay: Math.max(0, s.settings.newPerDay - 1) })}>−</button>
-            <b>{s.settings.newPerDay}</b>
-            <button onClick={() => set({ newPerDay: Math.min(20, s.settings.newPerDay + 1) })}>+</button>
-          </div>
-        </div>
-        <p className="muted small">Avec 10 minutes par jour, 4 à 6 mots nouveaux est un bon rythme : les révisions prennent vite de la place.</p>
+        <p className="muted small">Les révisions d’abord, puis une station de métro : 6 ou 7 mots, moins si tu en connais déjà.</p>
       </section>
 
       <section className="panel">
@@ -72,6 +64,13 @@ export function Settings() {
 
       <section className="panel">
         <h2>Audio</h2>
+        <label className="toggle-row">
+          <span className="tr-text">
+            <b>Mode silencieux</b>
+            <span className="muted small">Aucun son automatique, pas d’exercice oral</span>
+          </span>
+          <input type="checkbox" className="switch" checked={s.settings.silent} onChange={(e) => set({ silent: e.target.checked })} />
+        </label>
         <label className="toggle-row">
           <span className="tr-text">
             <b>Lecture automatique</b>

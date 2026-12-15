@@ -3,25 +3,27 @@ import { Icon } from '../components/icons'
 import { HomeScenery } from '../components/Scenery'
 import { Tiger } from '../components/Tiger'
 import { Brush, Hanzi } from '../components/ui'
-import { dueItems, newWordsLeftToday, nextNewWords, progress } from '../lib/srs'
+import { SilentButton } from '../components/SilentButton'
+import { stationAujourdhui, trajetDuJour } from '../lib/metro'
+import { dueItems, progress } from '../lib/srs'
 import { dayKey, FACET_INFO, FACETS, streak, useAppState } from '../lib/store'
 
 const DAYS = ['D', 'L', 'M', 'M', 'J', 'V', 'S']
 
-export function Home({ onStart }: { onStart: (extraNew?: number) => void }) {
+export function Home({ onStart, onStation, onSettings }: { onStart: () => void; onStation: (id: string) => void; onSettings: () => void }) {
   const s = useAppState()
   const due = dueItems(s)
-  const newLeft = newWordsLeftToday(s)
-  const nextIds = nextNewWords(s, Math.max(newLeft, 3))
+  const station = trajetDuJour(s)
+  const stationFaite = stationAujourdhui(s)
   const p = progress(s)
   const today = s.days[dayKey()]
   const minutesToday = Math.round((today?.ms ?? 0) / 60000)
   const goal = s.settings.minutes
   const st = streak(s)
-  const allDone = due.length === 0 && newLeft === 0
+  const allDone = due.length === 0 && !s.lesson && (stationFaite || !station)
 
   const byFacet = Object.fromEntries(FACETS.map((f) => [f, 0])) as Record<string, number>
-  for (const it of due) if (it.kind === 'card') byFacet[it.facet]++
+  for (const it of due) byFacet[it.facet]++
 
   // 7 derniers jours
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -38,8 +40,13 @@ export function Home({ onStart }: { onStart: (extraNew?: number) => void }) {
   const mood = lost ? 'triste' : allDone ? 'dort' : 'content'
   const todo = [
     due.length > 0 && `${due.length} carte${due.length > 1 ? 's' : ''} à revoir`,
-    newLeft > 0 && `${newLeft} mot${newLeft > 1 ? 's' : ''} nouveau${newLeft > 1 ? 'x' : ''}`,
+    s.lesson ? '1 leçon en cours' : station && !stationFaite && '1 station',
   ].filter(Boolean)
+  // Une leçon interrompue d'abord, puis les révisions, puis la station du jour (ou une de plus)
+  const enAttente = !s.lesson && due.length > 0
+  const bouton = enAttente
+    ? { label: 'Réviser', sub: minutesToday > 0 ? `${Math.min(minutesToday, 99)} / ${goal} min` : `${goal} min`, go: onStart }
+    : station && { label: s.lesson ? 'Reprendre' : allDone ? 'Station bonus' : 'Monter', sub: station.titre, go: () => onStation(station.id) }
 
   return (
     <div className="home">
@@ -50,7 +57,13 @@ export function Home({ onStart }: { onStart: (extraNew?: number) => void }) {
             <span className="logo">Xué.</span>
             <div className={'streak' + (st > 0 ? ' on' : '')}>
               <Icon name="flame" size={18} fill />
-              <b>{st}</b> jour{st > 1 ? 's' : ''}
+              <b>{st}</b> <span>jour{st > 1 ? 's' : ''}</span>
+            </div>
+            <div className="home-tools">
+              <SilentButton />
+              <button className="fb-btn" onClick={onSettings} aria-label="Réglages">
+                <Icon name="gear" size={20} />
+              </button>
             </div>
           </header>
           <div className="home-hello">
@@ -61,10 +74,12 @@ export function Home({ onStart }: { onStart: (extraNew?: number) => void }) {
           <div className="home-tiger">
             <Tiger mood={mood} size={158} flame={!lost} />
           </div>
-          <button className="start-btn" onClick={() => onStart(allDone ? 3 : 0)}>
-            <span>{allDone ? 'Apprendre 3 mots de plus' : 'Commencer'}</span>
-            <span className="start-sub">{allDone ? 'bonus' : minutesToday > 0 ? `${Math.min(minutesToday, 99)} / ${goal} min` : `${goal} min`}</span>
-          </button>
+          {bouton && (
+            <button className="start-btn" onClick={bouton.go}>
+              <span>{bouton.label}</span>
+              <span className="start-sub">{bouton.sub}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -118,13 +133,18 @@ export function Home({ onStart }: { onStart: (extraNew?: number) => void }) {
           </div>
         </section>
 
-        {nextIds.length > 0 && (
+        {station && (
           <section>
             <div className="panel-head">
-              <h2>Prochains mots</h2>
+              <h2>Station : {station.titre}</h2>
+              {enAttente && (
+                <button className="mini-btn" onClick={() => onStation(station.id)}>
+                  Monter
+                </button>
+              )}
             </div>
             <div className="next-words">
-              {nextIds.map((id) => (
+              {station.words.slice(0, 12).map((id) => (
                 <div key={id} className="next-word">
                   <Hanzi word={WORD_BY_ID[id]} size={26} />
                   <span>{WORD_BY_ID[id].fr.split(/[;,(]/)[0].trim()}</span>

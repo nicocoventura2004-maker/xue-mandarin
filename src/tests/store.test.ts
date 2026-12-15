@@ -48,10 +48,24 @@ describe('sauvegarde', () => {
     expect(s.cards).toEqual({ '阿姨:read': card(1), '只1:pinyin': card(2), '只2:pinyin': card(3) })
     expect(s.introduced).toEqual({ 阿姨: '2026-12-01', 只1: '2026-12-02', 只2: '2026-12-03' })
     expect(s.days).toEqual(old.days)
-    expect(s.settings).toEqual(old.settings)
+    expect(s.settings).toEqual({ ...old.settings, silent: false })
+    expect(s.stations).toEqual({})
+    expect(s.lesson).toBeNull()
     setState((x) => x)
     expect(JSON.parse(disk.get('xue:v2')!)).toEqual(s)
     expect(disk.get('xue:v1')).toBe(raw)
+  })
+
+  it('complète une sauvegarde d’avant les leçons, et garde les stations faites', async () => {
+    const avant = { version: 2, cards: { '阿姨:read': card(1) }, introduced: { 阿姨: '2026-12-01' }, days: {}, settings: v1().settings }
+    const { getState, importState } = await boot({ 'xue:v2': JSON.stringify(avant) })
+    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false }, stations: {}, lesson: null })
+    const lesson = { station: 'corps', steps: ['dialogue'], done: 0, good: 0, asked: 0, learned: [], ms: 0 }
+    const apres = { ...avant, stations: { matin: { at: 5, good: 5, total: 6 } }, lesson }
+    importState(JSON.stringify(apres))
+    expect(getState()).toMatchObject({ stations: apres.stations, lesson })
+    importState(JSON.stringify({ ...avant, stations: null, lesson: 'abîmé' }))
+    expect(getState()).toMatchObject({ cards: avant.cards, stations: {}, lesson: null })
   })
 
   it('préfère la nouvelle sauvegarde à l’ancienne', async () => {
@@ -91,21 +105,26 @@ describe('session', () => {
     const save = v1()
     save.introduced = { ...save.introduced, w999: '2026-12-04' } as typeof save.introduced
     ;(save.cards as Record<string, unknown>)['w999:read'] = card(4)
-    const { getState, dueItems, buildSession, progress, wordOf } = await boot({ 'xue:v1': JSON.stringify(save) })
+    const { getState, dueItems, progress } = await boot({ 'xue:v1': JSON.stringify(save) })
     expect(dueItems(getState()).map((i) => i.wordId).sort()).toEqual(['只1', '只2', '阿姨'].sort())
-    expect(buildSession(getState()).every((i) => wordOf(i))).toBe(true)
     expect(progress(getState()).introduced).toBe(3)
     expect(getState().cards['w999:read']).toEqual(card(4))
   })
 
-  it('introduit le nombre de mots choisi, la découverte avant les exercices', async () => {
-    const { getState, buildSession, wordFacets } = await boot()
-    const q = buildSession(getState())
-    const intros = q.filter((i) => i.kind === 'intro')
-    expect(intros).toHaveLength(5)
-    const exercises = intros.reduce((n, i) => n + wordFacets(getState(), i.wordId).length, 0)
-    expect(q).toHaveLength(5 + exercises)
-    for (const { wordId } of intros) expect(q.findIndex((i) => i.wordId === wordId)).toBe(q.findIndex((i) => i.kind === 'intro' && i.wordId === wordId))
+  it('repousse à demain les mots découverts aujourd’hui', async () => {
+    const { getState, introduce, dueItems } = await boot()
+    introduce('阿姨')
+    expect(dueItems(getState())).toEqual([])
+    expect(dueItems(getState(), Date.now() + 86_400_000).map((i) => i.facet).sort()).toEqual(['pinyin', 'read', 'speak'])
+  })
+
+  it('garde l’oral pour plus tard en mode silencieux', async () => {
+    const { getState, setState, introduce, dueItems } = await boot()
+    introduce('阿姨')
+    setState((s) => ({ ...s, introduced: { 阿姨: '2026-12-01' }, settings: { ...s.settings, silent: true } }))
+    expect(dueItems(getState()).some((i) => i.facet === 'speak')).toBe(false)
+    setState((s) => ({ ...s, settings: { ...s.settings, silent: false } }))
+    expect(dueItems(getState()).some((i) => i.facet === 'speak')).toBe(true)
   })
 
   it('enregistre une révision et repousse la carte', async () => {
@@ -130,24 +149,18 @@ describe('programme officiel', () => {
     expect(wordFacets(getState(), none.id)).not.toContain('trace')
   })
 
-  it('ne propose pas comme nouveaux les mots hors programme, mais garde leurs révisions', async () => {
-    const { nextNewWords, dueItems, getState, introduce } = await boot()
+  it('garde les révisions d’un mot hors programme', async () => {
+    const { dueItems, getState, setState, introduce } = await boot()
     const { WORDS } = await import('../data/hsk3')
-    const out = WORDS.filter((w) => !['1', '2', '3'].includes(w.level)).map((w) => w.id)
-    expect(out.length).toBeGreaterThan(0)
-    expect(nextNewWords(getState(), 10_000).filter((id) => out.includes(id))).toEqual([])
-    introduce(out[0])
-    expect(dueItems(getState()).some((it) => it.wordId === out[0])).toBe(true)
+    const out = WORDS.find((w) => !['1', '2', '3'].includes(w.level))!
+    introduce(out.id)
+    setState((s) => ({ ...s, introduced: { [out.id]: '2026-12-01' } }))
+    expect(dueItems(getState()).some((it) => it.wordId === out.id)).toBe(true)
   })
 
-  it('avec le tracé seul, ne présente que des mots à tracer et ne les compte pas solides sans exercice', async () => {
-    const { nextNewWords, wordLevel, getState, setState, introduce } = await boot()
-    const { tracePositions } = await import('../lib/programme')
-    const { WORD_BY_ID } = await import('../data/hsk3')
+  it('ne compte pas solide un mot sans exercice possible', async () => {
+    const { wordLevel, getState, setState, introduce } = await boot()
     setState((s) => ({ ...s, settings: { ...s.settings, facets: { read: false, pinyin: false, trace: true, speak: false } } }))
-    const ids = nextNewWords(getState(), 20)
-    expect(ids.length).toBe(20)
-    expect(ids.every((id) => tracePositions(WORD_BY_ID[id]).length > 0)).toBe(true)
     introduce('阿姨')
     expect(wordLevel(getState(), '阿姨')).toBe(1)
   })

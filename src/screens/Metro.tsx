@@ -1,0 +1,173 @@
+// Le plan du métro : une ligne à la fois, ses stations de haut en bas.
+import { useEffect, useRef, useState } from 'react'
+import { Tiger } from '../components/Tiger'
+import { WORD_BY_ID } from '../data/hsk3'
+import { ARRET_BY_ID, LIGNE_BY_ID, LIGNES, VILLE, type Arret, type Ligne } from '../data/metro'
+import { avancement, estFait, estOuvert, prochain, trajetDuJour } from '../lib/metro'
+import { joinSyllables } from '../lib/pinyin'
+import { useAppState, type AppState } from '../lib/store'
+
+// Dessin, en pixels : trois colonnes, des virages à 45°
+const COLONNES = [26, 82, 138]
+const SERPENT = [0, 0, 1, 2, 2, 1]
+const PAS = 92
+const TIGRE = 92
+const VIRAGE = 16
+
+type Point = { arret: Arret; x: number; y: number }
+
+function placer(l: Ligne, courant: string | undefined): { points: Point[]; hauteur: number } {
+  let y = 34
+  const points = l.arrets.map((id, i) => {
+    const p = { arret: ARRET_BY_ID[id], x: COLONNES[SERPENT[i % SERPENT.length]], y }
+    y += PAS + (id === courant ? TIGRE : 0) // place du tigre sous la station en cours
+    return p
+  })
+  return { points, hauteur: y - PAS + 60 }
+}
+
+/** Le virage se fait juste avant la station d'arrivée, pour laisser la place aux noms. */
+function trace(points: Point[]): string {
+  return points
+    .map((p, i) => {
+      if (!i) return `M${p.x} ${p.y}`
+      const q = points[i - 1]
+      const bas = p.y - VIRAGE
+      return p.x === q.x ? `V${p.y}` : `V${bas - Math.abs(p.x - q.x)}L${p.x} ${bas}V${p.y}`
+    })
+    .join('')
+}
+
+const sousTitre = (a: Arret, ligne: Ligne) => {
+  if (a.type === 'terminus') return 'Test de la ligne'
+  if (a.type === 'correspondance') return `Vers la ligne ${LIGNE_BY_ID[a.lignes.find((l) => l !== ligne.id)!].numero}, facultatif`
+  const nom = WORD_BY_ID[a.words[0]]
+  return `${nom.hanzi} ${joinSyllables(nom.syl)}`
+}
+
+function carte(s: AppState, a: Arret, l: Ligne): { sur: string; note?: string; bouton?: string } {
+  const fait = s.stations[a.id]
+  if (s.lesson?.station === a.id) return { sur: 'Leçon en cours', bouton: 'Reprendre' }
+  if (fait) return { sur: `Terminée, ${fait.good} sur ${fait.total}`, bouton: 'Refaire' }
+  if (estOuvert(s, a)) return { sur: a.type === 'correspondance' ? 'Correspondance, facultative' : a.type === 'terminus' ? 'Test de la ligne' : 'Prochaine station', bouton: 'Monter' }
+  if (a.type === 'correspondance') {
+    const avant = a.lignes.map((id) => LIGNE_BY_ID[id]).map((x) => x.arrets[x.arrets.indexOf(a.id) - 1])
+    return { sur: 'Pas encore ouverte', note: `Après : ${avant.filter((id) => !estFait(s, id)).map((id) => ARRET_BY_ID[id].titre).join(' et ')}` }
+  }
+  return { sur: 'Pas encore ouverte', note: `D’abord : ${prochain(s, l)?.titre}` }
+}
+
+export function Metro({ onStation }: { onStation: (id: string) => void }) {
+  const s = useAppState()
+  const [ligneId, setLigneId] = useState(() => trajetDuJour(s)?.lignes[0] ?? LIGNES[0].id)
+  const ligne = LIGNE_BY_ID[ligneId]
+  const courant = prochain(s, ligne)
+  const enCours = s.lesson && ligne.arrets.includes(s.lesson.station) ? ARRET_BY_ID[s.lesson.station] : null
+  const [choisi, setChoisi] = useState<string | null>(null)
+  const arret = (choisi && ligne.arrets.includes(choisi) ? ARRET_BY_ID[choisi] : null) ?? enCours ?? courant ?? ARRET_BY_ID[ligne.arrets[0]]
+  const { points, hauteur } = placer(ligne, courant?.id)
+  const iCourant = courant ? ligne.arrets.indexOf(courant.id) : points.length - 1
+  const { faits, total } = avancement(s, ligne)
+  const c = carte(s, arret, ligne)
+
+  // La ligne s'ouvre sur la station en cours
+  const repere = useRef<HTMLButtonElement>(null)
+  const puce = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    puce.current?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    if (iCourant > 2 && courant) repere.current?.scrollIntoView({ block: 'center' })
+    else window.scrollTo(0, 0)
+  }, [ligneId])
+
+  return (
+    <div className="screen metro">
+      <header>
+        <p className="muted metro-ville">
+          {VILLE.niveau} · {VILLE.nom} {VILLE.hanzi}
+        </p>
+        <h1 className="screen-title">{ligne.fr}</h1>
+        <p className="muted">
+          Ligne {ligne.numero} · {ligne.pinyin}
+        </p>
+      </header>
+      <div className="lignes" role="tablist" aria-label="Lignes">
+        {LIGNES.map((l) => {
+          const a = avancement(s, l)
+          return (
+            <button key={l.id} ref={l.id === ligneId ? puce : undefined} role="tab" aria-selected={l.id === ligneId} className={'ligne' + (l.id === ligneId ? ' on' : '')} onClick={() => { setLigneId(l.id); setChoisi(null) }}>
+              <b>{l.numero}</b>
+              {l.branche || l.fr}
+              <small>
+                {a.faits}/{a.total}
+              </small>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="plan" style={{ height: hauteur }}>
+        <svg className="plan-decor" width="130" height={hauteur} aria-hidden="true">
+          <defs>
+            <pattern id="m-dots" width={7} height={7} patternUnits="userSpaceOnUse">
+              <circle cx={1.8} cy={1.8} r={1.25} fill="var(--hill)" />
+              <circle cx={5.3} cy={5.3} r={1.25} fill="var(--hill)" />
+            </pattern>
+            <pattern id="m-stripes" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+              <rect width={9} height={4.6} fill="var(--hill)" />
+            </pattern>
+          </defs>
+          {Array.from({ length: Math.ceil(hauteur / 900) }, (_, i) => (
+            <g key={i} transform={`translate(0 ${i * 900})`} fill="none" strokeWidth={14} strokeLinejoin="round">
+              <path stroke="url(#m-dots)" d="M140 10H92L52 50V330L140 418" />
+              <path stroke="url(#m-stripes)" d="M140 470L104 506V760L140 796" />
+            </g>
+          ))}
+        </svg>
+        <svg className="plan-ligne" width="180" height={hauteur} aria-hidden="true">
+          <path className="rail" d={trace(points)} />
+          <path className="rail fait" d={trace(points.slice(0, iCourant + 1))} />
+        </svg>
+        {points.map(({ arret: a, x, y }) => {
+          const etat = estFait(s, a.id) ? 'fait' : a.id === courant?.id ? 'courant' : estOuvert(s, a) ? 'ouvert' : 'ferme'
+          return (
+            <button
+              key={a.id}
+              ref={a.id === courant?.id ? repere : undefined}
+              className={`arret ${etat} ${a.type}` + (a.id === arret.id ? ' choisi' : '')}
+              style={{ top: y, left: x }}
+              onClick={() => setChoisi(a.id)}
+              aria-label={`${a.titre}${etat === 'fait' ? ', terminée' : etat === 'ferme' ? ', pas encore ouverte' : ''}`}
+            >
+              <i className="rond" />
+              <span className="nom">
+                <b>{a.titre}</b>
+                <small>{sousTitre(a, ligne)}</small>
+              </span>
+            </button>
+          )
+        })}
+        {courant && (
+          <div className="plan-tigre" style={{ top: points[iCourant].y + 26, left: points[iCourant].x + 22 }}>
+            <Tiger mood="curieux" size={84} />
+          </div>
+        )}
+      </div>
+      <p className="muted small">
+        {faits} station{faits > 1 ? 's' : ''} sur {total}
+      </p>
+
+      <div className="quai">
+        <div className="quai-txt">
+          <small>{c.sur}</small>
+          <b>{arret.titre}</b>
+          {c.note && <small>{c.note}</small>}
+        </div>
+        {c.bouton && (
+          <button className="quai-btn" onClick={() => onStation(arret.id)}>
+            {c.bouton}
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}

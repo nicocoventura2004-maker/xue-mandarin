@@ -4,7 +4,7 @@ import type { Word } from '../data/hsk3'
 import { AudioButton, Hanzi, Pinyin } from '../components/ui'
 import { PinyinKeyboard, emptyInput, inputText, type PinyinInput } from '../components/PinyinKeyboard'
 import { checkPinyin, joinSyllables, toneOf, TONE_NAMES } from '../lib/pinyin'
-import { speak } from '../lib/speech'
+import { autoSpeak } from '../lib/speech'
 import { FACET_INFO } from '../lib/store'
 import { Rating, type Grade } from '../lib/srs'
 import { Prompt, ResultPanel, type Verdict } from './common'
@@ -47,7 +47,7 @@ export function PinyinCard({ word, cardKey, onGrade }: { word: Word; cardKey: st
       v = { tone: 'bad', title: 'Pas tout à fait', detail: `Réponse : ${joinSyllables(word.syl)}`, grade: Rating.Again }
     }
     setVerdict({ ...v, perSyl: r.perSyl })
-    speak(word.tts ?? word.hanzi)
+    autoSpeak(word.tts ?? word.hanzi)
   }, [input, verdict, word])
 
   return (
@@ -99,7 +99,7 @@ export function PinyinCard({ word, cardKey, onGrade }: { word: Word; cardKey: st
                 grade: Rating.Again,
                 perSyl: word.syl.map(() => null),
               })
-              speak(word.tts ?? word.hanzi)
+              autoSpeak(word.tts ?? word.hanzi)
             }}
           >
             Je ne sais pas

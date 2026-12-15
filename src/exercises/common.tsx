@@ -27,11 +27,11 @@ export function GradeBar({ cardKey, onGrade, highlight }: { cardKey: string; onG
 
 export type Verdict = { tone: 'good' | 'mid' | 'bad'; title: string; detail?: string; grade: Grade }
 
-/** Résultat d'un exercice corrigé automatiquement : un bouton Continuer, et la note modifiable. */
-export function ResultPanel({ verdict, cardKey, onGrade }: { verdict: Verdict; cardKey: string; onGrade: (g: Grade) => void }) {
+/** Résultat d'un exercice corrigé automatiquement : un bouton Continuer, et la note modifiable si `cardKey` est donné. */
+export function ResultPanel({ verdict, cardKey, onGrade }: { verdict: Verdict; cardKey?: string; onGrade: (g: Grade) => void }) {
   const [adjust, setAdjust] = useState(false)
   // Le tigre réagit : bravo, presque, à toi ; il boude seulement si le mot a déjà été oublié avant
-  const [missedBefore] = useState(() => (getState().cards[cardKey]?.lapses ?? 0) > 0)
+  const [missedBefore] = useState(() => !!cardKey && (getState().cards[cardKey]?.lapses ?? 0) > 0)
   const mood = verdict.tone === 'good' ? 'content' : verdict.tone === 'mid' ? 'ruse' : missedBefore ? 'fache' : 'curieux'
   return (
     <div className={`result result-${verdict.tone}`}>
@@ -42,16 +42,18 @@ export function ResultPanel({ verdict, cardKey, onGrade }: { verdict: Verdict; c
           {verdict.detail && <div className="result-detail">{verdict.detail}</div>}
         </div>
       </div>
-      {adjust ? (
+      {adjust && cardKey ? (
         <GradeBar cardKey={cardKey} onGrade={onGrade} highlight={verdict.grade} />
       ) : (
         <>
           <button className="btn btn-primary btn-block" onClick={() => onGrade(verdict.grade)} autoFocus>
             Continuer
           </button>
-          <button className="link-btn" onClick={() => setAdjust(true)}>
-            Changer la note
-          </button>
+          {cardKey && (
+            <button className="link-btn" onClick={() => setAdjust(true)}>
+              Changer la note
+            </button>
+          )}
         </>
       )}
     </div>

@@ -1,4 +1,4 @@
-// Répétition espacée (FSRS, l'algorithme d'Anki) + construction de la session du jour.
+// Répétition espacée (FSRS, l'algorithme d'Anki) + cartes à revoir.
 import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from 'ts-fsrs'
 import { WORDS, WORD_BY_ID } from '../data/hsk3'
 import { inProgram, tracePositions } from './programme'
@@ -100,7 +100,7 @@ export function markKnown(wordId: string) {
 
 // ——— Session ———
 
-export type QueueItem = { kind: 'intro'; wordId: string } | { kind: 'card'; wordId: string; facet: Facet }
+export type QueueItem = { wordId: string; facet: Facet }
 
 export function isDue(c: SCard, now = Date.now()): boolean {
   if (c.state === State.New) return true
@@ -123,36 +123,26 @@ function knownWords(s: AppState): string[] {
   return Object.keys(s.introduced).filter((id) => WORD_BY_ID[id])
 }
 
+/**
+ * Cartes à revoir. Les mots découverts aujourd'hui reviennent demain : la station les a déjà fait
+ * pratiquer. En mode silencieux, l'oral est gardé pour plus tard.
+ */
 export function dueItems(s: AppState, now = Date.now()): QueueItem[] {
+  const today = dayKey(now)
   const items: { item: QueueItem; due: number; learning: boolean }[] = []
   for (const wordId of knownWords(s)) {
+    if (s.introduced[wordId] === today) continue
     for (const facet of wordFacets(s, wordId)) {
+      if (facet === 'speak' && s.settings.silent) continue
       const c = s.cards[cardKey(wordId, facet)]
       if (c && isDue(c, now)) {
-        items.push({
-          item: { kind: 'card', wordId, facet },
-          due: c.due,
-          learning: c.state !== State.Review,
-        })
+        items.push({ item: { wordId, facet }, due: c.due, learning: c.state !== State.Review })
       }
     }
   }
   // Les cartes en apprentissage d'abord, puis les révisions les plus en retard
   items.sort((a, b) => Number(b.learning) - Number(a.learning) || a.due - b.due)
   return spreadWords(items.map((i) => i.item))
-}
-
-export function newWordsLeftToday(s: AppState): number {
-  const today = dayKey()
-  const introducedToday = Object.values(s.introduced).filter((d) => d === today).length
-  return Math.max(0, s.settings.newPerDay - introducedToday)
-}
-
-export function nextNewWords(s: AppState, n: number): string[] {
-  // Un mot sans exercice possible (tracé seul activé, aucun caractère à tracer) n'est pas proposé.
-  return WORDS.filter((w) => !s.introduced[w.id] && inProgram(w) && wordFacets(s, w.id).length > 0)
-    .slice(0, n)
-    .map((w) => w.id)
 }
 
 /** Évite d'enchaîner deux cartes du même mot. */
@@ -166,36 +156,6 @@ function spreadWords(items: QueueItem[]): QueueItem[] {
     out.push(rest.splice(idx, 1)[0])
   }
   return out
-}
-
-/**
- * File de la session guidée : révisions dues, entrecoupées de nouveaux mots.
- * Chaque nouveau mot = une fiche de découverte, puis ses exercices plus loin dans la file.
- */
-export function buildSession(s: AppState, extraNew = 0): QueueItem[] {
-  const due = dueItems(s)
-  const newIds = nextNewWords(s, newWordsLeftToday(s) + extraNew)
-  // Nouveaux mots : découverte, puis ses exercices étalés et entremêlés avec les autres mots
-  const slotted: { slot: number; item: QueueItem }[] = []
-  newIds.forEach((wordId, i) => {
-    slotted.push({ slot: i * 2.2, item: { kind: 'intro', wordId } })
-    wordFacets(s, wordId).forEach((facet, j) => slotted.push({ slot: i * 2.2 + 1 + j * 2.4, item: { kind: 'card', wordId, facet } }))
-  })
-  slotted.sort((a, b) => a.slot - b.slot)
-  const fresh = spreadWords(slotted.map((s) => s.item))
-  // Alterne révisions et nouveautés pour que ni l'un ni l'autre ne soit sacrifié si le temps manque
-  const queue: QueueItem[] = []
-  let a = 0
-  let b = 0
-  while (a < due.length || b < fresh.length) {
-    if (a < due.length) queue.push(due[a++])
-    if (b < fresh.length) queue.push(fresh[b++])
-  }
-  return queue
-}
-
-export function wordOf(item: QueueItem) {
-  return WORD_BY_ID[item.wordId]
 }
 
 // ——— Statistiques ———
