@@ -4,7 +4,7 @@ import { WORDS } from '../data/hsk3'
 
 const AUTRES = {
   饺子: 'jiǎo zi', 位子: 'wèi zi', 意思: 'yì si', 谢谢: 'xiè xie', 看看: 'kàn kan', 觉得: 'jué de', 试试: 'shì shi', 照了相: 'zhào le xiàng',
-  时候: 'shí hou', 朋友: 'péng you', 多少: 'duō shao', 哪个: 'nǎ ge', 洗个澡: 'xǐ ge zǎo',
+  时候: 'shí hou', 东西: 'dōng xi', 春节: 'Chūn jié', 法国: 'Fǎ guó', 园子: 'yuán zi', 多重: 'duō zhòng', 朋友: 'péng you', 多少: 'duō shao', 哪个: 'nǎ ge', 洗个澡: 'xǐ ge zǎo',
   一个一个: 'yí gè yí gè', 一句一句: 'yí jù yí jù', 一步一步: 'yí bù yí bù',
   中国: 'Zhōng guó', 中文: 'Zhōng wén', 汉语: 'Hàn yǔ', 汉字: 'Hàn zì', 法语: 'Fǎ yǔ', 英语: 'Yīng yǔ', 北京: 'Běi jīng', 上海: 'Shàng hǎi',
   成都: 'Chéng dū', 小李: 'Xiǎo Lǐ', 小王: 'Xiǎo Wáng', 老王: 'Lǎo Wáng', 老李: 'Lǎo Lǐ', 老张: 'Lǎo Zhāng',
@@ -27,6 +27,7 @@ function lecture(zh: string, i: number): string | undefined {
     case '长':
       return /^(得|大|高)/.test(apres) ? 'zhǎng' : undefined
     case '只':
+      if (/^[有是能要想好]/.test(apres)) return 'zhǐ'
       return /([一二两三四五六七八九十几这那每])$/.test(avant) ? 'zhī' : 'zhǐ'
     case '干':
       return /^净/.test(apres) ? undefined : 'gàn'
@@ -50,7 +51,7 @@ export function phrasePinyin(zh: string): string {
   for (let i = 0; i < all.length; i++) {
     const t = all[i]
     const prev = parts.length - 1
-    if (t.origin === '儿' && prev >= 0 && /[哪这那点会玩边]/.test(all[i - 1]?.origin ?? '')) {
+    if (t.origin === '儿' && prev >= 0 && /[哪这那点会玩边块]/.test(all[i - 1]?.origin ?? '')) {
       parts[prev] += 'r'
     } else parts.push(lecture(zh, i) ?? (t.isZh ? t.pinyin : t.origin))
   }

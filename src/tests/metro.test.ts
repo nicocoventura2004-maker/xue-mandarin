@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { GRAMMAIRE } from '../data/grammaire'
 import { WORD_BY_ID, WORDS } from '../data/hsk3'
 import { ARRET_BY_ID, ARRETS, LIGNES } from '../data/metro'
+import { A_LIRE } from '../data/officiel'
 import { inProgram } from '../lib/programme'
 
 const STATIONS = ARRETS.filter((a) => a.type === 'station')
@@ -14,24 +15,44 @@ describe('contenu du métro', () => {
     expect([...places].sort()).toEqual(WORDS.filter(inProgram).map((w) => w.id).sort())
   })
 
-  it('place chaque point de grammaire une seule fois, au moins un par station', () => {
+  it('place chaque point de grammaire une seule fois, au plus un par station', () => {
     expect(STATIONS.flatMap((a) => a.grammaire).sort((a, b) => a - b)).toEqual(GRAMMAIRE.map((p) => p.n).sort((a, b) => a - b))
-    expect(STATIONS.filter((a) => a.grammaire.length < 1 || a.grammaire.length > 2)).toEqual([])
+    expect(STATIONS.filter((a) => a.grammaire.length > 1)).toEqual([])
   })
 
-  it('donne à chaque station cinq à sept mots et un dialogue de deux répliques traduites', () => {
+  it('donne à chaque station trois ou quatre mots et un dialogue de quatre répliques traduites qui les contient tous', () => {
     for (const a of STATIONS) {
-      expect(a.words.length, a.id).toBeGreaterThanOrEqual(5)
-      expect(a.words.length, a.id).toBeLessThanOrEqual(7)
-      expect(a.dialogue, a.id).toHaveLength(2)
+      expect(a.words.length, a.id).toBeGreaterThanOrEqual(3)
+      expect(a.words.length, a.id).toBeLessThanOrEqual(4)
+      expect(a.dialogue, a.id).toHaveLength(4)
       for (const r of a.dialogue) {
         expect(r.zh, a.id).toMatch(/^[\p{Script=Han}，。！？：、]+[。！？]$/u)
         expect(r.fr, a.id).toMatch(/[.!?]$/)
         expect(r.fr, a.id).not.toMatch(/—|–/)
       }
       const texte = a.dialogue.map((r) => r.zh).join('')
-      expect(a.words.some((id) => texte.includes(WORD_BY_ID[id].hanzi)), a.id).toBe(true)
+      // Un mot séparable peut être coupé : 洗个澡 pour 洗澡
+      for (const id of a.words) expect(texte, `${a.id} ${id}`).toMatch(new RegExp([...WORD_BY_ID[id].hanzi].join('.?')))
     }
+  })
+
+  it('met un trou de grammaire et une phrase à remettre dans l’ordre dans chaque dialogue', () => {
+    for (const a of STATIONS) {
+      const trous = a.dialogue.filter((r) => r.trou)
+      expect(trous, a.id).toHaveLength(a.grammaire.length)
+      for (const { trou } of trous) expect(new Set(trou!.choix).size, a.id).toBe(3)
+      const blocs = a.dialogue.filter((r) => r.blocs)
+      expect(blocs, a.id).toHaveLength(1)
+      expect(blocs[0].blocs!.length, a.id).toBeGreaterThanOrEqual(3)
+      expect(blocs[0].blocs!.length, a.id).toBeLessThanOrEqual(6)
+      expect(blocs[0].trou, a.id).toBeUndefined()
+    }
+  })
+
+  it('n’utilise dans les dialogues que des caractères des niveaux 1 à 3', () => {
+    const lisible = new Set([...A_LIRE, '王', '李'])
+    const hors = STATIONS.flatMap((a) => a.dialogue.flatMap((r) => [...r.zh].filter((c) => /\p{Script=Han}/u.test(c) && !lisible.has(c)).map((c) => `${a.id} ${c}`)))
+    expect(hors).toEqual([])
   })
 
   it('garde des identifiants uniques et simples', () => {
@@ -51,11 +72,34 @@ async function boot(saved: Record<string, string> = {}) {
 beforeEach(() => vi.unstubAllGlobals())
 
 describe('leçon', () => {
-  it('suit l’ordre : dialogue, mots, grammaire, cinq questions', async () => {
+  it('suit l’ordre : scène, mots, caractères à écrire, grammaire, questions, tracés, phrase à remettre, scène', async () => {
     const m = await boot()
     const a = ARRET_BY_ID['matin']
-    const kinds = m.etapes(m.getState(), a).map((k) => m.lireEtape(k)!.kind)
-    expect(kinds).toEqual(['dialogue', ...a.words.map(() => 'mot'), ...a.grammaire.map(() => 'grammaire'), ...Array(5).fill('question')])
+    expect(a.words).toEqual(['起来', '洗澡', '刷'])
+    expect(m.etapes(m.getState(), a)).toEqual([
+      'scene',
+      'mot:起来',
+      'mot:洗澡',
+      'mot:刷',
+      'ecrire:来',
+      'grammaire:5',
+      'ecoute:起来',
+      'pinyin:洗澡',
+      'retrouver:刷',
+      'trace:起来',
+      'ordre:2',
+      'fin',
+    ])
+  })
+
+  it('fait écrire chaque caractère des 250 présent dans les stations une seule fois', async () => {
+    const m = await boot()
+    const { A_ECRIRE } = await import('../lib/programme')
+    const appris = STATIONS.flatMap((a) => m.caracteresAEcrire(a))
+    const presents = new Set(STATIONS.flatMap((a) => a.words.flatMap((id) => [...WORD_BY_ID[id].hanzi].filter((c) => A_ECRIRE.has(c)))))
+    expect(appris.length).toBe(new Set(appris).size)
+    expect(new Set(appris)).toEqual(presents)
+    expect(STATIONS.filter((a) => m.caracteresAEcrire(a).length > 3)).toEqual([])
   })
 
   it('saute les mots déjà découverts et ne trace que les caractères du programme', async () => {
@@ -145,9 +189,9 @@ describe('trajet du jour', () => {
     const m = await boot()
     const corr = ARRET_BY_ID['corr-sante']
     const fait = (ids: string[]) => m.setState((s) => ({ ...s, stations: Object.fromEntries(ids.map((id) => [id, { at: 1, good: 1, total: 1 }])) }))
-    fait(['hopital'])
+    fait(['hopital-2'])
     expect(m.estOuvert(m.getState(), corr)).toBe(false)
-    fait(['hopital', 'sport'])
+    fait(['hopital-2', 'sport-2'])
     expect(m.estOuvert(m.getState(), corr)).toBe(true)
   })
 })

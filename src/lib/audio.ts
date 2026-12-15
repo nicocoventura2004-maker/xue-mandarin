@@ -3,7 +3,7 @@
 // changer de voix ou de texte change le nom, et le script refait le son.
 import { GRAMMAIRE, TROU } from '../data/grammaire'
 import { WORDS } from '../data/hsk3'
-import { ARRETS, DEMO } from '../data/metro'
+import { ARRETS } from '../data/metro'
 
 /** Voix Azure des sons : la première pour tout, la seconde pour la réponse dans les dialogues. */
 export const VOIX = 'zh-CN-XiaoxiaoNeural'
@@ -26,7 +26,7 @@ export function sonsAudio(): Son[] {
   const avecVoix = (voix: string) => (texte: string) => ({ texte: texte.trim(), voix })
   const sons = [
     ...[PHRASE_ESSAI, ...WORDS.flatMap((w) => [w.tts ?? w.hanzi, w.ex])].map(avecVoix(VOIX)),
-    ...[...ARRETS, DEMO].flatMap((a) => a.dialogue.map((r, i) => avecVoix(voixReplique(i))(r.zh))),
+    ...ARRETS.flatMap((a) => a.dialogue.map((r, i) => avecVoix(voixReplique(i))(r.zh))),
     ...GRAMMAIRE.flatMap((p) => [...p.exemples.map((e) => e.zh), p.exercice.phrase.replace(TROU, p.exercice.choix[0])]).map(avecVoix(VOIX)),
   ].filter((s) => s.texte)
   const vus = new Set<string>()

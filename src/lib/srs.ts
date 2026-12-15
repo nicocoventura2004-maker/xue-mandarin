@@ -149,7 +149,17 @@ export function dueItems(s: AppState, now = Date.now()): QueueItem[] {
   // Les cartes en cours d'apprentissage passent toujours ; les autres, 60 par jour, les plus en retard d'abord
   let reste = Math.max(0, LIMITE_JOUR - (s.days[today]?.revues ?? 0))
   const retenus = items.filter((i) => i.learning || reste-- > 0)
+  // Produire avant de reconnaître : la carte de lecture montre le pinyin, elle passe après
+  retenus.sort((a, b) => Number(b.learning) - Number(a.learning) || ORDRE[a.item.facet] - ORDRE[b.item.facet])
   return spreadWords(retenus.map((i) => i.item))
+}
+
+/** Ordre des exercices dans une session : tracer, écrire le pinyin, dire, puis lire. */
+const ORDRE: Record<Facet, number> = { trace: 0, pinyin: 1, speak: 2, read: 3 }
+
+/** La carte pinyin alterne deux exercices : écrire le pinyin, puis retrouver les tons à l'oreille. */
+export function exercicePinyin(s: AppState, key: string): 'pinyin' | 'tons' {
+  return (s.cards[key]?.reps ?? 0) % 2 === 1 ? 'tons' : 'pinyin'
 }
 
 /** Évite d'enchaîner deux cartes du même mot. */

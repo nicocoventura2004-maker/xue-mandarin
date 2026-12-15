@@ -66,6 +66,9 @@ describe('sauvegarde', () => {
     expect(getState()).toMatchObject({ stations: apres.stations, lesson })
     importState(JSON.stringify({ ...avant, stations: null, lesson: 'abîmé' }))
     expect(getState()).toMatchObject({ cards: avant.cards, stations: {}, lesson: null })
+    // La leçon de démonstration n'existe plus
+    importState(JSON.stringify({ ...apres, lesson: { ...lesson, station: 'demo-matin' } }))
+    expect(getState()).toMatchObject({ stations: apres.stations, lesson: null })
   })
 
   it('préfère la nouvelle sauvegarde à l’ancienne', async () => {
@@ -137,6 +140,22 @@ describe('session', () => {
     expect(dueItems(getState()).length).toBe(LIMITE_JOUR + 2 - 1)
     setState((s) => ({ ...s, days: { [dayKey()]: { ...s.days[dayKey()], revues: 500 } } }))
     expect(dueItems(getState()).map((i) => i.wordId)).toEqual([mots[0], mots[0]])
+  })
+
+  it('fait produire avant de reconnaître, et alterne pinyin écrit et tons', async () => {
+    const { getState, setState, dueItems, exercicePinyin, WORDS } = { ...(await boot()), ...(await import('../data/hsk3')) }
+    const mots = WORDS.slice(0, 5).map((w) => w.id)
+    const sue = { ...card(5), due: Date.now() - 86_400_000 }
+    setState((s) => ({
+      ...s,
+      introduced: Object.fromEntries(mots.map((id) => [id, '2026-12-01'])),
+      cards: Object.fromEntries(mots.flatMap((id) => ['read', 'pinyin'].map((f) => [`${id}:${f}`, sue]))),
+    }))
+    const facets = dueItems(getState()).map((i) => i.facet)
+    expect(facets.lastIndexOf('pinyin')).toBeLessThan(facets.indexOf('read'))
+    const k = `${mots[0]}:pinyin`
+    const avec = (reps: number) => ({ ...getState(), cards: { ...getState().cards, [k]: { ...sue, reps } } })
+    expect([0, 1, 2, 3].map((r) => exercicePinyin(avec(r), k))).toEqual(['pinyin', 'tons', 'pinyin', 'tons'])
   })
 
   it('garde l’oral pour plus tard en mode silencieux', async () => {

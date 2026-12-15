@@ -1,6 +1,7 @@
 // Lecture d'une sauvegarde (stockage du téléphone ou fichier importé), quelle que soit sa version.
 // v1 : identifiants w001, w002… selon la position du mot. v2 : identifiants stables (le mot).
 import { LEGACY_IDS } from '../data/legacy-ids'
+import { ARRET_BY_ID } from '../data/metro'
 import type { AppState, SCard } from './store'
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
@@ -32,7 +33,8 @@ export function migrate(data: unknown, defaults: AppState): AppState {
     introduced,
     days: saved.days ?? {},
     stations: isObject(saved.stations) ? saved.stations : {},
-    lesson: isObject(saved.lesson) && Array.isArray(saved.lesson.steps) ? saved.lesson : null,
+    // Une leçon en cours dont la station n'existe plus (ancienne démo) est oubliée
+    lesson: isObject(saved.lesson) && Array.isArray(saved.lesson.steps) && typeof saved.lesson.station === 'string' && saved.lesson.station in ARRET_BY_ID ? saved.lesson : null,
     settings: {
       ...defaults.settings,
       ...saved.settings,

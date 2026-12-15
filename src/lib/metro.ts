@@ -1,14 +1,13 @@
 // Leçons : ordre des stations, trajet du jour, déroulé d'une station et score.
 import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
-import { ARRET_BY_ID, LIGNES, type Arret, type Ligne } from '../data/metro'
+import { ARRET_BY_ID, ARRETS, LIGNES, type Arret, type Ligne } from '../data/metro'
 import { A_ECRIRE, inProgram } from './programme'
 import { wordFacets } from './srs'
 import { bumpDay, dayKey, getState, setState, type AppState, type Lesson } from './store'
 
 /** Part de bonnes réponses pour réussir un terminus. */
 export const SEUIL = 0.7
-const TEST_STATION = 5
 const TEST_CORRESPONDANCE = 8
 const TEST_TERMINUS = { mots: 7, grammaire: 3 }
 
@@ -66,7 +65,7 @@ export type Etape = { encore: boolean } & (
   | { kind: 'grammaire'; n: number }
   | { kind: 'exercice'; n: number }
   | { kind: 'question'; type: Question; word: Word }
-  // Nouveau déroulé (format 2)
+  // Déroulé d'une station
   | { kind: 'scene' }
   | { kind: 'ecrire'; char: string }
   | { kind: 'ordre'; ligne: number }
@@ -109,20 +108,42 @@ function questions(s: AppState, ids: string[]): string[] {
   })
 }
 
-/** Caractères à écrire d'une station : ceux des 250 qui sont dans ses mots, deux au plus. */
+const ecrivables = (arret: Arret) => [...new Set(arret.words.flatMap((id) => [...WORD_BY_ID[id].hanzi].filter((c) => A_ECRIRE.has(c))))]
+
+/**
+ * Chaque caractère des 250 présent dans les stations s'apprend à écrire une seule fois, deux par station (rarement trois).
+ * Les caractères présents dans peu de stations sont placés d'abord, dans la station la moins chargée.
+ */
+const A_ECRIRE_PAR_STATION: Record<string, string[]> = (() => {
+  const stations = ARRETS.filter((a) => a.type === 'station')
+  const out: Record<string, string[]> = Object.fromEntries(stations.map((a) => [a.id, []]))
+  const ou = new Map<string, string[]>()
+  for (const a of stations) for (const c of ecrivables(a)) ou.set(c, [...(ou.get(c) ?? []), a.id])
+  const chars = [...ou.keys()].sort((x, y) => ou.get(x)!.length - ou.get(y)!.length)
+  for (const c of chars) {
+    // Deux par station ; trois seulement si le caractère n'a plus d'autre place
+    const libre = ou.get(c)!.sort((x, y) => out[x].length - out[y].length)[0]
+    if (out[libre].length < 3) out[libre].push(c)
+  }
+  // Dans l'ordre des mots de la station
+  for (const a of stations) out[a.id].sort((x, y) => ecrivables(a).indexOf(x) - ecrivables(a).indexOf(y))
+  return out
+})()
+
+/** Caractères à écrire d'une station : ceux des 250 qui lui reviennent. */
 export function caracteresAEcrire(arret: Arret): string[] {
-  return [...new Set(arret.words.flatMap((id) => [...WORD_BY_ID[id].hanzi].filter((c) => A_ECRIRE.has(c))))].slice(0, 2)
+  return A_ECRIRE_PAR_STATION[arret.id] ?? ecrivables(arret).slice(0, 2)
 }
 
-/** Ordre fixe des questions du nouveau déroulé : comprendre, puis produire. */
+/** Ordre fixe des questions d'une station : comprendre, puis produire. */
 const QUESTIONS_V2: Question[] = ['ecoute', 'pinyin', 'retrouver', 'pinyin']
 
 /**
- * Nouveau déroulé : écouter la scène, découvrir les mots, écrire 1 ou 2 caractères,
+ * Une station : écouter la scène, découvrir les mots, écrire 1 ou 2 caractères,
  * la grammaire vue dans la scène, des questions dans un ordre fixe, le tracé de mémoire,
  * remettre une réplique dans l'ordre, et réécouter la scène.
  */
-function etapesV2(s: AppState, arret: Arret): string[] {
+function etapesStation(s: AppState, arret: Arret): string[] {
   const ecrire = caracteresAEcrire(arret)
   const motsAEcrire = arret.words.filter((id) => ecrire.some((c) => WORD_BY_ID[id].hanzi.includes(c)))
   const ordre = arret.dialogue.findIndex((r) => r.blocs)
@@ -142,19 +163,13 @@ function etapesV2(s: AppState, arret: Arret): string[] {
 }
 
 export function etapes(s: AppState, arret: Arret): string[] {
-  if (arret.format === 2) return etapesV2(s, arret)
   if (arret.type === 'correspondance') return questions(s, melange(arret.words).slice(0, TEST_CORRESPONDANCE))
   if (arret.type === 'terminus')
     return melange([
       ...questions(s, melange(arret.words).slice(0, TEST_TERMINUS.mots)),
       ...melange(arret.grammaire).slice(0, TEST_TERMINUS.grammaire).map((n) => `exercice:${n}`),
     ])
-  return [
-    'dialogue',
-    ...arret.words.filter((id) => !s.introduced[id]).map((id) => `mot:${id}`),
-    ...arret.grammaire.map((n) => `grammaire:${n}`),
-    ...questions(s, melange(arret.words).slice(0, TEST_STATION)),
-  ]
+  return etapesStation(s, arret)
 }
 
 // ——— Leçon en cours ———

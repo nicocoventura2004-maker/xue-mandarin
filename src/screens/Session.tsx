@@ -10,8 +10,9 @@ import { ReadCard } from '../exercises/ReadCard'
 import { PinyinCard } from '../exercises/PinyinCard'
 import { TraceCard } from '../exercises/TraceCard'
 import { SpeakCard } from '../exercises/SpeakCard'
+import { ToneCard } from '../exercises/ToneCard'
 import { stationAujourdhui, trajetDuJour } from '../lib/metro'
-import { dueItems, review, Rating, type Grade, type QueueItem } from '../lib/srs'
+import { dueItems, exercicePinyin, review, Rating, type Grade, type QueueItem } from '../lib/srs'
 import { bumpDay, cardKey, FACET_INFO, getState, requestPersistence, useAppState } from '../lib/store'
 
 const GRADE_NAMES: Record<number, string> = { [Rating.Again]: 'À revoir', [Rating.Hard]: 'Difficile', [Rating.Good]: 'Bien', [Rating.Easy]: 'Facile' }
@@ -169,7 +170,12 @@ export function Session({ onExit, onStation }: { onExit: () => void; onStation: 
       </header>
       <main className="session-main" key={current.uid}>
         {current.facet === 'read' && <ReadCard word={word} cardKey={key} onGrade={onGrade} />}
-        {current.facet === 'pinyin' && <PinyinCard word={word} cardKey={key} onGrade={onGrade} />}
+        {current.facet === 'pinyin' &&
+          (exercicePinyin(getState(), key) === 'tons' ? (
+            <ToneCard word={word} cardKey={key} onGrade={onGrade} />
+          ) : (
+            <PinyinCard word={word} cardKey={key} onGrade={onGrade} />
+          ))}
         {current.facet === 'trace' && <TraceCard word={word} cardKey={key} onGrade={onGrade} />}
         {current.facet === 'speak' && (
           <SpeakCard word={word} cardKey={key} onGrade={onGrade} onSkip={skipSpeaking} />

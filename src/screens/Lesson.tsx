@@ -95,7 +95,7 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
         {etape.kind === 'mot' && (
           <IntroCard
             word={etape.word}
-            exemple={arret.format === 2 ? dansLaScene(arret, etape.word.hanzi) : undefined}
+            exemple={arret.type === 'station' ? dansLaScene(arret, etape.word.hanzi) : undefined}
             onLearn={() => {
               introduce(etape.word.id)
               suite(undefined, etape.word.id)
@@ -113,7 +113,7 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
           (etape.type === 'pinyin' ? (
             <PinyinCard word={etape.word} cardKey={cardKey(etape.word.id, 'pinyin')} onGrade={note('pinyin', etape.word.id)} />
           ) : etape.type === 'trace' ? (
-            <TraceCard word={etape.word} cardKey={cardKey(etape.word.id, 'trace')} onGrade={note('trace', etape.word.id)} memoire={arret.format === 2} />
+            <TraceCard word={etape.word} cardKey={cardKey(etape.word.id, 'trace')} onGrade={note('trace', etape.word.id)} memoire={arret.type === 'station'} />
           ) : (
             <WordChoice
               word={etape.word}
@@ -173,7 +173,7 @@ function Grammaire({ n, arret, onDone }: { n: number; arret: Arret; onDone: (ok:
   const [exercice, setExercice] = useState(false)
   const p = POINT_BY_N[n]
   // Nouveau déroulé : la règle se voit d'abord dans la scène, et l'exercice est la réplique à trou
-  const i = arret.format === 2 ? arret.dialogue.findIndex((r) => r.trou) : -1
+  const i = arret.dialogue.findIndex((r) => r.trou)
   const r = arret.dialogue[i]
   useEffect(() => {
     if (exercice) window.scrollTo(0, 0)
