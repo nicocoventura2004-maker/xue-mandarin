@@ -139,4 +139,16 @@ describe('programme officiel', () => {
     introduce(out[0])
     expect(dueItems(getState()).some((it) => it.wordId === out[0])).toBe(true)
   })
+
+  it('avec le tracé seul, ne présente que des mots à tracer et ne les compte pas solides sans exercice', async () => {
+    const { nextNewWords, wordLevel, getState, setState, introduce } = await boot()
+    const { tracePositions } = await import('../lib/programme')
+    const { WORD_BY_ID } = await import('../data/hsk3')
+    setState((s) => ({ ...s, settings: { ...s.settings, facets: { read: false, pinyin: false, trace: true, speak: false } } }))
+    const ids = nextNewWords(getState(), 20)
+    expect(ids.length).toBe(20)
+    expect(ids.every((id) => tracePositions(WORD_BY_ID[id]).length > 0)).toBe(true)
+    introduce('阿姨')
+    expect(wordLevel(getState(), '阿姨')).toBe(1)
+  })
 })

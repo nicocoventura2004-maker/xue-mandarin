@@ -149,7 +149,8 @@ export function newWordsLeftToday(s: AppState): number {
 }
 
 export function nextNewWords(s: AppState, n: number): string[] {
-  return WORDS.filter((w) => !s.introduced[w.id] && inProgram(w))
+  // Un mot sans exercice possible (tracé seul activé, aucun caractère à tracer) n'est pas proposé.
+  return WORDS.filter((w) => !s.introduced[w.id] && inProgram(w) && wordFacets(s, w.id).length > 0)
     .slice(0, n)
     .map((w) => w.id)
 }
@@ -223,6 +224,7 @@ export function progress(s: AppState): Progress {
 export function wordLevel(s: AppState, wordId: string): 0 | 1 | 2 | 3 {
   if (!s.introduced[wordId]) return 0
   const days = wordFacets(s, wordId).map((f) => s.cards[cardKey(wordId, f)]?.scheduled_days ?? 0)
+  if (!days.length) return 1
   const min = Math.min(...days)
   if (min >= 21) return 3
   if (min >= 3) return 2

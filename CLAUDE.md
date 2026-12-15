@@ -11,6 +11,8 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 
 ## Fichiers clés
 - `src/data/hsk3.ts` : mots, une ligne par mot, format décrit en tête du fichier
+- `src/data/officiel.ts` : listes officielles (500 mots, 250 caractères à écrire, 96 points de grammaire), ne pas modifier à la main
+- `src/data/grammaire.ts` : les 96 points de grammaire ; `src/lib/programme.ts` : mots au programme et caractères à tracer
 - `src/lib/store.ts` : état et sauvegarde (localStorage, clé `xue:v2`)
 - `src/lib/migrate.ts` : lecture des anciennes sauvegardes
 - `src/lib/srs.ts` : révisions (FSRS) et file de la session
@@ -23,6 +25,6 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - L'identifiant d'un mot est son premier champ (`阿姨`, `只1`, `只2`). Ne jamais le renommer une fois publié. Ne jamais modifier `legacy-ids.ts`.
 - L'adresse de l'app ne change pas : le stockage du téléphone y est lié.
 - Le dépôt est public : aucune adresse e-mail, aucun mot de passe, aucune clé secrète.
-- Contenu chinois : programme HSK officiel de novembre 2025, sources citées (voir `PLAN.md`, partie 5).
+- Contenu chinois : programme HSK officiel de novembre 2025, sources citées (voir `PLAN.md`, partie 5). Chaque fiche a une source et un statut (sourcé, relu, à relire, douteux) ; « sourcé » seulement sans IA ; aucune fiche « à relire » publiée.
 - Tout doit marcher hors ligne et à 375 px de large.
 - Textes en français, simples, sans tiret cadratin.

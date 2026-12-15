@@ -1,6 +1,6 @@
 # Plan Xué 学
 
-Version du 15 décembre 2026. Les étapes 0 et 1 sont en ligne. L'étape 1 attend le tableau Google et un essai sur un vrai iPhone.
+Version du 15 décembre 2026. Les étapes 0, 1 et 2 sont en ligne. L'étape 1 attend le tableau Google et un essai sur un vrai iPhone.
 
 ## 1. Objectif
 
@@ -16,6 +16,9 @@ Une app iPhone pour apprendre le mandarin du nouveau HSK 3, en leçons courtes :
 | Format métro, une ville par niveau | **Validé**, détails en partie 6 |
 | Relecture du chinois | **Validé** : Claude et des agents IA, méthode en partie 5 |
 | Niveaux 1 et 2 | **Proposé** : test de niveau, partie 7 |
+| Anciens mots hors programme | **Validé** : gardés en révision, jamais proposés comme nouveaux |
+| Tracé | **Validé** : seulement les 250 caractères à savoir écrire, les autres caractères du mot sont affichés |
+| Examen | Aucun de prévu pour l'instant |
 | Stockage des feedbacks | **Codé** : Google Sheet (à brancher, voir `apps-script/LISEZMOI.md`), Supabase en secours, partie 4 |
 | Style et mascotte | **En attente** du moodboard |
 
@@ -27,6 +30,8 @@ Une app iPhone pour apprendre le mandarin du nouveau HSK 3, en leçons courtes :
 - Aucune leçon de grammaire, alors que le niveau 3 en compte 96 points.
 - 250 caractères à savoir écrire à la main, dont 174 figurent déjà dans nos mots.
 - Identifiants des mots et tests automatiques : réglés à l'étape 0.
+
+**Après l'étape 2 :** 562 mots, dont les 500 du niveau 3 officiel (la liste compte 500 entrées). 22 anciens mots sont hors programme. 96 points de grammaire rédigés et relus, pas encore affichés (étape 3). 126 fiches sont sourcées (CFDICT et Tatoeba), les 436 autres sont relues par IA.
 
 ## 4. Bouton feedback
 
@@ -71,13 +76,13 @@ L'app est hébergée sur GitHub Pages, qui n'a pas de serveur. Un script Google 
 
 | Contenu | Source | Droits |
 |---|---|---|
-| Mots, caractères, grammaire, thèmes | [Programme officiel](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf), [version en tableaux](https://github.com/chelsea6502/hsk-2025-data) | Utilisé comme référence. Droits à vérifier avant de copier ses exemples |
+| Mots, caractères, grammaire, thèmes | [Programme officiel](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf), [version en tableaux](https://github.com/chelsea6502/hsk-2025-data) | Utilisé comme liste de référence. Aucun de ses exemples n'est copié |
 | Traductions | [CFDICT](https://chine.in/mandarin/dictionnaire/CFDICT/) (français), [CC-CEDICT](https://cc-cedict.org/wiki/) (anglais) | CC BY-SA : citer la source, partager sous la même licence |
-| Phrases d'exemple | [Tatoeba](https://tatoeba.org/en/downloads), sinon rédigées par IA et signalées | CC BY en général : citer la source |
-| Explications de grammaire | Rédigées pour l'app, comparées à [AllSet Grammar Wiki](https://resources.allsetlearning.com/chinese/grammar/) | Lien seulement, aucune copie |
+| Phrases d'exemple | [Tatoeba](https://tatoeba.org/en/downloads), sinon rédigées par IA et signalées | CC BY 2.0 FR : citer la source |
+| Grammaire (explications, exemples, exercices) | Rédigée pour l'app à partir de la liste officielle des 96 points | Aucune copie |
 | Tracé des caractères | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | Arphic Public License, déjà citée |
 
-J'ai comparé la version en tableaux au PDF officiel : tous ses mots de niveau 3 s'y trouvent.
+**À vérifier une fois :** la version en tableaux n'a pas été comparée ligne à ligne au PDF officiel, que l'environnement de Claude ne peut pas télécharger. Les tests s'appuient sur elle.
 
 ### Vérification en quatre passages
 1. **Automatique :** chaque mot figure dans la liste officielle, le pinyin et la traduction sont comparés aux dictionnaires, et les caractères hors niveau sont signalés.
@@ -85,9 +90,9 @@ J'ai comparé la version en tableaux au PDF officiel : tous ses mots de niveau 3
 3. **Agent relecteur :** il cherche les phrases peu naturelles, les erreurs de grammaire et les mots trop difficiles.
 4. **Arbitrage :** en cas de désaccord, la phrase est remplacée par une phrase sourcée, ou marquée « douteuse » et retirée des leçons.
 
-**Limite :** des agents basés sur le même modèle peuvent faire la même erreur. Pour la réduire, les sources écrites passent avant l'avis d'une IA, et un modèle différent, par exemple DeepSeek, relit aussi les phrases. Si un sinophone est disponible un jour, 50 phrases au hasard donneront une bonne idée de la qualité.
+**Limite :** des agents basés sur le même modèle peuvent faire la même erreur. Pour la réduire, les sources écrites passent avant l'avis d'une IA. Un modèle différent (par exemple DeepSeek) n'était pas disponible pour cette relecture. Pour le pinyin, la liste officielle l'emporte sur l'avis des relecteurs. Si un sinophone est disponible un jour, 50 phrases au hasard donneront une bonne idée de la qualité.
 
-Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou **douteux**. Un feedback « Chinois faux » remet la fiche en vérification. Un tableau complet sera fourni pour contrôle.
+Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou **douteux**. Résultat de l'étape 2 : 69 fiches corrigées après relecture (phrases trop difficiles, tournures traduites mot à mot, étages chinois mal convertis), 5 exercices de grammaire ambigus refaits. Un feedback « Chinois faux » remet la fiche en vérification. Un tableau complet sera fourni pour contrôle.
 
 ## 6. Leçons au format métro
 
@@ -157,7 +162,7 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 |---|---|---|
 | 0. Fondations (en ligne) | Identifiants stables, reprise de la progression, tests, `CLAUDE.md`, contrôles avant publication | Une sauvegarde actuelle s'importe sans perte, les tests passent |
 | 1. Feedback (en ligne, tableau à brancher) | Bouton, contexte, file hors ligne, tableau, rapport | Un feedback envoyé d'un vrai iPhone arrive dans le tableau et le rapport par e-mail |
-| 2. Contenu | 499 mots, 96 points de grammaire, sources, vérification | Aucun mot officiel manquant, chaque fiche a une source et un statut |
+| 2. Contenu (en ligne) | 500 mots, 96 points de grammaire, sources, vérification | Aucun mot officiel manquant, chaque fiche a une source et un statut |
 | 3. Leçons et métro | Stations, plan, trajet du jour, mode silencieux | Une station se fait en entier hors ligne et reprend après fermeture |
 | 4. Test de niveau | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |
 | 5. Mascotte | Réactions avec un dessin provisoire | Chaque réaction se déclenche au bon moment |
@@ -188,6 +193,5 @@ Le feedback passe en premier pour qu'elle puisse signaler les problèmes dès le
 
 ## 12. Reste à décider
 
-1. A-t-elle un examen prévu, et à quelle date ? Cela fixerait le rythme.
-2. Quand arrive le moodboard ?
-3. Quelles villes pour quels niveaux ?
+1. Quand arrive le moodboard ?
+2. Quelles villes pour quels niveaux ?
