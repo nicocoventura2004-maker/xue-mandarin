@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PHRASE_ESSAI } from '../lib/audio'
 import { canRecognize, canSpeak, speak } from '../lib/speech'
 import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback, VERSION } from '../lib/feedback'
 import { canSend, sendReport } from '../lib/feedbackSend'
 import { bilanNiveau } from '../lib/niveau'
+import { etatHorsLigne, type EtatHorsLigne } from '../lib/update'
 import { exportState, FACET_INFO, FACETS, importState, resetState, setState, useAppState, type Settings as S } from '../lib/store'
 
 export function Settings({ onNiveau }: { onNiveau: () => void }) {
@@ -76,6 +77,8 @@ export function Settings({ onNiveau }: { onNiveau: () => void }) {
           </label>
         ))}
       </section>
+
+      <HorsLigne />
 
       <section className="panel">
         <h2>Audio</h2>
@@ -236,6 +239,41 @@ function FeedbackPanelSettings() {
           <pre>{buildReport(fresh ? sinceReport(fb) : fb.items)}</pre>
         </details>
       )}
+    </section>
+  )
+}
+
+/** Ce qui est prêt pour le mode avion : utile pour comprendre un souci sur l'iPhone. */
+function HorsLigne() {
+  const [e, setE] = useState<EtatHorsLigne | null>(null)
+  const lire = () => void etatHorsLigne().then(setE)
+  useEffect(lire, [])
+  if (!e) return null
+  const pret = e.module === 'actif' && e.controle && e.fichiers > 0
+  const resume = pret
+    ? 'L’app s’ouvre en mode avion.'
+    : e.module === 'impossible'
+      ? 'Ce navigateur ne peut pas garder l’app hors ligne.'
+      : e.module === 'actif'
+        ? 'Presque prête : ferme l’app complètement, puis rouvre-la avec du réseau.'
+        : 'Pas encore prête : garde l’app ouverte quelques secondes avec du réseau.'
+  return (
+    <section className="panel">
+      <h2>Hors ligne</h2>
+      <p className={pret ? '' : 'hl-alerte'}>{resume}</p>
+      <ul className="hl-liste muted small">
+        <li>Module hors ligne : {{ actif: 'actif', installation: 'en installation', absent: 'absent', impossible: 'impossible' }[e.module]}{e.controle ? ', page prise en charge' : ', page non prise en charge'}</li>
+        <li>Fichiers de l’app gardés : {e.fichiers}</li>
+        <li>
+          Sons gardés : {e.sons} / {e.sonsTotal}
+          {e.sons < e.sonsTotal ? ' (les autres viennent avec le réseau)' : ''}
+        </li>
+        {e.mo !== null && <li>Place utilisée : {e.mo} Mo{e.persistant ? ', protégée' : ''}</li>}
+        {e.erreur && <li>Erreur : {e.erreur}</li>}
+      </ul>
+      <button className="btn btn-ghost btn-block" onClick={lire}>
+        Actualiser
+      </button>
     </section>
   )
 }
