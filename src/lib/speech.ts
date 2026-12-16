@@ -87,10 +87,10 @@ function noterSonManquant(texte: string, voix: string) {
   }
 }
 
-// Les sons Azure finissent par environ 0,55 s de blanc. Dans un dialogue, on coupe ce blanc
+// Les sons Azure finissent par 0,55 s de blanc au moins (mesuré), et commencent par environ 0,18 s. Dans un dialogue, on coupe ce blanc
 // pour que la réplique suivante arrive aussitôt, comme dans une vraie conversation.
-const BLANC_FIN = 0.45
-const PAUSE_REPLIQUES = 150
+const BLANC_FIN = 0.5
+const PAUSE_REPLIQUES = 0
 
 /** Joue le son enregistré ; renvoie false s'il n'existe pas ou ne peut pas être lu. */
 async function jouerEnregistre(texte: string, voix: string, n: number, rate: number, coupeFin = 0): Promise<boolean> {
@@ -121,7 +121,7 @@ async function jouerEnregistre(texte: string, voix: string, n: number, rate: num
     if (coupeFin)
       suivi = setInterval(() => {
         if (l.duration > coupeFin && !l.paused && l.duration - l.currentTime <= coupeFin) fin(true)
-      }, 40)
+      }, 20)
     l.onerror = () => fin(false)
     l.src = urlEnCours!
     // Safari remet la vitesse à zéro à chaque changement de source : la régler après.
@@ -317,6 +317,43 @@ export function judgeSpeech(alternatives: string[], hanzi: string, syl: string[]
   if (best) return best
   const first = alternatives[0].replace(PUNCT, '')
   return { status: 'wrong', heard: first, heardPinyin: pinyin(first) }
+}
+
+/** Longueur de la plus longue suite commune (dans l'ordre, avec des trous). */
+function communs<T>(a: T[], b: T[]): number {
+  const row = new Array(b.length + 1).fill(0)
+  for (const x of a) {
+    let diag = 0
+    for (let j = 1; j <= b.length; j++) {
+      const up = row[j]
+      row[j] = x === b[j - 1] ? diag + 1 : Math.max(row[j], row[j - 1])
+      diag = up
+    }
+  }
+  return row[b.length]
+}
+
+/**
+ * Compare une phrase dite à la réplique attendue. Une phrase entière est rarement transcrite mot pour mot :
+ * on compte les syllabes retrouvées dans l'ordre, sans les tons (un caractère homophone compte),
+ * puis avec les tons. 80 % : bien dit ; 50 % : presque.
+ */
+export function judgePhrase(alternatives: string[], zh: string): SpeechVerdict & { part: number } {
+  if (!alternatives.length) return { status: 'silence', heard: '', heardPinyin: '', part: 0 }
+  const syl = (texte: string) => pinyin(texte.replace(PUNCT, ''), { type: 'array', toneType: 'num' }).map((s) => s.toLowerCase())
+  const cible = syl(zh)
+  const sansTon = (l: string[]) => l.map((s) => s.replace(/\d/g, ''))
+  let best: SpeechVerdict & { part: number } = { status: 'wrong', heard: '', heardPinyin: '', part: -1 }
+  for (const alt of alternatives) {
+    const text = alt.replace(PUNCT, '')
+    const s = syl(text)
+    const part = communs(sansTon(cible), sansTon(s)) / Math.max(cible.length, s.length)
+    const tons = communs(cible, s) / Math.max(cible.length, s.length)
+    const status = part >= 0.8 ? (tons >= 0.7 ? 'correct' : 'tone') : 'wrong'
+    if (part > best.part) best = { status, heard: text, heardPinyin: pinyin(text), part }
+  }
+  if (best.status === 'wrong' && best.part >= 0.5) best.status = 'tone'
+  return best
 }
 
 // ——— Enregistrement pour se réécouter ———

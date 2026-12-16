@@ -7,11 +7,11 @@ import { SilentButton } from '../components/SilentButton'
 import { stationAujourdhui, trajetDuJour } from '../lib/metro'
 import { reporterTest } from '../lib/niveau'
 import { dueItems, progress } from '../lib/srs'
-import { dayKey, FACET_INFO, FACETS, streak, useAppState } from '../lib/store'
+import { dayKey, FACETS, QUOI, QUOI_INFO, streak, useAppState } from '../lib/store'
 
 const DAYS = ['D', 'L', 'M', 'M', 'J', 'V', 'S']
 
-export function Home({ onStart, onStation, onSettings, onNiveau }: { onStart: () => void; onStation: (id: string) => void; onSettings: () => void; onNiveau: () => void }) {
+export function Home({ onStart, onChoisir, onStation, onSettings, onNiveau }: { onStart: () => void; onChoisir: () => void; onStation: (id: string) => void; onSettings: () => void; onNiveau: () => void }) {
   const s = useAppState()
   const due = dueItems(s)
   const station = trajetDuJour(s)
@@ -81,6 +81,13 @@ export function Home({ onStart, onStation, onSettings, onNiveau }: { onStart: ()
               <span className="start-sub">{bouton.sub}</span>
             </button>
           )}
+          {/* Réviser quand on veut, ce qu'on veut : toujours là dès qu'un mot est appris */}
+          {Object.keys(s.introduced).length > 0 && (
+            <button className="reviser-btn" onClick={onChoisir}>
+              {enAttente ? 'Choisir quoi réviser' : 'Réviser'}
+              {!enAttente && due.length > 0 && <b>{due.length}</b>}
+            </button>
+          )}
         </div>
       </div>
 
@@ -103,10 +110,10 @@ export function Home({ onStart, onStation, onSettings, onNiveau }: { onStart: ()
           <section>
             <h2>À revoir</h2>
             <div className="facet-row">
-              {FACETS.filter((f) => s.settings.facets[f]).map((f) => (
+              {QUOI.filter((f) => (f === 'grammaire' ? byFacet[f] > 0 : s.settings.facets[f])).map((f) => (
                 <div key={f} className="facet-tile">
-                  <b>{byFacet[f]}</b>
-                  <span>{FACET_INFO[f].label}</span>
+                  <b>{byFacet[f] ?? 0}</b>
+                  <span>{QUOI_INFO[f].label}</span>
                 </div>
               ))}
             </div>

@@ -175,6 +175,7 @@ try {
       }
       else if (m.querySelector('.station')) clic('Commencer') || clic('Découvrir') || clic('compris') || clic('Continuer')
       else if (m.querySelector('.gram')) clic('toi')
+      else if (m.querySelector('.speak-ex')) clic('ne peux pas parler') || clic('Continuer')
       else { m.querySelector('.choice')?.click(); clic('Je ne sais pas'); clic('Montre-moi'); await pause(300); document.querySelector('.result .btn-primary')?.click() }
       await pause(450)
     }

@@ -60,20 +60,20 @@ g(2, 'Les suffixes 家, 子 et 员',
 
 // Noms de lieu
 g(3, 'Les points cardinaux et 中间',
-  '东, 南, 西, 北 sont l’est, le sud, l’ouest et le nord. Avec 边, ils indiquent un côté : 东边, à l’est. Avec 方, ils désignent une région : 北方, le nord du pays. 中间 veut dire « au milieu, entre ».',
+  '东, 南, 西, 北 sont l’est, le sud, l’ouest et le nord. Avec 边, ils indiquent un côté : 东边, à l’est. 中间 veut dire « au milieu, entre ».',
   [['我家在城市的东边。', 'J’habite dans l’est de la ville.'],
    ['我坐在爸爸和妈妈中间。', 'Je suis assis entre papa et maman.']],
   ['中国的＿边冬天很冷。', ['北', '前', '里'], 'Dans le nord de la Chine, l’hiver est très froid.'])
 
 // Verbes
 g(4, 'Les verbes de besoin et de devoir',
-  'Ces verbes se placent devant un autre verbe. 需要 : avoir besoin de. 应该 et 该 : devoir (conseil) ; 该……了 veut dire « il est temps de ». 得{děi} : être obligé de, à l’oral. 愿意 : vouloir bien, accepter.',
+  'Ces verbes se placent devant un autre verbe. 需要 : avoir besoin de. 应该 et 该 : devoir (conseil) ; 该……了 veut dire « il est temps de ». 得{děi} : être obligé de, à l’oral.',
   [['你病了，应该多休息。', 'Tu es malade, tu devrais te reposer davantage.'],
    ['你不需要来。', 'Tu n’as pas besoin de venir.']],
   ['已经十二点了，你＿睡觉了。', ['该', '愿意', '会'], 'Il est déjà minuit, tu devrais aller te coucher.'])
 
 g(5, 'Les verbes séparables (verbe et objet)',
-  '放假, 见面, 结婚, 洗澡 sont formés d’un verbe et de son objet. On peut les séparer pour glisser 了, 过 ou une durée : 见过一次面. Ils ne prennent pas d’autre objet : on dit 跟他见面, jamais 见面他.',
+  '见面, 睡觉, 洗澡 sont formés d’un verbe et de son objet. On peut les séparer pour glisser 了, 过 ou une durée : 见过一次面. Ils ne prennent pas d’autre objet : on dit 跟他见面, jamais 见面他.',
   [['我们只见过一次面。', 'Nous ne nous sommes vus qu’une fois.'],
    ['他洗了澡就睡觉了。', 'Il a pris sa douche et il s’est couché.']],
   ['我和她已经三年没见过＿了。', ['面', '她', '见'], 'Elle et moi, ça fait trois ans qu’on ne s’est pas vus.'])
@@ -117,7 +117,7 @@ g(11, '别的 et 其他',
 
 // Classificateurs
 g(12, 'Les classificateurs des noms',
-  'Entre un nombre et un nom, on met un classificateur choisi selon le nom. 把 : objets à poignée (伞, 椅子). 双 : paires (鞋). 张 : objets plats (纸, 桌子). 辆 : véhicules. 节 : cours. 封 : lettres. 页 : pages. 句 : phrases. 层 : étages. 所 : écoles. 头 : gros animaux. Pour les mesures : 公斤 (kilo), 斤 (demi-kilo), 米 (mètre), 刻 (quart d’heure), 角 ou 毛 (dixième de yuan).',
+  'Entre un nombre et un nom, on met un classificateur choisi selon le nom. 把 : objets à poignée (伞, 椅子). 节 : cours. 层 : étages. 所 : écoles. 头 : gros animaux. Pour les mesures : 公斤 (kilo), 斤 (demi-kilo), 米 (mètre), 角 ou 毛 (dixième de yuan). D’autres viendront avec leurs noms.',
   [['我买了一件新衣服。', 'J’ai acheté un nouveau vêtement.'],
    ['桌子上有一本书。', 'Il y a un livre sur la table.']],
   ['我今天上午有两＿汉语课。', ['节', '张', '把'], 'Ce matin, j’ai deux cours de chinois.'])
@@ -142,13 +142,13 @@ g(15, 'Le classificateur répété : 个个, 张张',
 
 // Adverbes
 g(16, 'Les adverbes de degré',
-  'Ils se placent devant un adjectif. 比较 : assez. 挺……的 : plutôt (oral). 特别 : particulièrement. 有些 : un peu (souvent négatif). 更 et 还 : encore plus, dans une comparaison. 极 : extrêmement ; à l’oral, il se met surtout après l’adjectif, avec 了 : 好极了.',
+  'Ils se placent devant un adjectif. 特别 : particulièrement. 有些 : un peu (souvent négatif). 更 et 还 : encore plus, dans une comparaison. 极 : extrêmement ; à l’oral, il se met surtout après l’adjectif, avec 了 : 好极了.',
   [['今天非常冷。', 'Il fait très froid aujourd’hui.'],
    ['这件衣服太大了。', 'Ce vêtement est trop grand.']],
   ['这件衣服很好看，那件＿好看。', ['更', '比', '得'], 'Ce vêtement est joli, celui-là est encore plus joli.'])
 
 g(17, 'Les adverbes de quantité',
-  '一共 : en tout. 只 et 就 : seulement. 只是 : c’est juste que. 一块儿 : ensemble. 到处 : partout. Ils se placent devant le verbe.',
+  '一共 : en tout. 只 et 就 : seulement. 只是 : c’est juste que. Ils se placent devant le verbe.',
   [['这些东西一共多少钱？', 'Combien coûtent ces choses en tout ?'],
    ['我们三个人一共有一百块钱。', 'À nous trois, nous avons cent yuans en tout.']],
   ['我们班＿有二十个学生。', ['一共', '到处', '一块儿'], 'Notre classe compte vingt élèves en tout.'])
@@ -172,7 +172,7 @@ g(20, '一边 : en même temps',
   ['孩子们一边唱歌，＿跳舞。', ['一边', '又', '也'], 'Les enfants chantent en dansant.'])
 
 g(21, 'Les adverbes de probabilité et d’obligation',
-  '大概 : sans doute, à peu près. 好像 : on dirait que. 一定 : sûrement, absolument. 必须 : il faut, obligatoirement. 差不多 : presque, à peu près. 几乎 : presque.',
+  '大概 : sans doute, à peu près. 好像 : on dirait que. 一定 : sûrement, absolument. 必须 : il faut, obligatoirement. 差不多 : presque, à peu près.',
   [['他好像生病了。', 'On dirait qu’il est malade.'],
    ['明天你必须早点儿来。', 'Demain, tu dois absolument venir un peu plus tôt.']],
   ['十点了，他＿已经到家了。', ['大概', '必须', '一共'], 'Il est dix heures, il est sans doute déjà rentré.'])
@@ -209,7 +209,7 @@ g(26, '为了 et 为 : le but et la cause',
   ['＿学好汉语，她每天听中文歌。', ['为了', '因为', '所以'], 'Pour bien apprendre le chinois, elle écoute des chansons chinoises tous les jours.'])
 
 g(27, '把 et 被',
-  '把 place l’objet devant le verbe pour dire ce qu’on en fait : 我把作业做完了. Le verbe ne reste pas seul : il est suivi d’un résultat, d’une direction ou de 了. 被 forme le passif : l’objet devient sujet et 被 introduit l’auteur de l’action.',
+  '把 place l’objet devant le verbe pour dire ce qu’on en fait : 我把饭吃完了. Le verbe ne reste pas seul : il est suivi d’un résultat, d’une direction ou de 了. 被 forme le passif : l’objet devient sujet et 被 introduit l’auteur de l’action.',
   [['我把饭吃完了。', 'J’ai fini mon repas.'],
    ['我的书被朋友拿走了。', 'Mon livre a été pris par un ami.']],
   ['我的苹果＿弟弟吃了！', ['被', '把', '对'], 'Ma pomme a été mangée par mon petit frère !'])
@@ -234,14 +234,14 @@ g(30, 'Les mots qui relient deux phrases',
   ['我很想去，＿我没有时间。', ['可是', '然后', '如果'], 'J’ai très envie d’y aller, mais je n’ai pas le temps.'])
 
 g(31, '的话 : si',
-  '的话 se place à la fin d’une condition et veut dire « si ». On peut l’utiliser seul ou avec 如果 au début.',
+  '的话 se place à la fin d’une condition et veut dire « si ». Il suffit seul.',
   [['你累了的话，就休息一下吧。', 'Si tu es fatigué, repose-toi un peu.'],
    ['明天下雨的话，我们就不去了。', 'S’il pleut demain, nous n’irons pas.']],
   ['你有时间＿，就来我家吃饭吧。', ['的话', '如果', '因为'], 'Si tu as le temps, viens manger chez moi.'])
 
 // Groupes de mots
 g(32, 'Deux mots pour la même chose',
-  'Deux noms ou pronoms côte à côte peuvent désigner la même chose : 首都北京 (la capitale Pékin), 我们学生 (nous, les élèves), 他一个人 (lui tout seul).',
+  'Deux noms ou pronoms côte à côte peuvent désigner la même chose : 我们学生 (nous, les élèves), 他一个人 (lui tout seul).',
   [['他一个人住在这里。', 'Il habite ici tout seul.'],
    ['我们学生都喜欢这位老师。', 'Nous, les élèves, nous aimons tous ce professeur.']],
   ['＿一个人吃了三碗米饭！', ['他', '的', '了'], 'Il a mangé trois bols de riz à lui tout seul !'])
@@ -368,7 +368,7 @@ g(52, '该……了 : c’est l’heure de',
   ['十二点了，该吃午饭＿。', ['了', '的', '过'], 'Il est midi, c’est l’heure de déjeuner.'])
 
 g(53, '在……上, 在……下, 在……中',
-  '在……上 : dans un domaine (在学习上, pour les études). 在……下 : sous une condition (在老师的帮助下, avec l’aide du professeur). 在……中 : pendant, au cours de (在比赛中).',
+  '在……上 : dans un domaine (在学习上, pour les études). 在……下 : sous une condition (在老师的帮助下, avec l’aide du professeur). 在……中 : pendant, au cours de (在这次旅游中).',
   [['在学习上，他给了我很多帮助。', 'Pour les études, il m’a beaucoup aidé.'],
    ['在老师的帮助下，我的汉语进步很快。', 'Avec l’aide du professeur, mon chinois a vite progressé.']],
   ['在这次旅游＿，我认识了很多新朋友。', ['中', '下', '外'], 'Pendant ce voyage, je me suis fait beaucoup de nouveaux amis.'])
@@ -418,7 +418,7 @@ g(60, 'La suite d’une action : 下去, 下来',
   ['你说得很好，请说＿。', ['下去', '上去', '过来'], 'Tu parles très bien, continue.'])
 
 g(61, 'Pouvoir ou ne pas pouvoir : 得 et 不',
-  'Verbe + 得 + résultat : on peut. Verbe + 不 + résultat : on ne peut pas. 听得懂, pouvoir comprendre en écoutant ; 看不清楚, ne pas voir nettement.',
+  'Verbe + 得 + résultat : on peut. Verbe + 不 + résultat : on ne peut pas. 听得懂, pouvoir comprendre en écoutant ; 看不懂, ne pas comprendre en lisant.',
   [['老师说的你听得懂吗？', 'Tu comprends ce que dit le professeur ?'],
    ['字太小，我看不见。', 'Les caractères sont trop petits, je ne les vois pas.']],
   ['菜太多了，我们两个人吃不＿。', ['完', '见', '开'], 'Il y a trop de plats, à deux nous n’arriverons pas à tout finir.'])
@@ -430,7 +430,7 @@ g(62, 'Adjectif + 得很 : très',
   ['这件衣服便宜＿很。', ['得', '的', '地'], 'Ce vêtement est très bon marché.'])
 
 g(63, '极了 et 坏了 : extrêmement',
-  'Adjectif + 极了 : extrêmement (高兴极了). 坏了 marque aussi un degré très fort, souvent pour un état pénible : 累坏了, 饿坏了.',
+  'Adjectif + 极了 : extrêmement (高兴极了). 坏了 marque aussi un degré très fort, souvent pour un état pénible : 累坏了.',
   [['我考了一百分，高兴极了。', 'J’ai eu cent sur cent, je suis ravi.'],
    ['跑了一个小时，我累坏了。', 'J’ai couru une heure, je suis épuisé.']],
   ['这个菜好吃＿了！', ['极', '很', '太'], 'Ce plat est délicieux !'])

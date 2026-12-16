@@ -99,7 +99,7 @@ export function TrouChoice({ n, avant, apres, choix, fr, titre, voix, onDone }: 
 
   return (
     <div className="card exercise">
-      <Prompt facet="Grammaire" color="var(--c-pinyin)">
+      <Prompt facet="Grammaire" color="var(--c-gram)">
         Complète la phrase
       </Prompt>
       {picked === null ? (

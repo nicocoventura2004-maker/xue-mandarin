@@ -23,7 +23,7 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/lib/phrase.ts` : pinyin des phrases entières, avec les exceptions (得, 地, 还…). Toute nouvelle phrase est à relire avec son pinyin
 - `src/lib/store.ts` : état et sauvegarde (localStorage, clé `xue:v2`)
 - `src/lib/migrate.ts` : lecture des anciennes sauvegardes
-- `src/lib/srs.ts` : révisions (FSRS) et file de la session
+- `src/lib/srs.ts` : révisions (FSRS), file de la session, grammaire en révision, choix « quoi » et « d'où », entraînement ; `src/screens/Revision.tsx` : écran de choix des révisions
 - `src/lib/niveau.ts` et `src/screens/Niveau.tsx` : test de niveau des niveaux 1 et 2, stations de Pékin connues (`estConnue` dans `src/lib/metro.ts`) et vérifications du jour (voir `PLAN.md`, partie 7)
 - `src/lib/audio.ts` : voix Azure, liste des textes lus, nom des fichiers son ; `src/lib/speech.ts` : lecture (son enregistré, sinon voix du téléphone), cache hors ligne, reconnaissance vocale
 - `src/lib/update.ts` : mises à jour automatiques, jamais pendant une session ou une station

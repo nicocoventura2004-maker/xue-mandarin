@@ -1,5 +1,5 @@
 // Règle « mots déjà vus » : dans une ville à ordre fixe, chaque phrase d'une station (répliques,
-// exemples de grammaire, exercice, exemples des mots) n'emploie que des mots des stations d'avant
+// exemples de grammaire, exercice, chinois des fiches de grammaire, exemples des mots) n'emploie que des mots des stations d'avant
 // et de la station elle-même. Seule la première station de Pékin en est exemptée. À Chengdu, les mots des
 // niveaux 1 et 2 sont supposés connus.
 import { POINT_BY_N } from '../data/grammaire'
@@ -41,6 +41,9 @@ export function couper(zh: string, vus?: Set<string>, seuls?: Set<string>): stri
   return mots
 }
 
+/** Les morceaux de chinois d'un texte en français. */
+const hanDe = (texte: string) => texte.replace(/\{[^}]*\}/g, '').match(/\p{Script=Han}+/gu) ?? []
+
 type Phrase = { quoi: string; zh: string; pasVus: string[] }
 export type Bilan = { id: string; ligne: string; mots: string[]; phrases: Phrase[]; vus: Set<string> }
 
@@ -75,6 +78,8 @@ export function motsPasVus(ville: VilleId): Bilan[] {
         ...a.dialogue.map((r) => ['réplique', r.zh]),
         ...a.grammaire.flatMap((n) => [...POINT_BY_N[n].exemples.map((e) => ['grammaire', e.zh]), ['exercice', POINT_BY_N[n].exercice.phrase.replace('＿', POINT_BY_N[n].exercice.choix[0])]]),
         ...a.words.map((w) => ['ex ' + WORD_BY_ID[w].hanzi, WORD_BY_ID[w].ex]),
+        // Le chinois des fiches de grammaire aussi : titre et explication (sans le pinyin entre accolades)
+        ...a.grammaire.flatMap((n) => hanDe(POINT_BY_N[n].titre + ' ' + POINT_BY_N[n].explication).map((zh) => ['explication ' + n, zh])),
       ].map(([quoi, zh]) => ({ quoi, zh, pasVus: libre ? [] : [...new Set(couper(zh, ok, seuls).filter((m) => !ok.has(m)))] }))
       bilans.push({ id, ligne: l.id, mots: a.words.map((w) => WORD_BY_ID[w].hanzi), phrases, vus: ok })
       for (const m of cles) if (m.length === 1 && !dico.has(m)) seuls.add(m)

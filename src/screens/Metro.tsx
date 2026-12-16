@@ -64,7 +64,7 @@ function carte(s: AppState, a: Arret, l: Ligne): { sur: string; note?: string; b
 // en revenant d'une autre page. Gardées tant que l'app reste ouverte.
 let vu: { ligne: string; choisi: string | null; faites: number } | null = null
 
-export function Metro({ onStation }: { onStation: (id: string) => void }) {
+export function Metro({ onStation, onReviser }: { onStation: (id: string) => void; onReviser: (id: string) => void }) {
   const s = useAppState()
   const faites = Object.keys(s.stations).length
   // Une station finie depuis : on garde la ligne si elle a encore une station à faire, pas la station touchée.
@@ -197,11 +197,19 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
           <b>{arret.titre}</b>
           {c.note && <small>{c.note}</small>}
         </div>
-        {c.bouton && (
-          <button className="quai-btn" onClick={() => onStation(arret.id)}>
-            {c.bouton}
-          </button>
-        )}
+        <div className="quai-btns">
+          {/* Station faite : on peut revoir ses mots et sa grammaire */}
+          {s.stations[arret.id] && arret.type === 'station' && (
+            <button className="quai-btn quai-btn-2" onClick={() => onReviser(arret.id)}>
+              Réviser
+            </button>
+          )}
+          {c.bouton && (
+            <button className="quai-btn" onClick={() => onStation(arret.id)}>
+              {c.bouton}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   )

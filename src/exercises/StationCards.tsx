@@ -1,5 +1,5 @@
 // Étapes du nouveau déroulé de station : la scène, écrire un caractère, remettre une réplique dans l'ordre, la fin.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from '../components/icons'
 import { StrokeWriter, type QuizResult } from '../components/StrokeWriter'
 import { Tiger } from '../components/Tiger'
@@ -11,9 +11,9 @@ import { voixReplique } from '../lib/audio'
 import { noteState } from '../lib/feedback'
 import { caracteresAEcrire, melange, sensCourt } from '../lib/metro'
 import { joinSyllables, toneOf } from '../lib/pinyin'
-import { autoSpeak, canSpeak, speakAll, stopSpeaking } from '../lib/speech'
+import { autoSpeak, canRecognize, canSpeak, judgePhrase, listen, speakAll, startRecording, stopSpeaking, type Listening, type Recording } from '../lib/speech'
 import { Rating } from '../lib/srs'
-import { useAppState } from '../lib/store'
+import { FACET_INFO, useAppState } from '../lib/store'
 import { Prompt, ResultPanel, type Verdict } from './common'
 
 const motsDe = (a: Arret) => a.words.map((id) => WORD_BY_ID[id].hanzi)
@@ -337,6 +337,152 @@ export function FinScene({ arret, onNext }: { arret: Arret; onNext: () => void }
       <button className="btn btn-primary btn-block" onClick={onNext}>
         J’ai compris
       </button>
+    </div>
+  )
+}
+
+/**
+ * Dire une réplique de la scène : écouter le modèle, appuyer sur le micro, répéter.
+ * La reconnaissance vocale juge ; sans elle, on s'enregistre et on compare. Pas compté dans le score :
+ * la reconnaissance se trompe parfois, et parler doit rester un plaisir.
+ */
+export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number; onDone: () => void }) {
+  const r = arret.dialogue[ligne]
+  const voix = voixReplique(ligne)
+  const silent = useAppState().settings.silent
+  const recognize = canRecognize()
+  const [phase, setPhase] = useState<'idle' | 'listening' | 'done'>('idle')
+  const [verdict, setVerdict] = useState<Verdict | null>(null)
+  const [heard, setHeard] = useState('')
+  const [myAudio, setMyAudio] = useState<string | null>(null)
+  const [error, setError] = useState('')
+  const listening = useRef<Listening | null>(null)
+  const recording = useRef<Recording | null>(null)
+
+  // Le modèle d'abord
+  useEffect(() => {
+    if (!silent) autoSpeak([{ texte: r.zh, voix }])
+  }, [r.zh])
+  useEffect(() => noteState({ reconnaissance: recognize, etape: phase, entendu: heard, erreur: error || null, resultat: verdict?.title ?? null }), [recognize, phase, heard, error, verdict])
+  useEffect(
+    () => () => {
+      listening.current?.stop()
+      recording.current?.stop()
+    },
+    [],
+  )
+
+  async function start() {
+    setError('')
+    setVerdict(null)
+    setPhase('listening')
+    stopSpeaking()
+    try {
+      recording.current = await startRecording()
+    } catch {
+      recording.current = null
+    }
+    if (!recognize) {
+      if (!recording.current) {
+        setError('Micro indisponible. Autorise le micro dans les réglages du navigateur.')
+        setPhase('idle')
+      }
+      return
+    }
+    const l = listen()
+    listening.current = l
+    try {
+      const alts = await l.result
+      const url = await recording.current?.stop()
+      recording.current = null
+      if (url) setMyAudio(url)
+      const v = judgePhrase(alts, r.zh)
+      setHeard(v.heard)
+      if (v.status === 'silence') {
+        setError('Je n’ai rien entendu. Appuie, puis parle juste après.')
+        setPhase('idle')
+        return
+      }
+      setVerdict(
+        v.status === 'correct'
+          ? { tone: 'good', title: 'Bien dit !', grade: Rating.Good }
+          : v.status === 'tone'
+            ? { tone: 'mid', title: 'Presque !', detail: 'Réécoute le modèle et compare avec ta voix.', grade: Rating.Good }
+            : { tone: 'bad', title: 'Pas tout à fait', detail: 'Écoute le modèle, puis réessaie.', grade: Rating.Good },
+      )
+      setPhase('done')
+    } catch (e) {
+      await recording.current?.stop()
+      recording.current = null
+      const msg = (e as Error).message
+      setError(msg === 'not-allowed' || msg === 'service-not-allowed' ? 'Accès au micro refusé. Autorise-le dans Réglages › Safari › Micro.' : 'La reconnaissance vocale n’a pas marché. Réessaie.')
+      setPhase('idle')
+    }
+  }
+
+  async function stop() {
+    if (recognize) return listening.current?.stop()
+    const url = await recording.current?.stop()
+    recording.current = null
+    if (url) setMyAudio(url)
+    setPhase('done')
+  }
+
+  return (
+    <div className="card exercise speak-ex">
+      <Prompt facet={FACET_INFO.speak.label} color={FACET_INFO.speak.color}>
+        {silent ? 'Mode silencieux : l’oral attendra' : 'Répète cette réplique de la scène'}
+      </Prompt>
+      <Phrase zh={r.zh} fr={r.fr} marks={motsDe(arret)} voix={voix} />
+      {silent ? (
+        <>
+          <div className="spacer" />
+          <button className="btn btn-primary btn-block" onClick={onDone}>
+            Continuer
+          </button>
+        </>
+      ) : phase === 'done' ? (
+        <div className="fade-in">
+          {heard && <div className="heard">J’ai entendu : {heard}</div>}
+          <div className="compare">
+            <button className="compare-btn" onClick={() => autoSpeak([{ texte: r.zh, voix }])}>
+              <Icon name="speaker" size={18} /> Modèle
+            </button>
+            {myAudio && (
+              <button className="compare-btn mine" onClick={() => new Audio(myAudio).play()}>
+                <Icon name="play" size={18} /> Ma voix
+              </button>
+            )}
+            <button className="compare-btn" onClick={start}>
+              <Icon name="replay" size={18} /> Réessayer
+            </button>
+          </div>
+          {verdict ? (
+            <ResultPanel verdict={verdict} onGrade={onDone} />
+          ) : (
+            <>
+              <p className="muted center small">Compare les deux, puis continue.</p>
+              <button className="btn btn-primary btn-block" onClick={onDone}>
+                Continuer
+              </button>
+            </>
+          )}
+        </div>
+      ) : (
+        <div className="mic-zone">
+          <button className={'mic' + (phase === 'listening' ? ' mic-on' : '')} onClick={() => (phase === 'listening' ? stop() : start())} aria-label={phase === 'listening' ? 'Arrêter' : 'Parler'}>
+            <Icon name="mic" size={38} />
+          </button>
+          <div className="mic-label">{phase === 'listening' ? 'Je t’écoute…' : 'Appuie et répète la phrase'}</div>
+          {!recognize && <p className="muted small center">La reconnaissance vocale n’est pas disponible ici : enregistre-toi et compare avec le modèle.</p>}
+          {error && <p className="error small center">{error}</p>}
+          <div className="speak-alt">
+            <button className="link-btn" onClick={onDone}>
+              <Icon name="skip" size={14} /> Je ne peux pas parler maintenant
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

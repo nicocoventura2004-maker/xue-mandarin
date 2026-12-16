@@ -48,7 +48,7 @@ describe('sauvegarde', () => {
     expect(s.cards).toEqual({ '阿姨:read': card(1), '只1:pinyin': card(2), '只2:pinyin': card(3) })
     expect(s.introduced).toEqual({ 阿姨: '2026-12-01', 只1: '2026-12-02', 只2: '2026-12-03' })
     expect(s.days).toEqual(old.days)
-    expect(s.settings).toEqual({ ...old.settings, silent: false })
+    expect(s.settings).toEqual({ ...old.settings, silent: false, revision: { minutes: 10, quoi: { read: true, pinyin: true, trace: true, speak: true, grammaire: true }, ou: 'tout' } })
     expect(s.stations).toEqual({})
     expect(s.lesson).toBeNull()
     setState((x) => x)
@@ -59,7 +59,7 @@ describe('sauvegarde', () => {
   it('complète une sauvegarde d’avant les leçons, et garde les stations faites', async () => {
     const avant = { version: 2, cards: { '阿姨:read': card(1) }, introduced: { 阿姨: '2026-12-01' }, days: {}, settings: v1().settings }
     const { getState, importState } = await boot({ 'xue:v2': JSON.stringify(avant) })
-    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false }, stations: {}, lesson: null, niveau: null, ville: 'pekin' })
+    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false, revision: { minutes: 10, quoi: { read: true, pinyin: true, trace: true, speak: true, grammaire: true }, ou: 'tout' } }, stations: {}, lesson: null, niveau: null, ville: 'pekin' })
     const lesson = { station: 'corps', steps: ['dialogue'], done: 0, good: 0, asked: 0, learned: [], ms: 0 }
     const apres = { ...avant, stations: { matin: { at: 5, good: 5, total: 6 } }, lesson }
     importState(JSON.stringify(apres))
@@ -325,5 +325,65 @@ describe('test de niveau', () => {
     expect(getState().niveau).toEqual(JSON.parse(sauvegarde).niveau)
     importState(JSON.stringify({ ...JSON.parse(sauvegarde), niveau: { connus: 'abîmé' } }))
     expect(getState().niveau).toBeNull()
+  })
+})
+
+describe('révisions à la carte', () => {
+  it('lit le choix de révision, et reprend les valeurs par défaut si un champ est abîmé', async () => {
+    const save = { ...v1(), version: 2, settings: { ...v1().settings, revision: { minutes: 0, quoi: { speak: false, grammaire: 'oui' }, ou: 'ligne:pk-1' } } }
+    const { getState, importState } = await boot({ 'xue:v2': JSON.stringify(save) })
+    expect(getState().settings.revision).toEqual({ minutes: 0, quoi: { read: true, pinyin: true, trace: true, speak: false, grammaire: true }, ou: 'ligne:pk-1' })
+    // Tout décoché : on revient à tout coché
+    importState(JSON.stringify({ ...save, settings: { ...save.settings, revision: { minutes: -3, quoi: { read: false, pinyin: false, trace: false, speak: false, grammaire: false } } } }))
+    expect(getState().settings.revision).toEqual({ minutes: 10, quoi: { read: true, pinyin: true, trace: true, speak: true, grammaire: true }, ou: 'tout' })
+  })
+
+  it('la grammaire d’une station faite revient le lendemain, et se révise comme un mot', async () => {
+    const { getState, setState, dueItems, review, gramKey, Rating } = await boot()
+    const { ARRETS } = await import('../data/metro')
+    const st = ARRETS.find((a) => a.type === 'station' && a.grammaire.length)!
+    setState((s) => ({ ...s, stations: { [st.id]: { at: Date.now(), good: 5, total: 6 } } }))
+    // Station faite aujourd'hui : pas encore
+    expect(dueItems(getState()).some((i) => i.gram !== undefined)).toBe(false)
+    setState((s) => ({ ...s, stations: { [st.id]: { at: Date.now() - 2 * 86_400_000, good: 5, total: 6 } } }))
+    expect(dueItems(getState()).filter((i) => i.gram !== undefined).map((i) => i.gram)).toEqual(st.grammaire)
+    // Sans la grammaire dans le choix, elle n'y est pas
+    const sans = { quoi: { read: true, pinyin: true, trace: true, speak: true, grammaire: false }, ou: 'tout' }
+    expect(dueItems(getState(), Date.now(), sans)).toEqual([])
+    // Bien répondu à la première révision : la station compte, elle part à plus tard
+    const n = st.grammaire[0]
+    review(gramKey(n), Rating.Good)
+    expect(getState().cards[gramKey(n)].due).toBeGreaterThan(Date.now() + 86_400_000 / 2)
+    expect(dueItems(getState()).some((i) => i.gram === n)).toBe(false)
+  })
+
+  it('le choix « d’où » garde seulement les mots de la ville, de la ligne ou de la station', async () => {
+    const { getState, setState, dueItems } = await boot()
+    const { ARRETS, LIGNE_BY_ID } = await import('../data/metro')
+    const pk = ARRETS.find((a) => a.ville === 'pekin' && a.type === 'station')!
+    const cd = ARRETS.find((a) => a.ville === 'chengdu' && a.type === 'station')!
+    const hier = '2020-01-01'
+    const due = { ...card(1), due: 0 }
+    setState((s) => ({ ...s, introduced: { [pk.words[0]]: hier, [cd.words[0]]: hier }, cards: { [`${pk.words[0]}:read`]: due, [`${cd.words[0]}:read`]: due } }))
+    const quoi = { read: true, pinyin: false, trace: false, speak: false, grammaire: false }
+    const mots = (ou: string) => dueItems(getState(), Date.now(), { quoi, ou }).map((i) => i.wordId)
+    expect(mots('tout').sort()).toEqual([pk.words[0], cd.words[0]].sort())
+    expect(mots('ville:pekin')).toEqual([pk.words[0]])
+    expect(mots(`ligne:${pk.lignes[0]}`)).toEqual([pk.words[0]])
+    expect(LIGNE_BY_ID[cd.lignes[0]].arrets).toContain(cd.id)
+    expect(mots(`station:${cd.id}`)).toEqual([cd.words[0]])
+  })
+
+  it('l’entraînement propose des cartes même quand rien n’est à revoir', async () => {
+    const { getState, setState, dueItems, itemsEntrainement, previewIntervals, setEntrainement, cardKey } = await boot()
+    const loin = { ...card(30), due: Date.now() + 30 * 86_400_000 }
+    setState((s) => ({ ...s, introduced: { 阿姨: '2020-01-01' }, cards: { [cardKey('阿姨', 'read')]: loin } }))
+    const choix = { quoi: { read: true, pinyin: false, trace: false, speak: false, grammaire: false }, ou: 'tout' }
+    expect(dueItems(getState(), Date.now(), choix)).toEqual([])
+    expect(itemsEntrainement(getState(), choix)).toEqual([{ wordId: '阿姨', facet: 'read' }])
+    // Pendant l'entraînement, pas d'intervalle sous les notes
+    setEntrainement(true)
+    expect(Object.values(previewIntervals(cardKey('阿姨', 'read')))).toEqual(['', '', '', ''])
+    setEntrainement(false)
   })
 })

@@ -13,6 +13,23 @@ export const FACET_INFO: Record<Facet, { label: string; short: string; color: st
   speak: { label: 'Oral', short: 'Dire', color: 'var(--c-speak)', hint: 'Prononcer le mot' },
 }
 
+/** Ce qu'on peut réviser : les quatre exercices d'un mot, et les points de grammaire. */
+export type Quoi = Facet | 'grammaire'
+export const QUOI: Quoi[] = ['read', 'pinyin', 'trace', 'speak', 'grammaire']
+export const QUOI_INFO: Record<Quoi, { label: string; color: string }> = {
+  ...FACET_INFO,
+  grammaire: { label: 'Grammaire', color: 'var(--c-gram)' },
+}
+
+/** Dernier choix de révision (écran « Réviser ») : gardé pour la fois suivante. */
+export type Revision = {
+  /** durée en minutes, 0 pour tout revoir */
+  minutes: number
+  quoi: Record<Quoi, boolean>
+  /** 'tout', 'ville:pekin', 'ligne:<id>' ou 'station:<id>' */
+  ou: string
+}
+
 /** Carte FSRS sérialisée (dates en millisecondes). */
 export type SCard = {
   due: number
@@ -43,6 +60,8 @@ export type Settings = {
   autoAudio: boolean
   /** mode silencieux : aucun son automatique, pas d'exercice oral */
   silent: boolean
+  /** absent avant décembre 2026 : valeurs par défaut (voir migrate.ts) */
+  revision: Revision
 }
 
 /** Station terminée : date et meilleur score. */
@@ -88,7 +107,8 @@ export type AppState = {
   ville: VilleId
 }
 
-const KEY = 'xue:v2'
+// Mode admin local (?admin, npm run dev seulement) : sauvegarde à part, la vraie n'est pas touchée
+const KEY = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('admin') ? 'xue:admin' : 'xue:v2'
 /** Sauvegarde de la première version : lue une fois pour la conversion, jamais effacée. */
 const OLD_KEY = 'xue:v1'
 /** Copie d'une sauvegarde illisible, pour pouvoir la récupérer à la main. */
@@ -101,6 +121,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rate: 0.8,
   autoAudio: true,
   silent: false,
+  revision: { minutes: 10, quoi: { read: true, pinyin: true, trace: true, speak: true, grammaire: true }, ou: 'tout' },
 }
 
 function fresh(): AppState {
@@ -193,6 +214,11 @@ export function endOfStudyDay(t = Date.now()): number {
 
 export function cardKey(wordId: string, facet: Facet) {
   return `${wordId}:${facet}`
+}
+
+/** Carte de révision d'un point de grammaire (créée à sa première révision). */
+export function gramKey(n: number) {
+  return `grammaire:${n}`
 }
 
 export function bumpDay(patch: Partial<DayStat>) {

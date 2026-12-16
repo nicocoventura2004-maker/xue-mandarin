@@ -8,7 +8,9 @@ import { Lesson } from './screens/Lesson'
 import { Library } from './screens/Library'
 import { Metro } from './screens/Metro'
 import { NiveauTest } from './screens/Niveau'
+import { Revision } from './screens/Revision'
 import { Session } from './screens/Session'
+import { setState, type Revision as Choix } from './lib/store'
 import { Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
 
@@ -26,9 +28,15 @@ const TABS = PAGES.filter((p) => p.id !== 'settings')
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('home')
-  const [session, setSession] = useState<{ station?: string; niveau?: boolean; n: number } | null>(null)
+  const [session, setSession] = useState<{ station?: string; niveau?: boolean; choisir?: boolean; choix?: Choix; entrainer?: boolean; n: number } | null>(null)
 
   const reviser = () => setSession({ n: Date.now() })
+  // Écran Réviser ; depuis une station du plan, il s'ouvre sur cette station
+  const choisir = (ou?: string) => {
+    if (ou) setState((s) => ({ ...s, settings: { ...s.settings, revision: { ...s.settings.revision, ou } } }))
+    setSession({ choisir: true, n: Date.now() })
+  }
+  const lancer = (choix: Choix, entrainer: boolean) => setSession({ choix, entrainer, n: Date.now() })
   const monter = (id: string) => {
     ouvrir(id)
     setSession({ station: id, n: Date.now() })
@@ -61,14 +69,16 @@ export default function App() {
         <NiveauTest key={session.n} onExit={sortir} />
       ) : session?.station ? (
         <Lesson key={session.n} onExit={sortir} onStation={monter} />
+      ) : session?.choisir ? (
+        <Revision onGo={lancer} onExit={sortir} />
       ) : session ? (
-        <Session onExit={sortir} onStation={monter} />
+        <Session key={session.n} onExit={sortir} onStation={monter} choix={session.choix} entrainer={session.entrainer} />
       ) : (
         <div className="app">
           <FeedbackButton floating />
           <div className="content">
-            {tab === 'home' && <Home onStart={reviser} onStation={monter} onSettings={reglages} onNiveau={testNiveau} />}
-            {tab === 'metro' && <Metro onStation={monter} />}
+            {tab === 'home' && <Home onStart={reviser} onChoisir={() => choisir()} onStation={monter} onSettings={reglages} onNiveau={testNiveau} />}
+            {tab === 'metro' && <Metro onStation={monter} onReviser={(id) => choisir(`station:${id}`)} />}
             {tab === 'library' && <Library />}
             {tab === 'stats' && <Stats onSettings={reglages} />}
             {tab === 'settings' && <Settings onNiveau={testNiveau} />}

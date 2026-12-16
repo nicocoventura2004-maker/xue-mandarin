@@ -33,6 +33,7 @@
   --c-pinyin: #2437d6;
   --c-trace: #131211;
   --c-speak: #8a5b00;
+  --c-gram: #1d7445;
 
   --good: #1d7445;
   --mid: #935800;
@@ -69,6 +70,7 @@
     --c-pinyin: #96a6ff;
     --c-trace: #f3eee2;
     --c-speak: #f5b921;
+    --c-gram: #6fd39a;
     --good: #55cf90;
     --mid: #f5b921;
     --bad: #ff6a5f;
@@ -2660,4 +2662,102 @@ h2 {
 .cite-py {
   font: italic 400 0.85em var(--serif);
   color: var(--ink-2);
+}
+
+/* ——— Réviser : bouton de l'accueil, écran de choix, règle en révision ——— */
+.reviser-btn {
+  position: absolute;
+  right: 20px;
+  bottom: calc(162px + var(--safe-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+.reviser-btn b {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
+  line-height: 24px;
+  text-align: center;
+}
+.revision {
+  padding-top: calc(10px + var(--safe-top));
+  padding-bottom: calc(30px + var(--safe-bottom));
+}
+.revision-top {
+  display: flex;
+  height: 44px;
+  align-items: center;
+}
+.revision .seg.big button {
+  flex: 1;
+}
+.revision-ou {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--outline);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.revision-go {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  text-align: center;
+}
+.revision-n {
+  margin: 0;
+  font-size: 17px;
+}
+.revision-n b {
+  font: 400 28px/1 var(--serif);
+}
+.regle {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.regle summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.regle b {
+  display: block;
+  margin-top: 10px;
+}
+.regle p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.quai-btns {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.quai-btn-2 {
+  background: transparent;
+  border: 1.5px solid #b5ad9d;
+  padding: 0 14px;
 }

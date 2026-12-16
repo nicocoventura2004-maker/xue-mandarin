@@ -41,15 +41,18 @@ export function prochain(s: AppState, l: Ligne): Arret | null {
  */
 export const ORDRE_FIXE: VilleId[] = ['pekin', 'chengdu']
 
+/** Mode admin, seulement en local (npm run dev) : adresse avec ?admin, toutes les stations et lignes ouvertes. */
+export const ADMIN = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('admin')
+
 /** Ligne d'avant pas encore finie, qui garde celle-ci fermée (villes à ordre fixe), sinon null. */
 export function ligneAvant(s: AppState, l: Ligne): Ligne | null {
-  if (!ORDRE_FIXE.includes(l.ville)) return null
+  if (ADMIN || !ORDRE_FIXE.includes(l.ville)) return null
   const lignes = LIGNES.filter((x) => x.ville === l.ville)
   return lignes.slice(0, lignes.findIndex((x) => x.id === l.id)).find((x) => prochain(s, x)) ?? null
 }
 
 export function estOuvert(s: AppState, arret: Arret): boolean {
-  if (estFait(s, arret.id)) return true
+  if (ADMIN || estFait(s, arret.id)) return true
   const lignes = LIGNES.filter((l) => arret.lignes.includes(l.id))
   if (arret.type !== 'correspondance') return !ligneAvant(s, lignes[0]) && prochain(s, lignes[0])?.id === arret.id
   // Une correspondance ouvre quand la station qui la précède est faite sur les deux lignes
@@ -109,6 +112,7 @@ export type Etape = { encore: boolean; verif?: boolean } & (
   | { kind: 'scene' }
   | { kind: 'ecrire'; char: string }
   | { kind: 'ordre'; ligne: number }
+  | { kind: 'dire'; ligne: number }
   | { kind: 'fin' }
 )
 
@@ -122,7 +126,7 @@ export function lireEtape(cle: string): Etape | null {
   const [kind, id] = cle.slice(encore ? 1 : 0).split(':')
   if (kind === 'dialogue' || kind === 'scene' || kind === 'fin' || kind === 'apercu' || kind === 'rate') return { encore, kind }
   if (kind === 'ecrire') return id && A_ECRIRE.has(id) ? { encore, kind, char: id } : null
-  if (kind === 'ordre') return Number.isInteger(Number(id)) ? { encore, kind, ligne: Number(id) } : null
+  if (kind === 'ordre' || kind === 'dire') return Number.isInteger(Number(id)) ? { encore, kind, ligne: Number(id) } : null
   if (kind === 'grammaire' || kind === 'exercice') return POINT_BY_N[Number(id)] ? { encore, kind, n: Number(id) } : null
   const word = WORD_BY_ID[id]
   if (!word) return null
@@ -185,13 +189,24 @@ export function caracteresAEcrire(arret: Arret): string[] {
   return A_ECRIRE_PAR_STATION[arret.id] ?? ecrivables(arret).slice(0, 2)
 }
 
+/** Réplique à dire à voix haute : la plus courte qui contient un mot de la station (au moins 4 caractères si possible). */
+export function repliqueADire(arret: Arret): number {
+  const mots = arret.words.map((id) => WORD_BY_ID[id].hanzi)
+  const long = (i: number) => arret.dialogue[i].zh.replace(/[，。！？、,.!?：:]/g, '').length
+  const tous = arret.dialogue.map((_, i) => i)
+  const avecMot = tous.filter((i) => mots.some((m) => arret.dialogue[i].zh.includes(m)))
+  const candidats = avecMot.length ? avecMot : tous
+  const assez = candidats.filter((i) => long(i) >= 4)
+  return (assez.length ? assez : candidats).sort((a, b) => long(a) - long(b))[0] ?? 0
+}
+
 /** Ordre fixe des questions d'une station : comprendre, puis produire. */
 const QUESTIONS_V2: Question[] = ['ecoute', 'pinyin', 'retrouver', 'pinyin']
 
 /**
  * Une station : écouter la scène, découvrir les mots, écrire 1 ou 2 caractères,
  * la grammaire vue dans la scène, des questions dans un ordre fixe, le tracé de mémoire,
- * remettre une réplique dans l'ordre, et réécouter la scène.
+ * remettre une réplique dans l'ordre, en dire une à voix haute, et réécouter la scène.
  */
 function etapesStation(s: AppState, arret: Arret): string[] {
   const ecrire = caracteresAEcrire(arret)
@@ -209,6 +224,7 @@ function etapesStation(s: AppState, arret: Arret): string[] {
     }),
     ...motsAEcrire.map((id) => `trace:${id}`),
     ...(ordre >= 0 ? [`ordre:${ordre}`] : []),
+    `dire:${repliqueADire(arret)}`,
     'fin',
   ]
 }

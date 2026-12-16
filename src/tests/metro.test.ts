@@ -111,7 +111,7 @@ async function boot(saved: Record<string, string> = {}) {
 beforeEach(() => vi.unstubAllGlobals())
 
 describe('leçon', () => {
-  it('suit l’ordre : aperçu, scène, mots, caractères à écrire, grammaire, questions, tracés, phrase à remettre, scène', async () => {
+  it('suit l’ordre : aperçu, scène, mots, caractères à écrire, grammaire, questions, tracés, phrase à remettre, phrase à dire, scène', async () => {
     const m = await boot()
     const a = ARRET_BY_ID['matin']
     expect(a.words).toEqual(['起来', '洗澡', '刷', '牙'])
@@ -130,8 +130,22 @@ describe('leçon', () => {
       'pinyin:牙',
       'trace:牙',
       'ordre:2',
+      `dire:${m.repliqueADire(a)}`,
       'fin',
     ])
+    // La réplique à dire contient un mot de la station
+    expect(a.words.some((id) => a.dialogue[m.repliqueADire(a)].zh.includes(WORD_BY_ID[id].hanzi))).toBe(true)
+  })
+
+  it('fait dire à voix haute, dans chaque station, une réplique courte avec un mot de la station', async () => {
+    const m = await boot()
+    for (const a of STATIONS) {
+      const i = m.repliqueADire(a)
+      const zh = a.dialogue[i].zh
+      expect(m.etapes(m.getState(), a)).toContain(`dire:${i}`)
+      expect([a.id, a.words.some((id) => zh.includes(WORD_BY_ID[id].hanzi))]).toEqual([a.id, true])
+      expect(m.lireEtape(`dire:${i}`)).toEqual({ encore: false, kind: 'dire', ligne: i })
+    }
   })
 
   it('fait écrire chaque caractère des 250 présent dans les stations une seule fois', async () => {

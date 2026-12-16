@@ -9,7 +9,7 @@ import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID } from '../data/hsk3'
 import { ARRET_BY_ID, LIGNE_BY_ID, type Arret } from '../data/metro'
 import { GapChoice, TrouChoice, WordChoice } from '../exercises/ChoiceCard'
-import { Apercu, EcrireCard, FinScene, OrdreCard, Rate, Scene } from '../exercises/StationCards'
+import { Apercu, DireCard, EcrireCard, FinScene, OrdreCard, Rate, Scene } from '../exercises/StationCards'
 import { IntroCard } from '../exercises/IntroCard'
 import { PinyinCard } from '../exercises/PinyinCard'
 import { TraceCard } from '../exercises/TraceCard'
@@ -102,6 +102,7 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
         {etape.kind === 'scene' && <Scene arret={arret} onNext={() => suite()} />}
         {etape.kind === 'ecrire' && <EcrireCard char={etape.char} arret={arret} onDone={() => suite()} />}
         {etape.kind === 'ordre' && <OrdreCard arret={arret} ligne={etape.ligne} onDone={suite} />}
+        {etape.kind === 'dire' && <DireCard arret={arret} ligne={etape.ligne} onDone={() => suite()} />}
         {etape.kind === 'fin' && <FinScene arret={arret} onNext={() => suite()} />}
         {etape.kind === 'mot' && (
           <IntroCard

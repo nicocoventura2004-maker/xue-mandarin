@@ -13,7 +13,7 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
   3. 34 mots officiels qui manquaient ajoutés (好, 叫, 家, 给, 对, 多, 那, 就, 从, 每, 但, 还1, 会1, 长1, 得…) : la liste officielle avait été lue sans les mots présents à plusieurs niveaux. `officiel.ts` refait (500 mots), testé. Deux stations nouvelles : `pk-oui` et `pk-certains`. Pékin : 133 stations, 456 mots.
   4. Contrôle : `src/lib/vus.ts` (`motsPasVus`) découpe chaque phrase en mots et liste ceux pas encore vus ; un test (`src/tests/vus.test.ts`) échoue s'il en reste un à Pékin après la ligne 1. Mots vus : ceux des stations d'avant, de la station, des noms propres (`NOMS`), et les mots clés des titres de grammaire (2 caractères au plus). Un caractère seul compte comme vu s'il est dans un mot appris (杯 dans 杯子).
   5. Pinyin relu pour les 387 phrases nouvelles ou changées : une erreur trouvée et corrigée (觉 de 睡了一个小时的觉 lu « jiào », règle dans `phrase.ts`, testée).
-- **Fait ensuite, pas encore publié : la règle dès la deuxième station, et Chengdu.**
+- **En ligne depuis le 17 décembre** (commit `7d64365`) : la règle dès la deuxième station, et Chengdu.
   1. Le propriétaire a trouvé des mots pas encore vus dès la leçon 2 : exempter toute la ligne 1 de Pékin était une erreur. Maintenant, seule la première station (`pk-bonjour`, `STATIONS_LIBRES` dans `src/lib/vus.ts`) est exemptée.
   2. Ligne 1 de Pékin réordonnée (43 stations) et réécrite avec des mots simples déjà vus. Les stations des nombres (`pk-chiffres`, `pk-numeros`, `pk-dix`) passent de la ligne 2 à la ligne 1. 了 passe dans `pk-merci`, le point 1045 dans `pk-pluie`, 个 et 两 sont échangés entre `pk-chiffres` et `pk-enfants`. Aucun identifiant changé.
   3. Chengdu : lignes dans l'ordre aussi (1A, 1B, puis 2 à 6), après Pékin (`ORDRE_FIXE = ['pekin', 'chengdu']`). Les mots des niveaux 1 et 2 comptent comme vus. Environ 600 répliques, exemples de grammaire et exemples de fiches réécrits. `matin` a maintenant 4 mots (牙 ajouté), `corps`, `demenager` et `perdu-2` changent de mots.
@@ -21,6 +21,14 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
   5. Test : `vus.test.ts` échoue s'il reste un mot pas encore vu, à Pékin dès la deuxième station et dans tout Chengdu. Les deux sont à zéro.
   6. Pinyin relu pour les 568 phrases nouvelles ou changées : deux erreurs corrigées dans `phrase.ts` (一个字一个字地 lu « de », 见过马 lu « guo »).
   7. Pour les essais du propriétaire : « La famille » (1B) était commencée sur son téléphone. Elle reste fermée tant que la 1A n'est pas finie. L'utilisatrice n'est pas touchée (pas encore d'accès).
+- **Fait le 17 décembre, pas encore publié :**
+  1. Le chinois des fiches de grammaire (titre et explication) suit aussi la règle des mots déjà vus : 208 mots corrigés dans une centaine de fiches, contrôlé par `vus.ts` et testé. Quand l'exemple n'est pas encore possible, la fiche dit qu'il viendra plus loin.
+  2. Dialogues : moins de blanc entre les répliques (`BLANC_FIN` 0,5 s, plus de pause ajoutée, dans `speech.ts`). Mesuré : chaque son Azure finit par 0,55 s de blanc au moins et commence par 0,18 s environ.
+  3. Mode admin, seulement en local : `http://localhost:5173/?admin` ouvre toutes les stations et toutes les lignes, avec sa propre sauvegarde (`xue:admin`). Sans effet sur le site en ligne.
+  4. Révisions à la carte : bouton « Réviser » toujours sur l'accueil (avec le nombre de cartes), même avec une leçon en cours, et sur le plan pour une station faite. Écran `src/screens/Revision.tsx` : durée (5, 10, 15 min ou tout), quoi (lecture, pinyin, tracé, oral, grammaire), d'où (tout, une ville, une ligne, une station). Le choix est gardé (`settings.revision`, lu par `migrate.ts`, testé).
+  5. La grammaire entre dans les révisions : une carte `grammaire:<n>` par point d'une station faite, le lendemain de la station. À la première révision, la station compte comme une carte déjà apprise. L'exercice alterne la phrase à trou de la fiche et la réplique à trou de la station ; « Revoir la règle » sous l'exercice.
+  6. « S'entraîner » quand rien n'est à revoir : les cartes les plus fragiles du choix, sans toucher au calendrier (`setEntrainement` dans `srs.ts`).
+  7. L'oral n'existait que dans les révisions : le propriétaire ne l'avait jamais vu (toujours une leçon en cours, donc jamais de révision). Chaque station a maintenant une étape « Dire » : répéter une réplique de la scène (`dire:<n>`, `repliqueADire` dans `src/lib/metro.ts`, `DireCard` dans `src/exercises/StationCards.tsx`, jugement `judgePhrase` dans `src/lib/speech.ts`, tests `oral.test.ts`). `npm run verif` sait passer cette étape. Pas encore essayé sur un vrai iPhone.
 - **En ligne avant Pékin** (commit `34248e3`). Étapes 0 à 6 faites (partie 9) :
   - révisions FSRS : un exercice par carte, la production d'abord, exercice « Quel ton entends-tu ? », 60 révisions par jour au plus ;
   - 174 stations de 3 ou 4 mots, dialogues de 4 répliques, 96 points de grammaire, 216 caractères à écrire répartis (partie 6) ;
@@ -202,8 +210,9 @@ Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou *
 4. **La grammaire** vue dans la scène : une réplique à trou.
 5. **Une question par mot**, dans un ordre fixe : écoute, pinyin, retrouver les caractères, pinyin.
 6. **Le tracé** de mémoire des mots qui ont un caractère à écrire.
-7. **Remettre une réplique dans l'ordre**, puis réécouter la scène.
-8. Les mots reviennent dans les révisions le lendemain.
+7. **Remettre une réplique dans l'ordre.**
+8. **Dire une réplique à voix haute** : la plus courte avec un mot de la station (4 à 12 caractères). La reconnaissance vocale dit « Bien dit », « Presque » ou « Pas tout à fait » ; pas compté dans le score. Sans reconnaissance, on s'enregistre et on compare. Mode silencieux : on passe.
+9. Réécouter la scène. Les mots et la grammaire reviennent dans les révisions le lendemain.
 
 **Résultat :** 174 stations, 540 mots (les 500 du niveau 3 et 40 des niveaux 1 et 2) et 96 points de grammaire, chacun une seule fois. 216 caractères à écrire sont répartis dans les stations ; les 34 autres sont dans le test de niveau. Des tests le vérifient.
 

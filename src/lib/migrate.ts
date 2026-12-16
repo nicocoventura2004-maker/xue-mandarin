@@ -2,7 +2,7 @@
 // v1 : identifiants w001, w002… selon la position du mot. v2 : identifiants stables (le mot).
 import { LEGACY_IDS } from '../data/legacy-ids'
 import { ARRET_BY_ID } from '../data/metro'
-import type { AppState, Niveau, SCard } from './store'
+import type { AppState, Niveau, Revision, SCard } from './store'
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 
@@ -42,6 +42,8 @@ export function migrate(data: unknown, defaults: AppState): AppState {
       ...defaults.settings,
       ...saved.settings,
       facets: { ...defaults.settings.facets, ...saved.settings?.facets },
+      // Choix de révision : absent avant décembre 2026
+      revision: lireRevision(saved.settings?.revision, defaults.settings.revision),
     },
   }
 }
@@ -60,5 +62,17 @@ function lireNiveau(x: unknown): Niveau | null {
     aApprendre: x.aApprendre.filter((id): id is string => typeof id === 'string'),
     ajoutJour: typeof x.ajoutJour === 'string' ? x.ajoutJour : '',
     verifs: isObject(x.verifs) && typeof x.verifs.jour === 'string' && typeof x.verifs.n === 'number' ? { jour: x.verifs.jour, n: x.verifs.n } : { jour: '', n: 0 },
+  }
+}
+
+/** Choix de révision : chaque champ illisible reprend sa valeur par défaut. */
+function lireRevision(x: unknown, def: Revision): Revision {
+  if (!isObject(x)) return { ...def, quoi: { ...def.quoi } }
+  const quoi = { ...def.quoi }
+  if (isObject(x.quoi)) for (const k of Object.keys(quoi) as (keyof Revision['quoi'])[]) if (typeof x.quoi[k] === 'boolean') quoi[k] = x.quoi[k] as boolean
+  return {
+    minutes: typeof x.minutes === 'number' && x.minutes >= 0 ? x.minutes : def.minutes,
+    quoi: Object.values(quoi).some(Boolean) ? quoi : { ...def.quoi },
+    ou: typeof x.ou === 'string' ? x.ou : def.ou,
   }
 }
