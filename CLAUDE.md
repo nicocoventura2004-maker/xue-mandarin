@@ -17,7 +17,8 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/data/hsk3.ts` : mots, une ligne par mot, format décrit en tête du fichier
 - `src/data/officiel.ts` : listes officielles (500 mots, 250 caractères à écrire, 96 points de grammaire), ne pas modifier à la main
 - `src/data/grammaire.ts` : les points de grammaire (96 du niveau 3, plus ceux de `grammaire12.ts` : 148 des niveaux 1 et 2, numérotés 1001 et 2001 et plus) ; `src/lib/programme.ts` : mots au programme (niveau 3, plus les mots des niveaux 1 et 2 placés dans une station) et caractères à tracer
-- `src/data/metro.ts` : villes, lignes, stations et dialogues de Chengdu (format en tête du fichier) ; `src/data/pekin.ts` : Pékin, niveaux 1 et 2, même format, seulement des caractères des niveaux 1 et 2 ; `src/lib/metro.ts` : trajet du jour, étapes d'une station, score
+- `src/data/metro.ts` : villes, lignes, stations et dialogues de Chengdu (format en tête du fichier) ; `src/data/pekin.ts` : Pékin, niveaux 1 et 2, même format, seulement des caractères des niveaux 1 et 2, lignes à faire dans l'ordre ; `src/lib/metro.ts` : trajet du jour, étapes d'une station, score, ordre des lignes (`ORDRE_FIXE`)
+- `src/lib/vus.ts` : mots pas encore vus dans chaque phrase. À Pékin après la ligne 1, une phrase n'utilise que des mots des stations d'avant et de la station (testé, voir `PLAN.md`, partie 0)
 - `src/screens/Metro.tsx` : plan ; `src/screens/Lesson.tsx` : déroulé d'une station ; `src/screens/Session.tsx` : révisions seulement
 - `src/lib/phrase.ts` : pinyin des phrases entières, avec les exceptions (得, 地, 还…). Toute nouvelle phrase est à relire avec son pinyin
 - `src/lib/store.ts` : état et sauvegarde (localStorage, clé `xue:v2`)

@@ -23,9 +23,12 @@ describe('contenu du métro', () => {
     const pekin = STATIONS.filter((a) => a.ville === 'pekin').flatMap((a) => a.words)
     expect(pekin.filter((id) => !['1', '2'].includes(WORD_BY_ID[id].level))).toEqual([])
     expect(WORDS.filter((w) => (w.level === '1' || w.level === '2') && !inProgram(w) && !aPekin(w)).map((w) => w.id)).toEqual([])
-    // 463 mots officiels : 40 à Chengdu, les autres à Pékin
-    expect(OFFICIEL_NIVEAU1.length + OFFICIEL_NIVEAU2.length).toBe(463)
-    expect(pekin.length + STATIONS.filter((a) => a.ville === 'chengdu').flatMap((a) => a.words).filter((id) => WORD_BY_ID[id].level !== '3').length).toBe(462)
+    // Les 500 mots officiels des niveaux 1 et 2 sont tous dans une station : 40 à Chengdu, les autres à Pékin.
+    // Quelques-uns ont un autre identifiant dans l'app, ou une seule fiche pour deux sens.
+    expect(OFFICIEL_NIVEAU1.length + OFFICIEL_NIVEAU2.length).toBe(500)
+    const autreId: Record<string, string> = { 还: '还1', 长: '长1', 只: '只1', 花1: '花', 花2: '花', 站1: '站', 过去1: '过去' }
+    const places = new Set(STATIONS.flatMap((a) => a.words))
+    expect([...OFFICIEL_NIVEAU1, ...OFFICIEL_NIVEAU2].map((o) => autreId[o.mot] ?? o.mot).filter((id) => !places.has(id))).toEqual([])
   })
 
   it('place chaque point de grammaire une seule fois, au plus un par station (deux parfois à Pékin)', () => {
@@ -246,19 +249,31 @@ describe('leçon', () => {
 })
 
 describe('trajet du jour', () => {
-  it('parcourt tout le réseau sans jamais proposer une station fermée, en changeant de ligne', async () => {
+  it('parcourt tout le réseau sans jamais proposer une station fermée : Pékin ligne après ligne, Chengdu en changeant de ligne', async () => {
     const m = await boot()
     let avant = ''
     let n = 0
     for (let a = m.trajetDuJour(m.getState()); a; a = m.trajetDuJour(m.getState())) {
       expect(m.estOuvert(m.getState(), a)).toBe(true)
-      const restantes = LIGNES.filter((l) => m.prochain(m.getState(), l)).length
-      if (restantes > 1) expect(a.lignes[0]).not.toBe(avant)
+      const restantes = LIGNES.filter((l) => l.ville === a.ville && m.prochain(m.getState(), l))
+      if (m.ORDRE_FIXE.includes(a.ville)) expect(a.lignes[0]).toBe(restantes[0].id)
+      else if (restantes.length > 1) expect(a.lignes[0]).not.toBe(avant)
       avant = a.lignes[0]
       m.setState((s) => ({ ...s, stations: { ...s.stations, [a.id]: { at: ++n, good: 1, total: 1 } } }))
     }
     expect(n).toBe(STATIONS.length + LIGNES.length)
     expect(ARRETS.every((a) => m.estOuvert(m.getState(), a))).toBe(true)
+  })
+
+  it('à Pékin, ouvre une ligne quand la précédente est finie', async () => {
+    const m = await boot()
+    const [p1, p2] = LIGNES.filter((l) => l.ville === 'pekin')
+    const premiere = ARRET_BY_ID[p2.arrets[0]]
+    expect(m.estOuvert(m.getState(), premiere)).toBe(false)
+    expect(m.ligneAvant(m.getState(), p2)?.id).toBe(p1.id)
+    m.setState((s) => ({ ...s, stations: Object.fromEntries(p1.arrets.map((id) => [id, { at: 1, good: 1, total: 1 }])) }))
+    expect(m.ligneAvant(m.getState(), p2)).toBeNull()
+    expect(m.estOuvert(m.getState(), premiere)).toBe(true)
   })
 
   it('ouvre une correspondance quand les deux lignes y sont', async () => {

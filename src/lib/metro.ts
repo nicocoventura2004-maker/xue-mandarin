@@ -35,10 +35,23 @@ export function prochain(s: AppState, l: Ligne): Arret | null {
   return id ? ARRET_BY_ID[id] : null
 }
 
+/**
+ * Villes dont les lignes se font dans l'ordre : la ligne 2 ouvre quand la ligne 1 est finie.
+ * Chaque phrase n'y emploie que des mots déjà vus dans les stations d'avant (testé).
+ */
+export const ORDRE_FIXE: VilleId[] = ['pekin']
+
+/** Ligne d'avant pas encore finie, qui garde celle-ci fermée (villes à ordre fixe), sinon null. */
+export function ligneAvant(s: AppState, l: Ligne): Ligne | null {
+  if (!ORDRE_FIXE.includes(l.ville)) return null
+  const lignes = LIGNES.filter((x) => x.ville === l.ville)
+  return lignes.slice(0, lignes.findIndex((x) => x.id === l.id)).find((x) => prochain(s, x)) ?? null
+}
+
 export function estOuvert(s: AppState, arret: Arret): boolean {
   if (estFait(s, arret.id)) return true
   const lignes = LIGNES.filter((l) => arret.lignes.includes(l.id))
-  if (arret.type !== 'correspondance') return prochain(s, lignes[0])?.id === arret.id
+  if (arret.type !== 'correspondance') return !ligneAvant(s, lignes[0]) && prochain(s, lignes[0])?.id === arret.id
   // Une correspondance ouvre quand la station qui la précède est faite sur les deux lignes
   return lignes.every((l) => estFait(s, l.arrets[l.arrets.indexOf(arret.id) - 1]))
 }
@@ -55,14 +68,15 @@ export function villeDuJour(s: AppState): VilleId {
 }
 
 /**
- * Trajet du jour : la leçon en cours, sinon, dans la ville choisie, la ligne la moins avancée,
- * en changeant de ligne à chaque fois.
+ * Trajet du jour : la leçon en cours, sinon, dans la ville choisie, la première ligne pas finie
+ * (villes à ordre fixe), ou la ligne la moins avancée en changeant de ligne à chaque fois.
  */
 export function trajetDuJour(s: AppState): Arret | null {
   if (s.lesson && ARRET_BY_ID[s.lesson.station]) return ARRET_BY_ID[s.lesson.station]
   const derniere = Object.entries(s.stations).sort((a, b) => b[1].at - a[1].at)[0]?.[0]
   const ville = villeDuJour(s)
   const restantes = LIGNES.filter((l) => l.ville === ville && prochain(s, l))
+  if (ORDRE_FIXE.includes(ville)) return restantes.length ? prochain(s, restantes[0]) : null
   const autres = restantes.filter((l) => !ARRET_BY_ID[derniere]?.lignes.includes(l.id))
   const part = (l: Ligne) => avancement(s, l).faits / avancement(s, l).total
   const choix = (autres.length ? autres : restantes).sort((a, b) => part(a) - part(b))

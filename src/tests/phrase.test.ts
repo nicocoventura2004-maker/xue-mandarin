@@ -15,6 +15,7 @@ describe('pinyin d’une phrase', () => {
     ['没收到，这个箱子放在哪儿？', 'Méi shōu dào, zhè ge xiāng zi fàng zài nǎr ?'],
     ['我去过中国，没吃过饺子。', 'Wǒ qù guo Zhōng guó, méi chī guo jiǎo zi.'],
     ['他走过来了。', 'Tā zǒu guò lái le.'],
+    ['他睡了一个小时的觉，觉得很好。', 'Tā shuì le yí gè xiǎo shí de jiào, jué de hěn hǎo.'],
   ])('%s', (zh, py) => expect(phrasePinyin(zh)).toBe(py))
 })
 

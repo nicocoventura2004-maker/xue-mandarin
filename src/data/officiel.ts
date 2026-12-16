@@ -622,7 +622,8 @@ export const GRAMMAIRE_NIVEAU3 = `
     return { n: Number(n), point, categorie };
   });
 
-/** Mots officiels des niveaux 1 et 2 (même source, même format) : le HSK 3 les suppose connus. Servent au test de niveau. */
+/** Mots officiels des niveaux 1 et 2 (même source, même format) : le HSK 3 les suppose connus. Servent au test de niveau.
+ * Un mot classé à plusieurs niveaux (« 一级（二级） ») compte à son premier niveau : 好, 叫, 家… (300 et 200 mots). */
 export const OFFICIEL_NIVEAU1 = `
 爱|ài|动
 八|bā|数
@@ -630,6 +631,7 @@ export const OFFICIEL_NIVEAU1 = `
 吧|ba|助
 白天|báitiān|名
 百|bǎi|数
+半|bàn|数、（副）
 包子|bāozi|名
 杯子|bēizi|名
 本1|běn|量
@@ -655,6 +657,7 @@ export const OFFICIEL_NIVEAU1 = `
 的|de|助
 第|dì|前缀
 弟弟|dìdi|名
+点1|diǎn|量、（名）
 店|diàn|名
 电话|diànhuà|名
 电脑|diànnǎo|名
@@ -665,7 +668,9 @@ export const OFFICIEL_NIVEAU1 = `
 都|dōu|副
 读|dú|动
 读书|dúshū|动
+对|duì|形、介、（动、量）
 对不起|duìbuqǐ|动
+多|duō|形、动、代、（数、副）
 多少|duōshao|代
 儿子|érzi|名
 二|èr|数
@@ -674,11 +679,13 @@ export const OFFICIEL_NIVEAU1 = `
 房间|fángjiān|名
 非常|fēicháng|副
 飞机|fēijī|名
+分|fēn|量、（动、名）
 分钟|fēnzhōng|量
 高兴|gāoxìng|形
 歌|gē|名
 哥哥|gēge|名
 个|gè|量
+给|gěi|动、（介）
 公司|gōngsī|名
 工作|gōngzuò|动、名
 狗|gǒu|名
@@ -688,6 +695,7 @@ export const OFFICIEL_NIVEAU1 = `
 孩子|háizi|名
 汉语|Hànyǔ|名
 汉字|Hànzì|名
+好|hǎo|形、（副）、（动）
 好吃|hǎochī|形
 好看|hǎokàn|形
 好听|hǎotīng|形
@@ -697,14 +705,17 @@ export const OFFICIEL_NIVEAU1 = `
 和1|hé|介、连
 很|hěn|副
 后|hòu|名
+回|huí|动、（量）
 会1|huì|动
 火车|huǒchē|名
 鸡蛋|jīdàn|名
 几|jǐ|代、数
+家|jiā|名、量、（后缀）
 家人|jiārén|名
 见|jiàn|动
 件|jiàn|量
 饺子|jiǎozi|名
+叫|jiào|动、（介）
 姐姐|jiějie|名
 今年|jīnnián|名
 今天|jīntiān|名
@@ -749,6 +760,7 @@ export const OFFICIEL_NIVEAU1 = `
 哪里|nǎlǐ|代
 哪儿|nǎr|代
 哪些|nǎxiē|代
+那|nà|代、（连）
 那边|nàbiān|代
 那个|nàge|代
 那里|nàlǐ|代
@@ -784,6 +796,7 @@ export const OFFICIEL_NIVEAU1 = `
 热|rè|形
 人|rén|名
 认识|rènshi|动
+日|rì|量、（名）
 三|sān|数
 商店|shāngdiàn|名
 上|shàng|名、动
@@ -870,12 +883,14 @@ export const OFFICIEL_NIVEAU1 = `
 医生|yīshēng|名
 医院|yīyuàn|名
 一半|yíbàn|数
+一下|yíxià|数量、（副）
 椅子|yǐzi|名
 一点儿|yìdiǎnr|数量
 一些|yìxiē|数量
 有|yǒu|动
 有的|yǒude|代
 有点儿|yǒudiǎnr|副
+有些|yǒuxiē|代、（副）
 雨|yǔ|名
 元|yuán|量
 月|yuè|名
@@ -894,6 +909,7 @@ export const OFFICIEL_NIVEAU1 = `
 这里|zhèlǐ|代
 这儿|zhèr|代
 这些|zhèxiē|代
+真|zhēn|副、（形）
 正在|zhèngzài|副
 只|zhī|量
 知道|zhīdào|动
@@ -921,11 +937,13 @@ export const OFFICIEL_NIVEAU2 = `
 啊|a|助
 爱好|àihào|动、名
 白色|báisè|名
+班|bān|名、（量）
 帮|bāng|动
 帮忙|bāngmáng|动
 包|bāo|动、名、量
 本子|běnzi|名
 比|bǐ|动、介
+笔|bǐ|名、（量）
 别1|bié|副
 不错|búcuò|形
 不好意思|bù hǎoyìsi|
@@ -938,15 +956,20 @@ export const OFFICIEL_NIVEAU2 = `
 出去|chūqù|动
 床|chuáng|名
 词|cí|名
+次|cì|量、（形）
+从|cóng|介、（副）
 从小|cóngxiǎo|副
 错|cuò|形
 打1|dǎ|动
 打车|dǎchē|动
 打开|dǎkāi|动
+但|dàn|连、（副）
 但是|dànshì|连
 得|de|助
 地|de|助
+等1|děng|动、（介）
 地铁|dìtiě|名
+点2|diǎn|动、（名、量）
 懂|dǒng|动
 动|dòng|动
 饭馆|fànguǎn|名
@@ -955,6 +978,7 @@ export const OFFICIEL_NIVEAU2 = `
 高中|gāozhōng|名
 告诉|gàosu|动
 个子|gèzi|名
+跟|gēn|介、连、（名、动）
 公交车|gōngjiāochē|名
 过|guò|动
 过来|guòlái|动
@@ -967,6 +991,7 @@ export const OFFICIEL_NIVEAU2 = `
 红色|hóngsè|名
 后面|hòumiàn|名
 花1|huā|动
+花2|huā|名、（形）
 画|huà|动、名
 坏|huài|形
 回来|huílái|动
@@ -974,6 +999,7 @@ export const OFFICIEL_NIVEAU2 = `
 机场|jīchǎng|名
 机票|jīpiào|名
 记得|jìde|动
+间|jiān|量、（名）
 教|jiāo|动
 教室|jiàoshì|名
 介绍|jièshào|动
@@ -983,6 +1009,7 @@ export const OFFICIEL_NIVEAU2 = `
 进去|jìnqù|动
 经常|jīngcháng|副
 酒店|jiǔdiàn|名
+就|jiù|副、（介）
 咖啡|kāfēi|名
 开始|kāishǐ|动、名
 开学|kāixué|动
@@ -1002,11 +1029,14 @@ export const OFFICIEL_NIVEAU2 = `
 路上|lùshang|名
 旅游|lǚyóu|动
 绿茶|lǜchá|名
+绿色|lǜsè|名、（形）
 慢|màn|形
 没意思|méi yìsi|
+每|měi|代、（副）
 门|mén|名
 门口|ménkǒu|名
 门票|ménpiào|名
+面1|miàn|后缀、（动、名、量）
 名|míng|名、量
 拿|ná|动
 那么|nàme|代、连
@@ -1025,6 +1055,7 @@ export const OFFICIEL_NIVEAU2 = `
 前面|qiánmiàn|名
 晴|qíng|形
 球|qiú|名
+让|ràng|动、（介）
 肉|ròu|名
 商场|shāngchǎng|名
 上来|shànglái|动
@@ -1033,6 +1064,7 @@ export const OFFICIEL_NIVEAU2 = `
 上网|shàngwǎng|动
 身体|shēntǐ|名
 生日|shēngrì|名
+时|shí|名、（量）
 事情|shìqing|名
 手|shǒu|名
 手表|shǒubiǎo|名
@@ -1041,9 +1073,12 @@ export const OFFICIEL_NIVEAU2 = `
 送|sòng|动
 虽然|suīrán|连
 所以|suǒyǐ|连
+疼|téng|形、（动）
 踢|tī|动
 题|tí|名
+条|tiáo|量、（名）
 跳舞|tiàowǔ|动
+头|tóu|名、（量）、（形）
 外国|wàiguó|名
 外面|wàimiàn|名
 完|wán|动
@@ -1069,6 +1104,7 @@ export const OFFICIEL_NIVEAU2 = `
 药|yào|名
 药店|yàodiàn|名
 爷爷|yéye|名
+一会儿|yíhuìr|数量、（副）
 已经|yǐjīng|副
 一起|yìqǐ|副
 意思|yìsi|名
@@ -1088,6 +1124,8 @@ export const OFFICIEL_NIVEAU2 = `
 这么|zhème|代
 这样|zhèyàng|代
 着|zhe|助
+正|zhèng|副、（形）
+周|zhōu|名、（量）
 准备|zhǔnbèi|动
 自己|zìjǐ|代
 走|zǒu|动

@@ -33,6 +33,9 @@ function lecture(zh: string, i: number): string | undefined {
       return /^净/.test(apres) ? undefined : 'gàn'
     case '教':
       return /^[室师育练]/.test(apres) ? undefined : 'jiāo'
+    case '觉':
+      // 睡觉 coupé (睡了一个小时的觉) : jiào ; 觉得 : jué
+      return /[的个一]$/.test(avant) && !/^得/.test(apres) ? 'jiào' : undefined
     case '种':
       return 'zhǒng'
     case '更':

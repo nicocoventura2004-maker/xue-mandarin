@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Tiger } from '../components/Tiger'
 import { WORD_BY_ID } from '../data/hsk3'
 import { ARRET_BY_ID, LIGNE_BY_ID, LIGNES, VILLE_BY_ID, VILLES, type Arret, type Ligne, type VilleId } from '../data/metro'
-import { avancement, estConnue, estFait, estOuvert, prochain, trajetDuJour } from '../lib/metro'
+import { avancement, estConnue, estFait, estOuvert, ligneAvant, prochain, trajetDuJour } from '../lib/metro'
 import { joinSyllables } from '../lib/pinyin'
 import { setState, useAppState, type AppState } from '../lib/store'
 
@@ -55,6 +55,8 @@ function carte(s: AppState, a: Arret, l: Ligne): { sur: string; note?: string; b
     const avant = a.lignes.map((id) => LIGNE_BY_ID[id]).map((x) => x.arrets[x.arrets.indexOf(a.id) - 1])
     return { sur: 'Pas encore ouverte', note: `Après : ${avant.filter((id) => !estFait(s, id)).map((id) => ARRET_BY_ID[id].titre).join(' et ')}` }
   }
+  const avant = ligneAvant(s, l)
+  if (avant) return { sur: 'Pas encore ouverte', note: `D’abord : finir la ligne ${avant.code}` }
   return { sur: 'Pas encore ouverte', note: `D’abord : ${prochain(s, l)?.titre}` }
 }
 
@@ -81,7 +83,9 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
     setLigneId((lignes.find((l) => prochain(s, l)) ?? lignes[0]).id)
     setChoisi(null)
   }
-  const courant = prochain(s, ligne)
+  // Ligne fermée tant que celle d'avant n'est pas finie (Pékin) : pas de station en cours, pas de tigre
+  const fermee = !!ligneAvant(s, ligne)
+  const courant = fermee ? null : prochain(s, ligne)
   const enCours = s.lesson && ligne.arrets.includes(s.lesson.station) ? ARRET_BY_ID[s.lesson.station] : null
   const [choisi, setChoisi] = useState<string | null>(() => (garde?.faites === faites ? garde.choisi : null))
   useEffect(() => {
@@ -89,7 +93,7 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
   }, [ligneId, choisi, faites])
   const arret = (choisi && ligne.arrets.includes(choisi) ? ARRET_BY_ID[choisi] : null) ?? enCours ?? courant ?? ARRET_BY_ID[ligne.arrets[0]]
   const { points, hauteur } = placer(ligne, courant?.id)
-  const iCourant = courant ? ligne.arrets.indexOf(courant.id) : points.length - 1
+  const iCourant = courant ? ligne.arrets.indexOf(courant.id) : fermee ? -1 : points.length - 1
   const { faits, total } = avancement(s, ligne)
   const c = carte(s, arret, ligne)
 
