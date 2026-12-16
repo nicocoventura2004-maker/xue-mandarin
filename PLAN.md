@@ -15,7 +15,7 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
 - **Essayé sur un vrai iPhone :** l'app s'ouvre en mode avion depuis l'icône d'accueil (16 décembre). Le reste de la partie 11 n'a pas encore été essayé.
 - **L'utilisatrice n'a pas encore accès à l'app :** aucune vraie progression à protéger pour l'instant, mais les règles de sauvegarde s'appliquent déjà.
 - **En cours : niveaux 1 et 2 en stations (demande de l'utilisatrice, validée le 16 décembre).** Trois étapes :
-  1. Écran « Dans cette station » avec « Je connais déjà » (partie 6) : **fait, en commit local, pas encore publié.**
+  1. Écran « Dans cette station » avec « Je connais déjà » (partie 6) : **en ligne depuis le 16 décembre** (commit `34248e3`).
   2. Une ville Pékin pour les niveaux 1 et 2 : environ 425 mots (les 40 déjà à Chengdu y restent), environ 120 stations, 5 lignes, les points de grammaire officiels des niveaux 1 et 2, des dialogues avec seulement des caractères des niveaux 1 et 2, environ 1 000 sons. Un choix de ville sur le plan, les deux restent ouvertes. Montrer d'abord au propriétaire les lignes et une station type.
   3. Le test de niveau place dans Pékin : une station dont tous les mots sont connus est marquée « connue ». Les « 5 mots à apprendre » du jour disparaissent, les vérifications restent. Changement de sauvegarde : passe par `migrate.ts`, avec un test.
 - **À faire ensuite, dans cet ordre :**
