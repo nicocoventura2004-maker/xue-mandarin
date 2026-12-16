@@ -4,16 +4,23 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
 
 ## 0. Reprendre le projet (à lire en premier)
 
-### Où on en est
-- **En ligne :** étapes 0 à 3, 5 et 6 (voir partie 9) : révisions, 87 stations de métro, 96 points de grammaire, mode silencieux, bouton feedback, tigre animé.
-- **Fait la nuit du 15 au 16 décembre, en commits locaux, pas encore publié :**
-  - 174 stations de 3 ou 4 mots, dialogues de 4 répliques, nouveau déroulé partout (partie 6) ; la démo `?demo` est retirée ;
-  - révisions : un exercice par carte, la production d'abord, exercice « Quel ton entends-tu ? » ;
-  - 422 fiches des mots des niveaux 1 et 2 qui manquaient, avec leurs sons ;
-  - test de niveau, version courte (partie 7) ;
-  - tableau de contrôle des sources, `sources.csv` (partie 5).
-- **À faire ensuite :** relire les dialogues et les nouvelles fiches (partie 5), essayer sur iPhone, puis publier avec l'accord du propriétaire.
-- **Jamais fait :** les essais sur un vrai iPhone (partie 11) et une relecture par un sinophone.
+### Où on en est (16 décembre 2026, fin de journée)
+- **En ligne, tout est publié** (dernier commit publié : `f9fbddf`). Étapes 0 à 6 faites (partie 9) :
+  - révisions FSRS : un exercice par carte, la production d'abord, exercice « Quel ton entends-tu ? », 60 révisions par jour au plus ;
+  - 174 stations de 3 ou 4 mots, dialogues de 4 répliques, 96 points de grammaire, 216 caractères à écrire répartis (partie 6) ;
+  - 422 fiches des mots des niveaux 1 et 2 hors stations, et leur test de niveau (partie 7) ;
+  - voix Azure (2 935 sons), mode silencieux, bouton feedback, tigre animé ;
+  - tableau de contrôle des sources, `sources.csv` (partie 5) ;
+  - bloc « Hors ligne » dans les Réglages : dit si l'app s'ouvre en mode avion.
+- **Essayé sur un vrai iPhone :** l'app s'ouvre en mode avion depuis l'icône d'accueil (16 décembre). Le reste de la partie 11 n'a pas encore été essayé.
+- **L'utilisatrice n'a pas encore accès à l'app :** aucune vraie progression à protéger pour l'instant, mais les règles de sauvegarde s'appliquent déjà.
+- **À faire ensuite, dans cet ordre :**
+  1. Relire les dialogues écrits par IA, en commençant par la première station de chaque ligne : `matin`, `famille`, `classe`, `collegues`, `saisons`, `ville`, `fetes` (dans `sources.csv`, filtrer « type » sur « dialogue »).
+  2. Relire les 422 fiches des niveaux 1 et 2 (section « Bases » de `hsk3.ts`) : écrites et relues par le même modèle.
+  3. Essayer sur iPhone la liste de la partie 11, puis donner l'accès à l'utilisatrice.
+  4. Après son premier test de niveau : ajuster les seuils (partie 7).
+- **Sécurité :** la clé 1 d'Azure est passée dans une discussion avec Claude. Le propriétaire doit la régénérer dans le portail Azure et mettre la nouvelle dans `azure.env` (jamais versionné).
+- **Jamais fait :** une relecture par un sinophone.
 
 ### Pour qui
 - **L'utilisatrice** (« elle » dans ce document) est une amie du propriétaire. Elle parle français, apprend sur son iPhone, 10 minutes par jour. Elle a fourni les images qui ont inspiré le style.
@@ -50,6 +57,7 @@ Le propriétaire colle le rapport. Chaque entrée indique la page, le mot, l'exe
 - **Un fichier de tracé par caractère** rendait l'installation très lente : tout est réuni dans `strokes.json`, généré avant `dev` et `build`. Un caractère affiché au pinceau hors du vocabulaire doit être ajouté à la liste de `scripts/copy-strokes.mjs`.
 - **pinyin-pro se trompe** sur 得, 地, 还, 长, 只, 干, 没, 教, 种 et sur des tons neutres. Les corrections sont dans `src/lib/phrase.ts`, avec des tests.
 - **Voix :** les sons sont enregistrés à l'avance avec une voix Azure (`npm run voix`, un mp3 par texte dans `public/audio`), puis gardés hors ligne par l'app en arrière-plan. S'il manque un son, l'app prend la voix du téléphone, bien moins bonne. Offre gratuite Azure : 20 sons par minute, le script attend tout seul. La voix lit parfois mal un caractère isolé à plusieurs lectures : le champ 6 de `hsk3.ts` fait lire un homophone.
+- **Hors ligne sur iPhone :** juste après une publication, l'app peut ne pas s'ouvrir en mode avion tant que la nouvelle version n'a pas fini de s'installer. L'ouvrir avec du réseau, la fermer complètement, puis la rouvrir. Le bloc « Hors ligne » des Réglages dit si elle est prête. Essayé sur iPhone le 16 décembre : ça marche. Le navigateur intégré de Claude bloque ce module sur les sites en ligne : tester avec `npm run verif` ou sur l'iPhone.
 - **Safari et le son :** un son ne peut jouer qu'après un premier toucher. L'app débloque son lecteur au premier toucher, avec un son vide.
 - **Étages chinois :** 八层 est le septième étage français.
 - **« Montre-moi » compte comme une erreur.** Une question ratée ne revient qu'une fois dans une station, sinon on pouvait rester coincé.
@@ -69,7 +77,7 @@ Une app iPhone pour apprendre le mandarin du nouveau HSK 3, en leçons courtes :
 | Programme | **Validé** : nouveau HSK 3.0 (programme officiel de novembre 2025) |
 | Format métro, une ville par niveau | **Validé**, détails en partie 6. Chengdu pour le HSK 3 |
 | Relecture du chinois | **Validé** : Claude et des agents IA, méthode en partie 5 |
-| Niveaux 1 et 2 | **Proposé, à valider** : test de niveau, partie 7 |
+| Niveaux 1 et 2 | **En ligne** : test de niveau, version courte (mots à apprendre dans les révisions, sans stations), partie 7 |
 | Anciens mots hors programme | **Validé** : gardés en révision, jamais proposés comme nouveaux |
 | Tracé | **Validé** : seulement les 250 caractères à savoir écrire, les autres caractères du mot sont affichés |
 | Examen | Aucun de prévu pour l'instant |
@@ -217,7 +225,7 @@ Révisions, 5 min. Une station, 3 à 4 min. Bilan avec la mascotte, 1 min.
 
 ## 7. Test de niveau
 
-Fait le 16 décembre, version courte : les mots à apprendre vont dans les révisions, sans stations. Code : `src/lib/niveau.ts` et `src/screens/Niveau.tsx`. Le HSK 3.0 suppose connus les mots des niveaux 1 et 2 : 422 d'entre eux ne sont dans aucune station, c'est eux que le test trie.
+En ligne depuis le 16 décembre, version courte : les mots à apprendre vont dans les révisions, sans stations. Code : `src/lib/niveau.ts` et `src/screens/Niveau.tsx`. Le HSK 3.0 suppose connus les mots des niveaux 1 et 2 : 422 d'entre eux ne sont dans aucune station, c'est eux que le test trie.
 
 1. **40 mots**, environ 5 minutes : 20 de niveau 1, puis 20 de niveau 2. Elle voit le mot et choisit son sens parmi quatre, ou touche « Je ne sais pas ».
 2. **Résultat par niveau :**
@@ -252,7 +260,7 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 | 1. Feedback (en ligne, à essayer sur iPhone) | Bouton, contexte, file hors ligne, tableau, rapport | Un feedback envoyé d'un vrai iPhone arrive dans le tableau et le rapport par e-mail |
 | 2. Contenu (en ligne) | 500 mots, 96 points de grammaire, sources, vérification | Aucun mot officiel manquant, chaque fiche a une source et un statut |
 | 3. Leçons et métro (en ligne) | Stations, plan, trajet du jour, mode silencieux | Une station se fait en entier hors ligne et reprend après fermeture |
-| 4. Test de niveau (fait, pas encore publié) | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |
+| 4. Test de niveau (en ligne) | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |
 | 5. Mascotte (en ligne) | Humeurs et animations du tigre | Chaque réaction se déclenche au bon moment |
 | 6. Design (en ligne) | Écrans, icône, modes clair et sombre | Comparaison des écrans avec la maquette |
 
