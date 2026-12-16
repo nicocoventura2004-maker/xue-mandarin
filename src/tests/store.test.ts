@@ -59,11 +59,14 @@ describe('sauvegarde', () => {
   it('complète une sauvegarde d’avant les leçons, et garde les stations faites', async () => {
     const avant = { version: 2, cards: { '阿姨:read': card(1) }, introduced: { 阿姨: '2026-12-01' }, days: {}, settings: v1().settings }
     const { getState, importState } = await boot({ 'xue:v2': JSON.stringify(avant) })
-    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false }, stations: {}, lesson: null, niveau: null })
+    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false }, stations: {}, lesson: null, niveau: null, ville: 'pekin' })
     const lesson = { station: 'corps', steps: ['dialogue'], done: 0, good: 0, asked: 0, learned: [], ms: 0 }
     const apres = { ...avant, stations: { matin: { at: 5, good: 5, total: 6 } }, lesson }
     importState(JSON.stringify(apres))
-    expect(getState()).toMatchObject({ stations: apres.stations, lesson })
+    // Une station déjà faite à Chengdu : le plan reste sur Chengdu
+    expect(getState()).toMatchObject({ stations: apres.stations, lesson, ville: 'chengdu' })
+    importState(JSON.stringify({ ...apres, ville: 'pekin' }))
+    expect(getState().ville).toBe('pekin')
     importState(JSON.stringify({ ...avant, stations: null, lesson: 'abîmé' }))
     expect(getState()).toMatchObject({ cards: avant.cards, stations: {}, lesson: null })
     // La leçon de démonstration n'existe plus
@@ -215,12 +218,12 @@ describe('test de niveau', () => {
   }
   const reponses = (ids: string[], bons: number) => Object.fromEntries(ids.map((id, i) => [id, i < bons]))
 
-  it('pose 20 mots par niveau, hors stations, avec quatre sens différents', async () => {
-    const { getState, tirerTest, inProgram } = { ...(await bootNiveau()), ...(await import('../lib/programme')) }
+  it('pose 20 mots par niveau, pris dans les stations de Pékin, avec quatre sens différents', async () => {
+    const { getState, tirerTest, aPekin } = { ...(await bootNiveau()), ...(await import('../lib/programme')) }
     const { questions, ecriture } = tirerTest(getState())
     expect(questions.filter((q) => q.word.level === '1')).toHaveLength(20)
     expect(questions.filter((q) => q.word.level === '2')).toHaveLength(20)
-    expect(questions.filter((q) => inProgram(q.word))).toEqual([])
+    expect(questions.filter((q) => !aPekin(q.word))).toEqual([])
     for (const q of questions) {
       expect(q.choix.map((w) => w.id)).toContain(q.word.id)
       expect(new Set(q.choix.map((w) => w.fr.split(' ; ')[0])).size).toBe(4)
@@ -261,28 +264,56 @@ describe('test de niveau', () => {
     )
   })
 
-  it('ajoute 5 mots à apprendre par jour et vérifie 5 mots présumés connus', async () => {
-    const { getState, setState, tirerTest, enregistrerTest, ajouterMotsDuJour, verificationsDuJour, verifier, dayKey } = await bootNiveau()
+  it('marque connues les stations de Pékin dont tous les mots sont sus, et vérifie 5 mots par jour', async () => {
+    const { getState, setState, tirerTest, enregistrerTest, verificationsDuJour, verifier, dayKey, WORD_BY_ID } = await bootNiveau()
+    const { estConnue, estFait, trajetDuJour } = await import('../lib/metro')
+    const { ARRETS } = await import('../data/metro')
+    const pekin = ARRETS.filter((a) => a.ville === 'pekin')
+    expect(pekin.some((a) => estConnue(getState(), a.id))).toBe(false)
+    // Tout est su : toutes les stations de Pékin sont connues, le trajet passe à Chengdu
     const { questions } = tirerTest(getState())
-    enregistrerTest({ mots: reponses(questions.map((q) => q.word.id), 30), tri: {}, ecriture: {} })
-    const avant = getState().niveau!
-    expect(Object.keys(getState().introduced)).toHaveLength(5)
-    expect(avant.ajoutJour).toBe(dayKey())
-    ajouterMotsDuJour()
-    expect(Object.keys(getState().introduced)).toHaveLength(5)
-    // Le lendemain, 5 de plus
-    setState((s) => ({ ...s, niveau: { ...s.niveau!, ajoutJour: '2000-01-01' } }))
-    ajouterMotsDuJour()
-    expect(Object.keys(getState().introduced)).toHaveLength(10)
-    expect(getState().niveau!.aApprendre).toHaveLength(avant.aApprendre.length - 5)
+    enregistrerTest({ mots: reponses(questions.map((q) => q.word.id), 40), tri: {}, ecriture: {} })
+    expect(pekin.filter((a) => !estConnue(getState(), a.id))).toEqual([])
+    expect(trajetDuJour(getState())?.ville).toBe('chengdu')
+    // Rien n'entre dans les révisions, rien n'est enregistré comme station faite
+    expect(Object.keys(getState().introduced)).toHaveLength(0)
+    expect(getState().stations).toEqual({})
+    // Vérifications : un mot raté rend sa station à faire
     const v = verificationsDuJour(getState())
     expect(v).toHaveLength(5)
     verifier(v[0], true)
     verifier(v[1], false)
     expect(getState().niveau!.connus[v[0]]).toBe(dayKey())
     expect(getState().niveau!.connus[v[1]]).toBeUndefined()
-    expect(getState().niveau!.aApprendre[0]).toBe(v[1])
+    const station = pekin.find((a) => a.type === 'station' && a.words.includes(v[1]))!
+    expect(estFait(getState(), station.id)).toBe(false)
+    expect(trajetDuJour(getState())?.ville).toBe('pekin')
+    expect(WORD_BY_ID[v[1]].level).toMatch(/^[12]$/)
     expect(verificationsDuJour(getState())).toHaveLength(3)
+    // Refaire le test : un mot de Pékin déjà en révision, hors station faite, compte comme connu
+    setState((s) => ({ ...s, introduced: { ...s.introduced, [v[1]]: '2026-12-01' } }))
+    const { questions: q2 } = tirerTest(getState())
+    enregistrerTest({ mots: reponses(q2.map((q) => q.word.id), 40), tri: {}, ecriture: {} })
+    expect(estFait(getState(), station.id)).toBe(true)
+  })
+
+  it('ne marque connue que la station dont tous les mots sont sus', async () => {
+    const { getState, setState } = await bootNiveau()
+    const { estConnue } = await import('../lib/metro')
+    const { ARRET_BY_ID } = await import('../data/metro')
+    const a = ARRET_BY_ID['pk-magasin']
+    const niveau = (ids: string[]) => ({ date: '', scores: null, connus: Object.fromEntries(ids.map((id) => [id, ''])), aApprendre: [], ajoutJour: '', verifs: { jour: '', n: 0 } })
+    setState((s) => ({ ...s, niveau: niveau(a.words.slice(1)) }))
+    expect(estConnue(getState(), a.id)).toBe(false)
+    setState((s) => ({ ...s, niveau: niveau(a.words) }))
+    expect(estConnue(getState(), a.id)).toBe(true)
+    // Un mot dans les révisions ne suffit pas (une leçon laissée en cours)
+    setState((s) => ({ ...s, niveau: niveau(a.words.slice(1)), introduced: { [a.words[0]]: '2026-12-01' } }))
+    expect(estConnue(getState(), a.id)).toBe(false)
+    // Jamais à Chengdu
+    const chengdu = ARRET_BY_ID['matin']
+    setState((s) => ({ ...s, niveau: niveau(chengdu.words) }))
+    expect(estConnue(getState(), 'matin')).toBe(false)
   })
 
   it('garde le test de niveau dans la sauvegarde, et oublie un test illisible', async () => {

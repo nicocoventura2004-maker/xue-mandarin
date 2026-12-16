@@ -88,7 +88,7 @@ export function Home({ onStart, onStation, onSettings, onNiveau }: { onStart: ()
         {s.niveau === null && (
           <section className="niveau-carte">
             <h2>Tu connais déjà un peu de chinois ?</h2>
-            <p>Un test de 5 minutes sur les niveaux 1 et 2. Les mots que tu sais déjà ne te seront pas réappris.</p>
+            <p>Un test de 5 minutes sur les niveaux 1 et 2. Les stations de Pékin que tu connais déjà seront marquées connues.</p>
             <div className="niveau-btns">
               <button className="btn btn-ghost" onClick={reporterTest}>
                 Plus tard

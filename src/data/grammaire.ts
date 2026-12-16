@@ -1,4 +1,4 @@
-// Les 96 points de grammaire du niveau 3 (programme officiel HSK 3.0, voir GRAMMAIRE_NIVEAU3).
+// Les 96 points de grammaire du niveau 3 (numéros 1 à 96 ; ceux des niveaux 1 et 2 sont dans grammaire12.ts) (programme officiel HSK 3.0, voir GRAMMAIRE_NIVEAU3).
 // Explications, exemples et exercices rédigés pour l'app (aucune phrase copiée du programme).
 //
 // Un point : g(numéro officiel, titre, explication, [exemple, exemple], exercice).
@@ -6,12 +6,13 @@
 // Exercice : [phrase avec ＿, choix (le premier est la bonne réponse), traduction de la phrase complète].
 // Le pinyin est calculé par l'app. Ne jamais changer le numéro d'un point publié : il sert d'identifiant.
 
+import { POINTS_12 } from './grammaire12'
 import type { Status } from './hsk3'
 
 export type Exemple = { zh: string; fr: string }
 export type Exercice = { phrase: string; choix: string[]; fr: string }
 export type PointGrammaire = {
-  /** numéro dans le programme officiel (1 à 96), sert d'identifiant */
+  /** numéro dans le programme officiel (1 à 96 au niveau 3, 1000 + n au niveau 1, 2000 + n au niveau 2), sert d'identifiant */
   n: number
   titre: string
   explication: string
@@ -635,5 +636,6 @@ g(96, 'Deux nombres qui se suivent : environ',
    ['她看起来十五六岁。', 'Elle a l’air d’avoir quinze ou seize ans.']],
   ['从我家到学校，走路要十五＿分钟。', ['六', '七', '多'], 'De chez moi à l’école, il faut quinze ou seize minutes à pied.'])
 
-export const GRAMMAIRE: PointGrammaire[] = POINTS
-export const POINT_BY_N: Record<number, PointGrammaire> = Object.fromEntries(POINTS.map((p) => [p.n, p]))
+/** Les 244 points : niveaux 1 et 2 (Pékin), puis niveau 3 (Chengdu). */
+export const GRAMMAIRE: PointGrammaire[] = [...POINTS_12, ...POINTS]
+export const POINT_BY_N: Record<number, PointGrammaire> = Object.fromEntries(GRAMMAIRE.map((p) => [p.n, p]))

@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { FeedbackButton, FeedbackHost } from './components/Feedback'
 import { setPage, useFeedbackOpen } from './lib/feedback'
 import { ouvrir } from './lib/metro'
-import { ajouterMotsDuJour } from './lib/niveau'
 import { setUpdateBusy } from './lib/update'
 import { Home } from './screens/Home'
 import { Lesson } from './screens/Lesson'
@@ -36,14 +35,6 @@ export default function App() {
   }
   const sortir = () => setSession(null)
   const testNiveau = () => setSession({ niveau: true, n: Date.now() })
-
-  // Mots à apprendre du test de niveau : quelques-uns par jour, à l'ouverture ou au retour dans l'app
-  useEffect(() => {
-    ajouterMotsDuJour()
-    const vu = () => document.visibilityState === 'visible' && ajouterMotsDuJour()
-    document.addEventListener('visibilitychange', vu)
-    return () => document.removeEventListener('visibilitychange', vu)
-  }, [])
 
   const reglages = () => setTab('settings')
 

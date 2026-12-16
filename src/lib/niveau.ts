@@ -1,12 +1,12 @@
-// Test de niveau : ce qu'elle sait déjà des niveaux 1 et 2 du HSK 3.0, que le HSK 3 suppose connus.
-// Les mots ratés vont dans les révisions, 5 par jour, sans station. Les mots présumés connus sont
-// vérifiés discrètement, 5 par jour, dans les révisions.
+// Test de niveau : ce qu'elle sait déjà des niveaux 1 et 2 du HSK 3.0, appris dans les stations de Pékin.
+// Une station de Pékin dont tous les mots sont présumés connus est « connue » : le trajet la saute
+// (voir estConnue dans metro.ts). Les mots présumés connus sont vérifiés discrètement, 5 par jour,
+// dans les révisions ; un mot raté rend sa station à faire.
 import { WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
 import { ARRETS } from '../data/metro'
-import { melange, proches, sensCourt } from './metro'
-import { A_ECRIRE, inProgram, tracePositions } from './programme'
-import { introduce } from './srs'
-import { dayKey, getState, setState, type AppState, type Niveau } from './store'
+import { caracteresAEcrire, estConnue, melange, proches, sensCourt } from './metro'
+import { aPekin, tracePositions } from './programme'
+import { dayKey, setState, type AppState, type Niveau } from './store'
 
 export type NiveauHSK = '1' | '2'
 export const NIVEAUX: NiveauHSK[] = ['1', '2']
@@ -18,18 +18,19 @@ export const SEUIL_TRI = 12
 /** Mots à tracer de mémoire, et seuil au-delà duquel les autres caractères sont présumés sus. */
 export const MOTS_ECRITURE = 8
 export const SEUIL_ECRITURE = 6
-/** Mots à apprendre ajoutés aux révisions chaque jour, et mots présumés connus vérifiés chaque jour. */
-export const AJOUTS_PAR_JOUR = 5
+/** Mots présumés connus vérifiés chaque jour. */
 export const VERIFS_PAR_JOUR = 5
 
-/** Mots d'un niveau que le test peut poser : hors stations (elles les apprennent déjà), pas encore découverts. */
+const STATION_DU_MOT = Object.fromEntries(ARRETS.filter((a) => a.type === 'station').flatMap((a) => a.words.map((id) => [id, a.id])))
+const stationFaite = (s: AppState, id: string) => !!s.stations[STATION_DU_MOT[id]]
+
+/** Mots d'un niveau que le test peut poser : ceux des stations de Pékin, pas encore découverts. */
 export function candidats(s: AppState, niveau: NiveauHSK): Word[] {
-  return WORDS.filter((w) => w.level === niveau && !inProgram(w) && !s.introduced[w.id])
+  return WORDS.filter((w) => w.level === niveau && aPekin(w) && !s.introduced[w.id])
 }
 
-/** Caractères à écrire qu'aucune station ne fait tracer. */
-const EN_STATION = new Set(ARRETS.filter((a) => a.type === 'station').flatMap((a) => a.words.flatMap((id) => [...WORD_BY_ID[id].hanzi])))
-export const ECRITURE_HORS_STATION = [...A_ECRIRE].filter((c) => !EN_STATION.has(c))
+/** Caractères que les stations de Pékin font tracer. */
+export const ECRITURE_PEKIN = [...new Set(ARRETS.filter((a) => a.ville === 'pekin' && a.type === 'station').flatMap(caracteresAEcrire))]
 
 /** Mots des niveaux 1 et 2 qui font tracer un de ces caractères (les mots d'un caractère d'abord). */
 export function motsEcriture(s: AppState): Word[] {
@@ -39,7 +40,7 @@ export function motsEcriture(s: AppState): Word[] {
   for (const w of mots) {
     const nouveaux = tracePositions(w)
       .map((i) => [...w.hanzi][i])
-      .filter((c) => ECRITURE_HORS_STATION.includes(c) && !vus.has(c))
+      .filter((c) => ECRITURE_PEKIN.includes(c) && !vus.has(c))
     if (!nouveaux.length) continue
     nouveaux.forEach((c) => vus.add(c))
     out.push(w)
@@ -121,11 +122,13 @@ export function classer(s: AppState, r: Resultat): Niveau {
       : Object.keys(r.ecriture).filter((id) => !r.ecriture[id]),
   )
   const ordre = [...new Set([...rates, ...aTracer, ...aApprendre])]
+  // Mots de Pékin déjà dans les révisions hors station (l'ancien test en ajoutait 5 par jour) : connus aussi
+  const enRevision = WORDS.filter((w) => aPekin(w) && s.introduced[w.id] && !stationFaite(s, w.id)).map((w) => w.id)
   const scores = { mots1: score(r.mots, '1').ok, mots2: score(r.mots, '2').ok, ecriture: ecritureOk, ecritureTotal: traces.length }
   return {
     date: dayKey(),
     scores,
-    connus: Object.fromEntries(connus.filter((id) => !aTracer.has(id)).map((id) => [id, ''])),
+    connus: Object.fromEntries([...connus.filter((id) => !aTracer.has(id)), ...enRevision].map((id) => [id, ''])),
     aApprendre: ordre,
     ajoutJour: '',
     verifs: { jour: '', n: 0 },
@@ -135,7 +138,6 @@ export function classer(s: AppState, r: Resultat): Niveau {
 /** Enregistre le résultat du test (un test refait remplace le précédent). */
 export function enregistrerTest(r: Resultat) {
   setState((s) => ({ ...s, niveau: classer(s, r) }))
-  ajouterMotsDuJour()
 }
 
 /** « Plus tard » : le test reste proposé dans les Réglages. */
@@ -145,20 +147,6 @@ export function reporterTest() {
 
 function vide(): Niveau {
   return { date: '', scores: null, connus: {}, aApprendre: [], ajoutJour: '', verifs: { jour: '', n: 0 } }
-}
-
-/** Une fois par jour, les 5 prochains mots à apprendre entrent dans les révisions (dès le lendemain). */
-export function ajouterMotsDuJour() {
-  const s = getState()
-  const n = s.niveau
-  const today = dayKey()
-  if (!n || n.ajoutJour === today || !n.aApprendre.length) return
-  const lot = n.aApprendre.filter((id) => WORD_BY_ID[id] && !s.introduced[id]).slice(0, AJOUTS_PAR_JOUR)
-  lot.forEach((id) => introduce(id))
-  setState((st) => ({
-    ...st,
-    niveau: st.niveau && { ...st.niveau, ajoutJour: today, aApprendre: st.niveau.aApprendre.filter((id) => !st.introduced[id]) },
-  }))
 }
 
 /** Mots présumés connus à vérifier aujourd'hui, 5 au plus. */
@@ -186,10 +174,17 @@ export function verifier(id: string, su: boolean) {
   })
 }
 
-/** Où en sont les niveaux 1 et 2, pour les Réglages. */
-export function bilanNiveau(s: AppState): { connus: number; verifies: number; aApprendre: number } | null {
+/** Où en sont les niveaux 1 et 2, pour les Réglages et la fin du test. */
+export function bilanNiveau(s: AppState): { connus: number; verifies: number; aApprendre: number; stations: number; total: number } | null {
   const n = s.niveau
   if (!n?.scores) return null
   const ids = Object.keys(n.connus)
-  return { connus: ids.length, verifies: ids.filter((id) => n.connus[id]).length, aApprendre: n.aApprendre.length }
+  const pekin = ARRETS.filter((a) => a.ville === 'pekin' && a.type === 'station')
+  return {
+    connus: ids.length,
+    verifies: ids.filter((id) => n.connus[id]).length,
+    aApprendre: n.aApprendre.length,
+    stations: pekin.filter((a) => !s.stations[a.id] && estConnue(s, a.id)).length,
+    total: pekin.length,
+  }
 }

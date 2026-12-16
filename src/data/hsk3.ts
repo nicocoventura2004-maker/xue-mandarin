@@ -623,7 +623,7 @@ const RAW = `
 边|biān|côté, bord|他坐在我边上。|Il est assis à côté de moi.||1|ia|relu
 病|bìng|maladie ; tomber malade|他的病好了。|Il est guéri.||1|ia|relu
 不|bù|ne… pas, non|我不喝咖啡。|Je ne bois pas de café.||1|ia|relu
-不客气|bú kè qi|de rien|不客气，这是我应该做的。|De rien, c'est normal.||1|ia|relu
+不客气|bú kè qi|de rien|不客气，我们是朋友。|De rien, on est amis.||1|ia|relu
 不要|bú yào|ne… pas (pour interdire) ; ne pas vouloir|不要在这里吃东西。|Ne mange pas ici.||1|ia|relu
 菜|cài|plat ; légume|妈妈做的菜很好吃。|Les plats de maman sont très bons.||1|ia|relu
 茶|chá|thé|你喝茶吗？|Tu bois du thé ?||1|ia|relu
@@ -642,7 +642,7 @@ const RAW = `
 第|dì|(préfixe des nombres ordinaux)|这是我第一次来中国。|C'est la première fois que je viens en Chine.||1|ia|relu
 弟弟|dì di|petit frère|我弟弟今年十岁。|Mon petit frère a dix ans cette année.||1|ia|relu
 店|diàn|magasin, boutique|这家店的东西很便宜。|Les articles de cette boutique sont bon marché.||1|ia|relu
-电话|diàn huà|téléphone|你的电话响了。|Ton téléphone sonne.||1|ia|relu
+电话|diàn huà|téléphone|我给妈妈打电话。|J'appelle maman.||1|ia|relu
 电脑|diàn nǎo|ordinateur|我在电脑上看电影。|Je regarde des films sur l'ordinateur.||1|ia|relu
 电视|diàn shì|télévision|爷爷每天晚上看电视。|Grand-père regarde la télé tous les soirs.||1|ia|relu
 电影|diàn yǐng|film|这个电影很好看。|Ce film est très bien.||1|ia|relu
@@ -659,7 +659,7 @@ const RAW = `
 饭店|fàn diàn|restaurant ; hôtel|这家饭店的菜很好吃。|Les plats de ce restaurant sont très bons.||1|ia|relu
 房间|fáng jiān|pièce, chambre|我的房间不大。|Ma chambre n'est pas grande.||1|ia|relu
 非常|fēi cháng|très, extrêmement|今天非常热。|Il fait extrêmement chaud aujourd'hui.||1|ia|relu
-飞机|fēi jī|avion|我坐飞机去上海。|Je vais à Shanghai en avion.||1|ia|relu
+飞机|fēi jī|avion|我坐飞机去中国。|Je vais en Chine en avion.||1|ia|relu
 分钟|fēn zhōng|minute|请等我五分钟。|Attends-moi cinq minutes, s'il te plaît.||1|ia|relu
 高兴|gāo xìng|content, heureux|认识你很高兴。|Ravi de te connaître.||1|ia|relu
 歌|gē|chanson|她唱的歌很好听。|Les chansons qu'elle chante sont très belles.||1|ia|relu
@@ -675,8 +675,8 @@ const RAW = `
 汉字|Hàn zì|caractère chinois|这个汉字怎么读？|Comment se lit ce caractère ?||1|ia|relu
 好吃|hǎo chī|bon (à manger)|这个苹果很好吃。|Cette pomme est très bonne.||1|ia|relu
 好看|hǎo kàn|beau, joli ; bien (film, livre)|你的衣服真好看！|Tes vêtements sont vraiment jolis !||1|ia|relu
-好听|hǎo tīng|agréable à entendre|你的声音很好听。|Ta voix est très agréable.||1|ia|relu
-好玩儿|hǎo wán r|amusant|这个游戏很好玩儿。|Ce jeu est très amusant.||1|ia|relu
+好听|hǎo tīng|agréable à entendre|她唱歌很好听。|Elle chante très bien.||1|ia|relu
+好玩儿|hǎo wán r|amusant|那儿很好玩儿。|C'est très amusant là-bas.||1|ia|relu
 号|hào|numéro ; jour (du mois)|今天几号？|Quel jour sommes-nous ?||1|ia|relu
 喝|hē|boire|你想喝什么？|Qu'est-ce que tu veux boire ?||1|ia|relu
 和1|hé|et ; avec|我和妈妈一起去商店。|Je vais au magasin avec maman.||1|ia|relu
@@ -717,11 +717,11 @@ const RAW = `
 忙|máng|occupé ; s'occuper de|我这几天很忙。|Je suis très occupé ces jours-ci.||1|ia|relu
 猫|māo|chat|这只猫很可爱。|Ce chat est très mignon.||1|ia|relu
 没关系|méi guān xi|ce n'est pas grave|没关系，我们明天再去。|Ce n'est pas grave, on ira demain.||1|ia|relu
-没事|méi shì|ça va, ce n'est rien ; être libre|我没事，你别担心。|Je vais bien, ne t'inquiète pas.||1|ia|relu
+没事|méi shì|ça va, ce n'est rien ; être libre|我没事，你回家吧。|Je vais bien, rentre chez toi.||1|ia|relu
 没有|méi yǒu|ne pas avoir ; ne pas (au passé)|我没有哥哥。|Je n'ai pas de grand frère.||1|ia|relu
 妹妹|mèi mei|petite sœur|我妹妹喜欢唱歌。|Ma petite sœur aime chanter.||1|ia|relu
 们|men|(suffixe du pluriel des personnes)|同学们，你们好！|Bonjour à tous !||1|ia|relu
-米饭|mǐ fàn|riz cuit|我中午吃了一碗米饭。|À midi, j'ai mangé un bol de riz.||1|ia|relu
+米饭|mǐ fàn|riz cuit|我中午想吃米饭。|À midi, je voudrais manger du riz.||1|ia|relu
 面条儿|miàn tiáo r|nouilles|我很喜欢吃面条儿。|J'adore les nouilles.||1|ia|relu
 明年|míng nián|l'année prochaine|明年我想去中国。|L'année prochaine, je veux aller en Chine.||1|ia|relu
 明天|míng tiān|demain|明天你有时间吗？|Tu as le temps demain ?||1|ia|relu
@@ -730,7 +730,7 @@ const RAW = `
 哪个|nǎ ge|lequel|你要哪个？|Lequel veux-tu ?||1|ia|relu
 哪里|nǎ lǐ|où|你住在哪里？|Où habites-tu ?||1|ia|relu
 哪儿|nǎ r|où|你去哪儿？|Où vas-tu ?||1|ia|relu
-哪些|nǎ xiē|lesquels, quels|你去过哪些地方？|Quels endroits as-tu visités ?||1|ia|relu
+哪些|nǎ xiē|lesquels, quels|你喜欢哪些菜？|Quels plats aimes-tu ?||1|ia|relu
 那边|nà biān|là-bas, de ce côté-là|洗手间在那边。|Les toilettes sont là-bas.||1|ia|relu
 那个|nà ge|celui-là, ce… là|那个人是谁？|Qui est cette personne ?||1|ia|relu
 那里|nà lǐ|là-bas|那里的东西很贵。|Là-bas, les choses sont chères.||1|ia|relu
@@ -753,16 +753,16 @@ const RAW = `
 朋友|péng you|ami|他是我最好的朋友。|C'est mon meilleur ami.||1|ia|relu
 便宜|pián yi|bon marché|这里的水果很便宜。|Ici, les fruits sont bon marché.||1|ia|relu
 漂亮|piào liang|beau, joli|你的房间真漂亮！|Ta chambre est vraiment belle !||1|ia|relu
-苹果|píng guǒ|pomme|我想买两斤苹果。|Je voudrais acheter un kilo de pommes.||1|ia|relu
+苹果|píng guǒ|pomme|我想买几个苹果。|Je voudrais acheter quelques pommes.||1|ia|relu
 七|qī|sept|一个星期有七天。|Une semaine compte sept jours.||1|ia|relu
 起床|qǐ chuáng|se lever|我每天七点起床。|Je me lève tous les jours à sept heures.||1|ia|relu
 千|qiān|mille|这个手机三千块。|Ce téléphone coûte trois mille yuans.||1|ia|relu
 前|qián|devant ; avant|商店前有很多人。|Il y a beaucoup de monde devant le magasin.||1|ia|relu
-钱|qián|argent|我没带钱。|Je n'ai pas pris d'argent.||1|ia|relu
+钱|qián|argent|我没有钱了。|Je n'ai plus d'argent.||1|ia|relu
 请|qǐng|inviter ; s'il vous plaît|今天我请你吃饭。|Aujourd'hui, je t'invite à manger.||1|ia|relu
 请问|qǐng wèn|excusez-moi (pour poser une question)|请问，医院怎么走？|Excusez-moi, comment va-t-on à l'hôpital ?||1|ia|relu
-去|qù|aller|我们周末去公园吧。|Allons au parc ce week-end.||1|ia|relu
-去年|qù nián|l'année dernière|我去年去了上海。|L'année dernière, je suis allé à Shanghai.||1|ia|relu
+去|qù|aller|我们星期天去商店吧。|Allons au magasin dimanche.||1|ia|relu
+去年|qù nián|l'année dernière|我去年去了中国。|L'année dernière, je suis allée en Chine.||1|ia|relu
 热|rè|chaud|今天太热了！|Il fait trop chaud aujourd'hui !||1|ia|relu
 人|rén|personne, être humain|这里人很多。|Il y a beaucoup de monde ici.||1|ia|relu
 认识|rèn shi|connaître (quelqu'un)|你认识他吗？|Tu le connais ?||1|ia|relu
@@ -773,7 +773,7 @@ const RAW = `
 上课|shàng kè|aller en cours, commencer le cours|上课的时候不要说话。|Ne parle pas pendant le cours.||1|ia|relu
 上午|shàng wǔ|matin|我上午在家。|Ce matin, je suis à la maison.||1|ia|relu
 上学|shàng xué|aller à l'école|孩子们每天走路上学。|Les enfants vont à l'école à pied tous les jours.||1|ia|relu
-少|shǎo|peu ; manquer|今天街上人很少。|Il y a peu de monde dans la rue aujourd'hui.||1|ia|relu
+少|shǎo|peu ; manquer|今天外面人很少。|Il y a peu de monde dehors aujourd'hui.||1|ia|relu
 谁|shéi|qui|他是谁？|Qui est-ce ?||1|ia|relu
 什么|shén me|quoi, quel|这是什么？|Qu'est-ce que c'est ?||1|ia|relu
 生病|shēng bìng|tomber malade|他生病了，没来上课。|Il est tombé malade et n'est pas venu en cours.||1|ia|relu
@@ -781,7 +781,7 @@ const RAW = `
 时候|shí hou|moment|你什么时候回家？|Quand rentres-tu à la maison ?||1|ia|relu
 时间|shí jiān|temps|现在有时间吗？|Tu as un moment, là ?||1|ia|relu
 事|shì|affaire, chose à faire|我有事，不能去。|J'ai quelque chose à faire, je ne peux pas venir.||1|ia|relu
-是|shì|être|我是法国人。|Je suis français.||1|ia|relu
+是|shì|être|她是我的老师。|C'est ma professeure.||1|ia|relu
 手机|shǒu jī|téléphone portable|我的手机没电了。|Mon téléphone n'a plus de batterie.||1|ia|relu
 书|shū|livre|这是谁的书？|À qui est ce livre ?||1|ia|relu
 书店|shū diàn|librairie|学校旁边有一个书店。|Il y a une librairie à côté de l'école.||1|ia|relu
@@ -794,20 +794,20 @@ const RAW = `
 四|sì|quatre|我们四个人一起去吧。|Allons-y tous les quatre.||1|ia|relu
 岁|suì|an (âge)|我妹妹八岁了。|Ma petite sœur a huit ans.||1|ia|relu
 他|tā|il, lui|他是我的同学。|C'est mon camarade de classe.||1|ia|relu
-它|tā|il, elle (chose, animal)|这是我的猫，它很胖。|Voici mon chat, il est très gros.||1|ia|relu
+它|tā|il, elle (chose, animal)|这是我的猫，它很漂亮。|Voici mon chat, il est très beau.||1|ia|relu
 她|tā|elle|她是我的姐姐。|C'est ma grande sœur.||1|ia|relu
 他们|tā men|ils, eux|他们都是老师。|Ils sont tous professeurs.||1|ia|relu
 它们|tā men|ils, elles (choses, animaux)|我有两只猫，它们都很可爱。|J'ai deux chats, ils sont tous les deux mignons.||1|ia|relu
 她们|tā men|elles|她们是姐妹。|Elles sont sœurs.||1|ia|relu
 太|tài|trop ; très|太好了！|Super !||1|ia|relu
-天|tiān|jour ; ciel|我在上海住了三天。|Je suis resté trois jours à Shanghai.||1|ia|relu
+天|tiān|jour ; ciel|我在朋友家住了三天。|Je suis restée trois jours chez une amie.||1|ia|relu
 天气|tiān qì|temps (météo)|明天天气怎么样？|Quel temps fera-t-il demain ?||1|ia|relu
 听|tīng|écouter|我喜欢听歌。|J'aime écouter des chansons.||1|ia|relu
 听见|tīng jiàn|entendre|你听见了吗？|Tu as entendu ?||1|ia|relu
 同学|tóng xué|camarade de classe|她是我的大学同学。|C'est une camarade de fac.||1|ia|relu
 外|wài|dehors, extérieur|门外有人。|Il y a quelqu'un derrière la porte.||1|ia|relu
 外边|wài bian|dehors|外边在下雨。|Il pleut dehors.||1|ia|relu
-玩|wán|jouer, s'amuser|周末我们去哪儿玩？|Où va-t-on s'amuser ce week-end ?||1|ia|relu
+玩|wán|jouer, s'amuser|星期天我们去哪儿玩？|Où va-t-on s'amuser dimanche ?||1|ia|relu
 晚|wǎn|tard|太晚了，我们回家吧。|Il est trop tard, rentrons.||1|ia|relu
 晚饭|wǎn fàn|dîner|我们七点吃晚饭。|Nous dînons à sept heures.||1|ia|relu
 晚上|wǎn shang|soir|晚上我常常看书。|Le soir, je lis souvent.||1|ia|relu
@@ -819,30 +819,30 @@ const RAW = `
 五|wǔ|cinq|这个苹果五块钱。|Cette pomme coûte cinq yuans.||1|ia|relu
 午饭|wǔ fàn|déjeuner|你午饭想吃什么？|Que veux-tu manger au déjeuner ?||1|ia|relu
 喜欢|xǐ huan|aimer, apprécier|我喜欢吃中国菜。|J'aime la cuisine chinoise.||1|ia|relu
-下|xià|sous ; descendre ; prochain|下个星期我去上海。|La semaine prochaine, je vais à Shanghai.||1|ia|relu
+下|xià|sous ; descendre ; prochain|下个星期我去中国。|La semaine prochaine, je vais en Chine.||1|ia|relu
 下雨|xià yǔ|pleuvoir|明天会下雨吗？|Est-ce qu'il va pleuvoir demain ?||1|ia|relu
 下班|xià bān|finir le travail|我六点下班。|Je finis le travail à six heures.||1|ia|relu
 下课|xià kè|finir le cours|下课以后我们去吃饭吧。|Après le cours, allons manger.||1|ia|relu
 下午|xià wǔ|après-midi|下午我们去打球。|Cet après-midi, on va jouer au ballon.||1|ia|relu
-先生|xiān sheng|monsieur ; mari|王先生在吗？|Monsieur Wang est là ?||1|ia|relu
+先生|xiān sheng|monsieur ; mari|那位先生是谁？|Qui est ce monsieur ?||1|ia|relu
 现在|xiàn zài|maintenant|现在几点了？|Quelle heure est-il maintenant ?||1|ia|relu
 想|xiǎng|vouloir ; penser à|我很想你。|Tu me manques beaucoup.||1|ia|relu
-小|xiǎo|petit|我家有一个小花园。|Nous avons un petit jardin.||1|ia|relu
+小|xiǎo|petit|这是我的小妹妹。|Voici ma petite sœur.||1|ia|relu
 小朋友|xiǎo péng yǒu|enfant (mot affectueux)|小朋友，你几岁了？|Mon petit, tu as quel âge ?||1|ia|relu
 小时|xiǎo shí|heure (durée)|我每天工作八个小时。|Je travaille huit heures par jour.||1|ia|relu
 小学|xiǎo xué|école primaire|我弟弟在上小学。|Mon petit frère est à l'école primaire.||1|ia|relu
 小学生|xiǎo xué shēng|écolier|这些小学生都很可爱。|Ces écoliers sont tous mignons.||1|ia|relu
 些|xiē|quelques (après 这, 那, 一)|我想买些水果。|Je voudrais acheter quelques fruits.||1|ia|relu
 写|xiě|écrire|你会写这个字吗？|Tu sais écrire ce caractère ?||1|ia|relu
-谢谢|xiè xie|merci|谢谢你的帮助！|Merci pour ton aide !||1|ia|relu
+谢谢|xiè xie|merci|谢谢你来看我！|Merci d'être venu me voir !||1|ia|relu
 新|xīn|nouveau|这是我的新电脑。|Voici mon nouvel ordinateur.||1|ia|relu
 星期|xīng qī|semaine|我一个星期上五天班。|Je travaille cinq jours par semaine.||1|ia|relu
 星期日|xīng qī rì|dimanche|星期日我在家休息。|Le dimanche, je me repose à la maison.||1|ia|relu
-星期天|xīng qī tiān|dimanche|这个星期天你有空吗？|Tu es libre ce dimanche ?||1|ia|relu
+星期天|xīng qī tiān|dimanche|这个星期天你有时间吗？|Tu as du temps ce dimanche ?||1|ia|relu
 休息|xiū xi|se reposer|你累了，休息一下吧。|Tu es fatigué, repose-toi un peu.||1|ia|relu
 学|xué|apprendre, étudier|我在学开车。|J'apprends à conduire.||1|ia|relu
 学生|xué shēng|élève, étudiant|我们学校有很多外国学生。|Il y a beaucoup d'élèves étrangers dans notre école.||1|ia|relu
-学习|xué xí|étudier|她学习很努力。|Elle travaille beaucoup à l'école.||1|ia|relu
+学习|xué xí|étudier|她学习很认真。|Elle étudie très sérieusement.||1|ia|relu
 学校|xué xiào|école|我家离学校很近。|J'habite tout près de l'école.||1|ia|relu
 雪|xuě|neige|外边下雪了！|Il neige dehors !||1|ia|relu
 要|yào|vouloir ; devoir ; aller (futur proche)|我要一杯咖啡。|Je voudrais un café.||1|ia|relu
@@ -851,8 +851,8 @@ const RAW = `
 衣服|yī fu|vêtement|这件衣服很漂亮。|Ce vêtement est très joli.||1|ia|relu
 医生|yī shēng|médecin|医生说我要多休息。|Le médecin dit que je dois me reposer davantage.||1|ia|relu
 医院|yī yuàn|hôpital|他在医院工作。|Il travaille à l'hôpital.||1|ia|relu
-一半|yí bàn|moitié|这个蛋糕我吃了一半。|J'ai mangé la moitié de ce gâteau.||1|ia|relu
-椅子|yǐ zi|chaise|这把椅子很舒服。|Cette chaise est très confortable.||1|ia|relu
+一半|yí bàn|moitié|这个苹果我吃了一半。|J'ai mangé la moitié de cette pomme.||1|ia|relu
+椅子|yǐ zi|chaise|这个椅子很舒服。|Cette chaise est très confortable.||1|ia|relu
 一点儿|yì diǎn r|un peu|我会说一点儿汉语。|Je parle un peu chinois.||1|ia|relu
 一些|yì xiē|quelques|这里有一些问题。|Il y a quelques problèmes ici.||1|ia|relu
 有|yǒu|avoir ; il y a|我有一只猫。|J'ai un chat.||1|ia|relu
@@ -869,7 +869,7 @@ const RAW = `
 怎么|zěn me|comment ; pourquoi|这个字怎么写？|Comment s'écrit ce caractère ?||1|ia|relu
 怎么样|zěn me yàng|comment ; qu'en dis-tu ?|我们去看电影，怎么样？|Et si on allait au cinéma ?||1|ia|relu
 找|zhǎo|chercher|你在找什么？|Qu'est-ce que tu cherches ?||1|ia|relu
-这|zhè|ceci, ce|这是我的朋友小王。|Voici mon ami Xiao Wang.||1|ia|relu
+这|zhè|ceci, ce|这是我的朋友小明。|Voici mon ami Xiaoming.||1|ia|relu
 这边|zhè biān|ici, de ce côté|请到这边来。|Venez par ici, s'il vous plaît.||1|ia|relu
 这个|zhè ge|celui-ci, ce… ci|我要这个。|Je veux celui-ci.||1|ia|relu
 这里|zhè lǐ|ici|这里的天气很好。|Ici, il fait beau.||1|ia|relu
@@ -900,14 +900,14 @@ const RAW = `
 车站|chē zhàn|gare, arrêt|车站离这儿不远。|La gare n'est pas loin d'ici.||2|ia|relu
 出|chū|sortir|你什么时候出院？|Quand sors-tu de l'hôpital ?||2|ia|relu
 出国|chū guó|aller à l'étranger|她明年想出国学习。|L'année prochaine, elle veut partir étudier à l'étranger.||2|ia|relu
-出来|chū lái|sortir (vers celui qui parle)|太阳出来了。|Le soleil est sorti.||2|ia|relu
+出来|chū lái|sortir (vers celui qui parle)|你出来一下！|Sors un instant !||2|ia|relu
 出门|chū mén|sortir (de chez soi)|下雨了，别出门了。|Il pleut, ne sors pas.||2|ia|relu
 出去|chū qù|sortir (en s'éloignant)|我们出去走走吧。|Sortons faire un tour.||2|ia|relu
 床|chuáng|lit|我的床很舒服。|Mon lit est très confortable.||2|ia|relu
 词|cí|mot|这个词是什么意思？|Que veut dire ce mot ?||2|ia|relu
 从小|cóng xiǎo|depuis l'enfance|我从小就喜欢唱歌。|J'aime chanter depuis mon enfance.||2|ia|relu
 错|cuò|faux, erroné|对不起，我说错了。|Pardon, je me suis trompé.||2|ia|relu
-打1|dǎ|frapper ; jouer (à un jeu de balle)|下午我们去打羽毛球吧。|Allons jouer au badminton cet après-midi.||2|ia|relu
+打1|dǎ|frapper ; jouer (à un jeu de balle)|下午我们去打篮球吧。|Allons jouer au basket cet après-midi.||2|ia|relu
 打车|dǎ chē|prendre un taxi|太晚了，我们打车回家吧。|Il est trop tard, rentrons en taxi.||2|ia|relu
 打开|dǎ kāi|ouvrir|请打开你们的书。|Ouvrez vos livres, s'il vous plaît.||2|ia|relu
 但是|dàn shì|mais|这件衣服很漂亮，但是太贵了。|Ce vêtement est très joli, mais il est trop cher.||2|ia|relu
@@ -917,17 +917,17 @@ const RAW = `
 飞|fēi|voler (dans l'air)|鸟在天上飞。|Les oiseaux volent dans le ciel.||2|ia|relu
 高|gāo|haut, grand|这个楼很高。|Cet immeuble est très haut.||2|ia|relu
 高中|gāo zhōng|lycée|我弟弟在上高中。|Mon petit frère est au lycée.||2|ia|relu
-告诉|gào su|dire, informer|请告诉我你的电话号码。|Donne-moi ton numéro de téléphone, s'il te plaît.||2|ia|relu
+告诉|gào su|dire, informer|请告诉我你叫什么名字。|Dis-moi comment tu t'appelles, s'il te plaît.||2|ia|relu
 公交车|gōng jiāo chē|bus|我每天坐公交车上班。|Je prends le bus tous les jours pour aller au travail.||2|ia|relu
 过来|guò lái|venir (par ici)|你过来一下！|Viens ici un instant !||2|ia|relu
 过年|guò nián|fêter le Nouvel An|过年的时候，我们都回家。|Au Nouvel An, nous rentrons tous chez nous.||2|ia|relu
 黑色|hēi sè|noir|他穿了一件黑色的衣服。|Il porte un vêtement noir.||2|ia|relu
 红茶|hóng chá|thé noir|你要红茶还是绿茶？|Tu veux du thé noir ou du thé vert ?||2|ia|relu
 红色|hóng sè|rouge|过年的时候，中国人喜欢红色。|Pendant le Nouvel An, les Chinois aiment le rouge.||2|ia|relu
-后面|hòu miàn|derrière|学校后面有一个公园。|Il y a un parc derrière l'école.||2|ia|relu
+后面|hòu miàn|derrière|学校后面有一个商店。|Il y a un magasin derrière l'école.||2|ia|relu
 回来|huí lái|revenir|妈妈什么时候回来？|Quand maman revient-elle ?||2|ia|relu
 回去|huí qù|retourner, rentrer|太晚了，我要回去了。|Il est trop tard, je dois rentrer.||2|ia|relu
-机场|jī chǎng|aéroport|我们去机场接朋友。|Nous allons chercher un ami à l'aéroport.||2|ia|relu
+机场|jī chǎng|aéroport|我坐出租车去机场。|Je vais à l'aéroport en taxi.||2|ia|relu
 机票|jī piào|billet d'avion|我买了明天的机票。|J'ai acheté un billet d'avion pour demain.||2|ia|relu
 教室|jiào shì|salle de classe|教室里有二十个学生。|Il y a vingt élèves dans la salle de classe.||2|ia|relu
 介绍|jiè shào|présenter|我来介绍一下，这是我的朋友。|Je vous présente mon ami.||2|ia|relu
@@ -951,32 +951,32 @@ const RAW = `
 里面|lǐ miàn|dedans, à l'intérieur|房间里面没有人。|Il n'y a personne dans la pièce.||2|ia|relu
 路|lù|route, chemin|我在路上看见了你哥哥。|J'ai vu ton grand frère dans la rue.||2|ia|relu
 路上|lù shang|en route, sur la route|路上车很多。|Il y a beaucoup de voitures sur la route.||2|ia|relu
-旅游|lǚ yóu|voyager (en touriste)|我们夏天去旅游。|Nous partons en voyage cet été.||2|ia|relu
+旅游|lǚ yóu|voyager (en touriste)|我们明年去中国旅游。|L'an prochain, nous partons en voyage en Chine.||2|ia|relu
 绿茶|lǜ chá|thé vert|我很喜欢喝绿茶。|J'aime beaucoup le thé vert.||2|ia|relu
 慢|màn|lent|请你说慢一点儿。|Parle plus lentement, s'il te plaît.||2|ia|relu
 没意思|méi yì si|ennuyeux, sans intérêt|这个电影真没意思。|Ce film est vraiment ennuyeux.||2|ia|relu
 门|mén|porte|请关门。|Ferme la porte, s'il te plaît.||2|ia|relu
 门口|mén kǒu|entrée, devant la porte|我在学校门口等你。|Je t'attends devant l'école.||2|ia|relu
-门票|mén piào|billet d'entrée|公园的门票多少钱？|Combien coûte l'entrée du parc ?||2|ia|relu
+门票|mén piào|billet d'entrée|门票在哪儿买？|Où achète-t-on les billets d'entrée ?||2|ia|relu
 名|míng|nom ; (classificateur des personnes)|我们班有三十名学生。|Notre classe compte trente élèves.||2|ia|relu
 那么|nà me|si, tellement ; alors|你那么喜欢她，就告诉她吧。|Tu l'aimes tellement, dis-le-lui.||2|ia|relu
 那样|nà yàng|comme ça, ainsi|别那样做。|Ne fais pas comme ça.||2|ia|relu
 奶茶|nǎi chá|thé au lait|我想喝一杯奶茶。|Je voudrais un thé au lait.||2|ia|relu
 男孩儿|nán hái r|garçon|那个男孩儿是我弟弟。|Ce garçon, c'est mon petit frère.||2|ia|relu
 女孩儿|nǚ hái r|fille|那个女孩儿很爱笑。|Cette fille rit souvent.||2|ia|relu
-旁边|páng biān|à côté|银行在超市旁边。|La banque est à côté du supermarché.||2|ia|relu
+旁边|páng biān|à côté|饭馆在学校旁边。|Le restaurant est à côté de l'école.||2|ia|relu
 跑|pǎo|courir|小狗跑过来了。|Le petit chien est arrivé en courant.||2|ia|relu
 跑步|pǎo bù|faire du footing|我每天早上去跑步。|Je vais courir tous les matins.||2|ia|relu
-票|piào|billet, ticket|我买了两张电影票。|J'ai acheté deux places de cinéma.||2|ia|relu
+票|piào|billet, ticket|我买了两个人的电影票。|J'ai acheté des places de cinéma pour deux.||2|ia|relu
 妻子|qī zi|épouse|他的妻子是老师。|Sa femme est professeure.||2|ia|relu
 前面|qián miàn|devant|前面有一个书店。|Il y a une librairie un peu plus loin.||2|ia|relu
 晴|qíng|ensoleillé|明天是晴天。|Demain, il fera beau.||2|ia|relu
 球|qiú|ballon, balle|这个球是谁的？|À qui est ce ballon ?||2|ia|relu
 肉|ròu|viande|我不吃肉。|Je ne mange pas de viande.||2|ia|relu
-商场|shāng chǎng|centre commercial|周末商场里人很多。|Le week-end, il y a beaucoup de monde au centre commercial.||2|ia|relu
+商场|shāng chǎng|centre commercial|星期天商场里人很多。|Le dimanche, il y a beaucoup de monde au centre commercial.||2|ia|relu
 上来|shàng lái|monter (vers celui qui parle)|你上来吧，我在三楼。|Monte, je suis au deuxième étage.||2|ia|relu
 上面|shàng miàn|dessus, au-dessus|桌子上面有一本书。|Il y a un livre sur la table.||2|ia|relu
-上去|shàng qù|monter (en s'éloignant)|你先上去，我马上来。|Monte d'abord, j'arrive tout de suite.||2|ia|relu
+上去|shàng qù|monter (en s'éloignant)|你先上去，我现在就来。|Monte d'abord, j'arrive tout de suite.||2|ia|relu
 身体|shēn tǐ|corps ; santé|爷爷的身体很好。|Grand-père est en très bonne santé.||2|ia|relu
 生日|shēng rì|anniversaire|今天是我的生日。|Aujourd'hui, c'est mon anniversaire.||2|ia|relu
 事情|shì qing|affaire, chose|我有一件事情想问你。|J'ai quelque chose à te demander.||2|ia|relu
@@ -984,25 +984,25 @@ const RAW = `
 手表|shǒu biǎo|montre|这块手表是我爸爸送的。|C'est mon père qui m'a offert cette montre.||2|ia|relu
 书包|shū bāo|cartable, sac d'école|你的书包真好看。|Ton cartable est vraiment joli.||2|ia|relu
 送|sòng|offrir ; raccompagner|我送你回家吧。|Je te raccompagne chez toi.||2|ia|relu
-虽然|suī rán|bien que|虽然下雨了，但是我们还是去了公园。|Malgré la pluie, nous sommes quand même allés au parc.||2|ia|relu
+虽然|suī rán|bien que|虽然下雨了，但是我们还是去了商店。|Malgré la pluie, nous sommes quand même allés au magasin.||2|ia|relu
 所以|suǒ yǐ|donc, c'est pourquoi|我生病了，所以没去上班。|J'étais malade, donc je ne suis pas allé travailler.||2|ia|relu
 踢|tī|donner un coup de pied|我们去踢足球吧。|Allons jouer au foot.||2|ia|relu
-题|tí|question, exercice|这道题很难。|Cet exercice est très difficile.||2|ia|relu
+题|tí|question, exercice|这个题我不会。|Je ne sais pas faire cet exercice.||2|ia|relu
 跳舞|tiào wǔ|danser|她跳舞跳得很好。|Elle danse très bien.||2|ia|relu
 外国|wài guó|étranger (pays)|我有很多外国朋友。|J'ai beaucoup d'amis étrangers.||2|ia|relu
 外面|wài miàn|dehors, à l'extérieur|外面太冷了。|Il fait trop froid dehors.||2|ia|relu
-完|wán|finir|我的作业做完了。|J'ai fini mes devoirs.||2|ia|relu
-往|wǎng|vers, en direction de|一直往前走就到了。|Allez tout droit, vous y êtes.||2|ia|relu
+完|wán|finir|我吃完饭了。|J'ai fini de manger.||2|ia|relu
+往|wǎng|vers, en direction de|往前走，就在右边。|Allez tout droit, c'est sur la droite.||2|ia|relu
 网上|wǎng shang|sur internet|我常常在网上买东西。|J'achète souvent sur internet.||2|ia|relu
 忘|wàng|oublier|我忘了他的名字。|J'ai oublié son nom.||2|ia|relu
 为什么|wèi shén me|pourquoi|你为什么不高兴？|Pourquoi tu n'es pas content ?||2|ia|relu
 希望|xī wàng|espérer ; espoir|我希望明天是晴天。|J'espère qu'il fera beau demain.||2|ia|relu
 洗|xǐ|laver|妈妈在洗衣服。|Maman fait la lessive.||2|ia|relu
 下来|xià lái|descendre (vers celui qui parle)|你快下来吧！|Descends vite !||2|ia|relu
-下面|xià miàn|dessous, en dessous|你的鞋在床下面。|Tes chaussures sont sous le lit.||2|ia|relu
+下面|xià miàn|dessous, en dessous|你的书在桌子下面。|Ton livre est sous la table.||2|ia|relu
 下去|xià qù|descendre (en s'éloignant)|我先下去了。|Je descends d'abord.||2|ia|relu
-小孩儿|xiǎo hái r|enfant|这个小孩儿很聪明。|Cet enfant est très intelligent.||2|ia|relu
-小时候|xiǎo shí hou|dans l'enfance|我小时候住在上海。|Dans mon enfance, j'habitais à Shanghai.||2|ia|relu
+小孩儿|xiǎo hái r|enfant|这个小孩儿很可爱。|Cet enfant est très mignon.||2|ia|relu
+小时候|xiǎo shí hou|dans l'enfance|我小时候住在中国。|Dans mon enfance, j'habitais en Chine.||2|ia|relu
 笑|xiào|rire, sourire|她笑得很高兴。|Elle rit de bon cœur.||2|ia|relu
 姓|xìng|nom de famille ; s'appeler (de son nom)|您贵姓？|Quel est votre nom, s'il vous plaît ?||2|ia|relu
 姓名|xìng míng|nom et prénom|请写一下你的姓名。|Écris ton nom et ton prénom, s'il te plaît.||2|ia|relu
@@ -1016,17 +1016,17 @@ const RAW = `
 阴|yīn|couvert, nuageux|今天是阴天。|Aujourd'hui, le ciel est couvert.||2|ia|relu
 因为|yīn wèi|parce que|因为下雨，所以我没出门。|Comme il pleuvait, je ne suis pas sorti.||2|ia|relu
 游|yóu|nager|小鱼在水里游来游去。|Les petits poissons nagent dans l'eau.||2|ia|relu
-游泳|yóu yǒng|nager, natation|夏天我常常去游泳。|L'été, je vais souvent nager.||2|ia|relu
+游泳|yóu yǒng|nager, natation|天热的时候，我常常去游泳。|Quand il fait chaud, je vais souvent nager.||2|ia|relu
 有意思|yǒu yì si|intéressant|学汉语很有意思。|Apprendre le chinois, c'est très intéressant.||2|ia|relu
 有时|yǒu shí|parfois|我有时走路上班。|Parfois, je vais au travail à pied.||2|ia|relu
 右|yòu|droite|往右走。|Allez à droite.||2|ia|relu
-右边|yòu bian|à droite|书店在银行右边。|La librairie est à droite de la banque.||2|ia|relu
+右边|yòu bian|à droite|书店在医院右边。|La librairie est à droite de l'hôpital.||2|ia|relu
 鱼|yú|poisson|我很喜欢吃鱼。|J'aime beaucoup le poisson.||2|ia|relu
 远|yuǎn|loin|我家离公司很远。|J'habite très loin du bureau.||2|ia|relu
 运动|yùn dòng|sport ; faire du sport|你喜欢什么运动？|Quel sport aimes-tu ?||2|ia|relu
-丈夫|zhàng fu|mari|她丈夫在银行工作。|Son mari travaille dans une banque.||2|ia|relu
+丈夫|zhàng fu|mari|她丈夫在医院工作。|Son mari travaille à l'hôpital.||2|ia|relu
 这么|zhè me|si, tellement ; ainsi|你怎么来得这么晚？|Pourquoi arrives-tu si tard ?||2|ia|relu
-这样|zhè yàng|ainsi, comme ceci|这个字应该这样写。|Ce caractère s'écrit comme ça.||2|ia|relu
+这样|zhè yàng|ainsi, comme ceci|这个字要这样写。|Ce caractère s'écrit comme ça.||2|ia|relu
 着|zhe|(particule : état qui dure)|门开着。|La porte est ouverte.||2|ia|relu
 准备|zhǔn bèi|préparer|你准备好了吗？|Tu es prêt ?||2|ia|relu
 走|zǒu|marcher ; partir|我们走吧。|Allons-y.||2|ia|relu

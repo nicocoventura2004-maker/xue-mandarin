@@ -11,7 +11,7 @@ import { Prompt } from '../exercises/common'
 import { logAction, setPage } from '../lib/feedback'
 import { sensCourt } from '../lib/metro'
 import {
-  AJOUTS_PAR_JOUR,
+  bilanNiveau,
   classer,
   enregistrerTest,
   NIVEAUX,
@@ -73,7 +73,7 @@ export function NiveauTest({ onExit }: { onExit: () => void }) {
           <div className="card exercise niveau-intro">
             <Tiger mood="curieux" size={120} />
             <h2>Test de niveau</h2>
-            <p>Environ 5 minutes pour savoir ce que tu connais déjà des niveaux 1 et 2. Le HSK 3 les suppose acquis.</p>
+            <p>Environ 5 minutes pour savoir ce que tu connais déjà des niveaux 1 et 2. Les stations de Pékin que tu connais seront marquées connues.</p>
             <ul>
               <li>{test.questions.length} mots : choisis leur sens.</li>
               {test.ecriture.length > 0 && <li>{test.ecriture.length} mots à tracer de mémoire.</li>}
@@ -213,13 +213,13 @@ function Tri({ niveau, mots, onDone }: { niveau: NiveauHSK; mots: Word[]; onDone
 const PHRASE: Record<ReturnType<typeof suite>, string> = {
   connu: 'les autres mots du niveau sont présumés connus',
   tri: 'tu as trié les autres mots',
-  apprendre: 'les mots du niveau vont dans tes révisions',
+  apprendre: 'tu les apprendras dans les stations de Pékin',
 }
 
 function Fin({ bilan, onExit }: { bilan: ReturnType<typeof classer>; onExit: () => void }) {
   const s = bilan.scores!
   const connus = Object.keys(bilan.connus).length
-  const aApprendre = bilan.aApprendre.length
+  const stations = bilanNiveau(getState())
   return (
     <div className="card exercise niveau-intro">
       <Tiger mood="content" size={120} />
@@ -243,9 +243,11 @@ function Fin({ bilan, onExit }: { bilan: ReturnType<typeof classer>; onExit: () 
       <p>
         <b>{connus}</b> mots présumés connus : {VERIFS_PAR_JOUR} par jour seront vérifiés dans tes révisions.
       </p>
-      <p>
-        <b>{aApprendre}</b> mots à apprendre : {AJOUTS_PAR_JOUR} par jour entrent dans tes révisions, sans nouvelle station.
-      </p>
+      {stations && (
+        <p>
+          <b>{stations.stations}</b> stations de Pékin sur {stations.total} sont marquées connues : le trajet les saute. Les autres t’attendent sur le plan.
+        </p>
+      )}
       <p className="muted small">Tu peux refaire le test dans les Réglages.</p>
       <div className="spacer" />
       <button className="btn btn-primary btn-block" onClick={onExit}>

@@ -1,7 +1,7 @@
 // Répétition espacée (FSRS, l'algorithme d'Anki) + cartes à revoir.
 import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from 'ts-fsrs'
 import { WORDS, WORD_BY_ID } from '../data/hsk3'
-import { inProgram, tracePositions } from './programme'
+import { enStation, tracePositions } from './programme'
 import {
   FACETS,
   bumpDay,
@@ -181,7 +181,7 @@ export type Progress = { introduced: number; mature: number; total: number; dueN
 
 export function progress(s: AppState): Progress {
   let mature = 0
-  const known = knownWords(s).filter((id) => inProgram(WORD_BY_ID[id]))
+  const known = knownWords(s).filter((id) => WORD_BY_ID[id] && enStation(WORD_BY_ID[id]))
   for (const id of known) {
     const ok = wordFacets(s, id).every((f) => {
       const c = s.cards[cardKey(id, f)]
@@ -192,7 +192,7 @@ export function progress(s: AppState): Progress {
   return {
     introduced: known.length,
     mature,
-    total: WORDS.filter(inProgram).length,
+    total: WORDS.filter(enStation).length,
     dueNow: dueItems(s).length,
   }
 }

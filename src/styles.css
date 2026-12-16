@@ -2129,6 +2129,22 @@ h2 {
 .arret.terminus .rond {
   border-radius: 8px;
 }
+/* Connue d'après le test de niveau : un rond clair, coché */
+.arret.connue .rond {
+  position: relative;
+  background: var(--bg);
+}
+.arret.connue .rond::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--ink);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
 .nom {
   display: flex;
   flex-direction: column;
@@ -2628,4 +2644,11 @@ h2 {
   display: flex;
   justify-content: center;
   padding-top: 24px;
+}
+
+/* ——— Choix de la ville sur le plan ——— */
+.seg.villes {
+  margin-bottom: 14px;
+  /* Place pour la bulle de feedback en haut à droite */
+  width: calc(100% - 50px);
 }

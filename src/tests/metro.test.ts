@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { GRAMMAIRE } from '../data/grammaire'
 import { WORD_BY_ID, WORDS } from '../data/hsk3'
 import { ARRET_BY_ID, ARRETS, LIGNES } from '../data/metro'
-import { A_LIRE } from '../data/officiel'
-import { inProgram } from '../lib/programme'
+import { A_LIRE, A_LIRE_NIVEAU12, OFFICIEL_NIVEAU1, OFFICIEL_NIVEAU2 } from '../data/officiel'
+import { aPekin, enStation, inProgram } from '../lib/programme'
 
 const STATIONS = ARRETS.filter((a) => a.type === 'station')
 
@@ -12,15 +12,27 @@ describe('contenu du métro', () => {
     const places = STATIONS.flatMap((a) => a.words)
     expect(places.filter((id) => !WORD_BY_ID[id])).toEqual([])
     expect(places.filter((id, i) => places.indexOf(id) !== i)).toEqual([])
-    expect([...places].sort()).toEqual(WORDS.filter(inProgram).map((w) => w.id).sort())
+    expect([...places].sort()).toEqual(WORDS.filter(enStation).map((w) => w.id).sort())
+    expect(WORDS.filter(inProgram).filter((w) => !places.includes(w.id))).toEqual([])
     // Tout le niveau 3, et seulement des mots des niveaux 1 à 3
     expect(WORDS.filter((w) => w.level === '3' && !places.includes(w.id)).map((w) => w.id)).toEqual([])
     expect(places.filter((id) => !['1', '2', '3'].includes(WORD_BY_ID[id].level))).toEqual([])
   })
 
-  it('place chaque point de grammaire une seule fois, au plus un par station', () => {
+  it('apprend à Pékin tous les autres mots des niveaux 1 et 2, et seulement eux', () => {
+    const pekin = STATIONS.filter((a) => a.ville === 'pekin').flatMap((a) => a.words)
+    expect(pekin.filter((id) => !['1', '2'].includes(WORD_BY_ID[id].level))).toEqual([])
+    expect(WORDS.filter((w) => (w.level === '1' || w.level === '2') && !inProgram(w) && !aPekin(w)).map((w) => w.id)).toEqual([])
+    // 463 mots officiels : 40 à Chengdu, les autres à Pékin
+    expect(OFFICIEL_NIVEAU1.length + OFFICIEL_NIVEAU2.length).toBe(463)
+    expect(pekin.length + STATIONS.filter((a) => a.ville === 'chengdu').flatMap((a) => a.words).filter((id) => WORD_BY_ID[id].level !== '3').length).toBe(462)
+  })
+
+  it('place chaque point de grammaire une seule fois, au plus un par station (deux parfois à Pékin)', () => {
     expect(STATIONS.flatMap((a) => a.grammaire).sort((a, b) => a - b)).toEqual(GRAMMAIRE.map((p) => p.n).sort((a, b) => a - b))
-    expect(STATIONS.filter((a) => a.grammaire.length > 1)).toEqual([])
+    expect(STATIONS.filter((a) => a.grammaire.length > (a.ville === 'pekin' ? 2 : 1)).map((a) => a.id)).toEqual([])
+    // Chaque ville apprend sa grammaire : niveaux 1 et 2 à Pékin (numéros 1001 et plus), niveau 3 à Chengdu
+    expect(STATIONS.filter((a) => a.grammaire.some((n) => n > 1000 !== (a.ville === 'pekin'))).map((a) => a.id)).toEqual([])
   })
 
   it('donne à chaque station trois ou quatre mots et un dialogue de quatre répliques traduites qui les contient tous', () => {
@@ -58,9 +70,30 @@ describe('contenu du métro', () => {
     expect(hors).toEqual([])
   })
 
+  it('n’utilise à Pékin que des caractères des niveaux 1 et 2, plus ceux des mots de la station', () => {
+    const hors = STATIONS.filter((a) => a.ville === 'pekin').flatMap((a) => {
+      const lisible = new Set([...A_LIRE_NIVEAU12, ...a.words.flatMap((id) => [...WORD_BY_ID[id].hanzi])])
+      return a.dialogue.flatMap((r) => [...r.zh].filter((c) => /\p{Script=Han}/u.test(c) && !lisible.has(c)).map((c) => `${a.id} ${c}`))
+    })
+    expect(hors).toEqual([])
+  })
+
+  it('donne aux mots de Pékin des exemples en caractères des niveaux 1 et 2, plus ceux du mot', () => {
+    const hors = STATIONS.filter((a) => a.ville === 'pekin').flatMap((a) =>
+      a.words.flatMap((id) => {
+        const w = WORD_BY_ID[id]
+        const lisible = new Set([...A_LIRE_NIVEAU12, ...w.hanzi])
+        return [...w.ex].filter((c) => /\p{Script=Han}/u.test(c) && !lisible.has(c)).map((c) => `${id} ${c}`)
+      }),
+    )
+    expect(hors).toEqual([])
+  })
+
   it('garde des identifiants uniques et simples', () => {
     expect(new Set(ARRETS.map((a) => a.id)).size).toBe(ARRETS.length)
     expect(ARRETS.filter((a) => !/^[a-z0-9-]+$/.test(a.id))).toEqual([])
+    // Pékin : « pk- » devant chaque station, pour ne jamais croiser un identifiant de Chengdu
+    expect(STATIONS.filter((a) => a.id.startsWith('pk-') !== (a.ville === 'pekin')).map((a) => a.id)).toEqual([])
     for (const l of LIGNES) expect(ARRET_BY_ID[l.arrets[l.arrets.length - 1]].type).toBe('terminus')
   })
 })

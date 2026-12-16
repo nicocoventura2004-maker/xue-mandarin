@@ -1148,7 +1148,7 @@ exemple;病;他的病好了。;Tā de bìng hǎo le.;Il est guéri.;IA;relu;1
 mot;不;不;bù;ne… pas, non;IA;relu;1
 exemple;不;我不喝咖啡。;Wǒ bù hē kā fēi.;Je ne bois pas de café.;IA;relu;1
 mot;不客气;不客气;búkèqi;de rien;IA;relu;1
-exemple;不客气;不客气，这是我应该做的。;Bú kè qi, zhè shì wǒ yīng gāi zuò de.;De rien, c'est normal.;IA;relu;1
+exemple;不客气;不客气，我们是朋友。;Bú kè qi, wǒ men shì péng you.;De rien, on est amis.;IA;relu;1
 mot;不要;不要;búyào;"ne… pas (pour interdire) ; ne pas vouloir";IA;relu;1
 exemple;不要;不要在这里吃东西。;Bú yào zài zhè lǐ chī dōng xi.;Ne mange pas ici.;IA;relu;1
 mot;菜;菜;cài;"plat ; légume";IA;relu;1
@@ -1186,7 +1186,7 @@ exemple;弟弟;我弟弟今年十岁。;Wǒ dì di jīn nián shí suì.;Mon pet
 mot;店;店;diàn;magasin, boutique;IA;relu;1
 exemple;店;这家店的东西很便宜。;Zhè jiā diàn de dōng xi hěn pián yi.;Les articles de cette boutique sont bon marché.;IA;relu;1
 mot;电话;电话;diànhuà;téléphone;IA;relu;1
-exemple;电话;你的电话响了。;Nǐ de diàn huà xiǎng le.;Ton téléphone sonne.;IA;relu;1
+exemple;电话;我给妈妈打电话。;Wǒ gěi mā ma dǎ diàn huà.;J'appelle maman.;IA;relu;1
 mot;电脑;电脑;diànnǎo;ordinateur;IA;relu;1
 exemple;电脑;我在电脑上看电影。;Wǒ zài diàn nǎo shàng kàn diàn yǐng.;Je regarde des films sur l'ordinateur.;IA;relu;1
 mot;电视;电视;diànshì;télévision;IA;relu;1
@@ -1220,7 +1220,7 @@ exemple;房间;我的房间不大。;Wǒ de fáng jiān bú dà.;Ma chambre n'es
 mot;非常;非常;fēicháng;très, extrêmement;IA;relu;1
 exemple;非常;今天非常热。;Jīn tiān fēi cháng rè.;Il fait extrêmement chaud aujourd'hui.;IA;relu;1
 mot;飞机;飞机;fēijī;avion;IA;relu;1
-exemple;飞机;我坐飞机去上海。;Wǒ zuò fēi jī qù Shàng hǎi.;Je vais à Shanghai en avion.;IA;relu;1
+exemple;飞机;我坐飞机去中国。;Wǒ zuò fēi jī qù Zhōng guó.;Je vais en Chine en avion.;IA;relu;1
 mot;分钟;分钟;fēnzhōng;minute;IA;relu;1
 exemple;分钟;请等我五分钟。;Qǐng děng wǒ wǔ fēn zhōng.;Attends-moi cinq minutes, s'il te plaît.;IA;relu;1
 mot;高兴;高兴;gāoxìng;content, heureux;IA;relu;1
@@ -1252,9 +1252,9 @@ exemple;好吃;这个苹果很好吃。;Zhè ge píng guǒ hěn hǎo chī.;Cette
 mot;好看;好看;hǎokàn;"beau, joli ; bien (film, livre)";IA;relu;1
 exemple;好看;你的衣服真好看！;Nǐ de yī fu zhēn hǎo kàn !;Tes vêtements sont vraiment jolis !;IA;relu;1
 mot;好听;好听;hǎotīng;agréable à entendre;IA;relu;1
-exemple;好听;你的声音很好听。;Nǐ de shēng yīn hěn hǎo tīng.;Ta voix est très agréable.;IA;relu;1
+exemple;好听;她唱歌很好听。;Tā chàng gē hěn hǎo tīng.;Elle chante très bien.;IA;relu;1
 mot;好玩儿;好玩儿;hǎowánr;amusant;IA;relu;1
-exemple;好玩儿;这个游戏很好玩儿。;Zhè ge yóu xì hěn hǎo wánr.;Ce jeu est très amusant.;IA;relu;1
+exemple;好玩儿;那儿很好玩儿。;Nàr hěn hǎo wánr.;C'est très amusant là-bas.;IA;relu;1
 mot;号;号;hào;"numéro ; jour (du mois)";IA;relu;1
 exemple;号;今天几号？;Jīn tiān jǐ hào ?;Quel jour sommes-nous ?;IA;relu;1
 mot;喝;喝;hē;boire;IA;relu;1
@@ -1336,7 +1336,7 @@ exemple;猫;这只猫很可爱。;Zhè zhī māo hěn kě ài.;Ce chat est très
 mot;没关系;没关系;méiguānxi;ce n'est pas grave;IA;relu;1
 exemple;没关系;没关系，我们明天再去。;Méi guān xi, wǒ men míng tiān zài qù.;Ce n'est pas grave, on ira demain.;IA;relu;1
 mot;没事;没事;méishì;"ça va, ce n'est rien ; être libre";IA;relu;1
-exemple;没事;我没事，你别担心。;Wǒ méi shì, nǐ bié dān xīn.;Je vais bien, ne t'inquiète pas.;IA;relu;1
+exemple;没事;我没事，你回家吧。;Wǒ méi shì, nǐ huí jiā ba.;Je vais bien, rentre chez toi.;IA;relu;1
 mot;没有;没有;méiyǒu;"ne pas avoir ; ne pas (au passé)";IA;relu;1
 exemple;没有;我没有哥哥。;Wǒ méi yǒu gē ge.;Je n'ai pas de grand frère.;IA;relu;1
 mot;妹妹;妹妹;mèimei;petite sœur;IA;relu;1
@@ -1344,7 +1344,7 @@ exemple;妹妹;我妹妹喜欢唱歌。;Wǒ mèi mei xǐ huan chàng gē.;Ma pet
 mot;们;们;men;(suffixe du pluriel des personnes);IA;relu;1
 exemple;们;同学们，你们好！;Tóng xué men, nǐ men hǎo !;Bonjour à tous !;IA;relu;1
 mot;米饭;米饭;mǐfàn;riz cuit;IA;relu;1
-exemple;米饭;我中午吃了一碗米饭。;Wǒ zhōng wǔ chī le yì wǎn mǐ fàn.;À midi, j'ai mangé un bol de riz.;IA;relu;1
+exemple;米饭;我中午想吃米饭。;Wǒ zhōng wǔ xiǎng chī mǐ fàn.;À midi, je voudrais manger du riz.;IA;relu;1
 mot;面条儿;面条儿;miàntiáor;nouilles;IA;relu;1
 exemple;面条儿;我很喜欢吃面条儿。;Wǒ hěn xǐ huan chī miàn tiáor.;J'adore les nouilles.;IA;relu;1
 mot;明年;明年;míngnián;l'année prochaine;IA;relu;1
@@ -1362,7 +1362,7 @@ exemple;哪里;你住在哪里？;Nǐ zhù zài nǎ lǐ ?;Où habites-tu ?;IA;re
 mot;哪儿;哪儿;nǎr;où;IA;relu;1
 exemple;哪儿;你去哪儿？;Nǐ qù nǎr ?;Où vas-tu ?;IA;relu;1
 mot;哪些;哪些;nǎxiē;lesquels, quels;IA;relu;1
-exemple;哪些;你去过哪些地方？;Nǐ qù guò nǎ xiē dì fang ?;Quels endroits as-tu visités ?;IA;relu;1
+exemple;哪些;你喜欢哪些菜？;Nǐ xǐ huan nǎ xiē cài ?;Quels plats aimes-tu ?;IA;relu;1
 mot;那边;那边;nàbiān;là-bas, de ce côté-là;IA;relu;1
 exemple;那边;洗手间在那边。;Xǐ shǒu jiān zài nà biān.;Les toilettes sont là-bas.;IA;relu;1
 mot;那个;那个;nàge;celui-là, ce… là;IA;relu;1
@@ -1408,7 +1408,7 @@ exemple;便宜;这里的水果很便宜。;Zhè lǐ de shuǐ guǒ hěn pián yi.
 mot;漂亮;漂亮;piàoliang;beau, joli;IA;relu;1
 exemple;漂亮;你的房间真漂亮！;Nǐ de fáng jiān zhēn piào liang !;Ta chambre est vraiment belle !;IA;relu;1
 mot;苹果;苹果;píngguǒ;pomme;IA;relu;1
-exemple;苹果;我想买两斤苹果。;Wǒ xiǎng mǎi liǎng jīn píng guǒ.;Je voudrais acheter un kilo de pommes.;IA;relu;1
+exemple;苹果;我想买几个苹果。;Wǒ xiǎng mǎi jǐ gè píng guǒ.;Je voudrais acheter quelques pommes.;IA;relu;1
 mot;七;七;qī;sept;IA;relu;1
 exemple;七;一个星期有七天。;Yí gè xīng qī yǒu qī tiān.;Une semaine compte sept jours.;IA;relu;1
 mot;起床;起床;qǐchuáng;se lever;IA;relu;1
@@ -1418,15 +1418,15 @@ exemple;千;这个手机三千块。;Zhè ge shǒu jī sān qiān kuài.;Ce tél
 mot;前;前;qián;"devant ; avant";IA;relu;1
 exemple;前;商店前有很多人。;Shāng diàn qián yǒu hěn duō rén.;Il y a beaucoup de monde devant le magasin.;IA;relu;1
 mot;钱;钱;qián;argent;IA;relu;1
-exemple;钱;我没带钱。;Wǒ méi dài qián.;Je n'ai pas pris d'argent.;IA;relu;1
+exemple;钱;我没有钱了。;Wǒ méi yǒu qián le.;Je n'ai plus d'argent.;IA;relu;1
 mot;请;请;qǐng;"inviter ; s'il vous plaît";IA;relu;1
 exemple;请;今天我请你吃饭。;Jīn tiān wǒ qǐng nǐ chī fàn.;Aujourd'hui, je t'invite à manger.;IA;relu;1
 mot;请问;请问;qǐngwèn;excusez-moi (pour poser une question);IA;relu;1
 exemple;请问;请问，医院怎么走？;Qǐng wèn, yī yuàn zěn me zǒu ?;Excusez-moi, comment va-t-on à l'hôpital ?;IA;relu;1
 mot;去;去;qù;aller;IA;relu;1
-exemple;去;我们周末去公园吧。;Wǒ men zhōu mò qù gōng yuán ba.;Allons au parc ce week-end.;IA;relu;1
+exemple;去;我们星期天去商店吧。;Wǒ men xīng qī tiān qù shāng diàn ba.;Allons au magasin dimanche.;IA;relu;1
 mot;去年;去年;qùnián;l'année dernière;IA;relu;1
-exemple;去年;我去年去了上海。;Wǒ qù nián qù le Shàng hǎi.;L'année dernière, je suis allé à Shanghai.;IA;relu;1
+exemple;去年;我去年去了中国。;Wǒ qù nián qù le Zhōng guó.;L'année dernière, je suis allée en Chine.;IA;relu;1
 mot;热;热;rè;chaud;IA;relu;1
 exemple;热;今天太热了！;Jīn tiān tài rè le !;Il fait trop chaud aujourd'hui !;IA;relu;1
 mot;人;人;rén;personne, être humain;IA;relu;1
@@ -1448,7 +1448,7 @@ exemple;上午;我上午在家。;Wǒ shàng wǔ zài jiā.;Ce matin, je suis à
 mot;上学;上学;shàngxué;aller à l'école;IA;relu;1
 exemple;上学;孩子们每天走路上学。;Hái zi men měi tiān zǒu lù shàng xué.;Les enfants vont à l'école à pied tous les jours.;IA;relu;1
 mot;少;少;shǎo;"peu ; manquer";IA;relu;1
-exemple;少;今天街上人很少。;Jīn tiān jiē shàng rén hěn shǎo.;Il y a peu de monde dans la rue aujourd'hui.;IA;relu;1
+exemple;少;今天外面人很少。;Jīn tiān wài miàn rén hěn shǎo.;Il y a peu de monde dehors aujourd'hui.;IA;relu;1
 mot;谁;谁;shéi;qui;IA;relu;1
 exemple;谁;他是谁？;Tā shì shéi ?;Qui est-ce ?;IA;relu;1
 mot;什么;什么;shénme;quoi, quel;IA;relu;1
@@ -1464,7 +1464,7 @@ exemple;时间;现在有时间吗？;Xiàn zài yǒu shí jiān ma ?;Tu as un mo
 mot;事;事;shì;affaire, chose à faire;IA;relu;1
 exemple;事;我有事，不能去。;Wǒ yǒu shì, bù néng qù.;J'ai quelque chose à faire, je ne peux pas venir.;IA;relu;1
 mot;是;是;shì;être;IA;relu;1
-exemple;是;我是法国人。;Wǒ shì Fǎ guó rén.;Je suis français.;IA;relu;1
+exemple;是;她是我的老师。;Tā shì wǒ de lǎo shī.;C'est ma professeure.;IA;relu;1
 mot;手机;手机;shǒujī;téléphone portable;IA;relu;1
 exemple;手机;我的手机没电了。;Wǒ de shǒu jī méi diàn le.;Mon téléphone n'a plus de batterie.;IA;relu;1
 mot;书;书;shū;livre;IA;relu;1
@@ -1490,7 +1490,7 @@ exemple;岁;我妹妹八岁了。;Wǒ mèi mei bā suì le.;Ma petite sœur a hu
 mot;他;他;tā;il, lui;IA;relu;1
 exemple;他;他是我的同学。;Tā shì wǒ de tóng xué.;C'est mon camarade de classe.;IA;relu;1
 mot;它;它;tā;il, elle (chose, animal);IA;relu;1
-exemple;它;这是我的猫，它很胖。;Zhè shì wǒ de māo, tā hěn pàng.;Voici mon chat, il est très gros.;IA;relu;1
+exemple;它;这是我的猫，它很漂亮。;Zhè shì wǒ de māo, tā hěn piào liang.;Voici mon chat, il est très beau.;IA;relu;1
 mot;她;她;tā;elle;IA;relu;1
 exemple;她;她是我的姐姐。;Tā shì wǒ de jiě jie.;C'est ma grande sœur.;IA;relu;1
 mot;他们;他们;tāmen;ils, eux;IA;relu;1
@@ -1502,7 +1502,7 @@ exemple;她们;她们是姐妹。;Tā men shì jiě mèi.;Elles sont sœurs.;IA;
 mot;太;太;tài;"trop ; très";IA;relu;1
 exemple;太;太好了！;Tài hǎo le !;Super !;IA;relu;1
 mot;天;天;tiān;"jour ; ciel";IA;relu;1
-exemple;天;我在上海住了三天。;Wǒ zài Shàng hǎi zhù le sān tiān.;Je suis resté trois jours à Shanghai.;IA;relu;1
+exemple;天;我在朋友家住了三天。;Wǒ zài péng you jiā zhù le sān tiān.;Je suis restée trois jours chez une amie.;IA;relu;1
 mot;天气;天气;tiānqì;temps (météo);IA;relu;1
 exemple;天气;明天天气怎么样？;Míng tiān tiān qì zěn me yàng ?;Quel temps fera-t-il demain ?;IA;relu;1
 mot;听;听;tīng;écouter;IA;relu;1
@@ -1516,7 +1516,7 @@ exemple;外;门外有人。;Mén wài yǒu rén.;Il y a quelqu'un derrière la p
 mot;外边;外边;wàibian;dehors;IA;relu;1
 exemple;外边;外边在下雨。;Wài bian zài xià yǔ.;Il pleut dehors.;IA;relu;1
 mot;玩;玩;wán;jouer, s'amuser;IA;relu;1
-exemple;玩;周末我们去哪儿玩？;Zhōu mò wǒ men qù nǎr wán ?;Où va-t-on s'amuser ce week-end ?;IA;relu;1
+exemple;玩;星期天我们去哪儿玩？;Xīng qī tiān wǒ men qù nǎr wán ?;Où va-t-on s'amuser dimanche ?;IA;relu;1
 mot;晚;晚;wǎn;tard;IA;relu;1
 exemple;晚;太晚了，我们回家吧。;Tài wǎn le, wǒ men huí jiā ba.;Il est trop tard, rentrons.;IA;relu;1
 mot;晚饭;晚饭;wǎnfàn;dîner;IA;relu;1
@@ -1540,7 +1540,7 @@ exemple;午饭;你午饭想吃什么？;Nǐ wǔ fàn xiǎng chī shén me ?;Que 
 mot;喜欢;喜欢;xǐhuan;aimer, apprécier;IA;relu;1
 exemple;喜欢;我喜欢吃中国菜。;Wǒ xǐ huan chī Zhōng guó cài.;J'aime la cuisine chinoise.;IA;relu;1
 mot;下;下;xià;"sous ; descendre ; prochain";IA;relu;1
-exemple;下;下个星期我去上海。;Xià gè xīng qī wǒ qù Shàng hǎi.;La semaine prochaine, je vais à Shanghai.;IA;relu;1
+exemple;下;下个星期我去中国。;Xià gè xīng qī wǒ qù Zhōng guó.;La semaine prochaine, je vais en Chine.;IA;relu;1
 mot;下雨;下雨;xiàyǔ;pleuvoir;IA;relu;1
 exemple;下雨;明天会下雨吗？;Míng tiān huì xià yǔ ma ?;Est-ce qu'il va pleuvoir demain ?;IA;relu;1
 mot;下班;下班;xiàbān;finir le travail;IA;relu;1
@@ -1550,13 +1550,13 @@ exemple;下课;下课以后我们去吃饭吧。;Xià kè yǐ hòu wǒ men qù c
 mot;下午;下午;xiàwǔ;après-midi;IA;relu;1
 exemple;下午;下午我们去打球。;Xià wǔ wǒ men qù dǎ qiú.;Cet après-midi, on va jouer au ballon.;IA;relu;1
 mot;先生;先生;xiānsheng;"monsieur ; mari";IA;relu;1
-exemple;先生;王先生在吗？;Wáng xiān sheng zài ma ?;Monsieur Wang est là ?;IA;relu;1
+exemple;先生;那位先生是谁？;Nà wèi xiān sheng shì shéi ?;Qui est ce monsieur ?;IA;relu;1
 mot;现在;现在;xiànzài;maintenant;IA;relu;1
 exemple;现在;现在几点了？;Xiàn zài jǐ diǎn le ?;Quelle heure est-il maintenant ?;IA;relu;1
 mot;想;想;xiǎng;"vouloir ; penser à";IA;relu;1
 exemple;想;我很想你。;Wǒ hěn xiǎng nǐ.;Tu me manques beaucoup.;IA;relu;1
 mot;小;小;xiǎo;petit;IA;relu;1
-exemple;小;我家有一个小花园。;Wǒ jiā yǒu yí gè xiǎo huā yuán.;Nous avons un petit jardin.;IA;relu;1
+exemple;小;这是我的小妹妹。;Zhè shì wǒ de xiǎo mèi mei.;Voici ma petite sœur.;IA;relu;1
 mot;小朋友;小朋友;xiǎopéngyǒu;enfant (mot affectueux);IA;relu;1
 exemple;小朋友;小朋友，你几岁了？;Xiǎo péng yǒu, nǐ jǐ suì le ?;Mon petit, tu as quel âge ?;IA;relu;1
 mot;小时;小时;xiǎoshí;heure (durée);IA;relu;1
@@ -1570,7 +1570,7 @@ exemple;些;我想买些水果。;Wǒ xiǎng mǎi xiē shuǐ guǒ.;Je voudrais a
 mot;写;写;xiě;écrire;IA;relu;1
 exemple;写;你会写这个字吗？;Nǐ huì xiě zhè ge zì ma ?;Tu sais écrire ce caractère ?;IA;relu;1
 mot;谢谢;谢谢;xièxie;merci;IA;relu;1
-exemple;谢谢;谢谢你的帮助！;Xiè xie nǐ de bāng zhù !;Merci pour ton aide !;IA;relu;1
+exemple;谢谢;谢谢你来看我！;Xiè xie nǐ lái kàn wǒ !;Merci d'être venu me voir !;IA;relu;1
 mot;新;新;xīn;nouveau;IA;relu;1
 exemple;新;这是我的新电脑。;Zhè shì wǒ de xīn diàn nǎo.;Voici mon nouvel ordinateur.;IA;relu;1
 mot;星期;星期;xīngqī;semaine;IA;relu;1
@@ -1578,7 +1578,7 @@ exemple;星期;我一个星期上五天班。;Wǒ yí gè xīng qī shàng wǔ t
 mot;星期日;星期日;xīngqīrì;dimanche;IA;relu;1
 exemple;星期日;星期日我在家休息。;Xīng qī rì wǒ zài jiā xiū xi.;Le dimanche, je me repose à la maison.;IA;relu;1
 mot;星期天;星期天;xīngqītiān;dimanche;IA;relu;1
-exemple;星期天;这个星期天你有空吗？;Zhè ge xīng qī tiān nǐ yǒu kòng ma ?;Tu es libre ce dimanche ?;IA;relu;1
+exemple;星期天;这个星期天你有时间吗？;Zhè ge xīng qī tiān nǐ yǒu shí jiān ma ?;Tu as du temps ce dimanche ?;IA;relu;1
 mot;休息;休息;xiūxi;se reposer;IA;relu;1
 exemple;休息;你累了，休息一下吧。;Nǐ lèi le, xiū xi yí xià ba.;Tu es fatigué, repose-toi un peu.;IA;relu;1
 mot;学;学;xué;apprendre, étudier;IA;relu;1
@@ -1586,7 +1586,7 @@ exemple;学;我在学开车。;Wǒ zài xué kāi chē.;J'apprends à conduire.;
 mot;学生;学生;xuéshēng;élève, étudiant;IA;relu;1
 exemple;学生;我们学校有很多外国学生。;Wǒ men xué xiào yǒu hěn duō wài guó xué shēng.;Il y a beaucoup d'élèves étrangers dans notre école.;IA;relu;1
 mot;学习;学习;xuéxí;étudier;IA;relu;1
-exemple;学习;她学习很努力。;Tā xué xí hěn nǔ lì.;Elle travaille beaucoup à l'école.;IA;relu;1
+exemple;学习;她学习很认真。;Tā xué xí hěn rèn zhēn.;Elle étudie très sérieusement.;IA;relu;1
 mot;学校;学校;xuéxiào;école;IA;relu;1
 exemple;学校;我家离学校很近。;Wǒ jiā lí xué xiào hěn jìn.;J'habite tout près de l'école.;IA;relu;1
 mot;雪;雪;xuě;neige;IA;relu;1
@@ -1604,9 +1604,9 @@ exemple;医生;医生说我要多休息。;Yī shēng shuō wǒ yào duō xiū x
 mot;医院;医院;yīyuàn;hôpital;IA;relu;1
 exemple;医院;他在医院工作。;Tā zài yī yuàn gōng zuò.;Il travaille à l'hôpital.;IA;relu;1
 mot;一半;一半;yíbàn;moitié;IA;relu;1
-exemple;一半;这个蛋糕我吃了一半。;Zhè ge dàn gāo wǒ chī le yí bàn.;J'ai mangé la moitié de ce gâteau.;IA;relu;1
+exemple;一半;这个苹果我吃了一半。;Zhè ge píng guǒ wǒ chī le yí bàn.;J'ai mangé la moitié de cette pomme.;IA;relu;1
 mot;椅子;椅子;yǐzi;chaise;IA;relu;1
-exemple;椅子;这把椅子很舒服。;Zhè bǎ yǐ zi hěn shū fu.;Cette chaise est très confortable.;IA;relu;1
+exemple;椅子;这个椅子很舒服。;Zhè ge yǐ zi hěn shū fu.;Cette chaise est très confortable.;IA;relu;1
 mot;一点儿;一点儿;yìdiǎnr;un peu;IA;relu;1
 exemple;一点儿;我会说一点儿汉语。;Wǒ huì shuō yì diǎnr Hàn yǔ.;Je parle un peu chinois.;IA;relu;1
 mot;一些;一些;yìxiē;quelques;IA;relu;1
@@ -1640,7 +1640,7 @@ exemple;怎么样;我们去看电影，怎么样？;Wǒ men qù kàn diàn yǐng
 mot;找;找;zhǎo;chercher;IA;relu;1
 exemple;找;你在找什么？;Nǐ zài zhǎo shén me ?;Qu'est-ce que tu cherches ?;IA;relu;1
 mot;这;这;zhè;ceci, ce;IA;relu;1
-exemple;这;这是我的朋友小王。;Zhè shì wǒ de péng you Xiǎo Wáng.;Voici mon ami Xiao Wang.;IA;relu;1
+exemple;这;这是我的朋友小明。;Zhè shì wǒ de péng you Xiǎo Míng.;Voici mon ami Xiaoming.;IA;relu;1
 mot;这边;这边;zhèbiān;ici, de ce côté;IA;relu;1
 exemple;这边;请到这边来。;Qǐng dào zhè biān lái.;Venez par ici, s'il vous plaît.;IA;relu;1
 mot;这个;这个;zhège;celui-ci, ce… ci;IA;relu;1
@@ -1698,7 +1698,7 @@ exemple;出;你什么时候出院？;Nǐ shén me shí hou chū yuàn ?;Quand so
 mot;出国;出国;chūguó;aller à l'étranger;IA;relu;2
 exemple;出国;她明年想出国学习。;Tā míng nián xiǎng chū guó xué xí.;L'année prochaine, elle veut partir étudier à l'étranger.;IA;relu;2
 mot;出来;出来;chūlái;sortir (vers celui qui parle);IA;relu;2
-exemple;出来;太阳出来了。;Tài yáng chū lái le.;Le soleil est sorti.;IA;relu;2
+exemple;出来;你出来一下！;Nǐ chū lái yí xià !;Sors un instant !;IA;relu;2
 mot;出门;出门;chūmén;sortir (de chez soi);IA;relu;2
 exemple;出门;下雨了，别出门了。;Xià yǔ le, bié chū mén le.;Il pleut, ne sors pas.;IA;relu;2
 mot;出去;出去;chūqù;sortir (en s'éloignant);IA;relu;2
@@ -1712,7 +1712,7 @@ exemple;从小;我从小就喜欢唱歌。;Wǒ cóng xiǎo jiù xǐ huan chàng 
 mot;错;错;cuò;faux, erroné;IA;relu;2
 exemple;错;对不起，我说错了。;Duì bu qǐ, wǒ shuō cuò le.;Pardon, je me suis trompé.;IA;relu;2
 mot;打1;打;dǎ;"frapper ; jouer (à un jeu de balle)";IA;relu;2
-exemple;打1;下午我们去打羽毛球吧。;Xià wǔ wǒ men qù dǎ yǔ máo qiú ba.;Allons jouer au badminton cet après-midi.;IA;relu;2
+exemple;打1;下午我们去打篮球吧。;Xià wǔ wǒ men qù dǎ lán qiú ba.;Allons jouer au basket cet après-midi.;IA;relu;2
 mot;打车;打车;dǎchē;prendre un taxi;IA;relu;2
 exemple;打车;太晚了，我们打车回家吧。;Tài wǎn le, wǒ men dǎ chē huí jiā ba.;Il est trop tard, rentrons en taxi.;IA;relu;2
 mot;打开;打开;dǎkāi;ouvrir;IA;relu;2
@@ -1732,7 +1732,7 @@ exemple;高;这个楼很高。;Zhè ge lóu hěn gāo.;Cet immeuble est très ha
 mot;高中;高中;gāozhōng;lycée;IA;relu;2
 exemple;高中;我弟弟在上高中。;Wǒ dì di zài shàng gāo zhōng.;Mon petit frère est au lycée.;IA;relu;2
 mot;告诉;告诉;gàosu;dire, informer;IA;relu;2
-exemple;告诉;请告诉我你的电话号码。;Qǐng gào su wǒ nǐ de diàn huà hào mǎ.;Donne-moi ton numéro de téléphone, s'il te plaît.;IA;relu;2
+exemple;告诉;请告诉我你叫什么名字。;Qǐng gào su wǒ nǐ jiào shén me míng zi.;Dis-moi comment tu t'appelles, s'il te plaît.;IA;relu;2
 mot;公交车;公交车;gōngjiāochē;bus;IA;relu;2
 exemple;公交车;我每天坐公交车上班。;Wǒ měi tiān zuò gōng jiāo chē shàng bān.;Je prends le bus tous les jours pour aller au travail.;IA;relu;2
 mot;过来;过来;guòlái;venir (par ici);IA;relu;2
@@ -1746,13 +1746,13 @@ exemple;红茶;你要红茶还是绿茶？;Nǐ yào hóng chá hái shi lǜ chá
 mot;红色;红色;hóngsè;rouge;IA;relu;2
 exemple;红色;过年的时候，中国人喜欢红色。;Guò nián de shí hou, Zhōng guó rén xǐ huan hóng sè.;Pendant le Nouvel An, les Chinois aiment le rouge.;IA;relu;2
 mot;后面;后面;hòumiàn;derrière;IA;relu;2
-exemple;后面;学校后面有一个公园。;Xué xiào hòu miàn yǒu yí gè gōng yuán.;Il y a un parc derrière l'école.;IA;relu;2
+exemple;后面;学校后面有一个商店。;Xué xiào hòu miàn yǒu yí gè shāng diàn.;Il y a un magasin derrière l'école.;IA;relu;2
 mot;回来;回来;huílái;revenir;IA;relu;2
 exemple;回来;妈妈什么时候回来？;Mā ma shén me shí hou huí lái ?;Quand maman revient-elle ?;IA;relu;2
 mot;回去;回去;huíqù;retourner, rentrer;IA;relu;2
 exemple;回去;太晚了，我要回去了。;Tài wǎn le, wǒ yào huí qù le.;Il est trop tard, je dois rentrer.;IA;relu;2
 mot;机场;机场;jīchǎng;aéroport;IA;relu;2
-exemple;机场;我们去机场接朋友。;Wǒ men qù jī chǎng jiē péng you.;Nous allons chercher un ami à l'aéroport.;IA;relu;2
+exemple;机场;我坐出租车去机场。;Wǒ zuò chū zū chē qù jī chǎng.;Je vais à l'aéroport en taxi.;IA;relu;2
 mot;机票;机票;jīpiào;billet d'avion;IA;relu;2
 exemple;机票;我买了明天的机票。;Wǒ mǎi le míng tiān de jī piào.;J'ai acheté un billet d'avion pour demain.;IA;relu;2
 mot;教室;教室;jiàoshì;salle de classe;IA;relu;2
@@ -1800,7 +1800,7 @@ exemple;路;我在路上看见了你哥哥。;Wǒ zài lù shang kàn jiàn le n
 mot;路上;路上;lùshang;en route, sur la route;IA;relu;2
 exemple;路上;路上车很多。;Lù shang chē hěn duō.;Il y a beaucoup de voitures sur la route.;IA;relu;2
 mot;旅游;旅游;lǚyóu;voyager (en touriste);IA;relu;2
-exemple;旅游;我们夏天去旅游。;Wǒ men xià tiān qù lǚ yóu.;Nous partons en voyage cet été.;IA;relu;2
+exemple;旅游;我们明年去中国旅游。;Wǒ men míng nián qù Zhōng guó lǚ yóu.;L'an prochain, nous partons en voyage en Chine.;IA;relu;2
 mot;绿茶;绿茶;lǜchá;thé vert;IA;relu;2
 exemple;绿茶;我很喜欢喝绿茶。;Wǒ hěn xǐ huan hē lǜ chá.;J'aime beaucoup le thé vert.;IA;relu;2
 mot;慢;慢;màn;lent;IA;relu;2
@@ -1812,7 +1812,7 @@ exemple;门;请关门。;Qǐng guān mén.;Ferme la porte, s'il te plaît.;IA;re
 mot;门口;门口;ménkǒu;entrée, devant la porte;IA;relu;2
 exemple;门口;我在学校门口等你。;Wǒ zài xué xiào mén kǒu děng nǐ.;Je t'attends devant l'école.;IA;relu;2
 mot;门票;门票;ménpiào;billet d'entrée;IA;relu;2
-exemple;门票;公园的门票多少钱？;Gōng yuán de mén piào duō shao qián ?;Combien coûte l'entrée du parc ?;IA;relu;2
+exemple;门票;门票在哪儿买？;Mén piào zài nǎr mǎi ?;Où achète-t-on les billets d'entrée ?;IA;relu;2
 mot;名;名;míng;"nom ; (classificateur des personnes)";IA;relu;2
 exemple;名;我们班有三十名学生。;Wǒ men bān yǒu sān shí míng xué shēng.;Notre classe compte trente élèves.;IA;relu;2
 mot;那么;那么;nàme;"si, tellement ; alors";IA;relu;2
@@ -1826,13 +1826,13 @@ exemple;男孩儿;那个男孩儿是我弟弟。;Nà ge nán háir shì wǒ dì 
 mot;女孩儿;女孩儿;nǚháir;fille;IA;relu;2
 exemple;女孩儿;那个女孩儿很爱笑。;Nà ge nǚ háir hěn ài xiào.;Cette fille rit souvent.;IA;relu;2
 mot;旁边;旁边;pángbiān;à côté;IA;relu;2
-exemple;旁边;银行在超市旁边。;Yín háng zài chāo shì páng biān.;La banque est à côté du supermarché.;IA;relu;2
+exemple;旁边;饭馆在学校旁边。;Fàn guǎn zài xué xiào páng biān.;Le restaurant est à côté de l'école.;IA;relu;2
 mot;跑;跑;pǎo;courir;IA;relu;2
 exemple;跑;小狗跑过来了。;Xiǎo gǒu pǎo guò lái le.;Le petit chien est arrivé en courant.;IA;relu;2
 mot;跑步;跑步;pǎobù;faire du footing;IA;relu;2
 exemple;跑步;我每天早上去跑步。;Wǒ měi tiān zǎo shang qù pǎo bù.;Je vais courir tous les matins.;IA;relu;2
 mot;票;票;piào;billet, ticket;IA;relu;2
-exemple;票;我买了两张电影票。;Wǒ mǎi le liǎng zhāng diàn yǐng piào.;J'ai acheté deux places de cinéma.;IA;relu;2
+exemple;票;我买了两个人的电影票。;Wǒ mǎi le liǎng gè rén de diàn yǐng piào.;J'ai acheté des places de cinéma pour deux.;IA;relu;2
 mot;妻子;妻子;qīzi;épouse;IA;relu;2
 exemple;妻子;他的妻子是老师。;Tā de qī zi shì lǎo shī.;Sa femme est professeure.;IA;relu;2
 mot;前面;前面;qiánmiàn;devant;IA;relu;2
@@ -1844,13 +1844,13 @@ exemple;球;这个球是谁的？;Zhè ge qiú shì shéi de ?;À qui est ce bal
 mot;肉;肉;ròu;viande;IA;relu;2
 exemple;肉;我不吃肉。;Wǒ bù chī ròu.;Je ne mange pas de viande.;IA;relu;2
 mot;商场;商场;shāngchǎng;centre commercial;IA;relu;2
-exemple;商场;周末商场里人很多。;Zhōu mò shāng chǎng lǐ rén hěn duō.;Le week-end, il y a beaucoup de monde au centre commercial.;IA;relu;2
+exemple;商场;星期天商场里人很多。;Xīng qī tiān shāng chǎng lǐ rén hěn duō.;Le dimanche, il y a beaucoup de monde au centre commercial.;IA;relu;2
 mot;上来;上来;shànglái;monter (vers celui qui parle);IA;relu;2
 exemple;上来;你上来吧，我在三楼。;Nǐ shàng lái ba, wǒ zài sān lóu.;Monte, je suis au deuxième étage.;IA;relu;2
 mot;上面;上面;shàngmiàn;dessus, au-dessus;IA;relu;2
 exemple;上面;桌子上面有一本书。;Zhuō zi shàng miàn yǒu yì běn shū.;Il y a un livre sur la table.;IA;relu;2
 mot;上去;上去;shàngqù;monter (en s'éloignant);IA;relu;2
-exemple;上去;你先上去，我马上来。;Nǐ xiān shàng qù, wǒ mǎ shàng lái.;Monte d'abord, j'arrive tout de suite.;IA;relu;2
+exemple;上去;你先上去，我现在就来。;Nǐ xiān shàng qù, wǒ xiàn zài jiù lái.;Monte d'abord, j'arrive tout de suite.;IA;relu;2
 mot;身体;身体;shēntǐ;"corps ; santé";IA;relu;2
 exemple;身体;爷爷的身体很好。;Yé ye de shēn tǐ hěn hǎo.;Grand-père est en très bonne santé.;IA;relu;2
 mot;生日;生日;shēngrì;anniversaire;IA;relu;2
@@ -1866,13 +1866,13 @@ exemple;书包;你的书包真好看。;Nǐ de shū bāo zhēn hǎo kàn.;Ton ca
 mot;送;送;sòng;"offrir ; raccompagner";IA;relu;2
 exemple;送;我送你回家吧。;Wǒ sòng nǐ huí jiā ba.;Je te raccompagne chez toi.;IA;relu;2
 mot;虽然;虽然;suīrán;bien que;IA;relu;2
-exemple;虽然;虽然下雨了，但是我们还是去了公园。;Suī rán xià yǔ le, dàn shì wǒ men hái shi qù le gōng yuán.;Malgré la pluie, nous sommes quand même allés au parc.;IA;relu;2
+exemple;虽然;虽然下雨了，但是我们还是去了商店。;Suī rán xià yǔ le, dàn shì wǒ men hái shi qù le shāng diàn.;Malgré la pluie, nous sommes quand même allés au magasin.;IA;relu;2
 mot;所以;所以;suǒyǐ;donc, c'est pourquoi;IA;relu;2
 exemple;所以;我生病了，所以没去上班。;Wǒ shēng bìng le, suǒ yǐ méi qù shàng bān.;J'étais malade, donc je ne suis pas allé travailler.;IA;relu;2
 mot;踢;踢;tī;donner un coup de pied;IA;relu;2
 exemple;踢;我们去踢足球吧。;Wǒ men qù tī zú qiú ba.;Allons jouer au foot.;IA;relu;2
 mot;题;题;tí;question, exercice;IA;relu;2
-exemple;题;这道题很难。;Zhè dào tí hěn nán.;Cet exercice est très difficile.;IA;relu;2
+exemple;题;这个题我不会。;Zhè ge tí wǒ bú huì.;Je ne sais pas faire cet exercice.;IA;relu;2
 mot;跳舞;跳舞;tiàowǔ;danser;IA;relu;2
 exemple;跳舞;她跳舞跳得很好。;Tā tiào wǔ tiào de hěn hǎo.;Elle danse très bien.;IA;relu;2
 mot;外国;外国;wàiguó;étranger (pays);IA;relu;2
@@ -1880,9 +1880,9 @@ exemple;外国;我有很多外国朋友。;Wǒ yǒu hěn duō wài guó péng yo
 mot;外面;外面;wàimiàn;dehors, à l'extérieur;IA;relu;2
 exemple;外面;外面太冷了。;Wài miàn tài lěng le.;Il fait trop froid dehors.;IA;relu;2
 mot;完;完;wán;finir;IA;relu;2
-exemple;完;我的作业做完了。;Wǒ de zuò yè zuò wán le.;J'ai fini mes devoirs.;IA;relu;2
+exemple;完;我吃完饭了。;Wǒ chī wán fàn le.;J'ai fini de manger.;IA;relu;2
 mot;往;往;wǎng;vers, en direction de;IA;relu;2
-exemple;往;一直往前走就到了。;Yì zhí wǎng qián zǒu jiù dào le.;Allez tout droit, vous y êtes.;IA;relu;2
+exemple;往;往前走，就在右边。;Wǎng qián zǒu, jiù zài yòu bian.;Allez tout droit, c'est sur la droite.;IA;relu;2
 mot;网上;网上;wǎngshang;sur internet;IA;relu;2
 exemple;网上;我常常在网上买东西。;Wǒ cháng cháng zài wǎng shang mǎi dōng xi.;J'achète souvent sur internet.;IA;relu;2
 mot;忘;忘;wàng;oublier;IA;relu;2
@@ -1896,13 +1896,13 @@ exemple;洗;妈妈在洗衣服。;Mā ma zài xǐ yī fu.;Maman fait la lessive.
 mot;下来;下来;xiàlái;descendre (vers celui qui parle);IA;relu;2
 exemple;下来;你快下来吧！;Nǐ kuài xià lái ba !;Descends vite !;IA;relu;2
 mot;下面;下面;xiàmiàn;dessous, en dessous;IA;relu;2
-exemple;下面;你的鞋在床下面。;Nǐ de xié zài chuáng xià miàn.;Tes chaussures sont sous le lit.;IA;relu;2
+exemple;下面;你的书在桌子下面。;Nǐ de shū zài zhuō zi xià miàn.;Ton livre est sous la table.;IA;relu;2
 mot;下去;下去;xiàqù;descendre (en s'éloignant);IA;relu;2
 exemple;下去;我先下去了。;Wǒ xiān xià qù le.;Je descends d'abord.;IA;relu;2
 mot;小孩儿;小孩儿;xiǎoháir;enfant;IA;relu;2
-exemple;小孩儿;这个小孩儿很聪明。;Zhè ge xiǎo háir hěn cōng míng.;Cet enfant est très intelligent.;IA;relu;2
+exemple;小孩儿;这个小孩儿很可爱。;Zhè ge xiǎo háir hěn kě ài.;Cet enfant est très mignon.;IA;relu;2
 mot;小时候;小时候;xiǎoshíhou;dans l'enfance;IA;relu;2
-exemple;小时候;我小时候住在上海。;Wǒ xiǎo shí hou zhù zài Shàng hǎi.;Dans mon enfance, j'habitais à Shanghai.;IA;relu;2
+exemple;小时候;我小时候住在中国。;Wǒ xiǎo shí hou zhù zài Zhōng guó.;Dans mon enfance, j'habitais en Chine.;IA;relu;2
 mot;笑;笑;xiào;rire, sourire;IA;relu;2
 exemple;笑;她笑得很高兴。;Tā xiào de hěn gāo xìng.;Elle rit de bon cœur.;IA;relu;2
 mot;姓;姓;xìng;"nom de famille ; s'appeler (de son nom)";IA;relu;2
@@ -1930,7 +1930,7 @@ exemple;因为;因为下雨，所以我没出门。;Yīn wèi xià yǔ, suǒ yǐ
 mot;游;游;yóu;nager;IA;relu;2
 exemple;游;小鱼在水里游来游去。;Xiǎo yú zài shuǐ lǐ yóu lái yóu qù.;Les petits poissons nagent dans l'eau.;IA;relu;2
 mot;游泳;游泳;yóuyǒng;nager, natation;IA;relu;2
-exemple;游泳;夏天我常常去游泳。;Xià tiān wǒ cháng cháng qù yóu yǒng.;L'été, je vais souvent nager.;IA;relu;2
+exemple;游泳;天热的时候，我常常去游泳。;Tiān rè de shí hou, wǒ cháng cháng qù yóu yǒng.;Quand il fait chaud, je vais souvent nager.;IA;relu;2
 mot;有意思;有意思;yǒuyìsi;intéressant;IA;relu;2
 exemple;有意思;学汉语很有意思。;Xué Hàn yǔ hěn yǒu yì si.;Apprendre le chinois, c'est très intéressant.;IA;relu;2
 mot;有时;有时;yǒushí;parfois;IA;relu;2
@@ -1938,7 +1938,7 @@ exemple;有时;我有时走路上班。;Wǒ yǒu shí zǒu lù shàng bān.;Parf
 mot;右;右;yòu;droite;IA;relu;2
 exemple;右;往右走。;Wǎng yòu zǒu.;Allez à droite.;IA;relu;2
 mot;右边;右边;yòubian;à droite;IA;relu;2
-exemple;右边;书店在银行右边。;Shū diàn zài yín háng yòu bian.;La librairie est à droite de la banque.;IA;relu;2
+exemple;右边;书店在医院右边。;Shū diàn zài yī yuàn yòu bian.;La librairie est à droite de l'hôpital.;IA;relu;2
 mot;鱼;鱼;yú;poisson;IA;relu;2
 exemple;鱼;我很喜欢吃鱼。;Wǒ hěn xǐ huan chī yú.;J'aime beaucoup le poisson.;IA;relu;2
 mot;远;远;yuǎn;loin;IA;relu;2
@@ -1946,11 +1946,11 @@ exemple;远;我家离公司很远。;Wǒ jiā lí gōng sī hěn yuǎn.;J'habite
 mot;运动;运动;yùndòng;"sport ; faire du sport";IA;relu;2
 exemple;运动;你喜欢什么运动？;Nǐ xǐ huan shén me yùn dòng ?;Quel sport aimes-tu ?;IA;relu;2
 mot;丈夫;丈夫;zhàngfu;mari;IA;relu;2
-exemple;丈夫;她丈夫在银行工作。;Tā zhàng fu zài yín háng gōng zuò.;Son mari travaille dans une banque.;IA;relu;2
+exemple;丈夫;她丈夫在医院工作。;Tā zhàng fu zài yī yuàn gōng zuò.;Son mari travaille à l'hôpital.;IA;relu;2
 mot;这么;这么;zhème;"si, tellement ; ainsi";IA;relu;2
 exemple;这么;你怎么来得这么晚？;Nǐ zěn me lái de zhè me wǎn ?;Pourquoi arrives-tu si tard ?;IA;relu;2
 mot;这样;这样;zhèyàng;ainsi, comme ceci;IA;relu;2
-exemple;这样;这个字应该这样写。;Zhè ge zì yīng gāi zhè yàng xiě.;Ce caractère s'écrit comme ça.;IA;relu;2
+exemple;这样;这个字要这样写。;Zhè ge zì yào zhè yàng xiě.;Ce caractère s'écrit comme ça.;IA;relu;2
 mot;着;着;zhe;(particule : état qui dure);IA;relu;2
 exemple;着;门开着。;Mén kāi zhe.;La porte est ouverte.;IA;relu;2
 mot;准备;准备;zhǔnbèi;préparer;IA;relu;2
@@ -1967,6 +1967,450 @@ mot;左;左;zuǒ;gauche;IA;relu;2
 exemple;左;往左走就到了。;Wǎng zuǒ zǒu jiù dào le.;Tournez à gauche, vous y êtes.;IA;relu;2
 mot;左边;左边;zuǒbian;à gauche;IA;relu;2
 exemple;左边;坐在我左边的是我妹妹。;Zuò zài wǒ zuǒ bian de shì wǒ mèi mei.;C'est ma petite sœur qui est assise à ma gauche.;IA;relu;2
+grammaire;point 1067;这本书三十五块。;Zhè běn shū sān shí wǔ kuài.;Ce livre coûte trente-cinq yuans.;IA;relu;
+grammaire;point 1067;一杯茶十块钱。;Yì bēi chá shí kuài qián.;Un thé coûte dix yuans.;IA;relu;
+grammaire (exercice);point 1067;这个苹果多少钱？两块钱。;Zhè ge píng guǒ duō shao qián ? Liǎng kuài qián.;Combien coûte cette pomme ? Deux yuans.;IA;relu;
+grammaire;point 1009;我是老师，他是学生。;Wǒ shì lǎo shī, tā shì xué shēng.;Je suis professeur, il est étudiant.;IA;relu;
+grammaire;point 1009;她是我妈妈。;Tā shì wǒ mā ma.;C’est ma mère.;IA;relu;
+grammaire (exercice);point 1009;我哥哥二十岁，他是学生。;Wǒ gē ge èr shí suì, tā shì xué shēng.;Mon grand frère a vingt ans, il est étudiant.;IA;relu;
+grammaire;point 1045;下雪了！;Xià xuě le !;Il neige !;IA;relu;
+grammaire;point 1045;上课了，大家坐下吧。;Shàng kè le, dà jiā zuò xià ba.;Le cours commence, asseyez-vous tous.;IA;relu;
+grammaire (exercice);point 1045;外边下雨了，你别走了。;Wài bian xià yǔ le, nǐ bié zǒu le.;Il pleut dehors, ne pars pas.;IA;relu;
+grammaire;point 1020;我今天不去学校。;Wǒ jīn tiān bú qù xué xiào.;Je ne vais pas à l’école aujourd’hui.;IA;relu;
+grammaire;point 1020;他昨天没来。;Tā zuó tiān méi lái.;Il n’est pas venu hier.;IA;relu;
+grammaire (exercice);point 1020;我昨天没去商店。;Wǒ zuó tiān méi qù shāng diàn.;Je ne suis pas allé au magasin hier.;IA;relu;
+grammaire;point 1052;我是中国人。;Wǒ shì Zhōng guó rén.;Je suis chinois.;IA;relu;
+grammaire;point 1052;这不是我的书。;Zhè bú shì wǒ de shū.;Ce n’est pas mon livre.;IA;relu;
+grammaire (exercice);point 1052;她是我的老师。;Tā shì wǒ de lǎo shī.;C’est ma professeure.;IA;relu;
+grammaire;point 1047;你是学生吗？;Nǐ shì xué shēng ma ?;Tu es étudiant ?;IA;relu;
+grammaire;point 1047;你喜欢喝茶吗？;Nǐ xǐ huan hē chá ma ?;Tu aimes le thé ?;IA;relu;
+grammaire (exercice);point 1047;你认识他吗？;Nǐ rèn shi tā ma ?;Tu le connais ?;IA;relu;
+grammaire;point 1048;你想吃什么？;Nǐ xiǎng chī shén me ?;Qu’est-ce que tu veux manger ?;IA;relu;
+grammaire;point 1048;他是谁？;Tā shì shéi ?;Qui est-ce ?;IA;relu;
+grammaire (exercice);point 1048;这是谁的书？是我的。;Zhè shì shéi de shū ? Shì wǒ de.;À qui est ce livre ? C’est le mien.;IA;relu;
+grammaire;point 1043;今天很冷。;Jīn tiān hěn lěng.;Il fait froid aujourd’hui.;IA;relu;
+grammaire;point 1043;这个苹果很大。;Zhè ge píng guǒ hěn dà.;Cette pomme est grosse.;IA;relu;
+grammaire (exercice);point 1043;我的房间很小。;Wǒ de fáng jiān hěn xiǎo.;Ma chambre est petite.;IA;relu;
+grammaire;point 1019;他喜欢猫，也喜欢狗。;Tā xǐ huan māo, yě xǐ huan gǒu.;Il aime les chats, et aussi les chiens.;IA;relu;
+grammaire;point 1019;我有一个哥哥，还有一个妹妹。;Wǒ yǒu yí gè gē ge, hái yǒu yí gè mèi mei.;J’ai un grand frère, et aussi une petite sœur.;IA;relu;
+grammaire (exercice);point 1019;你去，我也去。;Nǐ qù, wǒ yě qù.;Tu y vas, moi aussi j’y vais.;IA;relu;
+grammaire;point 1002;朋友们，我们走吧！;Péng you men, wǒ men zǒu ba !;Les amis, allons-y !;IA;relu;
+grammaire;point 1002;学校外边有一个商店。;Xué xiào wài bian yǒu yí gè shāng diàn.;Il y a un magasin à l’extérieur de l’école.;IA;relu;
+grammaire (exercice);point 1002;孩子们都在外边玩。;Hái zi men dōu zài wài bian wán.;Les enfants jouent tous dehors.;IA;relu;
+grammaire;point 1016;我们都喜欢喝茶。;Wǒ men dōu xǐ huan hē chá.;Nous aimons tous le thé.;IA;relu;
+grammaire;point 1016;他的朋友都是中国人。;Tā de péng you dōu shì Zhōng guó rén.;Ses amis sont tous chinois.;IA;relu;
+grammaire (exercice);point 1016;他们三个人都很忙。;Tā men sān gè rén dōu hěn máng.;Ils sont occupés tous les trois.;IA;relu;
+grammaire;point 1024;这是妈妈的手机。;Zhè shì mā ma de shǒu jī.;C’est le téléphone de maman.;IA;relu;
+grammaire;point 1024;他的名字很好听。;Tā de míng zi hěn hǎo tīng.;Son nom est très joli.;IA;relu;
+grammaire (exercice);point 1024;这是谁的书？;Zhè shì shéi de shū ?;À qui est ce livre ?;IA;relu;
+grammaire;point 1029;他是我的汉语老师。;Tā shì wǒ de Hàn yǔ lǎo shī.;C’est mon professeur de chinois.;IA;relu;
+grammaire;point 1029;我想买新手机。;Wǒ xiǎng mǎi xīn shǒu jī.;Je veux acheter un nouveau téléphone.;IA;relu;
+grammaire (exercice);point 1029;我想买一本新书。;Wǒ xiǎng mǎi yì běn xīn shū.;Je veux acheter un livre neuf.;IA;relu;
+grammaire;point 1053;我有两个妹妹。;Wǒ yǒu liǎng gè mèi mei.;J’ai deux petites sœurs.;IA;relu;
+grammaire;point 1053;他没有手机。;Tā méi yǒu shǒu jī.;Il n’a pas de téléphone portable.;IA;relu;
+grammaire (exercice);point 1053;我没有时间。;Wǒ méi yǒu shí jiān.;Je n’ai pas le temps.;IA;relu;
+grammaire;point 1049;你喜欢不喜欢猫？;Nǐ xǐ huan bù xǐ huan māo ?;Tu aimes les chats, oui ou non ?;IA;relu;
+grammaire;point 1049;他是不是你的朋友？;Tā shì bu shì nǐ de péng you ?;C’est ton ami, oui ou non ?;IA;relu;
+grammaire (exercice);point 1049;你明天来不来？;Nǐ míng tiān lái bu lái ?;Tu viens demain, oui ou non ?;IA;relu;
+grammaire;point 1036;我妹妹八岁。;Wǒ mèi mei bā suì.;Ma petite sœur a huit ans.;IA;relu;
+grammaire;point 1036;明天星期六。;Míng tiān xīng qī liù.;Demain, c’est samedi.;IA;relu;
+grammaire (exercice);point 1036;你妈妈多大了？她四十岁。;Nǐ mā ma duō dà le ? Tā sì shí suì.;Quel âge a ta mère ? Elle a quarante ans.;IA;relu;
+grammaire;point 1026;我很好，你呢？;Wǒ hěn hǎo, nǐ ne ?;Je vais bien, et toi ?;IA;relu;
+grammaire;point 1026;我们一起去吧！;Wǒ men yì qǐ qù ba !;Allons-y ensemble !;IA;relu;
+grammaire (exercice);point 1026;太晚了，我们回家吧！;Tài wǎn le, wǒ men huí jiā ba !;Il est trop tard, rentrons à la maison !;IA;relu;
+grammaire;point 1038;我每天看书。;Wǒ měi tiān kàn shū.;Je lis tous les jours.;IA;relu;
+grammaire;point 1038;她很喜欢她的老师。;Tā hěn xǐ huan tā de lǎo shī.;Elle aime beaucoup sa professeure.;IA;relu;
+grammaire (exercice);point 1038;我认识他。;Wǒ rèn shi tā.;Je le connais.;IA;relu;
+grammaire;point 1039;她是一个很漂亮的女孩儿。;Tā shì yí gè hěn piào liang de nǚ háir.;C’est une très jolie fille.;IA;relu;
+grammaire;point 1039;这是很好吃的面条儿。;Zhè shì hěn hǎo chī de miàn tiáor.;Ce sont des nouilles délicieuses.;IA;relu;
+grammaire (exercice);point 1039;他有很多很好的朋友。;Tā yǒu hěn duō hěn hǎo de péng you.;Il a beaucoup de très bons amis.;IA;relu;
+grammaire;point 1015;今天太冷了！;Jīn tiān tài lěng le !;Il fait vraiment froid aujourd’hui !;IA;relu;
+grammaire;point 1015;这个有点儿贵。;Zhè ge yǒu diǎnr guì.;C’est un peu cher.;IA;relu;
+grammaire (exercice);point 1015;这件衣服真漂亮！;Zhè jiàn yī fu zhēn piào liang !;Ce vêtement est vraiment joli !;IA;relu;
+grammaire;point 1005;我想喝一杯茶。;Wǒ xiǎng hē yì bēi chá.;J’aimerais boire un thé.;IA;relu;
+grammaire;point 1005;明天我要上班。;Míng tiān wǒ yào shàng bān.;Demain, je dois travailler.;IA;relu;
+grammaire (exercice);point 1005;我很想去中国看看。;Wǒ hěn xiǎng qù Zhōng guó kàn kan.;J’ai très envie d’aller voir la Chine.;IA;relu;
+grammaire;point 1008;你要哪个？;Nǐ yào nǎ ge ?;Lequel veux-tu ?;IA;relu;
+grammaire;point 1008;你家有几口人？;Nǐ jiā yǒu jǐ kǒu rén ?;Combien êtes-vous dans ta famille ?;IA;relu;
+grammaire (exercice);point 1008;你的手机是哪个？;Nǐ de shǒu jī shì nǎ ge ?;Ton téléphone, c’est lequel ?;IA;relu;
+grammaire;point 2007;这是我自己做的饭。;Zhè shì wǒ zì jǐ zuò de fàn.;C’est un repas que j’ai fait moi-même.;IA;relu;
+grammaire;point 2007;孩子大了，可以自己去学校。;Hái zi dà le, kě yǐ zì jǐ qù xué xiào.;L’enfant a grandi, il peut aller à l’école tout seul.;IA;relu;
+grammaire (exercice);point 2007;你的事情，你自己想想吧。;Nǐ de shì qing, nǐ zì jǐ xiǎng xiǎng ba.;C’est ton affaire, réfléchis-y toi-même.;IA;relu;
+grammaire;point 2003;你看看这本书吧。;Nǐ kàn kan zhè běn shū ba.;Jette un œil à ce livre.;IA;relu;
+grammaire;point 2003;我们休息休息吧。;Wǒ men xiū xi xiū xi ba.;Reposons-nous un peu.;IA;relu;
+grammaire (exercice);point 2003;你来看看，这个字怎么写？;Nǐ lái kàn kan, zhè ge zì zěn me xiě ?;Viens regarder, comment s’écrit ce caractère ?;IA;relu;
+grammaire;point 2009;孩子们高高兴兴地回家了。;Hái zi men gāo gāo xìng xìng de huí jiā le.;Les enfants sont rentrés tout joyeux.;IA;relu;
+grammaire;point 2009;这个苹果红红的，很好看。;Zhè ge píng guǒ hóng hóng de, hěn hǎo kàn.;Cette pomme est bien rouge, elle est belle.;IA;relu;
+grammaire (exercice);point 2009;他的个子高高的。;Tā de gè zi gāo gāo de.;Il est grand.;IA;relu;
+grammaire;point 2031;我见过你的妈妈。;Wǒ jiàn guò nǐ de mā ma.;J’ai déjà vu ta mère.;IA;relu;
+grammaire;point 2031;你喝过红茶吗？;Nǐ hē guò hóng chá ma ?;Tu as déjà bu du thé noir ?;IA;relu;
+grammaire (exercice);point 2031;我看过这个电影。;Wǒ kàn guò zhè ge diàn yǐng.;J’ai déjà vu ce film.;IA;relu;
+grammaire;point 2065;他是坐飞机来的。;Tā shì zuò fēi jī lái de.;C’est en avion qu’il est venu.;IA;relu;
+grammaire;point 2065;你是在哪儿学的汉语？;Nǐ shì zài nǎr xué de Hàn yǔ ?;Où as-tu appris le chinois ?;IA;relu;
+grammaire (exercice);point 2065;我是去年来中国的。;Wǒ shì qù nián lái Zhōng guó de.;C’est l’an dernier que je suis venu en Chine.;IA;relu;
+grammaire;point 1011;我有两个哥哥。;Wǒ yǒu liǎng gè gē ge.;J’ai deux grands frères.;IA;relu;
+grammaire;point 1011;他今年二十二岁。;Tā jīn nián èr shí èr suì.;Il a vingt-deux ans cette année.;IA;relu;
+grammaire (exercice);point 1011;桌子上有两杯茶。;Zhuō zi shàng yǒu liǎng bēi chá.;Il y a deux tasses de thé sur la table.;IA;relu;
+grammaire;point 1044;明天星期一。;Míng tiān xīng qī yī.;Demain, c’est lundi.;IA;relu;
+grammaire;point 1044;现在十二点。;Xiàn zài shí èr diǎn.;Il est midi.;IA;relu;
+grammaire (exercice);point 1044;今天七号，明天八号。;Jīn tiān qī hào, míng tiān bā hào.;Aujourd’hui, c’est le 7, demain le 8.;IA;relu;
+grammaire;point 1032;我买了三本书。;Wǒ mǎi le sān běn shū.;J’ai acheté trois livres.;IA;relu;
+grammaire;point 1032;这个多少钱？;Zhè ge duō shao qián ?;Combien coûte celui-ci ?;IA;relu;
+grammaire (exercice);point 1032;他有十本书。;Tā yǒu shí běn shū.;Il a dix livres.;IA;relu;
+grammaire;point 1013;我想喝一杯水。;Wǒ xiǎng hē yì bēi shuǐ.;J’aimerais boire un verre d’eau.;IA;relu;
+grammaire;point 1013;他每天喝三杯咖啡。;Tā měi tiān hē sān bēi kā fēi.;Il boit trois cafés par jour.;IA;relu;
+grammaire (exercice);point 1013;请给我一杯牛奶。;Qǐng gěi wǒ yì bēi niú nǎi.;Un verre de lait, s’il vous plaît.;IA;relu;
+grammaire;point 1068;这是我第一次来中国。;Zhè shì wǒ dì yī cì lái Zhōng guó.;C’est la première fois que je viens en Chine.;IA;relu;
+grammaire;point 1068;他是第三个到的。;Tā shì dì sān gè dào de.;Il est arrivé troisième.;IA;relu;
+grammaire (exercice);point 1068;这是我第一次喝绿茶。;Zhè shì wǒ dì yī cì hē lǜ chá.;C’est la première fois que je bois du thé vert.;IA;relu;
+grammaire;point 1070;现在九点半。;Xiàn zài jiǔ diǎn bàn.;Il est neuf heures et demie.;IA;relu;
+grammaire;point 1070;我们下午两点见。;Wǒ men xià wǔ liǎng diǎn jiàn.;Rendez-vous à deux heures de l’après-midi.;IA;relu;
+grammaire (exercice);point 1070;我早上七点半起床。;Wǒ zǎo shang qī diǎn bàn qǐ chuáng.;Je me lève à sept heures et demie du matin.;IA;relu;
+grammaire;point 1018;请再说一次。;Qǐng zài shuō yí cì.;Répétez, s’il vous plaît.;IA;relu;
+grammaire;point 1018;我们下午再去吧。;Wǒ men xià wǔ zài qù ba.;Allons-y plutôt cet après-midi.;IA;relu;
+grammaire (exercice);point 1018;这个包子很好吃，我想再吃一个。;Zhè ge bāo zi hěn hǎo chī, wǒ xiǎng zài chī yí gè.;Ce petit pain est très bon, j’en veux encore un.;IA;relu;
+grammaire;point 1040;我们明天上午见。;Wǒ men míng tiān shàng wǔ jiàn.;On se voit demain matin.;IA;relu;
+grammaire;point 1040;他高兴地笑了。;Tā gāo xìng de xiào le.;Il a ri de joie.;IA;relu;
+grammaire (exercice);point 1040;我下午三点去商店。;Wǒ xià wǔ sān diǎn qù shāng diàn.;Je vais au magasin à trois heures de l’après-midi.;IA;relu;
+grammaire;point 1042;我喝茶，他喝咖啡。;Wǒ hē chá, tā hē kā fēi.;Je bois du thé, il boit du café.;IA;relu;
+grammaire;point 1042;妈妈下午去商店。;Mā ma xià wǔ qù shāng diàn.;Maman va au magasin cet après-midi.;IA;relu;
+grammaire (exercice);point 1042;我弟弟看电视。;Wǒ dì di kàn diàn shì.;Mon petit frère regarde la télé.;IA;relu;
+grammaire;point 1063;天冷了。;Tiān lěng le.;Il commence à faire froid.;IA;relu;
+grammaire;point 1063;我会说汉语了。;Wǒ huì shuō Hàn yǔ le.;Maintenant, je sais parler chinois.;IA;relu;
+grammaire (exercice);point 1063;十二点了，我们去吃饭吧。;Shí èr diǎn le, wǒ men qù chī fàn ba.;Il est midi, allons manger.;IA;relu;
+grammaire;point 1069;今天是星期三。;Jīn tiān shì xīng qī sān.;Aujourd’hui, c’est mercredi.;IA;relu;
+grammaire;point 1069;我的生日是十月九号。;Wǒ de shēng rì shì shí yuè jiǔ hào.;Mon anniversaire, c’est le 9 octobre.;IA;relu;
+grammaire (exercice);point 1069;明天是星期五。;Míng tiān shì xīng qī wǔ.;Demain, c’est vendredi.;IA;relu;
+grammaire;point 1014;我在中国住了两年。;Wǒ zài Zhōng guó zhù le liǎng nián.;J’ai vécu deux ans en Chine.;IA;relu;
+grammaire;point 1014;我们休息三天。;Wǒ men xiū xi sān tiān.;Nous nous reposons trois jours.;IA;relu;
+grammaire (exercice);point 1014;他学了一年汉语。;Tā xué le yì nián Hàn yǔ.;Il a étudié le chinois pendant un an.;IA;relu;
+grammaire;point 2075;我住在八号楼。;Wǒ zhù zài bā hào lóu.;J’habite au bâtiment 8.;IA;relu;
+grammaire;point 2075;今天是十二月一号。;Jīn tiān shì shí èr yuè yī hào.;Aujourd’hui, c’est le 1er décembre.;IA;relu;
+grammaire (exercice);point 2075;我是三月来中国的。;Wǒ shì sān yuè lái Zhōng guó de.;Je suis venu en Chine en mars.;IA;relu;
+grammaire;point 2053;我等了你一个小时。;Wǒ děng le nǐ yí gè xiǎo shí.;Je t’ai attendu une heure.;IA;relu;
+grammaire;point 2053;我们休息十分钟吧。;Wǒ men xiū xi shí fēn zhōng ba.;Faisons une pause de dix minutes.;IA;relu;
+grammaire (exercice);point 2053;他每天工作八个小时。;Tā měi tiān gōng zuò bā gè xiǎo shí.;Il travaille huit heures par jour.;IA;relu;
+grammaire;point 1050;请进！;Qǐng jìn !;Entrez !;IA;relu;
+grammaire;point 1050;快吃吧，饭要冷了。;Kuài chī ba, fàn yào lěng le.;Mange vite, le repas va refroidir.;IA;relu;
+grammaire (exercice);point 1050;上课了，别说话了！;Shàng kè le, bié shuō huà le !;Le cours commence, arrêtez de parler !;IA;relu;
+grammaire;point 1030;我喜欢看书。;Wǒ xǐ huan kàn shū.;J’aime lire.;IA;relu;
+grammaire;point 1030;我们去喝茶吧。;Wǒ men qù hē chá ba.;Allons boire un thé.;IA;relu;
+grammaire (exercice);point 1030;他晚上在家看电视。;Tā wǎn shang zài jiā kàn diàn shì.;Le soir, il regarde la télé à la maison.;IA;relu;
+grammaire;point 2017;我经常给妈妈打电话。;Wǒ jīng cháng gěi mā ma dǎ diàn huà.;J’appelle souvent ma mère.;IA;relu;
+grammaire;point 2017;他常常来我家玩。;Tā cháng cháng lái wǒ jiā wán.;Il vient souvent jouer chez moi.;IA;relu;
+grammaire (exercice);point 2017;我们常常一起吃午饭。;Wǒ men cháng cháng yì qǐ chī wǔ fàn.;Nous déjeunons souvent ensemble.;IA;relu;
+grammaire;point 2047;这是妈妈买的苹果。;Zhè shì mā ma mǎi de píng guǒ.;Ce sont les pommes que maman a achetées.;IA;relu;
+grammaire;point 2047;你看的书是什么？;Nǐ kàn de shū shì shén me ?;Quel est le livre que tu lis ?;IA;relu;
+grammaire (exercice);point 2047;昨天来的人是我同学。;Zuó tiān lái de rén shì wǒ tóng xué.;La personne venue hier est un camarade de classe.;IA;relu;
+grammaire;point 2056;你今天去还是明天去？;Nǐ jīn tiān qù hái shi míng tiān qù ?;Tu y vas aujourd’hui ou demain ?;IA;relu;
+grammaire;point 2056;这是你的还是他的？;Zhè shì nǐ de hái shi tā de ?;C’est à toi ou à lui ?;IA;relu;
+grammaire (exercice);point 2056;你要红茶还是绿茶？;Nǐ yào hóng chá hái shi lǜ chá ?;Tu veux du thé noir ou du thé vert ?;IA;relu;
+grammaire;point 1023;我和妈妈去商店了。;Wǒ hé mā ma qù shāng diàn le.;Je suis allée au magasin avec maman.;IA;relu;
+grammaire;point 1023;他喜欢猫和狗。;Tā xǐ huan māo hé gǒu.;Il aime les chats et les chiens.;IA;relu;
+grammaire (exercice);point 1023;我买了牛奶和苹果。;Wǒ mǎi le niú nǎi hé píng guǒ.;J’ai acheté du lait et des pommes.;IA;relu;
+grammaire;point 1051;太好了！;Tài hǎo le !;Génial !;IA;relu;
+grammaire;point 1051;你的房间真大！;Nǐ de fáng jiān zhēn dà !;Ta chambre est vraiment grande !;IA;relu;
+grammaire (exercice);point 1051;今天太热了！;Jīn tiān tài rè le !;Qu’il fait chaud aujourd’hui !;IA;relu;
+grammaire;point 1025;我买了两本书。;Wǒ mǎi le liǎng běn shū.;J’ai acheté deux livres.;IA;relu;
+grammaire;point 1025;他吃了饭就走了。;Tā chī le fàn jiù zǒu le.;Il est parti après avoir mangé.;IA;relu;
+grammaire (exercice);point 1025;我昨天看了一个电影。;Wǒ zuó tiān kàn le yí gè diàn yǐng.;Hier, j’ai vu un film.;IA;relu;
+grammaire;point 1055;桌子上有两本书。;Zhuō zi shàng yǒu liǎng běn shū.;Il y a deux livres sur la table.;IA;relu;
+grammaire;point 1055;学校旁边有一个商店。;Xué xiào páng biān yǒu yí gè shāng diàn.;Il y a un magasin à côté de l’école.;IA;relu;
+grammaire (exercice);point 1055;我家外边有一个饭馆。;Wǒ jiā wài bian yǒu yí gè fàn guǎn.;Il y a un restaurant devant chez moi.;IA;relu;
+grammaire;point 1066;妈妈做饭呢。;Mā ma zuò fàn ne.;Maman est en train de faire la cuisine.;IA;relu;
+grammaire;point 1066;别说话，孩子们睡觉呢。;Bié shuō huà, hái zi men shuì jiào ne.;Ne parle pas, les enfants dorment.;IA;relu;
+grammaire (exercice);point 1066;你等一下，我吃饭呢。;Nǐ děng yí xià, wǒ chī fàn ne.;Attends un peu, je suis en train de manger.;IA;relu;
+grammaire;point 1017;他正在上课。;Tā zhèng zài shàng kè.;Il est en cours en ce moment.;IA;relu;
+grammaire;point 1017;你在做什么？;Nǐ zài zuò shén me ?;Qu’est-ce que tu fais ?;IA;relu;
+grammaire (exercice);point 1017;妈妈正在做饭。;Mā ma zhèng zài zuò fàn.;Maman est en train de faire la cuisine.;IA;relu;
+grammaire;point 1065;他正在打电话呢。;Tā zhèng zài dǎ diàn huà ne.;Il est au téléphone en ce moment.;IA;relu;
+grammaire;point 1065;我们在上课呢。;Wǒ men zài shàng kè ne.;Nous sommes en cours.;IA;relu;
+grammaire (exercice);point 1065;小明在睡觉呢，别说话。;Xiǎo Míng zài shuì jiào ne, bié shuō huà.;Xiaoming est en train de dormir, ne parle pas.;IA;relu;
+grammaire;point 2016;他已经走了。;Tā yǐ jīng zǒu le.;Il est déjà parti.;IA;relu;
+grammaire;point 2016;我还在学校。;Wǒ hái zài xué xiào.;Je suis encore à l’école.;IA;relu;
+grammaire (exercice);point 2016;我已经吃饭了，你别做了。;Wǒ yǐ jīng chī fàn le, nǐ bié zuò le.;J’ai déjà mangé, ne cuisine pas.;IA;relu;
+grammaire;point 2014;他是我们班最高的。;Tā shì wǒ men bān zuì gāo de.;C’est le plus grand de notre classe.;IA;relu;
+grammaire;point 2014;今天好冷啊！;Jīn tiān hǎo lěng a !;Qu’il fait froid aujourd’hui !;IA;relu;
+grammaire (exercice);point 2014;我最喜欢吃面条儿。;Wǒ zuì xǐ huan chī miàn tiáor.;Ce que je préfère manger, ce sont les nouilles.;IA;relu;
+grammaire;point 2043;火车快要开了。;Huǒ chē kuài yào kāi le.;Le train va bientôt partir.;IA;relu;
+grammaire;point 2043;我们要上课了。;Wǒ men yào shàng kè le.;Le cours va commencer.;IA;relu;
+grammaire (exercice);point 2043;天快要黑了，我们回家吧。;Tiān kuài yào hēi le, wǒ men huí jiā ba.;Il va bientôt faire nuit, rentrons.;IA;relu;
+grammaire;point 2077;这本书三十多块。;Zhè běn shū sān shí duō kuài.;Ce livre coûte un peu plus de trente yuans.;IA;relu;
+grammaire;point 2077;我们班有二十多个学生。;Wǒ men bān yǒu èr shí duō gè xué shēng.;Il y a une vingtaine d’élèves dans notre classe.;IA;relu;
+grammaire (exercice);point 2077;他买了五十多本书。;Tā mǎi le wǔ shí duō běn shū.;Il a acheté une cinquantaine de livres.;IA;relu;
+grammaire;point 1056;我来中国学汉语。;Wǒ lái Zhōng guó xué Hàn yǔ.;Je suis venu en Chine apprendre le chinois.;IA;relu;
+grammaire;point 1056;我们去饭馆吃饭吧。;Wǒ men qù fàn guǎn chī fàn ba.;Allons manger au restaurant.;IA;relu;
+grammaire (exercice);point 1056;他去医院看病。;Tā qù yī yuàn kàn bìng.;Il va à l’hôpital se faire soigner.;IA;relu;
+grammaire;point 1010;这本书是我的。;Zhè běn shū shì wǒ de.;Ce livre est à moi.;IA;relu;
+grammaire;point 1010;那些人是谁？;Nà xiē rén shì shéi ?;Qui sont ces gens-là ?;IA;relu;
+grammaire (exercice);point 1010;这些苹果都很好吃。;Zhè xiē píng guǒ dōu hěn hǎo chī.;Ces pommes sont toutes très bonnes.;IA;relu;
+grammaire;point 1012;我买了一件衣服。;Wǒ mǎi le yí jiàn yī fu.;J’ai acheté un vêtement.;IA;relu;
+grammaire;point 1012;他家有一只猫。;Tā jiā yǒu yì zhī māo.;Il y a un chat chez lui.;IA;relu;
+grammaire (exercice);point 1012;这本书很好看。;Zhè běn shū hěn hǎo kàn.;Ce livre est très bien.;IA;relu;
+grammaire;point 2035;这本书是老师的。;Zhè běn shū shì lǎo shī de.;Ce livre est au professeur.;IA;relu;
+grammaire;point 2035;我不要大的，我要小的。;Wǒ bú yào dà de, wǒ yào xiǎo de.;Je ne veux pas le grand, je veux le petit.;IA;relu;
+grammaire (exercice);point 2035;这件衣服不是我的。;Zhè jiàn yī fu bú shì wǒ de.;Ce vêtement n’est pas à moi.;IA;relu;
+grammaire;point 1054;我家旁边是一个商店。;Wǒ jiā páng biān shì yí gè shāng diàn.;À côté de chez moi, c’est un magasin.;IA;relu;
+grammaire;point 1054;这儿是我的房间。;Zhèr shì wǒ de fáng jiān.;Ici, c’est ma chambre.;IA;relu;
+grammaire (exercice);point 1054;你看，前边是我们的学校。;Nǐ kàn, qián biān shì wǒ men de xué xiào.;Regarde, devant, c’est notre école.;IA;relu;
+grammaire;point 1021;他在学校工作。;Tā zài xué xiào gōng zuò.;Il travaille à l’école.;IA;relu;
+grammaire;point 1021;我们在饭馆吃饭吧。;Wǒ men zài fàn guǎn chī fàn ba.;Mangeons au restaurant.;IA;relu;
+grammaire (exercice);point 1021;妈妈在商店买东西。;Mā ma zài shāng diàn mǎi dōng xi.;Maman fait des courses au magasin.;IA;relu;
+grammaire;point 1034;书在包里。;Shū zài bāo lǐ.;Le livre est dans le sac.;IA;relu;
+grammaire;point 1034;学校里有很多人。;Xué xiào lǐ yǒu hěn duō rén.;Il y a beaucoup de monde dans l’école.;IA;relu;
+grammaire (exercice);point 1034;我的手机在桌子上。;Wǒ de shǒu jī zài zhuō zi shàng.;Mon téléphone est sur la table.;IA;relu;
+grammaire;point 1003;猫在床下。;Māo zài chuáng xià.;Le chat est sous le lit.;IA;relu;
+grammaire;point 1003;饭前要洗手。;Fàn qián yào xǐ shǒu.;Il faut se laver les mains avant le repas.;IA;relu;
+grammaire (exercice);point 1003;你的书在椅子上。;Nǐ de shū zài yǐ zi shàng.;Ton livre est sur la chaise.;IA;relu;
+grammaire;point 1033;我们在门口见吧。;Wǒ men zài mén kǒu jiàn ba.;Retrouvons-nous à l’entrée.;IA;relu;
+grammaire;point 1033;他在那边等你。;Tā zài nà biān děng nǐ.;Il t’attend là-bas.;IA;relu;
+grammaire (exercice);point 1033;你在那儿做什么？;Nǐ zài nàr zuò shén me ?;Que fais-tu là-bas ?;IA;relu;
+grammaire;point 2011;这位是我们的老师。;Zhè wèi shì wǒ men de lǎo shī.;Voici notre professeur.;IA;relu;
+grammaire;point 2011;我家有三间房间。;Wǒ jiā yǒu sān jiān fáng jiān.;Il y a trois pièces chez moi.;IA;relu;
+grammaire (exercice);point 2011;我们学校前面有一条路。;Wǒ men xué xiào qián miàn yǒu yì tiáo lù.;Il y a une rue devant notre école.;IA;relu;
+grammaire;point 1057;我们坐飞机去中国。;Wǒ men zuò fēi jī qù Zhōng guó.;Nous allons en Chine en avion.;IA;relu;
+grammaire;point 1057;他每天走路去学校。;Tā měi tiān zǒu lù qù xué xiào.;Il va à l’école à pied tous les jours.;IA;relu;
+grammaire (exercice);point 1057;你可以坐公交车去。;Nǐ kě yǐ zuò gōng jiāo chē qù.;Tu peux y aller en bus.;IA;relu;
+grammaire;point 1062;他来了。;Tā lái le.;Il est arrivé.;IA;relu;
+grammaire;point 1062;我们吃了饭再走吧。;Wǒ men chī le fàn zài zǒu ba.;Partons après avoir mangé.;IA;relu;
+grammaire (exercice);point 1062;飞机已经到了。;Fēi jī yǐ jīng dào le.;L’avion est déjà arrivé.;IA;relu;
+grammaire;point 2036;我回家吃饭。;Wǒ huí jiā chī fàn.;Je rentre manger à la maison.;IA;relu;
+grammaire;point 2036;他打电话叫出租车。;Tā dǎ diàn huà jiào chū zū chē.;Il appelle un taxi par téléphone.;IA;relu;
+grammaire (exercice);point 2036;下课以后，我去朋友家看他。;Xià kè yǐ hòu, wǒ qù péng you jiā kàn tā.;Après le cours, je vais voir mon ami chez lui.;IA;relu;
+grammaire;point 2041;我喜欢看书、听歌什么的。;Wǒ xǐ huan kàn shū, tīng gē shén me de.;J’aime lire, écouter de la musique, ce genre de choses.;IA;relu;
+grammaire;point 2041;桌子上有书、杯子什么的。;Zhuō zi shàng yǒu shū, bēi zi shén me de.;Sur la table, il y a des livres, des tasses, etc.;IA;relu;
+grammaire (exercice);point 2041;我们吃了米饭、面条儿什么的。;Wǒ men chī le mǐ fàn, miàn tiáor shén me de.;Nous avons mangé du riz, des nouilles, ce genre de choses.;IA;relu;
+grammaire;point 2058;我的手机是白色的。;Wǒ de shǒu jī shì bái sè de.;Mon téléphone est blanc.;IA;relu;
+grammaire;point 2058;这个包是新的。;Zhè ge bāo shì xīn de.;Ce sac est neuf.;IA;relu;
+grammaire (exercice);point 2058;那个杯子是红色的。;Nà ge bēi zi shì hóng sè de.;Cette tasse-là est rouge.;IA;relu;
+grammaire;point 2025;今天比昨天冷。;Jīn tiān bǐ zuó tiān lěng.;Aujourd’hui, il fait plus froid qu’hier.;IA;relu;
+grammaire;point 2025;坐车比走路快。;Zuò chē bǐ zǒu lù kuài.;En voiture, c’est plus rapide qu’à pied.;IA;relu;
+grammaire (exercice);point 2025;哥哥比我大三岁。;Gē ge bǐ wǒ dà sān suì.;Mon grand frère a trois ans de plus que moi.;IA;relu;
+grammaire;point 2061;这个比那个便宜。;Zhè ge bǐ nà ge pián yi.;Celui-ci est moins cher que celui-là.;IA;relu;
+grammaire;point 2061;外面比里面冷多了。;Wài miàn bǐ lǐ miàn lěng duō le.;Dehors, il fait bien plus froid que dedans.;IA;relu;
+grammaire (exercice);point 2061;我的房间比你的大。;Wǒ de fáng jiān bǐ nǐ de dà.;Ma chambre est plus grande que la tienne.;IA;relu;
+grammaire;point 2062;我比妹妹高一点儿。;Wǒ bǐ mèi mei gāo yì diǎnr.;Je suis un peu plus grande que ma petite sœur.;IA;relu;
+grammaire;point 2062;今天比昨天热多了。;Jīn tiān bǐ zuó tiān rè duō le.;Aujourd’hui, il fait bien plus chaud qu’hier.;IA;relu;
+grammaire (exercice);point 2062;这件衣服比那件贵十块。;Zhè jiàn yī fu bǐ nà jiàn guì shí kuài.;Ce vêtement coûte dix yuans de plus que l’autre.;IA;relu;
+grammaire;point 2063;今天没有昨天冷。;Jīn tiān méi yǒu zuó tiān lěng.;Aujourd’hui, il fait moins froid qu’hier.;IA;relu;
+grammaire;point 2063;我的汉语没有他那么好。;Wǒ de Hàn yǔ méi yǒu tā nà me hǎo.;Mon chinois n’est pas aussi bon que le sien.;IA;relu;
+grammaire (exercice);point 2063;我弟弟没有我高。;Wǒ dì di méi yǒu wǒ gāo.;Mon petit frère est moins grand que moi.;IA;relu;
+grammaire;point 2021;我从八点到十二点上课。;Wǒ cóng bā diǎn dào shí èr diǎn shàng kè.;J’ai cours de huit heures à midi.;IA;relu;
+grammaire;point 2021;从这儿到机场要一个小时。;Cóng zhèr dào jī chǎng yào yí gè xiǎo shí.;D’ici à l’aéroport, il faut une heure.;IA;relu;
+grammaire (exercice);point 2021;他从星期一到星期五都工作。;Tā cóng xīng qī yī dào xīng qī wǔ dōu gōng zuò.;Il travaille du lundi au vendredi.;IA;relu;
+grammaire;point 2022;往右走就是书店。;Wǎng yòu zǒu jiù shì shū diàn.;En allant à droite, c’est la librairie.;IA;relu;
+grammaire;point 2022;你往前看！;Nǐ wǎng qián kàn !;Regarde devant toi !;IA;relu;
+grammaire (exercice);point 2022;到了路口，往左走。;Dào le lù kǒu, wǎng zuǒ zǒu.;Au carrefour, tourne à gauche.;IA;relu;
+grammaire;point 2002;书店在学校右边。;Shū diàn zài xué xiào yòu bian.;La librairie est à droite de l’école.;IA;relu;
+grammaire;point 2002;你左边的人是谁？;Nǐ zuǒ bian de rén shì shéi ?;Qui est la personne à ta gauche ?;IA;relu;
+grammaire (exercice);point 2002;我坐在你右边。;Wǒ zuò zài nǐ yòu bian.;Je suis assis à ta droite.;IA;relu;
+grammaire;point 2001;前面有一个商店。;Qián miàn yǒu yí gè shāng diàn.;Il y a un magasin devant.;IA;relu;
+grammaire;point 2001;里面很热，外面很冷。;Lǐ miàn hěn rè, wài miàn hěn lěng.;"Dedans, il fait chaud ; dehors, il fait froid.";IA;relu;
+grammaire (exercice);point 2001;猫在床下面。;Māo zài chuáng xià miàn.;Le chat est sous le lit.;IA;relu;
+grammaire;point 2060;椅子上坐着一个孩子。;Yǐ zi shàng zuò zhe yí gè hái zi.;Un enfant est assis sur la chaise.;IA;relu;
+grammaire;point 2060;门上写着他的名字。;Mén shàng xiě zhe tā de míng zi.;Son nom est écrit sur la porte.;IA;relu;
+grammaire (exercice);point 2060;路边站着很多人。;Lù biān zhàn zhe hěn duō rén.;Beaucoup de gens se tiennent au bord de la route.;IA;relu;
+grammaire;point 2049;你什么时候回来？;Nǐ shén me shí hou huí lái ?;Quand reviens-tu ?;IA;relu;
+grammaire;point 2049;他已经回去了。;Tā yǐ jīng huí qù le.;Il est déjà rentré.;IA;relu;
+grammaire (exercice);point 2049;外面冷，快进来吧！;Wài miàn lěng, kuài jìn lái ba !;Il fait froid dehors, entre vite !;IA;relu;
+grammaire;point 2050;他走进了商店。;Tā zǒu jìn le shāng diàn.;Il est entré dans le magasin.;IA;relu;
+grammaire;point 2050;请你坐下。;Qǐng nǐ zuò xià.;Assieds-toi, s’il te plaît.;IA;relu;
+grammaire (exercice);point 2050;他跑出了教室。;Tā pǎo chū le jiào shì.;Il est sorti de la classe en courant.;IA;relu;
+grammaire;point 2051;孩子们跑出去了。;Hái zi men pǎo chū qù le.;Les enfants sont sortis en courant.;IA;relu;
+grammaire;point 2051;你走过来吧。;Nǐ zǒu guò lái ba.;Viens par ici.;IA;relu;
+grammaire (exercice);point 2051;他从楼上走下来了。;Tā cóng lóu shàng zǒu xià lái le.;Il est descendu de l’étage.;IA;relu;
+grammaire;point 2023;他从中国来。;Tā cóng Zhōng guó lái.;Il vient de Chine.;IA;relu;
+grammaire;point 2023;我们从这边走吧。;Wǒ men cóng zhè biān zǒu ba.;Passons par ici.;IA;relu;
+grammaire (exercice);point 2023;你是从哪儿来的？;Nǐ shì cóng nǎr lái de ?;D’où viens-tu ?;IA;relu;
+grammaire;point 1001;小高是我的同学。;Xiǎo Gāo shì wǒ de tóng xué.;Xiao Gao est mon camarade de classe.;IA;relu;
+grammaire;point 1001;今天是我上班的第一天。;Jīn tiān shì wǒ shàng bān de dì yī tiān.;Aujourd’hui, c’est mon premier jour de travail.;IA;relu;
+grammaire (exercice);point 1001;这是我们的第二本书。;Zhè shì wǒ men de dì èr běn shū.;C’est notre deuxième livre.;IA;relu;
+grammaire;point 1035;我的朋友是老师。;Wǒ de péng you shì lǎo shī.;Mon ami est professeur.;IA;relu;
+grammaire;point 1035;这本书很有意思。;Zhè běn shū hěn yǒu yì si.;Ce livre est très intéressant.;IA;relu;
+grammaire (exercice);point 1035;我哥哥在学校工作。;Wǒ gē ge zài xué xiào gōng zuò.;Mon grand frère travaille à l’école.;IA;relu;
+grammaire;point 2010;这个学校有一万多个学生。;Zhè ge xué xiào yǒu yí wàn duō gè xué shēng.;Cette école a plus de dix mille élèves.;IA;relu;
+grammaire;point 2010;商店里有好多人。;Shāng diàn lǐ yǒu hǎo duō rén.;Il y a plein de monde dans le magasin.;IA;relu;
+grammaire (exercice);point 2010;他有好多朋友。;Tā yǒu hǎo duō péng you.;Il a plein d’amis.;IA;relu;
+grammaire;point 1028;爸爸妈妈都在家。;Bà ba mā ma dōu zài jiā.;Papa et maman sont tous les deux à la maison.;IA;relu;
+grammaire;point 1028;我喜欢苹果和牛奶。;Wǒ xǐ huan píng guǒ hé niú nǎi.;J’aime les pommes et le lait.;IA;relu;
+grammaire (exercice);point 1028;哥哥和姐姐都去了。;Gē ge hé jiě jie dōu qù le.;Mon grand frère et ma grande sœur y sont allés tous les deux.;IA;relu;
+grammaire;point 2038;我们学校的老师都很好。;Wǒ men xué xiào de lǎo shī dōu hěn hǎo.;Les professeurs de notre école sont tous très bien.;IA;relu;
+grammaire;point 2038;这两个大苹果是你的。;Zhè liǎng gè dà píng guǒ shì nǐ de.;Ces deux grosses pommes sont à toi.;IA;relu;
+grammaire (exercice);point 2038;这是我妈妈的手机。;Zhè shì wǒ mā ma de shǒu jī.;C’est le téléphone de ma mère.;IA;relu;
+grammaire;point 1004;我会做饭。;Wǒ huì zuò fàn.;Je sais cuisiner.;IA;relu;
+grammaire;point 1004;你明天能来吗？;Nǐ míng tiān néng lái ma ?;Tu peux venir demain ?;IA;relu;
+grammaire (exercice);point 1004;他会说一点儿汉语。;Tā huì shuō yì diǎnr Hàn yǔ.;Il sait parler un peu chinois.;IA;relu;
+grammaire;point 2039;每天跑步很好。;Měi tiān pǎo bù hěn hǎo.;Courir tous les jours, c’est bien.;IA;relu;
+grammaire;point 2039;他喜欢打篮球。;Tā xǐ huan dǎ lán qiú.;Il aime jouer au basket.;IA;relu;
+grammaire (exercice);point 2039;和朋友玩很快乐。;Hé péng you wán hěn kuài lè.;Jouer avec ses amis, c’est très gai.;IA;relu;
+grammaire;point 1041;我看了三次这个电影。;Wǒ kàn le sān cì zhè ge diàn yǐng.;J’ai vu ce film trois fois.;IA;relu;
+grammaire;point 1041;请等一下。;Qǐng děng yí xià.;Attendez un instant, s’il vous plaît.;IA;relu;
+grammaire (exercice);point 1041;这本书我读了两次。;Zhè běn shū wǒ dú le liǎng cì.;J’ai lu ce livre deux fois.;IA;relu;
+grammaire;point 2034;饭做好了，快来吃吧！;Fàn zuò hǎo le, kuài lái chī ba !;Le repas est prêt, viens vite manger !;IA;relu;
+grammaire;point 2034;我说完了。;Wǒ shuō wán le.;J’ai fini de parler.;IA;relu;
+grammaire (exercice);point 2034;你的名字我写好了。;Nǐ de míng zi wǒ xiě hǎo le.;J’ai écrit ton nom.;IA;relu;
+grammaire;point 1007;下了班我就回家。;Xià le bān wǒ jiù huí jiā.;Après le travail, je rentre directement.;IA;relu;
+grammaire;point 1007;他生了一个星期的病。;Tā shēng le yí gè xīng qī de bìng.;Il a été malade une semaine.;IA;relu;
+grammaire (exercice);point 1007;我昨天睡觉睡得很好。;Wǒ zuó tiān shuì jiào shuì de hěn hǎo.;J’ai bien dormi hier.;IA;relu;
+grammaire;point 1058;妈妈给了我一杯牛奶。;Mā ma gěi le wǒ yì bēi niú nǎi.;Maman m’a donné un verre de lait.;IA;relu;
+grammaire;point 1058;老师教我们汉语。;Lǎo shī jiāo wǒ men Hàn yǔ.;Le professeur nous enseigne le chinois.;IA;relu;
+grammaire (exercice);point 1058;他给了我一本书。;Tā gěi le wǒ yì běn shū.;Il m’a donné un livre.;IA;relu;
+grammaire;point 1022;我想和你一起去。;Wǒ xiǎng hé nǐ yì qǐ qù.;Je veux y aller avec toi.;IA;relu;
+grammaire;point 1022;他对我笑了笑。;Tā duì wǒ xiào le xiào.;Il m’a souri.;IA;relu;
+grammaire (exercice);point 1022;他对我很好。;Tā duì wǒ hěn hǎo.;Il est très gentil avec moi.;IA;relu;
+grammaire;point 1031;我知道他今天不来。;Wǒ zhī dào tā jīn tiān bù lái.;Je sais qu’il ne vient pas aujourd’hui.;IA;relu;
+grammaire;point 1031;妈妈说饭好了。;Mā ma shuō fàn hǎo le.;Maman dit que le repas est prêt.;IA;relu;
+grammaire (exercice);point 1031;我觉得这个菜很好吃。;Wǒ jué de zhè ge cài hěn hǎo chī.;Je trouve ce plat très bon.;IA;relu;
+grammaire;point 1064;他在打电话。;Tā zài dǎ diàn huà.;Il est au téléphone.;IA;relu;
+grammaire;point 1064;我们正在吃饭。;Wǒ men zhèng zài chī fàn.;Nous sommes en train de manger.;IA;relu;
+grammaire (exercice);point 1064;弟弟在睡觉，你别说话。;Dì di zài shuì jiào, nǐ bié shuō huà.;Mon petit frère dort, ne parle pas.;IA;relu;
+grammaire;point 2040;他的房间非常大。;Tā de fáng jiān fēi cháng dà.;Sa chambre est très grande.;IA;relu;
+grammaire;point 2040;这是一个非常好看的电影。;Zhè shì yí gè fēi cháng hǎo kàn de diàn yǐng.;C’est un très bon film.;IA;relu;
+grammaire (exercice);point 2040;今天的天气非常好。;Jīn tiān de tiān qì fēi cháng hǎo.;Il fait très beau aujourd’hui.;IA;relu;
+grammaire;point 1027;喂，你在哪儿？;Wèi, nǐ zài nǎr ?;Allô, tu es où ?;IA;relu;
+grammaire;point 1027;喂，我是小明。;Wèi, wǒ shì Xiǎo Míng.;Allô, c’est Xiaoming.;IA;relu;
+grammaire (exercice);point 1027;喂，请问是高老师吗？;Wèi, qǐng wèn shì Gāo lǎo shī ma ?;Allô, c’est bien le professeur Gao ?;IA;relu;
+grammaire;point 2037;我想请你来我家玩。;Wǒ xiǎng qǐng nǐ lái wǒ jiā wán.;Je voudrais t’inviter à venir chez moi.;IA;relu;
+grammaire;point 2037;老师叫我们读书。;Lǎo shī jiào wǒ men dú shū.;Le professeur nous dit de lire.;IA;relu;
+grammaire (exercice);point 2037;明天我请你喝咖啡。;Míng tiān wǒ qǐng nǐ hē kā fēi.;Demain, je t’invite à prendre un café.;IA;relu;
+grammaire;point 1006;你可以坐这儿。;Nǐ kě yǐ zuò zhèr.;Tu peux t’asseoir ici.;IA;relu;
+grammaire;point 1006;我可以看看吗？;Wǒ kě yǐ kàn kan ma ?;Je peux regarder ?;IA;relu;
+grammaire (exercice);point 1006;这儿可以说话吗？;Zhèr kě yǐ shuō huà ma ?;On peut parler ici ?;IA;relu;
+grammaire;point 1037;我今天有点儿忙。;Wǒ jīn tiān yǒu diǎnr máng.;Je suis un peu occupée aujourd’hui.;IA;relu;
+grammaire;point 1037;他们都来了。;Tā men dōu lái le.;Ils sont tous venus.;IA;relu;
+grammaire (exercice);point 1037;这个苹果很大。;Zhè ge píng guǒ hěn dà.;Cette pomme est grosse.;IA;relu;
+grammaire;point 2071;他一下课就回家。;Tā yí xià kè jiù huí jiā.;Dès que le cours finit, il rentre.;IA;relu;
+grammaire;point 2071;我一看就懂了。;Wǒ yí kàn jiù dǒng le.;J’ai compris dès que j’ai regardé.;IA;relu;
+grammaire (exercice);point 2071;我一起床就喝咖啡。;Wǒ yì qǐ chuáng jiù hē kā fēi.;Dès que je me lève, je bois un café.;IA;relu;
+grammaire;point 2045;苹果我买了。;Píng guǒ wǒ mǎi le.;Les pommes, je les ai achetées.;IA;relu;
+grammaire;point 2045;这本书我看过。;Zhè běn shū wǒ kàn guò.;Ce livre, je l’ai déjà lu.;IA;relu;
+grammaire (exercice);point 2045;饭我已经做好了。;Fàn wǒ yǐ jīng zuò hǎo le.;Le repas, je l’ai déjà préparé.;IA;relu;
+grammaire;point 2012;我买了一包茶。;Wǒ mǎi le yì bāo chá.;J’ai acheté un paquet de thé.;IA;relu;
+grammaire;point 2012;他拿了两包东西。;Tā ná le liǎng bāo dōng xi.;Il a pris deux paquets.;IA;relu;
+grammaire (exercice);point 2012;桌子上有一包茶。;Zhuō zi shàng yǒu yì bāo chá.;Il y a un paquet de thé sur la table.;IA;relu;
+grammaire;point 2048;这个字你写错了。;Zhè ge zì nǐ xiě cuò le.;Tu as mal écrit ce caractère.;IA;relu;
+grammaire;point 2048;我学会做饭了。;Wǒ xué huì zuò fàn le.;J’ai appris à cuisiner.;IA;relu;
+grammaire (exercice);point 2048;老师说的话，你听懂了吗？;Lǎo shī shuō de huà, nǐ tīng dǒng le ma ?;Tu as compris ce qu’a dit le professeur ?;IA;relu;
+grammaire;point 2052;她跑得很快。;Tā pǎo de hěn kuài.;Elle court vite.;IA;relu;
+grammaire;point 2052;你写得真好！;Nǐ xiě de zhēn hǎo !;Tu écris vraiment bien !;IA;relu;
+grammaire (exercice);point 2052;他今天来得很早。;Tā jīn tiān lái de hěn zǎo.;Il est arrivé tôt aujourd’hui.;IA;relu;
+grammaire;point 2019;你先休息，明天再做。;Nǐ xiān xiū xi, míng tiān zài zuò.;Repose-toi d’abord, tu le feras demain.;IA;relu;
+grammaire;point 2019;我现在就来。;Wǒ xiàn zài jiù lái.;J’arrive tout de suite.;IA;relu;
+grammaire (exercice);point 2019;我们吃了饭再去吧。;Wǒ men chī le fàn zài qù ba.;Allons-y après avoir mangé.;IA;relu;
+grammaire;point 2066;爸爸让我早点儿回家。;Bà ba ràng wǒ zǎo diǎnr huí jiā.;Papa m’a dit de rentrer tôt.;IA;relu;
+grammaire;point 2066;老师叫你去教室。;Lǎo shī jiào nǐ qù jiào shì.;Le professeur te demande d’aller en classe.;IA;relu;
+grammaire (exercice);point 2066;医生让我多休息。;Yī shēng ràng wǒ duō xiū xi.;Le médecin m’a dit de me reposer.;IA;relu;
+grammaire;point 2024;我每天给妈妈打电话。;Wǒ měi tiān gěi mā ma dǎ diàn huà.;J’appelle maman tous les jours.;IA;relu;
+grammaire;point 2024;他给我们做了饭。;Tā gěi wǒ men zuò le fàn.;Il nous a fait à manger.;IA;relu;
+grammaire (exercice);point 2024;你给我写一个字吧。;Nǐ gěi wǒ xiě yí gè zì ba.;Écris-moi un caractère.;IA;relu;
+grammaire;point 2067;我送给你一本书。;Wǒ sòng gěi nǐ yì běn shū.;Je t’offre un livre.;IA;relu;
+grammaire;point 2067;他送给妈妈一件衣服。;Tā sòng gěi mā ma yí jiàn yī fu.;Il a offert un vêtement à sa mère.;IA;relu;
+grammaire (exercice);point 2067;这是我送给你的。;Zhè shì wǒ sòng gěi nǐ de.;C’est un cadeau pour toi.;IA;relu;
+grammaire;point 2064;他说得比我好。;Tā shuō de bǐ wǒ hǎo.;Il parle mieux que moi.;IA;relu;
+grammaire;point 2064;妹妹比我起得早。;Mèi mei bǐ wǒ qǐ de zǎo.;Ma petite sœur se lève plus tôt que moi.;IA;relu;
+grammaire (exercice);point 2064;他跑得比我快。;Tā pǎo de bǐ wǒ kuài.;Il court plus vite que moi.;IA;relu;
+grammaire;point 2030;他高兴地笑了。;Tā gāo xìng de xiào le.;Il a ri de joie.;IA;relu;
+grammaire;point 2030;你说得对。;Nǐ shuō de duì.;Tu as raison.;IA;relu;
+grammaire (exercice);point 2030;孩子们快乐地玩着。;Hái zi men kuài lè dì wán zhe.;Les enfants jouent joyeusement.;IA;relu;
+grammaire;point 2069;虽然很累，但是我很高兴。;Suī rán hěn lèi, dàn shì wǒ hěn gāo xìng.;Je suis fatiguée, mais très contente.;IA;relu;
+grammaire;point 2069;他虽然很忙，但是每天学习汉语。;Tā suī rán hěn máng, dàn shì měi tiān xué xí Hàn yǔ.;Il est très occupé, mais il étudie le chinois tous les jours.;IA;relu;
+grammaire (exercice);point 2069;虽然下雨了，但是他还是来了。;Suī rán xià yǔ le, dàn shì tā hái shi lái le.;Il pleuvait, mais il est quand même venu.;IA;relu;
+grammaire;point 2070;因为下雨，所以我们没出去。;Yīn wèi xià yǔ, suǒ yǐ wǒ men méi chū qù.;Comme il pleuvait, nous ne sommes pas sortis.;IA;relu;
+grammaire;point 2070;我很累，所以想早点儿睡。;Wǒ hěn lèi, suǒ yǐ xiǎng zǎo diǎnr shuì.;Je suis fatiguée, alors j’ai envie de me coucher tôt.;IA;relu;
+grammaire (exercice);point 2070;因为他病了，所以没来上课。;Yīn wèi tā bìng le, suǒ yǐ méi lái shàng kè.;Il est malade, donc il n’est pas venu en cours.;IA;relu;
+grammaire;point 2006;你为什么学汉语？;Nǐ wèi shén me xué Hàn yǔ ?;Pourquoi apprends-tu le chinois ?;IA;relu;
+grammaire;point 2006;他为什么没来？;Tā wèi shén me méi lái ?;Pourquoi n’est-il pas venu ?;IA;relu;
+grammaire (exercice);point 2006;你为什么不喜欢喝咖啡？;Nǐ wèi shén me bù xǐ huan hē kā fēi ?;Pourquoi tu n’aimes pas le café ?;IA;relu;
+grammaire;point 2027;因为工作，他很少回家。;Yīn wèi gōng zuò, tā hěn shǎo huí jiā.;À cause de son travail, il rentre rarement.;IA;relu;
+grammaire;point 2027;因为你，我喜欢上了汉语。;Yīn wèi nǐ, wǒ xǐ huan shàng le Hàn yǔ.;Grâce à toi, je me suis mise à aimer le chinois.;IA;relu;
+grammaire (exercice);point 2027;因为这件事，他很不高兴。;Yīn wèi zhè jiàn shì, tā hěn bù gāo xìng.;À cause de cette affaire, il est très mécontent.;IA;relu;
+grammaire;point 2015;我们一起学习吧。;Wǒ men yì qǐ xué xí ba.;Étudions ensemble.;IA;relu;
+grammaire;point 2015;他和妈妈一起去商店。;Tā hé mā ma yì qǐ qù shāng diàn.;Il va au magasin avec sa mère.;IA;relu;
+grammaire (exercice);point 2015;明天我们一起看电影吧！;Míng tiān wǒ men yì qǐ kàn diàn yǐng ba !;Allons voir un film ensemble demain !;IA;relu;
+grammaire;point 2032;他手里拿着一本书。;Tā shǒu lǐ ná zhe yì běn shū.;Il tient un livre à la main.;IA;relu;
+grammaire;point 2032;房间的门开着。;Fáng jiān de mén kāi zhe.;La porte de la chambre est ouverte.;IA;relu;
+grammaire (exercice);point 2032;她穿着一件红衣服。;Tā chuān zhe yí jiàn hóng yī fu.;Elle porte un vêtement rouge.;IA;relu;
+grammaire;point 2029;你不想去？那我一个人去吧。;Nǐ bù xiǎng qù ? Nà wǒ yí gè rén qù ba.;Tu ne veux pas y aller ? Alors j’y vais seul.;IA;relu;
+grammaire;point 2029;我想买，但是太贵了。;Wǒ xiǎng mǎi, dàn shì tài guì le.;Je veux l’acheter, mais c’est trop cher.;IA;relu;
+grammaire (exercice);point 2029;你累了？那你休息吧。;Nǐ lèi le ? Nà nǐ xiū xi ba.;Tu es fatiguée ? Alors repose-toi.;IA;relu;
+grammaire;point 2008;你怎么来得这么早？;Nǐ zěn me lái de zhè me zǎo ?;Pourquoi tu es venu si tôt ?;IA;relu;
+grammaire;point 2008;他每天都跑步。;Tā měi tiān dōu pǎo bù.;Il court tous les jours.;IA;relu;
+grammaire (exercice);point 2008;每个学生都有一本书。;Měi gè xué shēng dōu yǒu yì běn shū.;Chaque élève a un livre.;IA;relu;
+grammaire;point 1061;他会说汉语，还会写汉字。;Tā huì shuō Hàn yǔ, hái huì xiě Hàn zì.;Il sait parler chinois, et aussi écrire les caractères.;IA;relu;
+grammaire;point 1061;我们吃了饭，还喝了茶。;Wǒ men chī le fàn, hái hē le chá.;Nous avons mangé, et aussi bu du thé.;IA;relu;
+grammaire (exercice);point 1061;我去了商店，还去了书店。;Wǒ qù le shāng diàn, hái qù le shū diàn.;Je suis allée au magasin, et aussi à la librairie.;IA;relu;
+grammaire;point 2074;我吃过这个菜。;Wǒ chī guò zhè ge cài.;J’ai déjà mangé ce plat.;IA;relu;
+grammaire;point 2074;他没坐过飞机。;Tā méi zuò guò fēi jī.;Il n’a jamais pris l’avion.;IA;relu;
+grammaire (exercice);point 2074;你去过那个商店吗？;Nǐ qù guò nà ge shāng diàn ma ?;Tu es déjà allé dans ce magasin ?;IA;relu;
+grammaire;point 1059;你去，我不去。;Nǐ qù, wǒ bú qù.;"Toi, tu y vas ; moi, non.";IA;relu;
+grammaire;point 1059;天冷了，多穿点儿衣服。;Tiān lěng le, duō chuān diǎnr yī fu.;Il fait froid, couvre-toi bien.;IA;relu;
+grammaire (exercice);point 1059;我叫他，他没听见。;Wǒ jiào tā, tā méi tīng jiàn.;Je l’ai appelé, il n’a pas entendu.;IA;relu;
+grammaire;point 1046;我昨天没去学校。;Wǒ zuó tiān méi qù xué xiào.;Je ne suis pas allée à l’école hier.;IA;relu;
+grammaire;point 1046;他们明天都会来。;Tā men míng tiān dōu huì lái.;Ils viendront tous demain.;IA;relu;
+grammaire (exercice);point 1046;我今天不上班。;Wǒ jīn tiān bú shàng bān.;Je ne travaille pas aujourd’hui.;IA;relu;
+grammaire;point 2026;我跟妈妈去商店。;Wǒ gēn mā ma qù shāng diàn.;Je vais au magasin avec maman.;IA;relu;
+grammaire;point 2026;你跟谁说话？;Nǐ gēn shéi shuō huà ?;À qui tu parles ?;IA;relu;
+grammaire (exercice);point 2026;他跟朋友一起看电影。;Tā gēn péng you yì qǐ kàn diàn yǐng.;Il regarde un film avec un ami.;IA;relu;
+grammaire;point 2028;我跟他都是学生。;Wǒ gēn tā dōu shì xué shēng.;Lui et moi, nous sommes étudiants.;IA;relu;
+grammaire;point 2028;桌子上有书跟本子。;Zhuō zi shàng yǒu shū gēn běn zi.;Il y a des livres et des cahiers sur la table.;IA;relu;
+grammaire (exercice);point 2028;爸爸跟妈妈都在家。;Bà ba gēn mā ma dōu zài jiā.;Papa et maman sont tous les deux à la maison.;IA;relu;
+grammaire;point 1060;这个菜很好吃，也不贵。;Zhè ge cài hěn hǎo chī, yě bú guì.;Ce plat est très bon, et pas cher en plus.;IA;relu;
+grammaire;point 1060;我喜欢唱歌，也喜欢跳舞。;Wǒ xǐ huan chàng gē, yě xǐ huan tiào wǔ.;J’aime chanter, et j’aime aussi danser.;IA;relu;
+grammaire (exercice);point 1060;他会说汉语，也会写汉字。;Tā huì shuō Hàn yǔ, yě huì xiě Hàn zì.;Il sait parler chinois, et il sait aussi écrire les caractères.;IA;relu;
+grammaire;point 2046;今天阴天。;Jīn tiān yīn tiān.;Aujourd’hui, le ciel est couvert.;IA;relu;
+grammaire;point 2046;他中国人。;Tā Zhōng guó rén.;Il est chinois.;IA;relu;
+grammaire (exercice);point 2046;后天晴天。;Hòu tiān qíng tiān.;Après-demain, il fera beau.;IA;relu;
+grammaire;point 2044;都十二点了，快睡吧。;Dōu shí èr diǎn le, kuài shuì ba.;Il est déjà minuit, dors vite.;IA;relu;
+grammaire;point 2044;他都二十岁了。;Tā dōu èr shí suì le.;Il a déjà vingt ans.;IA;relu;
+grammaire (exercice);point 2044;都八点了，他还没起床。;Dōu bā diǎn le, tā hái méi qǐ chuáng.;Il est déjà huit heures, et il n’est toujours pas levé.;IA;relu;
+grammaire;point 2042;太晚了，我们还是回家吧。;Tài wǎn le, wǒ men hái shi huí jiā ba.;Il est trop tard, on ferait mieux de rentrer.;IA;relu;
+grammaire;point 2042;你还是别去了吧。;Nǐ hái shi bié qù le ba.;Tu ferais mieux de ne pas y aller.;IA;relu;
+grammaire (exercice);point 2042;外面下雨，你还是坐车去吧。;Wài miàn xià yǔ, nǐ hái shi zuò chē qù ba.;Il pleut dehors, tu ferais mieux d’y aller en voiture.;IA;relu;
+grammaire;point 2057;别走，等我一下！;Bié zǒu, děng wǒ yí xià !;Ne pars pas, attends-moi !;IA;relu;
+grammaire;point 2057;不要在这儿说话。;Bú yào zài zhèr shuō huà.;Ne parlez pas ici.;IA;relu;
+grammaire (exercice);point 2057;你别喝咖啡了，太晚了。;Nǐ bié hē kā fēi le, tài wǎn le.;Arrête de boire du café, il est trop tard.;IA;relu;
+grammaire;point 2076;教室里有二十几个学生。;Jiào shì lǐ yǒu èr shí jǐ gè xué shēng.;Il y a une vingtaine d’élèves dans la classe.;IA;relu;
+grammaire;point 2076;我买了几本书。;Wǒ mǎi le jǐ běn shū.;J’ai acheté quelques livres.;IA;relu;
+grammaire (exercice);point 2076;我等了他十几分钟。;Wǒ děng le tā shí jǐ fēn zhōng.;Je l’ai attendu une bonne dizaine de minutes.;IA;relu;
+grammaire;point 2033;他会来的。;Tā huì lái de.;Il viendra, c’est sûr.;IA;relu;
+grammaire;point 2033;你是新来的同学吧？;Nǐ shì xīn lái de tóng xué ba ?;Tu es le nouveau, non ?;IA;relu;
+grammaire (exercice);point 2033;别忘了，明天他会来的。;Bié wàng le, míng tiān tā huì lái de.;N’oublie pas, il viendra demain, c’est sûr.;IA;relu;
+grammaire;point 2054;请说慢一点儿。;Qǐng shuō màn yì diǎnr.;Parlez un peu plus lentement, s’il vous plaît.;IA;relu;
+grammaire;point 2054;这个好一点儿。;Zhè ge hǎo yì diǎnr.;Celui-ci est un peu mieux.;IA;relu;
+grammaire (exercice);point 2054;你来早一点儿，好吗？;Nǐ lái zǎo yì diǎnr, hǎo ma ?;Viens un peu plus tôt, d’accord ?;IA;relu;
+grammaire;point 2005;我们跳了两个小时的舞。;Wǒ men tiào le liǎng gè xiǎo shí de wǔ.;Nous avons dansé deux heures.;IA;relu;
+grammaire;point 2005;他帮了我很多忙。;Tā bāng le wǒ hěn duō máng.;Il m’a beaucoup aidée.;IA;relu;
+grammaire (exercice);point 2005;昨天我游了一个小时的泳。;Zuó tiān wǒ yóu le yí gè xiǎo shí de yǒng.;Hier, j’ai nagé une heure.;IA;relu;
+grammaire;point 2018;别忘了你的手机！;Bié wàng le nǐ de shǒu jī !;N’oublie pas ton téléphone !;IA;relu;
+grammaire;point 2018;别说了，我知道了。;Bié shuō le, wǒ zhī dào le.;Arrête, j’ai compris.;IA;relu;
+grammaire (exercice);point 2018;你别走，我们一起去。;Nǐ bié zǒu, wǒ men yì qǐ qù.;Ne pars pas, on y va ensemble.;IA;relu;
+grammaire;point 2020;都十一点了，你还不睡？;Dōu shí yī diǎn le, nǐ hái bú shuì ?;Il est déjà onze heures, tu ne dors pas ?;IA;relu;
+grammaire;point 2020;这就是我的学校。;Zhè jiù shì wǒ de xué xiào.;Voici justement mon école.;IA;relu;
+grammaire (exercice);point 2020;都九点了，快起床！;Dōu jiǔ diǎn le, kuài qǐ chuáng !;Il est déjà neuf heures, lève-toi vite !;IA;relu;
+grammaire;point 2059;你弟弟有你高吗？;Nǐ dì di yǒu nǐ gāo ma ?;Ton petit frère est aussi grand que toi ?;IA;relu;
+grammaire;point 2059;这个孩子有桌子那么高了。;Zhè ge hái zi yǒu zhuō zi nà me gāo le.;Cet enfant est déjà aussi grand que la table.;IA;relu;
+grammaire (exercice);point 2059;妹妹已经有妈妈那么高了。;Mèi mei yǐ jīng yǒu mā ma nà me gāo le.;Ma petite sœur est déjà aussi grande que maman.;IA;relu;
+grammaire;point 2013;我来过两次中国。;Wǒ lái guò liǎng cì Zhōng guó.;Je suis venue deux fois en Chine.;IA;relu;
+grammaire;point 2013;他一天喝三次茶。;Tā yì tiān hē sān cì chá.;Il boit du thé trois fois par jour.;IA;relu;
+grammaire (exercice);point 2013;这个电影我看了三次。;Zhè ge diàn yǐng wǒ kàn le sān cì.;J’ai vu ce film trois fois.;IA;relu;
+grammaire;point 2068;你是坐火车还是坐飞机？;Nǐ shì zuò huǒ chē hái shi zuò fēi jī ?;Tu prends le train ou l’avion ?;IA;relu;
+grammaire;point 2068;他是老师还是学生？;Tā shì lǎo shī hái shi xué shēng ?;Il est professeur ou étudiant ?;IA;relu;
+grammaire (exercice);point 2068;你是今天走还是明天走？;Nǐ shì jīn tiān zǒu hái shi míng tiān zǒu ?;Tu pars aujourd’hui ou demain ?;IA;relu;
+grammaire;point 2078;我等了一个多小时。;Wǒ děng le yí gè duō xiǎo shí.;J’ai attendu un peu plus d’une heure.;IA;relu;
+grammaire;point 2078;这个苹果两块多。;Zhè ge píng guǒ liǎng kuài duō.;Cette pomme coûte un peu plus de deux yuans.;IA;relu;
+grammaire (exercice);point 2078;他学汉语学了一年多了。;Tā xué Hàn yǔ xué le yì nián duō le.;Il étudie le chinois depuis un peu plus d’un an.;IA;relu;
+grammaire;point 2004;他可能不来了。;Tā kě néng bù lái le.;Il ne viendra peut-être pas.;IA;relu;
+grammaire;point 2004;可能是他。;Kě néng shì tā.;C’est peut-être lui.;IA;relu;
+grammaire (exercice);point 2004;小明今天可能生病了。;Xiǎo Míng jīn tiān kě néng shēng bìng le.;Xiaoming est peut-être malade aujourd’hui.;IA;relu;
+grammaire;point 2055;他身体很好。;Tā shēn tǐ hěn hǎo.;Il est en bonne santé.;IA;relu;
+grammaire;point 2055;这个饭馆菜很好吃。;Zhè ge fàn guǎn cài hěn hǎo chī.;Dans ce restaurant, les plats sont très bons.;IA;relu;
+grammaire (exercice);point 2055;我哥哥个子很高。;Wǒ gē ge gè zi hěn gāo.;Mon grand frère est grand.;IA;relu;
+grammaire;point 2073;他笑着说好。;Tā xiào zhe shuō hǎo.;Il a dit oui en souriant.;IA;relu;
+grammaire;point 2073;妈妈做着饭呢。;Mā ma zuò zhe fàn ne.;Maman est en train de cuisiner.;IA;relu;
+grammaire (exercice);point 2073;孩子们唱着歌回家了。;Hái zi men chàng zhe gē huí jiā le.;Les enfants sont rentrés en chantant.;IA;relu;
+grammaire;point 2072;他们站着说话。;Tā men zhàn zhe shuō huà.;Ils discutent debout.;IA;relu;
+grammaire;point 2072;电视开着，没有人看。;Diàn shì kāi zhe, méi yǒu rén kàn.;La télé est allumée, personne ne la regarde.;IA;relu;
+grammaire (exercice);point 2072;请大家坐着听。;Qǐng dà jiā zuò zhe tīng.;Écoutez assis, s’il vous plaît.;IA;relu;
 grammaire;point 1;老王是我们公司的经理。;Lǎo Wáng shì wǒ men gōng sī de jīng lǐ.;Lao Wang est le directeur de notre entreprise.;IA;relu;
 grammaire;point 1;老李，你明天有时间吗？;Lǎo Lǐ, nǐ míng tiān yǒu shí jiān ma ?;Lao Li, tu as le temps demain ?;IA;relu;
 grammaire (exercice);point 1;我的同事老张今年五十岁了。;Wǒ de tóng shì Lǎo Zhāng jīn nián wǔ shí suì le.;Mon collègue Lao Zhang a cinquante ans cette année.;IA;relu;
@@ -2255,6 +2699,530 @@ grammaire (exercice);point 95;我们班大概有三十个学生。;Wǒ men bān 
 grammaire;point 96;教室里有七八个学生。;Jiào shì lǐ yǒu qī bā gè xué shēng.;Il y a sept ou huit élèves dans la classe.;IA;relu;
 grammaire;point 96;她看起来十五六岁。;Tā kàn qǐ lái shí wǔ liù suì.;Elle a l’air d’avoir quinze ou seize ans.;IA;relu;
 grammaire (exercice);point 96;从我家到学校，走路要十五六分钟。;Cóng wǒ jiā dào xué xiào, zǒu lù yào shí wǔ liù fēn zhōng.;De chez moi à l’école, il faut quinze ou seize minutes à pied.;IA;relu;
+dialogue;station pk-bonjour;你好！;Nǐ hǎo !;Bonjour !;IA;relu;
+dialogue;station pk-bonjour;你好！你是小红吗？;Nǐ hǎo ! Nǐ shì Xiǎo Hóng ma ?;Bonjour ! Tu es Xiaohong ?;IA;relu;
+dialogue;station pk-bonjour;是，我是小红。;Shì, wǒ shì Xiǎo Hóng.;Oui, je suis Xiaohong.;IA;relu;
+dialogue;station pk-bonjour;我是小明。;Wǒ shì Xiǎo Míng.;Moi, c’est Xiaoming.;IA;relu;
+dialogue;station pk-merci;下雨了，我要回家了。;Xià yǔ le, wǒ yào huí jiā le.;Il pleut, je rentre à la maison.;IA;relu;
+dialogue;station pk-merci;好的，这是你的书。;Hǎo de, zhè shì nǐ de shū.;D’accord, voici ton livre.;IA;relu;
+dialogue;station pk-merci;谢谢！再见！;Xiè xie ! Zài jiàn !;Merci ! Au revoir !;IA;relu;
+dialogue;station pk-merci;不客气。明天见！;Bú kè qi. Míng tiān jiàn !;De rien. À demain !;IA;relu;
+dialogue;station pk-pardon;对不起，我来晚了。;Duì bu qǐ, wǒ lái wǎn le.;Pardon, je suis en retard.;IA;relu;
+dialogue;station pk-pardon;没关系，电影还没开始。;Méi guān xi, diàn yǐng hái méi kāi shǐ.;Ce n’est pas grave, le film n’a pas encore commencé.;IA;relu;
+dialogue;station pk-pardon;你没事吧？;Nǐ méi shì ba ?;Tout va bien ?;IA;relu;
+dialogue;station pk-pardon;我没事，谢谢！;Wǒ méi shì, xiè xie !;Ça va, merci !;IA;relu;
+dialogue;station pk-qui;他是谁？;Tā shì shéi ?;Qui est-ce ?;IA;relu;
+dialogue;station pk-qui;他是我哥哥。;Tā shì wǒ gē ge.;C’est mon grand frère.;IA;relu;
+dialogue;station pk-qui;他是老师吗？;Tā shì lǎo shī ma ?;Il est professeur ?;IA;relu;
+dialogue;station pk-qui;不是，他是学生。;Bú shì, tā shì xué shēng.;Non, il est étudiant.;IA;relu;
+dialogue;station pk-elle;她是你妹妹吗？;Tā shì nǐ mèi mei ma ?;C’est ta petite sœur ?;IA;relu;
+dialogue;station pk-elle;不是，她是我的朋友。;Bú shì, tā shì wǒ de péng you.;Non, c’est mon amie.;IA;relu;
+dialogue;station pk-elle;她是中国人吗？;Tā shì Zhōng guó rén ma ?;Elle est chinoise ?;IA;relu;
+dialogue;station pk-elle;是，她是中国人。;Shì, tā shì Zhōng guó rén.;Oui, elle est chinoise.;IA;relu;
+dialogue;station pk-nom;请问，你叫什么名字？;Qǐng wèn, nǐ jiào shén me míng zi ?;Excuse-moi, comment tu t’appelles ?;IA;relu;
+dialogue;station pk-nom;我叫小明。你呢？;Wǒ jiào Xiǎo Míng. Nǐ ne ?;Je m’appelle Xiaoming. Et toi ?;IA;relu;
+dialogue;station pk-nom;我叫小红。;Wǒ jiào Xiǎo Hóng.;Je m’appelle Xiaohong.;IA;relu;
+dialogue;station pk-nom;你的名字很好听！;Nǐ de míng zi hěn hǎo tīng !;Ton prénom est très joli !;IA;relu;
+dialogue;station pk-rencontre;你好，我是小红。;Nǐ hǎo, wǒ shì Xiǎo Hóng.;Bonjour, je suis Xiaohong.;IA;relu;
+dialogue;station pk-rencontre;认识你很高兴！;Rèn shi nǐ hěn gāo xìng !;Ravi de te connaître !;IA;relu;
+dialogue;station pk-rencontre;我也很高兴。;Wǒ yě hěn gāo xìng.;Moi aussi, je suis très content.;IA;relu;
+dialogue;station pk-rencontre;我们是朋友了。;Wǒ men shì péng you le.;Maintenant, nous sommes amis.;IA;relu;
+dialogue;station pk-vous;您好！请进。;Nín hǎo ! Qǐng jìn.;Bonjour ! Entrez, je vous prie.;IA;relu;
+dialogue;station pk-vous;谢谢。我是小红的老师。;Xiè xie. Wǒ shì Xiǎo Hóng de lǎo shī.;Merci. Je suis la professeure de Xiaohong.;IA;relu;
+dialogue;station pk-vous;我也是老师！;Wǒ yě shì lǎo shī !;Moi aussi, je suis professeur !;IA;relu;
+dialogue;station pk-vous;请坐，请喝茶。;Qǐng zuò, qǐng hē chá.;Asseyez-vous, prenez du thé.;IA;relu;
+dialogue;station pk-nous;同学们，你们好！;Tóng xué men, nǐ men hǎo !;Bonjour, les élèves !;IA;relu;
+dialogue;station pk-nous;老师好！;Lǎo shī hǎo !;Bonjour, professeur !;IA;relu;
+dialogue;station pk-nous;你们是新同学吗？;Nǐ men shì xīn tóng xué ma ?;Vous êtes de nouveaux élèves ?;IA;relu;
+dialogue;station pk-nous;是，我们是新来的。;Shì, wǒ men shì xīn lái de.;Oui, nous venons d’arriver.;IA;relu;
+dialogue;station pk-eux;他们是谁？;Tā men shì shéi ?;Qui sont-ils ?;IA;relu;
+dialogue;station pk-eux;他们都是我的同学。;Tā men dōu shì wǒ de tóng xué.;Ce sont tous mes camarades de classe.;IA;relu;
+dialogue;station pk-eux;她们呢？;Tā men ne ?;Et elles ?;IA;relu;
+dialogue;station pk-eux;她们都是我的朋友。;Tā men dōu shì wǒ de péng you.;Ce sont toutes mes amies.;IA;relu;
+dialogue;station pk-amis;这是我的朋友，小明。;Zhè shì wǒ de péng you, Xiǎo Míng.;Voici mon ami, Xiaoming.;IA;relu;
+dialogue;station pk-amis;大家好！;Dà jiā hǎo !;Bonjour à tous !;IA;relu;
+dialogue;station pk-amis;你好！你是小红的同学吗？;Nǐ hǎo ! Nǐ shì Xiǎo Hóng de tóng xué ma ?;Bonjour ! Tu es un camarade de classe de Xiaohong ?;IA;relu;
+dialogue;station pk-amis;不是，我是她的好朋友。;Bú shì, wǒ shì tā de hǎo péng you.;Non, je suis son meilleur ami.;IA;relu;
+dialogue;station pk-pays;你是哪国人？;Nǐ shì nǎ guó rén ?;Tu viens de quel pays ?;IA;relu;
+dialogue;station pk-pays;我是中国人。你呢？;Wǒ shì Zhōng guó rén. Nǐ ne ?;Je suis chinoise. Et toi ?;IA;relu;
+dialogue;station pk-pays;我不是中国人。;Wǒ bú shì Zhōng guó rén.;Moi, je ne suis pas chinois.;IA;relu;
+dialogue;station pk-pays;你的汉语很好！;Nǐ de Hàn yǔ hěn hǎo !;Ton chinois est très bon !;IA;relu;
+dialogue;station pk-famille;你家有几口人？;Nǐ jiā yǒu jǐ kǒu rén ?;Vous êtes combien dans ta famille ?;IA;relu;
+dialogue;station pk-famille;我家有三口人：爸爸、妈妈和我。;Wǒ jiā yǒu sān kǒu rén : bà ba, mā ma hé wǒ.;Nous sommes trois : papa, maman et moi.;IA;relu;
+dialogue;station pk-famille;你想你的家人吗？;Nǐ xiǎng nǐ de jiā rén ma ?;Ta famille te manque ?;IA;relu;
+dialogue;station pk-famille;很想。我每天给妈妈打电话。;Hěn xiǎng. Wǒ měi tiān gěi mā ma dǎ diàn huà.;Beaucoup. J’appelle maman tous les jours.;IA;relu;
+dialogue;station pk-freres;你有哥哥吗？;Nǐ yǒu gē ge ma ?;Tu as un grand frère ?;IA;relu;
+dialogue;station pk-freres;没有。我有一个姐姐，还有一个弟弟。;Méi yǒu. Wǒ yǒu yí gè jiě jie, hái yǒu yí gè dì di.;Non. J’ai une grande sœur, et aussi un petit frère.;IA;relu;
+dialogue;station pk-freres;你有没有妹妹？;Nǐ yǒu méi yǒu mèi mei ?;Et une petite sœur, tu en as une ?;IA;relu;
+dialogue;station pk-freres;没有，我没有妹妹。;Méi yǒu, wǒ méi yǒu mèi mei.;Non, je n’ai pas de petite sœur.;IA;relu;
+dialogue;station pk-enfants;你有孩子吗？;Nǐ yǒu hái zi ma ?;Tu as des enfants ?;IA;relu;
+dialogue;station pk-enfants;有，一个儿子，一个女儿。;Yǒu, yí gè ér zi, yí gè nǚ ér.;Oui, un fils et une fille.;IA;relu;
+dialogue;station pk-enfants;他们几岁了？;Tā men jǐ suì le ?;Quel âge ont-ils ?;IA;relu;
+dialogue;station pk-enfants;儿子五岁，女儿三岁。;Ér zi wǔ suì, nǚ ér sān suì.;Mon fils a cinq ans, ma fille trois.;IA;relu;
+dialogue;station pk-petits;小朋友，你叫什么名字？;Xiǎo péng yǒu, nǐ jiào shén me míng zi ?;Mon petit, comment tu t’appelles ?;IA;relu;
+dialogue;station pk-petits;我叫小明。你呢？;Wǒ jiào Xiǎo Míng. Nǐ ne ?;Je m’appelle Xiaoming. Et toi ?;IA;relu;
+dialogue;station pk-petits;我是小红，你妈妈的朋友。;Wǒ shì Xiǎo Hóng, nǐ mā ma de péng you.;Moi, c’est Xiaohong, une amie de ta maman.;IA;relu;
+dialogue;station pk-petits;妈妈和别的孩子在外边。;Mā ma hé bié de hái zi zài wài bian.;Maman est dehors avec les autres enfants.;IA;relu;
+dialogue;station pk-couple;你有男朋友吗？;Nǐ yǒu nán péng you ma ?;Tu as un petit ami ?;IA;relu;
+dialogue;station pk-couple;有，他很爱我，每天给我打电话。;Yǒu, tā hěn ài wǒ, měi tiān gěi wǒ dǎ diàn huà.;Oui, il m’aime beaucoup, il m’appelle tous les jours.;IA;relu;
+dialogue;station pk-couple;你也有女朋友吗？;Nǐ yě yǒu nǚ péng you ma ?;Et toi, tu as une petite amie ?;IA;relu;
+dialogue;station pk-couple;有，她是我的同学。;Yǒu, tā shì wǒ de tóng xué.;Oui, c’est une camarade de classe.;IA;relu;
+dialogue;station pk-monsieur;这位先生是谁？;Zhè wèi xiān sheng shì shéi ?;Qui est ce monsieur ?;IA;relu;
+dialogue;station pk-monsieur;他是我们的汉语老师，一个很好的人。;Tā shì wǒ men de Hàn yǔ lǎo shī, yí gè hěn hǎo de rén.;C’est notre professeur de chinois, quelqu’un de très bien.;IA;relu;
+dialogue;station pk-monsieur;那位女士也是老师吗？;Nà wèi nǚ shì yě shì lǎo shī ma ?;Et cette dame, elle est professeure aussi ?;IA;relu;
+dialogue;station pk-monsieur;是，我们有男老师，也有女老师。;Shì, wǒ men yǒu nán lǎo shī, yě yǒu nǚ lǎo shī.;Oui, nous avons des professeurs hommes et des professeures femmes.;IA;relu;
+dialogue;station pk-animaux;你家有狗吗？;Nǐ jiā yǒu gǒu ma ?;Tu as un chien chez toi ?;IA;relu;
+dialogue;station pk-animaux;没有，我有两只猫。;Méi yǒu, wǒ yǒu liǎng zhī māo.;Non, j’ai deux chats.;IA;relu;
+dialogue;station pk-animaux;它们可爱吗？;Tā men kě ài ma ?;Ils sont mignons ?;IA;relu;
+dialogue;station pk-animaux;非常可爱！;Fēi cháng kě ài !;Très mignons !;IA;relu;
+dialogue;station pk-gouts;你喜欢喝什么？;Nǐ xǐ huan hē shén me ?;Qu’est-ce que tu aimes boire ?;IA;relu;
+dialogue;station pk-gouts;我喜欢喝茶。现在我想喝一杯牛奶。;Wǒ xǐ huan hē chá. Xiàn zài wǒ xiǎng hē yì bēi niú nǎi.;J’aime le thé. Là, j’ai envie d’un verre de lait.;IA;relu;
+dialogue;station pk-gouts;你觉得这个茶怎么样？;Nǐ jué de zhè ge chá zěn me yàng ?;Comment tu trouves ce thé ?;IA;relu;
+dialogue;station pk-gouts;很好喝！你知道它叫什么吗？;Hěn hǎo hē ! Nǐ zhī dào tā jiào shén me ma ?;Il est très bon ! Tu sais comment il s’appelle ?;IA;relu;
+dialogue;station pk-lequel;这三本书，你喜欢哪本？;Zhè sān běn shū, nǐ xǐ huan nǎ běn ?;Parmi ces trois livres, lequel tu aimes ?;IA;relu;
+dialogue;station pk-lequel;我喜欢这本。你呢，你喜欢哪个？;Wǒ xǐ huan zhè běn. Nǐ ne, nǐ xǐ huan nǎ ge ?;J’aime celui-ci. Et toi, lequel tu aimes ?;IA;relu;
+dialogue;station pk-lequel;我都喜欢！;Wǒ dōu xǐ huan !;Je les aime tous !;IA;relu;
+dialogue;station pk-lequel;哪些是你买的？;Nǎ xiē shì nǐ mǎi de ?;Lesquels as-tu achetés ?;IA;relu;
+dialogue;station pk-prenom;您贵姓？;Nín guì xìng ?;Quel est votre nom de famille ?;IA;relu;
+dialogue;station pk-prenom;我姓高，叫高小红。;Wǒ xìng Gāo, jiào Gāo Xiǎo Hóng.;Je m’appelle Gao, Gao Xiaohong.;IA;relu;
+dialogue;station pk-prenom;请写您的姓名。;Qǐng xiě nín de xìng míng.;Écrivez votre nom complet, s’il vous plaît.;IA;relu;
+dialogue;station pk-prenom;好，我自己写。;Hǎo, wǒ zì jǐ xiě.;D’accord, je l’écris moi-même.;IA;relu;
+dialogue;station pk-presenter;我来介绍一下，这是我的外国朋友。;Wǒ lái jiè shào yí xià, zhè shì wǒ de wài guó péng you.;Je fais les présentations : voici mon ami étranger.;IA;relu;
+dialogue;station pk-presenter;你好！你的汉语说得真好！;Nǐ hǎo ! Nǐ de Hàn yǔ shuō de zhēn hǎo !;Bonjour ! Tu parles vraiment bien chinois !;IA;relu;
+dialogue;station pk-presenter;不好意思，我的汉语还不好。;Bù hǎo yì si, wǒ de Hàn yǔ hái bù hǎo.;Merci, mais mon chinois n’est pas encore très bon.;IA;relu;
+dialogue;station pk-presenter;没关系。你可以说说你的国家吗？;Méi guān xi. Nǐ kě yǐ shuō shuo nǐ de guó jiā ma ?;Ce n’est rien. Tu peux nous parler un peu de ton pays ?;IA;relu;
+dialogue;station pk-garcons;那个小孩儿是男孩儿还是女孩儿？;Nà ge xiǎo háir shì nán háir hái shi nǚ háir ?;Cet enfant, c’est un garçon ou une fille ?;IA;relu;
+dialogue;station pk-garcons;是女孩儿，她叫小红。;Shì nǚ háir, tā jiào Xiǎo Hóng.;C’est une fille, elle s’appelle Xiaohong.;IA;relu;
+dialogue;station pk-garcons;她的眼睛大大的，真漂亮！;Tā de yǎn jing dà dà de, zhēn piào liang !;Elle a de grands yeux, elle est vraiment jolie !;IA;relu;
+dialogue;station pk-garcons;是啊，大家都喜欢她。;Shì a, dà jiā dōu xǐ huan tā.;Oui, tout le monde l’aime.;IA;relu;
+dialogue;station pk-maries;你见过她丈夫吗？;Nǐ jiàn guò tā zhàng fu ma ?;Tu as déjà vu son mari ?;IA;relu;
+dialogue;station pk-maries;见过，他很爱笑。;Jiàn guò, tā hěn ài xiào.;Oui, il rit souvent.;IA;relu;
+dialogue;station pk-maries;他的妻子也很爱笑。;Tā de qī zi yě hěn ài xiào.;Et sa femme aussi aime rire.;IA;relu;
+dialogue;station pk-maries;是啊，他们都很快乐。;Shì a, tā men dōu hěn kuài lè.;Oui, ils sont très heureux.;IA;relu;
+dialogue;station pk-anniversaire;生日快乐！;Shēng rì kuài lè !;Joyeux anniversaire !;IA;relu;
+dialogue;station pk-anniversaire;谢谢！你是怎么知道的？;Xiè xie ! Nǐ shì zěn me zhī dào de ?;Merci ! Comment tu l’as su ?;IA;relu;
+dialogue;station pk-anniversaire;我们从小就是朋友啊！;Wǒ men cóng xiǎo jiù shì péng you a !;On est amis depuis l’enfance !;IA;relu;
+dialogue;station pk-anniversaire;对，小时候我们天天一起玩。;Duì, xiǎo shí hou wǒ men tiān tiān yì qǐ wán.;C’est vrai, petits, on jouait ensemble tous les jours.;IA;relu;
+dialogue;station pk-chiffres;一、二、三，我们走吧！;Yī, èr, sān, wǒ men zǒu ba !;Un, deux, trois, on y va !;IA;relu;
+dialogue;station pk-chiffres;等一下，我有两个包。;Děng yí xià, wǒ yǒu liǎng gè bāo.;Attends, j’ai deux sacs.;IA;relu;
+dialogue;station pk-chiffres;我来帮你。;Wǒ lái bāng nǐ.;Je vais t’aider.;IA;relu;
+dialogue;station pk-chiffres;谢谢！你真好。;Xiè xie ! Nǐ zhēn hǎo.;Merci ! Tu es vraiment gentil.;IA;relu;
+dialogue;station pk-numeros;今天几号？;Jīn tiān jǐ hào ?;On est le combien aujourd’hui ?;IA;relu;
+dialogue;station pk-numeros;今天七号，星期四。;Jīn tiān qī hào, xīng qī sì.;Aujourd’hui, c’est le 7, un jeudi.;IA;relu;
+dialogue;station pk-numeros;你的房间是多少号？;Nǐ de fáng jiān shì duō shao hào ?;Ta chambre, c’est quel numéro ?;IA;relu;
+dialogue;station pk-numeros;我的房间是五六四。;Wǒ de fáng jiān shì wǔ liù sì.;Ma chambre, c’est la 564.;IA;relu;
+dialogue;station pk-dix;你有多少本书？;Nǐ yǒu duō shao běn shū ?;Combien de livres as-tu ?;IA;relu;
+dialogue;station pk-dix;不多，十本。我妹妹有八本，我弟弟有九本。;Bù duō, shí běn. Wǒ mèi mei yǒu bā běn, wǒ dì di yǒu jiǔ běn.;Pas beaucoup, dix. Ma petite sœur en a huit, mon petit frère neuf.;IA;relu;
+dialogue;station pk-dix;小明呢？;Xiǎo Míng ne ?;Et Xiaoming ?;IA;relu;
+dialogue;station pk-dix;他一本也没有，是零！;Tā yì běn yě méi yǒu, shì líng !;Il n’en a aucun : zéro !;IA;relu;
+dialogue;station pk-cent;我要两杯茶。;Wǒ yào liǎng bēi chá.;Je voudrais deux thés.;IA;relu;
+dialogue;station pk-cent;好的，两杯，一百块。;Hǎo de, liǎng bēi, yì bǎi kuài.;D’accord, deux tasses, cent yuans.;IA;relu;
+dialogue;station pk-cent;一百块？太贵了！;Yì bǎi kuài ? Tài guì le !;Cent yuans ? C’est trop cher !;IA;relu;
+dialogue;station pk-cent;不贵，别的店卖一千块！;Bú guì, bié de diàn mài yì qiān kuài !;Ce n’est pas cher, ailleurs c’est mille yuans !;IA;relu;
+dialogue;station pk-combien;这是你第几次来中国？;Zhè shì nǐ dì jǐ cì lái Zhōng guó ?;C’est ta combientième visite en Chine ?;IA;relu;
+dialogue;station pk-combien;第一次。我会住一年。;Dì yī cì. Wǒ huì zhù yì nián.;La première. Je vais rester un an.;IA;relu;
+dialogue;station pk-combien;你在这儿学汉语吗？;Nǐ zài zhèr xué Hàn yǔ ma ?;Tu apprends le chinois ici ?;IA;relu;
+dialogue;station pk-combien;对，一半时间学汉语，一半时间工作。;Duì, yí bàn shí jiān xué Hàn yǔ, yí bàn shí jiān gōng zuò.;Oui, la moitié du temps j’étudie le chinois, l’autre moitié je travaille.;IA;relu;
+dialogue;station pk-heure;现在几点？;Xiàn zài jǐ diǎn ?;Quelle heure est-il ?;IA;relu;
+dialogue;station pk-heure;现在八点半。;Xiàn zài bā diǎn bàn.;Il est huit heures et demie.;IA;relu;
+dialogue;station pk-heure;你什么时候有时间？;Nǐ shén me shí hou yǒu shí jiān ?;Quand est-ce que tu as du temps ?;IA;relu;
+dialogue;station pk-heure;我下午三点有时间。;Wǒ xià wǔ sān diǎn yǒu shí jiān.;J’ai du temps à trois heures de l’après-midi.;IA;relu;
+dialogue;station pk-duree;我们走吧！;Wǒ men zǒu ba !;Allons-y !;IA;relu;
+dialogue;station pk-duree;再等五分钟，好吗？;Zài děng wǔ fēn zhōng, hǎo ma ?;Encore cinq minutes, d’accord ?;IA;relu;
+dialogue;station pk-duree;你已经说了一个小时了！;Nǐ yǐ jīng shuō le yí gè xiǎo shí le !;Ça fait une heure que tu dis ça !;IA;relu;
+dialogue;station pk-duree;对不起，我们明天再来吧。;Duì bu qǐ, wǒ men míng tiān zài lái ba.;Pardon, on reviendra demain.;IA;relu;
+dialogue;station pk-matin;早！;Zǎo !;Bonjour !;IA;relu;
+dialogue;station pk-matin;早！你几点上班？;Zǎo ! Nǐ jǐ diǎn shàng bān ?;Bonjour ! Tu commences à quelle heure ?;IA;relu;
+dialogue;station pk-matin;我早上八点上班。;Wǒ zǎo shang bā diǎn shàng bān.;Je commence à huit heures du matin.;IA;relu;
+dialogue;station pk-matin;我上午也很忙。;Wǒ shàng wǔ yě hěn máng.;Moi aussi, je suis occupée le matin.;IA;relu;
+dialogue;station pk-midi-soir;中午我们一起吃饭吧！;Zhōng wǔ wǒ men yì qǐ chī fàn ba !;Déjeunons ensemble à midi !;IA;relu;
+dialogue;station pk-midi-soir;中午不可以，我去学校。;Zhōng wǔ bù kě yǐ, wǒ qù xué xiào.;Pas à midi, je vais à l’école.;IA;relu;
+dialogue;station pk-midi-soir;那晚上呢？;Nà wǎn shang ne ?;Et ce soir ?;IA;relu;
+dialogue;station pk-midi-soir;好啊，下午我有课，晚上见！;Hǎo a, xià wǔ wǒ yǒu kè, wǎn shang jiàn !;D’accord, j’ai cours l’après-midi, à ce soir !;IA;relu;
+dialogue;station pk-hier-demain;昨天很冷，今天热了。;Zuó tiān hěn lěng, jīn tiān rè le.;Hier il faisait froid, aujourd’hui il fait plus chaud.;IA;relu;
+dialogue;station pk-hier-demain;明天呢？;Míng tiān ne ?;Et demain ?;IA;relu;
+dialogue;station pk-hier-demain;明天会下雨。;Míng tiān huì xià yǔ.;Demain, il va pleuvoir.;IA;relu;
+dialogue;station pk-hier-demain;那我们今天出去玩吧！;Nà wǒ men jīn tiān chū qù wán ba !;Alors sortons aujourd’hui !;IA;relu;
+dialogue;station pk-semaine;今天星期几？;Jīn tiān xīng qī jǐ ?;Quel jour sommes-nous ?;IA;relu;
+dialogue;station pk-semaine;今天星期六，明天星期日。;Jīn tiān xīng qī liù, míng tiān xīng qī rì.;Aujourd’hui, c’est samedi, et demain dimanche.;IA;relu;
+dialogue;station pk-semaine;星期天你做什么？;Xīng qī tiān nǐ zuò shén me ?;Que fais-tu dimanche ?;IA;relu;
+dialogue;station pk-semaine;我在家看电视。;Wǒ zài jiā kàn diàn shì.;Je regarde la télé à la maison.;IA;relu;
+dialogue;station pk-annees;你在中国住了几年了？;Nǐ zài Zhōng guó zhù le jǐ nián le ?;Ça fait combien d’années que tu vis en Chine ?;IA;relu;
+dialogue;station pk-annees;我是去年来的，一年了。;Wǒ shì qù nián lái de, yì nián le.;Je suis arrivée l’an dernier, ça fait un an.;IA;relu;
+dialogue;station pk-annees;今年你回国吗？;Jīn nián nǐ huí guó ma ?;Tu rentres dans ton pays cette année ?;IA;relu;
+dialogue;station pk-annees;不回，明年回。;Bù huí, míng nián huí.;Non, l’année prochaine.;IA;relu;
+dialogue;station pk-date;你的生日是几月几号？;Nǐ de shēng rì shì jǐ yuè jǐ hào ?;Ton anniversaire, c’est quel jour ?;IA;relu;
+dialogue;station pk-date;五月八号。;Wǔ yuè bā hào.;Le 8 mai.;IA;relu;
+dialogue;station pk-date;那还有十天！;Nà hái yǒu shí tiān !;Alors c’est dans dix jours !;IA;relu;
+dialogue;station pk-date;对，那天我请你们吃饭。;Duì, nà tiān wǒ qǐng nǐ men chī fàn.;Oui, ce jour-là je vous invite à manger.;IA;relu;
+dialogue;station pk-dormir;你白天睡觉吗？;Nǐ bái tiān shuì jiào ma ?;Tu dors dans la journée ?;IA;relu;
+dialogue;station pk-dormir;不睡。我晚上睡八个小时。;Bú shuì. Wǒ wǎn shang shuì bā gè xiǎo shí.;Non. La nuit, je dors huit heures.;IA;relu;
+dialogue;station pk-dormir;我只睡六个小时。;Wǒ zhǐ shuì liù gè xiǎo shí.;Moi, je ne dors que six heures.;IA;relu;
+dialogue;station pk-dormir;太少了！;Tài shǎo le !;C’est trop peu !;IA;relu;
+dialogue;station pk-lever;小明，快起床！;Xiǎo Míng, kuài qǐ chuáng !;Xiaoming, lève-toi vite !;IA;relu;
+dialogue;station pk-lever;今天星期天，我想休息。;Jīn tiān xīng qī tiān, wǒ xiǎng xiū xi.;C’est dimanche, je veux me reposer.;IA;relu;
+dialogue;station pk-lever;已经十点了，太晚了！;Yǐ jīng shí diǎn le, tài wǎn le !;Il est déjà dix heures, c’est trop tard !;IA;relu;
+dialogue;station pk-lever;好，我起床了！;Hǎo, wǒ qǐ chuáng le !;Bon, je me lève !;IA;relu;
+dialogue;station pk-manger;你吃饭了吗？;Nǐ chī fàn le ma ?;Tu as mangé ?;IA;relu;
+dialogue;station pk-manger;还没有。;Hái méi yǒu.;Pas encore.;IA;relu;
+dialogue;station pk-manger;我们去吃饭吧！;Wǒ men qù chī fàn ba !;Allons manger !;IA;relu;
+dialogue;station pk-manger;好，我还想喝茶。;Hǎo, wǒ hái xiǎng hē chá.;D’accord, et je veux aussi boire du thé.;IA;relu;
+dialogue;station pk-repas;你吃早饭了吗？;Nǐ chī zǎo fàn le ma ?;Tu as pris ton petit-déjeuner ?;IA;relu;
+dialogue;station pk-repas;没有，我常常不吃早饭。;Méi yǒu, wǒ cháng cháng bù chī zǎo fàn.;Non, souvent je ne prends pas de petit-déjeuner.;IA;relu;
+dialogue;station pk-repas;那你午饭要多吃一点儿。;Nà nǐ wǔ fàn yào duō chī yì diǎnr.;Alors mange un peu plus au déjeuner.;IA;relu;
+dialogue;station pk-repas;好，晚饭也来我家吃吧！;Hǎo, wǎn fàn yě lái wǒ jiā chī ba !;D’accord, et viens aussi dîner chez moi !;IA;relu;
+dialogue;station pk-cuisine;谁做饭？;Shéi zuò fàn ?;Qui fait la cuisine ?;IA;relu;
+dialogue;station pk-cuisine;今天我来做。;Jīn tiān wǒ lái zuò.;Aujourd’hui, c’est moi.;IA;relu;
+dialogue;station pk-cuisine;你会做什么？;Nǐ huì zuò shén me ?;Qu’est-ce que tu sais faire ?;IA;relu;
+dialogue;station pk-cuisine;米饭！我做的米饭很好吃。;Mǐ fàn ! Wǒ zuò de mǐ fàn hěn hǎo chī.;Du riz ! Le riz que je fais est très bon.;IA;relu;
+dialogue;station pk-nouilles;你要面条儿还是饺子？;Nǐ yào miàn tiáor hái shi jiǎo zi ?;Tu veux des nouilles ou des raviolis ?;IA;relu;
+dialogue;station pk-nouilles;饺子！;Jiǎo zi !;Des raviolis !;IA;relu;
+dialogue;station pk-nouilles;我也想吃包子。;Wǒ yě xiǎng chī bāo zi.;Moi, j’ai aussi envie de petits pains farcis.;IA;relu;
+dialogue;station pk-nouilles;好，饺子和包子都要。;Hǎo, jiǎo zi hé bāo zi dōu yào.;D’accord, on prend des raviolis et des petits pains.;IA;relu;
+dialogue;station pk-marche;你买什么了？;Nǐ mǎi shén me le ?;Qu’as-tu acheté ?;IA;relu;
+dialogue;station pk-marche;我买了鸡蛋和菜。;Wǒ mǎi le jī dàn hé cài.;J’ai acheté des œufs et des légumes.;IA;relu;
+dialogue;station pk-marche;没买水果吗？;Méi mǎi shuǐ guǒ ma ?;Tu n’as pas acheté de fruits ?;IA;relu;
+dialogue;station pk-marche;忘了！我明天再去买。;Wàng le ! Wǒ míng tiān zài qù mǎi.;J’ai oublié ! J’y retournerai demain.;IA;relu;
+dialogue;station pk-pommes;这个苹果太好吃了！;Zhè ge píng guǒ tài hǎo chī le !;Cette pomme est délicieuse !;IA;relu;
+dialogue;station pk-pommes;是吗？我也吃一个。;Shì ma ? Wǒ yě chī yí gè.;Ah oui ? J’en prends une aussi.;IA;relu;
+dialogue;station pk-pommes;你要喝牛奶吗？;Nǐ yào hē niú nǎi ma ?;Tu veux du lait ?;IA;relu;
+dialogue;station pk-pommes;不要，谢谢。;Bú yào, xiè xie.;Non, merci.;IA;relu;
+dialogue;station pk-the;你喝茶吗？;Nǐ hē chá ma ?;Tu veux du thé ?;IA;relu;
+dialogue;station pk-the;不喝了，我喝了三杯了。;Bù hē le, wǒ hē le sān bēi le.;Non merci, j’en ai déjà bu trois tasses.;IA;relu;
+dialogue;station pk-the;那喝点儿水吧。;Nà hē diǎnr shuǐ ba.;Alors bois un peu d’eau.;IA;relu;
+dialogue;station pk-the;好，我的杯子呢？;Hǎo, wǒ de bēi zi ne ?;D’accord, où est ma tasse ?;IA;relu;
+dialogue;station pk-chambre;你住在哪儿？;Nǐ zhù zài nǎr ?;Où habites-tu ?;IA;relu;
+dialogue;station pk-chambre;我住在学校。我的房间很小。;Wǒ zhù zài xué xiào. Wǒ de fáng jiān hěn xiǎo.;J’habite à l’école. Ma chambre est petite.;IA;relu;
+dialogue;station pk-chambre;房间里有什么？;Fáng jiān lǐ yǒu shén me ?;Qu’y a-t-il dans la chambre ?;IA;relu;
+dialogue;station pk-chambre;有桌子，也有椅子。;Yǒu zhuō zi, yě yǒu yǐ zi.;Il y a une table et des chaises.;IA;relu;
+dialogue;station pk-tele;你家有电视吗？;Nǐ jiā yǒu diàn shì ma ?;Vous avez une télé chez toi ?;IA;relu;
+dialogue;station pk-tele;有，但是我没有时间看。;Yǒu, dàn shì wǒ méi yǒu shí jiān kàn.;Oui, mais je n’ai pas le temps de la regarder.;IA;relu;
+dialogue;station pk-tele;你弟弟呢？;Nǐ dì di ne ?;Et ton petit frère ?;IA;relu;
+dialogue;station pk-tele;他看电视呢。;Tā kàn diàn shì ne.;Il est en train de regarder la télé.;IA;relu;
+dialogue;station pk-en-train;喂，你在做什么呢？;Wèi, nǐ zài zuò shén me ne ?;Allô, tu fais quoi ?;IA;relu;
+dialogue;station pk-en-train;我正在吃饭。你呢？;Wǒ zhèng zài chī fàn. Nǐ ne ?;Je suis en train de manger. Et toi ?;IA;relu;
+dialogue;station pk-en-train;我吃了，现在在休息呢。;Wǒ chī le, xiàn zài zài xiū xi ne.;J’ai mangé, là je me repose.;IA;relu;
+dialogue;station pk-en-train;那我一会儿给你打电话。;Nà wǒ yí huìr gěi nǐ dǎ diàn huà.;Alors je t’appelle tout à l’heure.;IA;relu;
+dialogue;station pk-viande;肉和鱼你买了吗？;Ròu hé yú nǐ mǎi le ma ?;Tu as acheté la viande et le poisson ?;IA;relu;
+dialogue;station pk-viande;买了，我已经洗了。;Mǎi le, wǒ yǐ jīng xǐ le.;Oui, je les ai déjà lavés.;IA;relu;
+dialogue;station pk-viande;你真快！;Nǐ zhēn kuài !;Tu es rapide !;IA;relu;
+dialogue;station pk-viande;我们晚上吃鱼吧。;Wǒ men wǎn shang chī yú ba.;Mangeons du poisson ce soir.;IA;relu;
+dialogue;station pk-boissons;你喜欢喝什么？;Nǐ xǐ huan hē shén me ?;Qu’est-ce que tu aimes boire ?;IA;relu;
+dialogue;station pk-boissons;我喜欢红茶，也喜欢绿茶。;Wǒ xǐ huan hóng chá, yě xǐ huan lǜ chá.;J’aime le thé noir, et aussi le thé vert.;IA;relu;
+dialogue;station pk-boissons;你不喝咖啡吗？;Nǐ bù hē kā fēi ma ?;Tu ne bois pas de café ?;IA;relu;
+dialogue;station pk-boissons;不喝。我最喜欢奶茶！;Bù hē. Wǒ zuì xǐ huan nǎi chá !;Non. Ce que je préfère, c’est le thé au lait !;IA;relu;
+dialogue;station pk-nuit;已经十一点了，你还不上床？;Yǐ jīng shí yī diǎn le, nǐ hái bú shàng chuáng ?;Il est déjà onze heures, tu ne vas pas au lit ?;IA;relu;
+dialogue;station pk-nuit;我快要睡觉了。;Wǒ kuài yào shuì jiào le.;Je vais bientôt me coucher.;IA;relu;
+dialogue;station pk-nuit;请你关门。;Qǐng nǐ guān mén.;Ferme la porte, s’il te plaît.;IA;relu;
+dialogue;station pk-nuit;好的，明天见！;Hǎo de, míng tiān jiàn !;D’accord, à demain !;IA;relu;
+dialogue;station pk-magasin;你好，这个杯子多少钱？;Nǐ hǎo, zhè ge bēi zi duō shao qián ?;Bonjour, combien coûte cette tasse ?;IA;relu;
+dialogue;station pk-magasin;不贵，十八块钱。;Bú guì, shí bā kuài qián.;Pas cher, dix-huit yuans.;IA;relu;
+dialogue;station pk-magasin;我想买两个。;Wǒ xiǎng mǎi liǎng gè.;J’en voudrais deux.;IA;relu;
+dialogue;station pk-magasin;好的，两个三十六块。;Hǎo de, liǎng gè sān shí liù kuài.;D’accord, les deux font trente-six yuans.;IA;relu;
+dialogue;station pk-prix;这件衣服多少钱？;Zhè jiàn yī fu duō shao qián ?;Combien coûte ce vêtement ?;IA;relu;
+dialogue;station pk-prix;一百多块。;Yì bǎi duō kuài.;Un peu plus de cent yuans.;IA;relu;
+dialogue;station pk-prix;太贵了！便宜一点儿吧。;Tài guì le ! Pián yi yì diǎnr ba.;C’est trop cher ! Un peu moins cher, s’il vous plaît.;IA;relu;
+dialogue;station pk-prix;好，九十块卖给你。;Hǎo, jiǔ shí kuài mài gěi nǐ.;D’accord, je vous le vends quatre-vingt-dix yuans.;IA;relu;
+dialogue;station pk-librairie;你去哪儿？;Nǐ qù nǎr ?;Où vas-tu ?;IA;relu;
+dialogue;station pk-librairie;我去书店买书。;Wǒ qù shū diàn mǎi shū.;Je vais à la librairie acheter des livres.;IA;relu;
+dialogue;station pk-librairie;书店旁边有商店吗？;Shū diàn páng biān yǒu shāng diàn ma ?;Il y a un magasin à côté de la librairie ?;IA;relu;
+dialogue;station pk-librairie;有，那个店很大。;Yǒu, nà ge diàn hěn dà.;Oui, et il est très grand.;IA;relu;
+dialogue;station pk-affaires;这些东西是谁的？;Zhè xiē dōng xi shì shéi de ?;À qui sont ces affaires ?;IA;relu;
+dialogue;station pk-affaires;这些是我的，那些是小明的。;Zhè xiē shì wǒ de, nà xiē shì Xiǎo Míng de.;Celles-ci sont à moi, celles-là à Xiaoming.;IA;relu;
+dialogue;station pk-affaires;你买了很多东西！;Nǐ mǎi le hěn duō dōng xi !;Tu as acheté beaucoup de choses !;IA;relu;
+dialogue;station pk-affaires;是啊，明天是我妈妈的生日。;Shì a, míng tiān shì wǒ mā ma de shēng rì.;Oui, demain c’est l’anniversaire de ma mère.;IA;relu;
+dialogue;station pk-vetements;你今天穿的衣服真好看！;Nǐ jīn tiān chuān de yī fu zhēn hǎo kàn !;Tes vêtements sont très beaux aujourd’hui !;IA;relu;
+dialogue;station pk-vetements;谢谢！这是我新买的。;Xiè xie ! Zhè shì wǒ xīn mǎi de.;Merci ! Je viens de les acheter.;IA;relu;
+dialogue;station pk-vetements;我也想买一件。;Wǒ yě xiǎng mǎi yí jiàn.;J’aimerais en acheter un aussi.;IA;relu;
+dialogue;station pk-vetements;我买了两件，给你一件吧！;Wǒ mǎi le liǎng jiàn, gěi nǐ yí jiàn ba !;J’en ai acheté deux, je t’en donne un !;IA;relu;
+dialogue;station pk-celui;这是谁的手机？;Zhè shì shéi de shǒu jī ?;À qui est ce téléphone ?;IA;relu;
+dialogue;station pk-celui;这个是我的，那个是小明的。;Zhè ge shì wǒ de, nà ge shì Xiǎo Míng de.;Celui-ci est à moi, celui-là à Xiaoming.;IA;relu;
+dialogue;station pk-celui;那个手机很新。;Nà ge shǒu jī hěn xīn.;Le sien est tout neuf.;IA;relu;
+dialogue;station pk-celui;对，他昨天买的。;Duì, tā zuó tiān mǎi de.;Oui, il l’a acheté hier.;IA;relu;
+dialogue;station pk-ici;请问，这儿是学校吗？;Qǐng wèn, zhèr shì xué xiào ma ?;Excusez-moi, c’est ici l’école ?;IA;relu;
+dialogue;station pk-ici;不是，这里是医院。;Bú shì, zhè lǐ shì yī yuàn.;Non, ici c’est l’hôpital.;IA;relu;
+dialogue;station pk-ici;学校在哪儿？;Xué xiào zài nǎr ?;Où est l’école ?;IA;relu;
+dialogue;station pk-ici;在那儿！那里是学校。;Zài nàr ! Nà lǐ shì xué xiào.;Là-bas ! C’est l’école, là-bas.;IA;relu;
+dialogue;station pk-chercher;你在哪里？;Nǐ zài nǎ lǐ ?;Où es-tu ?;IA;relu;
+dialogue;station pk-chercher;我在家里找手机。;Wǒ zài jiā lǐ zhǎo shǒu jī.;Je cherche mon téléphone à la maison.;IA;relu;
+dialogue;station pk-chercher;它在桌子上吗？;Tā zài zhuō zi shàng ma ?;Il est sur la table ?;IA;relu;
+dialogue;station pk-chercher;不在。哪儿都没有！;Bú zài. Nǎr dōu méi yǒu !;Non. Il n’est nulle part !;IA;relu;
+dialogue;station pk-dedans;外边很冷，你进来吧。;Wài bian hěn lěng, nǐ jìn lái ba.;Il fait froid dehors, entre.;IA;relu;
+dialogue;station pk-dedans;谢谢。房间里很热。;Xiè xie. Fáng jiān lǐ hěn rè.;Merci. Il fait chaud dans la pièce.;IA;relu;
+dialogue;station pk-dedans;门外有人找你。;Mén wài yǒu rén zhǎo nǐ.;Quelqu’un te demande à la porte.;IA;relu;
+dialogue;station pk-dedans;好，我去看看。;Hǎo, wǒ qù kàn kan.;D’accord, je vais voir.;IA;relu;
+dialogue;station pk-dessus;我的书呢？;Wǒ de shū ne ?;Où est mon livre ?;IA;relu;
+dialogue;station pk-dessus;在桌子上。;Zài zhuō zi shàng.;Sur la table.;IA;relu;
+dialogue;station pk-dessus;桌子下也有一本。;Zhuō zi xià yě yǒu yì běn.;Il y en a un aussi sous la table.;IA;relu;
+dialogue;station pk-dessus;好，我前后都找找。;Hǎo, wǒ qián hòu dōu zhǎo zhao.;D’accord, je cherche devant et derrière.;IA;relu;
+dialogue;station pk-cotes;小红，我在这边！;Xiǎo Hóng, wǒ zài zhè biān !;Xiaohong, je suis ici !;IA;relu;
+dialogue;station pk-cotes;我看见你了！;Wǒ kàn jiàn nǐ le !;Je te vois !;IA;relu;
+dialogue;station pk-cotes;你那边人多吗？;Nǐ nà biān rén duō ma ?;Il y a du monde de ton côté ?;IA;relu;
+dialogue;station pk-cotes;很多。那我们在路边见吧。;Hěn duō. Nà wǒ men zài lù biān jiàn ba.;Beaucoup. Alors retrouvons-nous au bord de la route.;IA;relu;
+dialogue;station pk-restaurant;你好！你们几位？;Nǐ hǎo ! Nǐ men jǐ wèi ?;Bonjour ! Vous êtes combien ?;IA;relu;
+dialogue;station pk-restaurant;三个人。;Sān gè rén.;Trois personnes.;IA;relu;
+dialogue;station pk-restaurant;请坐这儿。;Qǐng zuò zhèr.;Asseyez-vous ici.;IA;relu;
+dialogue;station pk-restaurant;这个饭店人真多！;Zhè ge fàn diàn rén zhēn duō !;Il y a vraiment du monde dans ce restaurant !;IA;relu;
+dialogue;station pk-voiture;你怎么去机场？;Nǐ zěn me qù jī chǎng ?;Comment vas-tu à l’aéroport ?;IA;relu;
+dialogue;station pk-voiture;我坐出租车去。;Wǒ zuò chū zū chē qù.;J’y vais en taxi.;IA;relu;
+dialogue;station pk-voiture;你不开车吗？;Nǐ bù kāi chē ma ?;Tu ne conduis pas ?;IA;relu;
+dialogue;station pk-voiture;我没有车。;Wǒ méi yǒu chē.;Je n’ai pas de voiture.;IA;relu;
+dialogue;station pk-train;火车几点开？;Huǒ chē jǐ diǎn kāi ?;À quelle heure part le train ?;IA;relu;
+dialogue;station pk-train;已经开了！;Yǐ jīng kāi le !;Il est déjà parti !;IA;relu;
+dialogue;station pk-train;那我们坐飞机吧。;Nà wǒ men zuò fēi jī ba.;Alors prenons l’avion.;IA;relu;
+dialogue;station pk-train;飞机太贵了。;Fēi jī tài guì le.;L’avion, c’est trop cher.;IA;relu;
+dialogue;station pk-aller;你什么时候到？;Nǐ shén me shí hou dào ?;Tu arrives quand ?;IA;relu;
+dialogue;station pk-aller;我明天到。;Wǒ míng tiān dào.;J’arrive demain.;IA;relu;
+dialogue;station pk-aller;明天你来我家吗？;Míng tiān nǐ lái wǒ jiā ma ?;Demain, tu viens chez moi ?;IA;relu;
+dialogue;station pk-aller;不去了，我先回家，晚上再过去找你。;Bú qù le, wǒ xiān huí jiā, wǎn shang zài guò qù zhǎo nǐ.;Non, je rentre d’abord chez moi, je passerai te voir ce soir.;IA;relu;
+dialogue;station pk-commerces;你家旁边有什么？;Nǐ jiā páng biān yǒu shén me ?;Qu’y a-t-il près de chez toi ?;IA;relu;
+dialogue;station pk-commerces;有商场、饭馆、药店什么的。;Yǒu shāng chǎng, fàn guǎn, yào diàn shén me de.;Un centre commercial, des restaurants, une pharmacie, ce genre de choses.;IA;relu;
+dialogue;station pk-commerces;有酒店吗？;Yǒu jiǔ diàn ma ?;Il y a un hôtel ?;IA;relu;
+dialogue;station pk-commerces;有，商场后面就有一个。;Yǒu, shāng chǎng hòu miàn jiù yǒu yí gè.;Oui, il y en a un juste derrière le centre commercial.;IA;relu;
+dialogue;station pk-couleurs;你喜欢什么颜色？;Nǐ xǐ huan shén me yán sè ?;Quelle couleur aimes-tu ?;IA;relu;
+dialogue;station pk-couleurs;我喜欢白色和黑色。;Wǒ xǐ huan bái sè hé hēi sè.;J’aime le blanc et le noir.;IA;relu;
+dialogue;station pk-couleurs;你有红色的衣服吗？;Nǐ yǒu hóng sè de yī fu ma ?;Tu as des vêtements rouges ?;IA;relu;
+dialogue;station pk-couleurs;没有，我的衣服都是黑色的。;Méi yǒu, wǒ de yī fu dōu shì hēi sè de.;Non, mes vêtements sont tous noirs.;IA;relu;
+dialogue;station pk-bus;我们坐公交车还是打车？;Wǒ men zuò gōng jiāo chē hái shi dǎ chē ?;On prend le bus ou un taxi ?;IA;relu;
+dialogue;station pk-bus;打车比坐公交车快。;Dǎ chē bǐ zuò gōng jiāo chē kuài.;Le taxi est plus rapide que le bus.;IA;relu;
+dialogue;station pk-bus;但是公交车比打车便宜。;Dàn shì gōng jiāo chē bǐ dǎ chē pián yi.;Mais le bus est moins cher que le taxi.;IA;relu;
+dialogue;station pk-bus;车站就在前面。;Chē zhàn jiù zài qián miàn.;L’arrêt est juste devant.;IA;relu;
+dialogue;station pk-billets;你买机票了吗？;Nǐ mǎi jī piào le ma ?;Tu as acheté ton billet d’avion ?;IA;relu;
+dialogue;station pk-billets;买了，比火车票贵五百块。;Mǎi le, bǐ huǒ chē piào guì wǔ bǎi kuài.;Oui, il est cinq cents yuans plus cher que le billet de train.;IA;relu;
+dialogue;station pk-billets;我们几点去机场？;Wǒ men jǐ diǎn qù jī chǎng ?;À quelle heure on part à l’aéroport ?;IA;relu;
+dialogue;station pk-billets;十点。门票我也买好了。;Shí diǎn. Mén piào wǒ yě mǎi hǎo le.;À dix heures. Les billets d’entrée, je les ai aussi achetés.;IA;relu;
+dialogue;station pk-a-pied;我们走路去吧。;Wǒ men zǒu lù qù ba.;Allons-y à pied.;IA;relu;
+dialogue;station pk-a-pied;走路没有坐车快。;Zǒu lù méi yǒu zuò chē kuài.;À pied, c’est moins rapide qu’en voiture.;IA;relu;
+dialogue;station pk-a-pied;没关系，路上可以看看。;Méi guān xi, lù shang kě yǐ kàn kan.;Pas grave, on peut regarder en route.;IA;relu;
+dialogue;station pk-a-pied;好，走吧！这条路很漂亮。;Hǎo, zǒu ba ! Zhè tiáo lù hěn piào liang.;D’accord, allons-y ! Cette rue est très jolie.;IA;relu;
+dialogue;station pk-loin;你家离学校远吗？;Nǐ jiā lí xué xiào yuǎn ma ?;Ta maison est loin de l’école ?;IA;relu;
+dialogue;station pk-loin;不远，很近。;Bù yuǎn, hěn jìn.;Pas loin, tout près.;IA;relu;
+dialogue;station pk-loin;从我家到学校，走路十分钟。;Cóng wǒ jiā dào xué xiào, zǒu lù shí fēn zhōng.;De chez moi à l’école, c’est dix minutes à pied.;IA;relu;
+dialogue;station pk-loin;那真近！;Nà zhēn jìn !;C’est vraiment près !;IA;relu;
+dialogue;station pk-direction;请问，书店怎么走？;Qǐng wèn, shū diàn zěn me zǒu ?;Excusez-moi, comment aller à la librairie ?;IA;relu;
+dialogue;station pk-direction;往前走，到了路口往右。;Wǎng qián zǒu, dào le lù kǒu wǎng yòu.;Allez tout droit, et au carrefour, à droite.;IA;relu;
+dialogue;station pk-direction;往左吗？;Wǎng zuǒ ma ?;À gauche ?;IA;relu;
+dialogue;station pk-direction;不是左，是右。;Bú shì zuǒ, shì yòu.;Pas à gauche, à droite.;IA;relu;
+dialogue;station pk-gauche-droite;你在哪儿？;Nǐ zài nǎr ?;Où es-tu ?;IA;relu;
+dialogue;station pk-gauche-droite;我在商店旁边。;Wǒ zài shāng diàn páng biān.;À côté du magasin.;IA;relu;
+dialogue;station pk-gauche-droite;左边还是右边？;Zuǒ bian hái shi yòu bian ?;À gauche ou à droite ?;IA;relu;
+dialogue;station pk-gauche-droite;左边，我看见你了！;Zuǒ bian, wǒ kàn jiàn nǐ le !;À gauche, je te vois !;IA;relu;
+dialogue;station pk-positions;你的包在哪儿？;Nǐ de bāo zài nǎr ?;Où est ton sac ?;IA;relu;
+dialogue;station pk-positions;在椅子下面。;Zài yǐ zi xià miàn.;Sous la chaise.;IA;relu;
+dialogue;station pk-positions;上面那个是谁的？;Shàng miàn nà ge shì shéi de ?;Et celui qui est dessus, il est à qui ?;IA;relu;
+dialogue;station pk-positions;是小明的。他坐在我后面，你前面。;Shì Xiǎo Míng de. Tā zuò zài wǒ hòu miàn, nǐ qián miàn.;À Xiaoming. Il est assis derrière moi, devant toi.;IA;relu;
+dialogue;station pk-entree;外面下雨了，你进来吧。;Wài miàn xià yǔ le, nǐ jìn lái ba.;Il pleut dehors, entre.;IA;relu;
+dialogue;station pk-entree;里面人太多了。我在门口等你。;Lǐ miàn rén tài duō le. Wǒ zài mén kǒu děng nǐ.;Il y a trop de monde dedans. Je t’attends à l’entrée.;IA;relu;
+dialogue;station pk-entree;门口站着很多人呢！;Mén kǒu zhàn zhe hěn duō rén ne !;Il y a plein de gens debout à l’entrée !;IA;relu;
+dialogue;station pk-entree;好吧，我进去。;Hǎo ba, wǒ jìn qù.;Bon, j’entre.;IA;relu;
+dialogue;station pk-rentrer;已经十点了，我要回去了。;Yǐ jīng shí diǎn le, wǒ yào huí qù le.;Il est déjà dix heures, je dois rentrer.;IA;relu;
+dialogue;station pk-rentrer;好，明天还来吗？;Hǎo, míng tiān hái lái ma ?;D’accord, tu reviens demain ?;IA;relu;
+dialogue;station pk-rentrer;明天我不出门。;Míng tiān wǒ bù chū mén.;Demain, je ne sors pas.;IA;relu;
+dialogue;station pk-rentrer;那星期一再回来吧！;Nà xīng qī yī zài huí lái ba !;Alors reviens lundi !;IA;relu;
+dialogue;station pk-entrer;老师，我可以进来吗？;Lǎo shī, wǒ kě yǐ jìn lái ma ?;Professeur, je peux entrer ?;IA;relu;
+dialogue;station pk-entrer;进来吧，请坐下。小明呢？;Jìn lái ba, qǐng zuò xià. Xiǎo Míng ne ?;Entre, assieds-toi. Et Xiaoming ?;IA;relu;
+dialogue;station pk-entrer;他在外面，不想进去。;Tā zài wài miàn, bù xiǎng jìn qù.;Il est dehors, il ne veut pas entrer.;IA;relu;
+dialogue;station pk-entrer;你出去叫他进来吧。;Nǐ chū qù jiào tā jìn lái ba.;Va lui dire d’entrer.;IA;relu;
+dialogue;station pk-sortir;你快过来看！;Nǐ kuài guò lái kàn !;Viens vite voir !;IA;relu;
+dialogue;station pk-sortir;什么事？;Shén me shì ?;Qu’y a-t-il ?;IA;relu;
+dialogue;station pk-sortir;猫从桌子下面出来了。;Māo cóng zhuō zi xià miàn chū lái le.;Le chat est sorti de sous la table.;IA;relu;
+dialogue;station pk-sortir;它要跑出去了！;Tā yào pǎo chū qù le !;Il va s’enfuir dehors !;IA;relu;
+dialogue;station pk-monter;你在楼上吗？;Nǐ zài lóu shàng ma ?;Tu es en haut ?;IA;relu;
+dialogue;station pk-monter;在，你上来吧！;Zài, nǐ shàng lái ba !;Oui, monte !;IA;relu;
+dialogue;station pk-monter;我不上去了，你下来吧。;Wǒ bú shàng qù le, nǐ xià lái ba.;Je ne monte pas, descends plutôt.;IA;relu;
+dialogue;station pk-monter;好，我从楼上下去。;Hǎo, wǒ cóng lóu shàng xià qù.;D’accord, je descends.;IA;relu;
+dialogue;station pk-ecoles;你在哪个学校？;Nǐ zài nǎ ge xué xiào ?;Tu es dans quelle école ?;IA;relu;
+dialogue;station pk-ecoles;我上大学，这是我在大学的第一年。;Wǒ shàng dà xué, zhè shì wǒ zài dà xué de dì yī nián.;Je suis à l’université, c’est ma première année.;IA;relu;
+dialogue;station pk-ecoles;你妹妹呢？;Nǐ mèi mei ne ?;Et ta petite sœur ?;IA;relu;
+dialogue;station pk-ecoles;我妹妹上小学，弟弟上中学。;Wǒ mèi mei shàng xiǎo xué, dì di shàng zhōng xué.;Ma petite sœur est à l’école primaire, mon petit frère au collège.;IA;relu;
+dialogue;station pk-eleves;你们学校有多少学生？;Nǐ men xué xiào yǒu duō shao xué shēng ?;Il y a combien d’élèves dans ton école ?;IA;relu;
+dialogue;station pk-eleves;有好多学生，小学生、中学生都有。;Yǒu hǎo duō xué shēng, xiǎo xué shēng, zhōng xué shēng dōu yǒu.;Plein : des écoliers et des collégiens.;IA;relu;
+dialogue;station pk-eleves;你也是学生吗？;Nǐ yě shì xué shēng ma ?;Tu es élève aussi ?;IA;relu;
+dialogue;station pk-eleves;我是大学生，在这儿工作。;Wǒ shì dà xué shēng, zài zhèr gōng zuò.;Je suis étudiante, je travaille ici.;IA;relu;
+dialogue;station pk-profs;你的新学校怎么样？;Nǐ de xīn xué xiào zěn me yàng ?;Comment est ta nouvelle école ?;IA;relu;
+dialogue;station pk-profs;老师和同学都很好。;Lǎo shī hé tóng xué dōu hěn hǎo.;Les professeurs et les camarades sont très bien.;IA;relu;
+dialogue;station pk-profs;那位是谁？;Nà wèi shì shéi ?;Qui est-ce ?;IA;relu;
+dialogue;station pk-profs;他是我的汉语老师。他给了我一本书。;Tā shì wǒ de Hàn yǔ lǎo shī. Tā gěi le wǒ yì běn shū.;C’est mon professeur de chinois. Il m’a donné un livre.;IA;relu;
+dialogue;station pk-apprendre;你会说汉语吗？;Nǐ huì shuō Hàn yǔ ma ?;Tu sais parler chinois ?;IA;relu;
+dialogue;station pk-apprendre;会一点儿。我在学习。;Huì yì diǎnr. Wǒ zài xué xí.;Un peu. J’apprends.;IA;relu;
+dialogue;station pk-apprendre;你学了多长时间？;Nǐ xué le duō cháng shí jiān ?;Tu apprends depuis combien de temps ?;IA;relu;
+dialogue;station pk-apprendre;一年。学汉语很有意思！;Yì nián. Xué Hàn yǔ hěn yǒu yì si !;Un an. Apprendre le chinois, c’est très intéressant !;IA;relu;
+dialogue;station pk-lire;你在做什么？;Nǐ zài zuò shén me ?;Que fais-tu ?;IA;relu;
+dialogue;station pk-lire;我在读书。;Wǒ zài dú shū.;Je lis.;IA;relu;
+dialogue;station pk-lire;这本书好看吗？;Zhè běn shū hǎo kàn ma ?;Ce livre est bien ?;IA;relu;
+dialogue;station pk-lire;很好看，我读了两次了。;Hěn hǎo kàn, wǒ dú le liǎng cì le.;Très bien, je l’ai lu deux fois.;IA;relu;
+dialogue;station pk-ecrire;你会写汉字吗？;Nǐ huì xiě Hàn zì ma ?;Tu sais écrire les caractères chinois ?;IA;relu;
+dialogue;station pk-ecrire;会写一些。;Huì xiě yì xiē.;J’en sais écrire quelques-uns.;IA;relu;
+dialogue;station pk-ecrire;你的名字怎么写？;Nǐ de míng zi zěn me xiě ?;Comment s’écrit ton nom ?;IA;relu;
+dialogue;station pk-ecrire;我写好了，这几个字就是我的名字。;Wǒ xiě hǎo le, zhè jǐ gè zì jiù shì wǒ de míng zi.;Voilà, je l’ai écrit, ces caractères, c’est mon nom.;IA;relu;
+dialogue;station pk-cours;你今天上学吗？;Nǐ jīn tiān shàng xué ma ?;Tu vas à l’école aujourd’hui ?;IA;relu;
+dialogue;station pk-cours;上，我上午有课。;Shàng, wǒ shàng wǔ yǒu kè.;Oui, j’ai cours ce matin.;IA;relu;
+dialogue;station pk-cours;几点上课？;Jǐ diǎn shàng kè ?;Le cours commence à quelle heure ?;IA;relu;
+dialogue;station pk-cours;八点，十二点下课。下了课我们去吃饭吧。;Bā diǎn, shí èr diǎn xià kè. Xià le kè wǒ men qù chī fàn ba.;À huit heures, et il finit à midi. Après le cours, allons manger.;IA;relu;
+dialogue;station pk-question;老师，我可以问你一个问题吗？;Lǎo shī, wǒ kě yǐ wèn nǐ yí gè wèn tí ma ?;Professeur, je peux vous poser une question ?;IA;relu;
+dialogue;station pk-question;可以，你说吧，我听着呢。;Kě yǐ, nǐ shuō ba, wǒ tīng zhe ne.;Oui, vas-y, je t’écoute.;IA;relu;
+dialogue;station pk-question;这个字是什么意思？;Zhè ge zì shì shén me yì si ?;Que veut dire ce caractère ?;IA;relu;
+dialogue;station pk-question;我也不知道，你去问问别的同学吧。;Wǒ yě bù zhī dào, nǐ qù wèn wen bié de tóng xué ba.;Je ne sais pas non plus, demande à un autre camarade.;IA;relu;
+dialogue;station pk-parler;你在和谁说话？;Nǐ zài hé shéi shuō huà ?;Avec qui tu parles ?;IA;relu;
+dialogue;station pk-parler;小明。他有事找我。;Xiǎo Míng. Tā yǒu shì zhǎo wǒ.;Xiaoming. Il a quelque chose à me demander.;IA;relu;
+dialogue;station pk-parler;他说什么了？;Tā shuō shén me le ?;Qu’est-ce qu’il a dit ?;IA;relu;
+dialogue;station pk-parler;他说明天不来了。;Tā shuō míng tiān bù lái le.;Il dit qu’il ne vient plus demain.;IA;relu;
+dialogue;station pk-travail;你在哪儿工作？;Nǐ zài nǎr gōng zuò ?;Où travailles-tu ?;IA;relu;
+dialogue;station pk-travail;在一个小公司。;Zài yí gè xiǎo gōng sī.;Dans une petite entreprise.;IA;relu;
+dialogue;station pk-travail;你每天几点上班？;Nǐ měi tiān jǐ diǎn shàng bān ?;À quelle heure tu commences chaque jour ?;IA;relu;
+dialogue;station pk-travail;九点。我觉得工作很忙，但是很有意思。;Jiǔ diǎn. Wǒ jué de gōng zuò hěn máng, dàn shì hěn yǒu yì si.;À neuf heures. Je trouve le travail très chargé, mais très intéressant.;IA;relu;
+dialogue;station pk-ordinateur;你忙吗？;Nǐ máng ma ?;Tu es occupé ?;IA;relu;
+dialogue;station pk-ordinateur;不忙，我在看手机。;Bù máng, wǒ zài kàn shǒu jī.;Non, je regarde mon téléphone.;IA;relu;
+dialogue;station pk-ordinateur;我的电脑有问题。;Wǒ de diàn nǎo yǒu wèn tí.;Mon ordinateur a un problème.;IA;relu;
+dialogue;station pk-ordinateur;我来看看。你的电脑非常新啊！;Wǒ lái kàn kan. Nǐ de diàn nǎo fēi cháng xīn a !;Je vais voir. Ton ordinateur est tout neuf !;IA;relu;
+dialogue;station pk-telephone;喂，你好！是小红吗？;Wèi, nǐ hǎo ! Shì Xiǎo Hóng ma ?;Allô, bonjour ! C’est Xiaohong ?;IA;relu;
+dialogue;station pk-telephone;是我，有什么事？;Shì wǒ, yǒu shén me shì ?;C’est moi, qu’est-ce qu’il y a ?;IA;relu;
+dialogue;station pk-telephone;我想请你吃饭。;Wǒ xiǎng qǐng nǐ chī fàn.;Je voudrais t’inviter à manger.;IA;relu;
+dialogue;station pk-telephone;好啊！明天我给你打电话。;Hǎo a ! Míng tiān wǒ gěi nǐ dǎ diàn huà.;Avec plaisir ! Je t’appelle demain.;IA;relu;
+dialogue;station pk-pouvoir;我可以坐这儿吗？;Wǒ kě yǐ zuò zhèr ma ?;Je peux m’asseoir ici ?;IA;relu;
+dialogue;station pk-pouvoir;可以，请坐。;Kě yǐ, qǐng zuò.;Oui, asseyez-vous.;IA;relu;
+dialogue;station pk-pouvoir;你能帮我吗？;Nǐ néng bāng wǒ ma ?;Tu peux m’aider ?;IA;relu;
+dialogue;station pk-pouvoir;能，你要什么？;Néng, nǐ yào shén me ?;Oui, qu’est-ce qu’il te faut ?;IA;relu;
+dialogue;station pk-comment;你今天怎么下班这么晚？;Nǐ jīn tiān zěn me xià bān zhè me wǎn ?;Pourquoi tu finis si tard aujourd’hui ?;IA;relu;
+dialogue;station pk-comment;工作太多了。;Gōng zuò tài duō le.;Trop de travail.;IA;relu;
+dialogue;station pk-comment;你身体怎么样？;Nǐ shēn tǐ zěn me yàng ?;Comment tu te sens ?;IA;relu;
+dialogue;station pk-comment;有点儿累，想休息。;Yǒu diǎnr lèi, xiǎng xiū xi.;Un peu fatiguée, j’ai envie de me reposer.;IA;relu;
+dialogue;station pk-rentree;你们什么时候开学？;Nǐ men shén me shí hou kāi xué ?;Quand est la rentrée ?;IA;relu;
+dialogue;station pk-rentree;九月一号。我上高中了！;Jiǔ yuè yī hào. Wǒ shàng gāo zhōng le !;Le 1er septembre. J’entre au lycée !;IA;relu;
+dialogue;station pk-rentree;你的教室在哪儿？;Nǐ de jiào shì zài nǎr ?;Où est ta salle de classe ?;IA;relu;
+dialogue;station pk-rentree;不知道，我一到学校就去找。;Bù zhī dào, wǒ yí dào xué xiào jiù qù zhǎo.;Je ne sais pas, je la chercherai dès que j’arriverai.;IA;relu;
+dialogue;station pk-cartable;你的本子呢？;Nǐ de běn zi ne ?;Où est ton cahier ?;IA;relu;
+dialogue;station pk-cartable;本子我写完了，在书包里。;Běn zi wǒ xiě wán le, zài shū bāo lǐ.;Le cahier, je l’ai fini, il est dans mon cartable.;IA;relu;
+dialogue;station pk-cartable;你打开书包看看。;Nǐ dǎ kāi shū bāo kàn kan.;Ouvre ton cartable pour voir.;IA;relu;
+dialogue;station pk-cartable;书包里还有一包东西，是你的吗？;Shū bāo lǐ hái yǒu yì bāo dōng xi, shì nǐ de ma ?;Il y a aussi un paquet dans mon cartable, c’est à toi ?;IA;relu;
+dialogue;station pk-sens;这个词是什么意思？;Zhè ge cí shì shén me yì si ?;Que veut dire ce mot ?;IA;relu;
+dialogue;station pk-sens;我也不知道。;Wǒ yě bù zhī dào.;Je ne sais pas non plus.;IA;relu;
+dialogue;station pk-sens;你问老师吧。;Nǐ wèn lǎo shī ba.;Demande au professeur.;IA;relu;
+dialogue;station pk-sens;我问了，但是没听懂。;Wǒ wèn le, dàn shì méi tīng dǒng.;J’ai demandé, mais je n’ai pas compris.;IA;relu;
+dialogue;station pk-examen;明天考试，你准备好了吗？;Míng tiān kǎo shì, nǐ zhǔn bèi hǎo le ma ?;Il y a un examen demain, tu es prête ?;IA;relu;
+dialogue;station pk-examen;准备好了。;Zhǔn bèi hǎo le.;Oui, je suis prête.;IA;relu;
+dialogue;station pk-examen;上次你考得怎么样？;Shàng cì nǐ kǎo de zěn me yàng ?;Comment ça s’est passé la dernière fois ?;IA;relu;
+dialogue;station pk-examen;考得不错，题我都会做。;Kǎo de bú cuò, tí wǒ dōu huì zuò.;Pas mal, je savais faire toutes les questions.;IA;relu;
+dialogue;station pk-finir;你写完了吗？;Nǐ xiě wán le ma ?;Tu as fini d’écrire ?;IA;relu;
+dialogue;station pk-finir;写完了。;Xiě wán le.;Oui.;IA;relu;
+dialogue;station pk-finir;我们开始看吧。;Wǒ men kāi shǐ kàn ba.;Commençons à regarder.;IA;relu;
+dialogue;station pk-finir;等一下，我看看有没有错的，看完再开始。;Děng yí xià, wǒ kàn kan yǒu méi yǒu cuò de, kàn wán zài kāi shǐ.;Attends, je vérifie s’il y a des fautes, on commencera après.;IA;relu;
+dialogue;station pk-dire;妈妈让我告诉你，明天早点儿回家。;Mā ma ràng wǒ gào su nǐ, míng tiān zǎo diǎnr huí jiā.;Maman m’a demandé de te dire de rentrer tôt demain.;IA;relu;
+dialogue;station pk-dire;好的，我不会忘的。;Hǎo de, wǒ bú huì wàng de.;D’accord, je n’oublierai pas.;IA;relu;
+dialogue;station pk-dire;我希望你别忘了。;Wǒ xī wàng nǐ bié wàng le.;J’espère que tu n’oublieras pas.;IA;relu;
+dialogue;station pk-dire;你说了三次了！;Nǐ shuō le sān cì le !;Tu l’as déjà dit trois fois !;IA;relu;
+dialogue;station pk-cadeau;明天是小明的生日，你准备了什么？;Míng tiān shì Xiǎo Míng de shēng rì, nǐ zhǔn bèi le shén me ?;Demain c’est l’anniversaire de Xiaoming, qu’as-tu préparé ?;IA;relu;
+dialogue;station pk-cadeau;我给他准备了一本书。你呢？;Wǒ gěi tā zhǔn bèi le yì běn shū. Nǐ ne ?;Je lui ai préparé un livre. Et toi ?;IA;relu;
+dialogue;station pk-cadeau;我想送给他一个杯子。;Wǒ xiǎng sòng gěi tā yí gè bēi zi.;Je voudrais lui offrir une tasse.;IA;relu;
+dialogue;station pk-cadeau;你帮我看看吧！;Nǐ bāng wǒ kàn kan ba !;Aide-moi à choisir !;IA;relu;
+dialogue;station pk-fatigue;你看起来很累。;Nǐ kàn qǐ lái hěn lèi.;Tu as l’air fatiguée.;IA;relu;
+dialogue;station pk-fatigue;是啊，今天事情太多了，我做得比别人多。;Shì a, jīn tiān shì qing tài duō le, wǒ zuò de bǐ bié rén duō.;Oui, il y avait trop à faire, j’en ai fait plus que les autres.;IA;relu;
+dialogue;station pk-fatigue;那你别在网上看电影了。;Nà nǐ bié zài wǎng shang kàn diàn yǐng le.;Alors arrête de regarder des films sur internet.;IA;relu;
+dialogue;station pk-fatigue;好，我去好好地休息。;Hǎo, wǒ qù hǎo hǎo de xiū xi.;D’accord, je vais bien me reposer.;IA;relu;
+dialogue;station pk-parce-que;明天我们去看电影吧！;Míng tiān wǒ men qù kàn diàn yǐng ba !;Allons voir un film demain !;IA;relu;
+dialogue;station pk-parce-que;虽然我很想去，但是我没有时间。;Suī rán wǒ hěn xiǎng qù, dàn shì wǒ méi yǒu shí jiān.;J’ai très envie d’y aller, mais je n’ai pas le temps.;IA;relu;
+dialogue;station pk-parce-que;你为什么没有时间？;Nǐ wèi shén me méi yǒu shí jiān ?;Pourquoi tu n’as pas le temps ?;IA;relu;
+dialogue;station pk-parce-que;因为明天考试，所以我要学习。;Yīn wèi míng tiān kǎo shì, suǒ yǐ wǒ yào xué xí.;Il y a un examen demain, alors je dois étudier.;IA;relu;
+dialogue;station pk-pourquoi;你为什么不出去玩？;Nǐ wèi shén me bù chū qù wán ?;Pourquoi tu ne sors pas t’amuser ?;IA;relu;
+dialogue;station pk-pourquoi;今天比昨天冷多了。;Jīn tiān bǐ zuó tiān lěng duō le.;Aujourd’hui, il fait bien plus froid qu’hier.;IA;relu;
+dialogue;station pk-pourquoi;那我们别出去了。;Nà wǒ men bié chū qù le.;Alors ne sortons pas.;IA;relu;
+dialogue;station pk-pourquoi;对，因为这个天气，大家都不出门。;Duì, yīn wèi zhè ge tiān qì, dà jiā dōu bù chū mén.;Oui, à cause de ce temps, personne ne sort.;IA;relu;
+dialogue;station pk-ensemble;我们一起去学校吧！;Wǒ men yì qǐ qù xué xiào ba !;Allons à l’école ensemble !;IA;relu;
+dialogue;station pk-ensemble;好啊。你看，教室的门开着呢。;Hǎo a. Nǐ kàn, jiào shì de mén kāi zhe ne.;D’accord. Regarde, la porte de la classe est ouverte.;IA;relu;
+dialogue;station pk-ensemble;老师已经来了吧？;Lǎo shī yǐ jīng lái le ba ?;Le professeur est déjà arrivé, non ?;IA;relu;
+dialogue;station pk-ensemble;对，她最早到。;Duì, tā zuì zǎo dào.;Oui, c’est toujours elle qui arrive la première.;IA;relu;
+dialogue;station pk-ainsi;你的汉字写得这么好！那你教我吧。;Nǐ de Hàn zì xiě de zhè me hǎo ! Nà nǐ jiāo wǒ ba.;Tu écris si bien les caractères ! Alors apprends-moi.;IA;relu;
+dialogue;station pk-ainsi;好啊。我每天都写，你也可以写得那么好。;Hǎo a. Wǒ měi tiān dōu xiě, nǐ yě kě yǐ xiě de nà me hǎo.;D’accord. J’en écris tous les jours, tu peux écrire aussi bien.;IA;relu;
+dialogue;station pk-ainsi;这样写对吗？;Zhè yàng xiě duì ma ?;C’est juste, écrit comme ça ?;IA;relu;
+dialogue;station pk-ainsi;不对，你看，要那样写。;Bú duì, nǐ kàn, yào nà yàng xiě.;Non, regarde, il faut l’écrire comme ça.;IA;relu;
+dialogue;station pk-jouer;星期天你做什么了？;Xīng qī tiān nǐ zuò shén me le ?;Qu’as-tu fait dimanche ?;IA;relu;
+dialogue;station pk-jouer;我和朋友去玩了，还看了电影。;Wǒ hé péng you qù wán le, hái kàn le diàn yǐng.;Je suis sortie avec des amis, et on a aussi vu un film.;IA;relu;
+dialogue;station pk-jouer;好玩儿不好玩儿？;Hǎo wánr bù hǎo wánr ?;C’était amusant ?;IA;relu;
+dialogue;station pk-jouer;很好玩儿！下次你也来吧。;Hěn hǎo wánr ! Xià cì nǐ yě lái ba.;Très ! La prochaine fois, viens aussi.;IA;relu;
+dialogue;station pk-cinema;你看过这个电影吗？;Nǐ kàn guò zhè ge diàn yǐng ma ?;Tu as déjà vu ce film ?;IA;relu;
+dialogue;station pk-cinema;没看过。;Méi kàn guò.;Non, jamais.;IA;relu;
+dialogue;station pk-cinema;我们去电影院看吧。;Wǒ men qù diàn yǐng yuàn kàn ba.;Allons le voir au cinéma.;IA;relu;
+dialogue;station pk-cinema;好啊，几点的？;Hǎo a, jǐ diǎn de ?;D’accord, à quelle heure ?;IA;relu;
+dialogue;station pk-voir;你看见小明了吗？;Nǐ kàn jiàn Xiǎo Míng le ma ?;Tu as vu Xiaoming ?;IA;relu;
+dialogue;station pk-voir;我看见他了，他没看见我。;Wǒ kàn jiàn tā le, tā méi kàn jiàn wǒ.;Je l’ai vu, mais lui ne m’a pas vue.;IA;relu;
+dialogue;station pk-voir;我叫他，他也没听见。;Wǒ jiào tā, tā yě méi tīng jiàn.;Je l’ai appelé, il n’a pas entendu non plus.;IA;relu;
+dialogue;station pk-voir;没关系，明天我们会见到他。;Méi guān xi, míng tiān wǒ men huì jiàn dào tā.;Pas grave, on le verra demain.;IA;relu;
+dialogue;station pk-chanter;你唱的歌真好听！;Nǐ chàng de gē zhēn hǎo tīng !;La chanson que tu chantes est vraiment belle !;IA;relu;
+dialogue;station pk-chanter;谢谢！你跟我一起唱吧！;Xiè xie ! Nǐ gēn wǒ yì qǐ chàng ba !;Merci ! Chante avec moi !;IA;relu;
+dialogue;station pk-chanter;我不会唱。;Wǒ bú huì chàng.;Je ne sais pas chanter.;IA;relu;
+dialogue;station pk-chanter;没关系，我跟妹妹也唱得不好！;Méi guān xi, wǒ gēn mèi mei yě chàng de bù hǎo !;Pas grave, ma sœur et moi non plus, on ne chante pas bien !;IA;relu;
+dialogue;station pk-joli;你的衣服真漂亮！;Nǐ de yī fu zhēn piào liang !;Ton vêtement est vraiment joli !;IA;relu;
+dialogue;station pk-joli;是新的。;Shì xīn de.;Il est neuf.;IA;relu;
+dialogue;station pk-joli;颜色很好看。;Yán sè hěn hǎo kàn.;La couleur est très belle.;IA;relu;
+dialogue;station pk-joli;对，很好看，也不贵。;Duì, hěn hǎo kàn, yě bú guì.;Oui, il est beau, et en plus pas cher.;IA;relu;
+dialogue;station pk-meteo;今天天气怎么样？;Jīn tiān tiān qì zěn me yàng ?;Quel temps fait-il aujourd’hui ?;IA;relu;
+dialogue;station pk-meteo;很冷。;Hěn lěng.;Il fait très froid.;IA;relu;
+dialogue;station pk-meteo;明天呢？会热吗？;Míng tiān ne ? Huì rè ma ?;Et demain ? Il fera chaud ?;IA;relu;
+dialogue;station pk-meteo;明天晴天，不冷也不热。;Míng tiān qíng tiān, bù lěng yě bú rè.;Demain, grand soleil, ni froid ni chaud.;IA;relu;
+dialogue;station pk-pluie;外面下雨了！;Wài miàn xià yǔ le !;Il pleut dehors !;IA;relu;
+dialogue;station pk-pluie;都下了三天雨了！;Dōu xià le sān tiān yǔ le !;Ça fait déjà trois jours qu’il pleut !;IA;relu;
+dialogue;station pk-pluie;雨也好，我喜欢雨。;Yǔ yě hǎo, wǒ xǐ huan yǔ.;La pluie, c’est bien aussi, j’aime la pluie.;IA;relu;
+dialogue;station pk-pluie;我最喜欢下雪。;Wǒ zuì xǐ huan xià xuě.;Moi, ce que je préfère, c’est la neige.;IA;relu;
+dialogue;station pk-malade;你怎么了？生病了吗？;Nǐ zěn me le ? Shēng bìng le ma ?;Qu’est-ce qu’il y a ? Tu es malade ?;IA;relu;
+dialogue;station pk-malade;对，我病了，还没去看病。;Duì, wǒ bìng le, hái méi qù kàn bìng.;Oui, je suis malade, je ne suis pas encore allée voir le médecin.;IA;relu;
+dialogue;station pk-malade;你还是去看病吧。;Nǐ hái shi qù kàn bìng ba.;Tu ferais mieux d’aller voir le médecin.;IA;relu;
+dialogue;station pk-malade;好，我下午去。;Hǎo, wǒ xià wǔ qù.;D’accord, j’y vais cet après-midi.;IA;relu;
+dialogue;station pk-hopital;医生，我要吃药吗？;Yī shēng, wǒ yào chī yào ma ?;Docteur, je dois prendre des médicaments ?;IA;relu;
+dialogue;station pk-hopital;不要吃药，别太累了，多休息。;Bú yào chī yào, bié tài lèi le, duō xiū xi.;Pas de médicaments. Ne te fatigue pas trop, repose-toi.;IA;relu;
+dialogue;station pk-hopital;我还要来医院吗？;Wǒ hái yào lái yī yuàn ma ?;Je dois revenir à l’hôpital ?;IA;relu;
+dialogue;station pk-hopital;不要来了，你的病好了。;Bú yào lái le, nǐ de bìng hǎo le.;Pas la peine, tu es guérie.;IA;relu;
+dialogue;station pk-taille;这些苹果有的大，有的小。;Zhè xiē píng guǒ yǒu de dà, yǒu de xiǎo.;Parmi ces pommes, certaines sont grosses, d’autres petites.;IA;relu;
+dialogue;station pk-taille;你要多少？;Nǐ yào duō shao ?;Tu en veux combien ?;IA;relu;
+dialogue;station pk-taille;我要大的。;Wǒ yào dà de.;Je veux les grosses.;IA;relu;
+dialogue;station pk-taille;好，给你十几个，不少吧？;Hǎo, gěi nǐ shí jǐ gè, bù shǎo ba ?;D’accord, je t’en donne une bonne dizaine, ce n’est pas rien, hein ?;IA;relu;
+dialogue;station pk-tres;这个电影怎么样？;Zhè ge diàn yǐng zěn me yàng ?;Comment est ce film ?;IA;relu;
+dialogue;station pk-tres;非常好看，你会喜欢的。;Fēi cháng hǎo kàn, nǐ huì xǐ huan de.;Très bien, il va te plaire.;IA;relu;
+dialogue;station pk-tres;太好了！我们去吧。;Tài hǎo le ! Wǒ men qù ba.;Super ! Allons-y.;IA;relu;
+dialogue;station pk-tres;好啊，明天见。;Hǎo a, míng tiān jiàn.;D’accord, à demain.;IA;relu;
+dialogue;station pk-un-peu;这件衣服有点儿大。;Zhè jiàn yī fu yǒu diǎnr dà.;Ce vêtement est un peu grand.;IA;relu;
+dialogue;station pk-un-peu;那件小一点儿，你看看。;Nà jiàn xiǎo yì diǎnr, nǐ kàn kan.;Celui-là est un peu plus petit, regarde.;IA;relu;
+dialogue;station pk-un-peu;我还想看看那些。;Wǒ hái xiǎng kàn kan nà xiē.;Je voudrais aussi voir ceux-là.;IA;relu;
+dialogue;station pk-un-peu;好，那边还有一些。;Hǎo, nà biān hái yǒu yì xiē.;D’accord, il y en a encore d’autres par là.;IA;relu;
+dialogue;station pk-sport;你喜欢什么运动？;Nǐ xǐ huan shén me yùn dòng ?;Quel sport aimes-tu ?;IA;relu;
+dialogue;station pk-sport;我喜欢跑步，也喜欢跳舞。;Wǒ xǐ huan pǎo bù, yě xǐ huan tiào wǔ.;J’aime courir, et aussi danser.;IA;relu;
+dialogue;station pk-sport;你每天都跑步吗？;Nǐ měi tiān dōu pǎo bù ma ?;Tu cours tous les jours ?;IA;relu;
+dialogue;station pk-sport;对，我每天跑一个小时的步。;Duì, wǒ měi tiān pǎo yí gè xiǎo shí de bù.;Oui, je cours une heure par jour.;IA;relu;
+dialogue;station pk-vite;你别跑那么快！;Nǐ bié pǎo nà me kuài !;Ne cours pas si vite !;IA;relu;
+dialogue;station pk-vite;你太慢了！;Nǐ tài màn le !;Tu es trop lente !;IA;relu;
+dialogue;station pk-vite;等我一下！;Děng wǒ yí xià !;Attends-moi !;IA;relu;
+dialogue;station pk-vite;好，我慢一点儿。;Hǎo, wǒ màn yì diǎnr.;D’accord, je vais un peu moins vite.;IA;relu;
+dialogue;station pk-foot;你喜欢踢足球吗？;Nǐ xǐ huan tī zú qiú ma ?;Tu aimes jouer au foot ?;IA;relu;
+dialogue;station pk-foot;很喜欢，我每个星期都踢。;Hěn xǐ huan, wǒ měi gè xīng qī dōu tī.;Beaucoup, j’y joue toutes les semaines.;IA;relu;
+dialogue;station pk-foot;今天也去踢球吗？;Jīn tiān yě qù tī qiú ma ?;Tu vas jouer aujourd’hui aussi ?;IA;relu;
+dialogue;station pk-foot;不去了，都八点了。;Bú qù le, dōu bā diǎn le.;Non, il est déjà huit heures.;IA;relu;
+dialogue;station pk-basket;你弟弟喜欢打篮球吗？;Nǐ dì di xǐ huan dǎ lán qiú ma ?;Ton petit frère aime jouer au basket ?;IA;relu;
+dialogue;station pk-basket;喜欢，他很高。;Xǐ huan, tā hěn gāo.;Oui, il est très grand.;IA;relu;
+dialogue;station pk-basket;他多高？;Tā duō gāo ?;Il mesure combien ?;IA;relu;
+dialogue;station pk-basket;他十四岁，已经有我这么高了！;Tā shí sì suì, yǐ jīng yǒu wǒ zhè me gāo le !;Il a quatorze ans et il est déjà aussi grand que moi !;IA;relu;
+dialogue;station pk-natation;你会游泳吗？;Nǐ huì yóu yǒng ma ?;Tu sais nager ?;IA;relu;
+dialogue;station pk-natation;会，我一个星期游两次。;Huì, wǒ yí gè xīng qī yóu liǎng cì.;Oui, je nage deux fois par semaine.;IA;relu;
+dialogue;station pk-natation;你跟谁一起游？;Nǐ gēn shéi yì qǐ yóu ?;Avec qui tu nages ?;IA;relu;
+dialogue;station pk-natation;有时跟朋友，有时一个人。;Yǒu shí gēn péng you, yǒu shí yí gè rén.;Parfois avec des amis, parfois seule.;IA;relu;
+dialogue;station pk-voyage;你明年要出国吗？;Nǐ míng nián yào chū guó ma ?;Tu pars à l’étranger l’an prochain ?;IA;relu;
+dialogue;station pk-voyage;对。;Duì.;Oui.;IA;relu;
+dialogue;station pk-voyage;你是去旅游还是去工作？;Nǐ shì qù lǚ yóu hái shi qù gōng zuò ?;Tu y vas en voyage ou pour travailler ?;IA;relu;
+dialogue;station pk-voyage;去旅游，要飞十个小时！;Qù lǚ yóu, yào fēi shí gè xiǎo shí !;En voyage, et je vais voler dix heures !;IA;relu;
+dialogue;station pk-nouvel-an;你过年回家吗？;Nǐ guò nián huí jiā ma ?;Tu rentres chez toi pour le Nouvel An ?;IA;relu;
+dialogue;station pk-nouvel-an;回，坐火车要五个多小时。;Huí, zuò huǒ chē yào wǔ gè duō xiǎo shí.;Oui, le train met plus de cinq heures.;IA;relu;
+dialogue;station pk-nouvel-an;你看，我给爸爸买了手表。;Nǐ kàn, wǒ gěi bà ba mǎi le shǒu biǎo.;Regarde, j’ai acheté une montre pour mon père.;IA;relu;
+dialogue;station pk-nouvel-an;很漂亮！你别动，我看看。;Hěn piào liang ! Nǐ bié dòng, wǒ kàn kan.;Très jolie ! Ne bouge pas, je regarde.;IA;relu;
+dialogue;station pk-ciel;明天晴天吗？;Míng tiān qíng tiān ma ?;Il fera beau demain ?;IA;relu;
+dialogue;station pk-ciel;不是，明天阴天，可能会下雨。;Bú shì, míng tiān yīn tiān, kě néng huì xià yǔ.;Non, demain sera couvert, il pleuvra peut-être.;IA;relu;
+dialogue;station pk-ciel;那我们在家看电影吧。;Nà wǒ men zài jiā kàn diàn yǐng ba.;Alors regardons un film à la maison.;IA;relu;
+dialogue;station pk-ciel;好，后天可能是晴天。;Hǎo, hòu tiān kě néng shì qíng tiān.;D’accord, après-demain il fera peut-être beau.;IA;relu;
+dialogue;station pk-sante;你妹妹身体好吗？;Nǐ mèi mei shēn tǐ hǎo ma ?;Ta petite sœur est en bonne santé ?;IA;relu;
+dialogue;station pk-sante;很好。她眼睛很大，很漂亮。;Hěn hǎo. Tā yǎn jing hěn dà, hěn piào liang.;Très bonne. Elle a de grands yeux, elle est très jolie.;IA;relu;
+dialogue;station pk-sante;你呢？吃药了吗？;Nǐ ne ? Chī yào le ma ?;Et toi ? Tu as pris tes médicaments ?;IA;relu;
+dialogue;station pk-sante;吃了。你看，我的手好多了。;Chī le. Nǐ kàn, wǒ de shǒu hǎo duō le.;Oui. Regarde, ma main va beaucoup mieux.;IA;relu;
+dialogue;station pk-interessant;这本书怎么样？;Zhè běn shū zěn me yàng ?;Comment est ce livre ?;IA;relu;
+dialogue;station pk-interessant;不错，很有意思。;Bú cuò, hěn yǒu yì si.;Pas mal, très intéressant.;IA;relu;
+dialogue;station pk-interessant;我看着电视呢，但是电视没意思。;Wǒ kàn zhe diàn shì ne, dàn shì diàn shì méi yì si.;Moi, je regarde la télé, mais elle est ennuyeuse.;IA;relu;
+dialogue;station pk-interessant;你看，小明坐着睡了！;Nǐ kàn, Xiǎo Míng zuò zhe shuì le !;Regarde, Xiaoming s’est endormi assis !;IA;relu;
 dialogue;station matin;快起来！已经七点了。;Kuài qǐ lái ! Yǐ jīng qī diǎn le.;Lève-toi vite ! Il est déjà sept heures.;IA;relu;
 dialogue;station matin;我起来了。我先去洗个澡。;Wǒ qǐ lái le. Wǒ xiān qù xǐ ge zǎo.;Je suis debout. Je vais d’abord prendre une douche.;IA;relu;
 dialogue;station matin;洗完澡别忘了刷牙。;Xǐ wán zǎo bié wàng le shuā yá.;Après la douche, n’oublie pas de te brosser les dents.;IA;relu;

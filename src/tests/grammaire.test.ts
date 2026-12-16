@@ -1,14 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { GRAMMAIRE, TROU } from '../data/grammaire'
-import { GRAMMAIRE_NIVEAU3 } from '../data/officiel'
+import { A_LIRE_NIVEAU12, GRAMMAIRE_NIVEAU1, GRAMMAIRE_NIVEAU2, GRAMMAIRE_NIVEAU3 } from '../data/officiel'
 import { STATUSES, WORDS } from '../data/hsk3'
 
 const CHINOIS = /[一-鿿]/
 
 describe('grammaire', () => {
-  it('couvre les 96 points du programme, une fois chacun', () => {
-    expect(GRAMMAIRE.map((p) => p.n).sort((a, b) => a - b)).toEqual(GRAMMAIRE_NIVEAU3.map((p) => p.n))
-    expect(GRAMMAIRE_NIVEAU3).toHaveLength(96)
+  it('couvre les 244 points du programme (70, 78 et 96), une fois chacun', () => {
+    const officiels = [...GRAMMAIRE_NIVEAU3.map((p) => p.n), ...GRAMMAIRE_NIVEAU1.map((p) => 1000 + p.n), ...GRAMMAIRE_NIVEAU2.map((p) => 2000 + p.n)]
+    expect(GRAMMAIRE.map((p) => p.n).sort((a, b) => a - b)).toEqual(officiels.sort((a, b) => a - b))
+    expect([GRAMMAIRE_NIVEAU1.length, GRAMMAIRE_NIVEAU2.length, GRAMMAIRE_NIVEAU3.length]).toEqual([70, 78, 96])
+  })
+
+  it('n’emploie que des caractères des niveaux 1 et 2 pour les points de ces niveaux', () => {
+    const lisible = new Set(A_LIRE_NIVEAU12)
+    const hors = GRAMMAIRE.filter((p) => p.n > 1000).flatMap((p) =>
+      [...p.exemples.map((e) => e.zh), p.exercice.phrase, ...p.exercice.choix].flatMap((t) => [...t].filter((c) => /\p{Script=Han}/u.test(c) && !lisible.has(c)).map((c) => `${p.n} ${c}`)),
+    )
+    expect(hors).toEqual([])
   })
 
   it('donne un titre, une explication et deux exemples traduits', () => {

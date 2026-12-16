@@ -1,5 +1,6 @@
 // État persistant de l'app (localStorage) + petit store réactif.
 import { useSyncExternalStore } from 'react'
+import type { VilleId } from '../data/metro'
 import { migrate } from './migrate'
 
 export type Facet = 'read' | 'pinyin' | 'trace' | 'speak'
@@ -83,6 +84,8 @@ export type AppState = {
   stations: Record<string, StationDone>
   lesson: Lesson | null
   niveau: Niveau | null
+  /** ville choisie sur le plan : le trajet du jour s'y fait (absente avant Pékin, voir migrate.ts) */
+  ville: VilleId
 }
 
 const KEY = 'xue:v2'
@@ -101,7 +104,7 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 
 function fresh(): AppState {
-  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, stations: {}, lesson: null, niveau: null }
+  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, stations: {}, lesson: null, niveau: null, ville: 'pekin' }
 }
 
 function load(): AppState {

@@ -1,4 +1,5 @@
-// Le métro du HSK 3 : 6 lignes (les 6 domaines du programme officiel), une station = une leçon.
+// Deux villes : Pékin pour les niveaux 1 et 2 (contenu dans pekin.ts, même format), Chengdu pour le HSK 3.
+// Le métro de Chengdu : 6 lignes (les 6 domaines du programme officiel), une station = une leçon.
 // La ligne 1, la plus longue, est coupée en deux branches.
 //
 // Une ligne :   # identifiant | numéro | nom chinois | pinyin | nom français | branche (facultatif)
@@ -12,6 +13,8 @@
 // Le premier mot d'une station lui donne son nom chinois.
 // L'identifiant d'une station publiée ne change jamais : la progression y est attachée.
 // Dialogues rédigés par IA, puis relus (voir PLAN.md, partie 5).
+
+import { RAW_PEKIN } from './pekin'
 
 const RAW = `
 # 1a|1|日常生活|rì cháng shēng huó|Vie quotidienne|À la maison
@@ -932,8 +935,18 @@ export function lireReplique(brut: string, fr: string): Replique {
   r.zh = r.zh.replace(/ /g, '')
   return r
 }
+export type VilleId = 'pekin' | 'chengdu'
+export type Ville = { id: VilleId; nom: string; hanzi: string; niveau: string }
+/** Dans l'ordre du programme : Pékin d'abord. */
+export const VILLES: Ville[] = [
+  { id: 'pekin', nom: 'Pékin', hanzi: '北京', niveau: 'HSK 1 et 2' },
+  { id: 'chengdu', nom: 'Chengdu', hanzi: '成都', niveau: 'HSK 3' },
+]
+export const VILLE_BY_ID = Object.fromEntries(VILLES.map((v) => [v.id, v])) as Record<VilleId, Ville>
+
 export type Ligne = {
   id: string
+  ville: VilleId
   numero: number
   /** nom affiché : le numéro, avec la lettre de la branche s'il y en a une (1A, 1B, 2…) */
   code: string
@@ -945,6 +958,7 @@ export type Ligne = {
 }
 export type Arret = {
   id: string
+  ville: VilleId
   type: 'station' | 'correspondance' | 'terminus'
   /** lignes desservies (deux pour une correspondance) */
   lignes: string[]
@@ -954,20 +968,20 @@ export type Arret = {
   dialogue: Replique[]
 }
 
-export const VILLE = { nom: 'Chengdu', hanzi: '成都', niveau: 'HSK 3' }
-
-function parse() {
+function parse(raw: string, ville: VilleId, correspondances: [string, string, string, string][]) {
   const lignes: Ligne[] = []
   const arrets: Arret[] = []
-  for (const line of RAW.split('\n')) {
-    if (!line.trim()) continue
+  for (const line of raw.split('\n')) {
+    if (!line.trim() || line.startsWith('//')) continue
     if (line.startsWith('# ')) {
       const [id, numero, hanzi, pinyin, fr, branche = ''] = line.slice(2).split('|')
-      lignes.push({ id, numero: Number(numero), code: id.toUpperCase(), hanzi, pinyin, fr, branche, arrets: [] })
+      // Chengdu : 1A, 1B, 2… ; Pékin (p1, p2…) : 1, 2…
+      const code = ville === 'pekin' ? numero : id.toUpperCase()
+      lignes.push({ id, ville, numero: Number(numero), code, hanzi, pinyin, fr, branche, arrets: [] })
     } else if (line.startsWith('= ')) {
       const [id, titre, words, points] = line.slice(2).split('|')
       const ligne = lignes[lignes.length - 1]
-      arrets.push({ id, type: 'station', lignes: [ligne.id], titre, words: words.split(' '), grammaire: (points ?? '').split(' ').filter(Boolean).map(Number), dialogue: [] })
+      arrets.push({ id, ville, type: 'station', lignes: [ligne.id], titre, words: words.split(' '), grammaire: (points ?? '').split(' ').filter(Boolean).map(Number), dialogue: [] })
       ligne.arrets.push(id)
     } else {
       const [zh, fr] = line.split('|')
@@ -983,8 +997,9 @@ function parse() {
     const i = ids.indexOf(id)
     return ids.slice(Math.max(0, i - 2), i + 1).flatMap((x) => byId[x].words)
   }
-  const corr: Arret[] = CORRESPONDANCES.map(([id, titre, a, b]) => ({
+  const corr: Arret[] = correspondances.map(([id, titre, a, b]) => ({
     id,
+    ville,
     type: 'correspondance',
     lignes: [ligneDe(a).id, ligneDe(b).id],
     titre,
@@ -994,6 +1009,7 @@ function parse() {
   }))
   const termini: Arret[] = lignes.map((l) => ({
     id: `terminus-${l.id}`,
+    ville,
     type: 'terminus',
     lignes: [l.id],
     titre: 'Terminus',
@@ -1001,7 +1017,7 @@ function parse() {
     grammaire: l.arrets.flatMap((id) => byId[id].grammaire),
     dialogue: [],
   }))
-  CORRESPONDANCES.forEach(([id, , ...stations]) => {
+  correspondances.forEach(([id, , ...stations]) => {
     for (const st of stations) {
       const l = ligneDe(st)
       l.arrets.splice(l.arrets.indexOf(st) + 1, 0, id)
@@ -1011,7 +1027,11 @@ function parse() {
   return { lignes, arrets: [...arrets, ...corr, ...termini] }
 }
 
-export const { lignes: LIGNES, arrets: ARRETS } = parse()
+const PEKIN = parse(RAW_PEKIN, 'pekin', [])
+const CHENGDU = parse(RAW, 'chengdu', CORRESPONDANCES)
+/** Lignes et arrêts des deux villes, Pékin d'abord. */
+export const LIGNES = [...PEKIN.lignes, ...CHENGDU.lignes]
+export const ARRETS = [...PEKIN.arrets, ...CHENGDU.arrets]
 
 export const ARRET_BY_ID: Record<string, Arret> = Object.fromEntries(ARRETS.map((a) => [a.id, a]))
 export const LIGNE_BY_ID: Record<string, Ligne> = Object.fromEntries(LIGNES.map((l) => [l.id, l]))

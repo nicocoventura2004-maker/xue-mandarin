@@ -36,12 +36,18 @@ export function migrate(data: unknown, defaults: AppState): AppState {
     // Une leçon en cours dont la station n'existe plus (ancienne démo) est oubliée
     lesson: isObject(saved.lesson) && Array.isArray(saved.lesson.steps) && typeof saved.lesson.station === 'string' && saved.lesson.station in ARRET_BY_ID ? saved.lesson : null,
     niveau: lireNiveau(saved.niveau),
+    // Avant Pékin, il n'y avait que Chengdu : on y reste si elle y a déjà fait une station
+    ville: saved.ville === 'pekin' || saved.ville === 'chengdu' ? saved.ville : dejaAChengdu(saved.stations) ? 'chengdu' : 'pekin',
     settings: {
       ...defaults.settings,
       ...saved.settings,
       facets: { ...defaults.settings.facets, ...saved.settings?.facets },
     },
   }
+}
+
+function dejaAChengdu(stations: unknown): boolean {
+  return isObject(stations) && Object.keys(stations).some((id) => ARRET_BY_ID[id]?.ville === 'chengdu')
 }
 
 /** Test de niveau : gardé s'il est lisible, sinon oublié (il peut être refait). Absent avant décembre 2026. */

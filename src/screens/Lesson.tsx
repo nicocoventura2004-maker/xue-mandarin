@@ -184,8 +184,10 @@ function dansLaScene(arret: Arret, hanzi: string) {
 function Grammaire({ n, arret, onDone }: { n: number; arret: Arret; onDone: (ok: boolean) => void }) {
   const [exercice, setExercice] = useState(false)
   const p = POINT_BY_N[n]
-  // Nouveau déroulé : la règle se voit d'abord dans la scène, et l'exercice est la réplique à trou
-  const i = arret.dialogue.findIndex((r) => r.trou)
+  // Nouveau déroulé : la règle se voit d'abord dans la scène, et l'exercice est la réplique à trou.
+  // Deux points dans la station (quelques-unes à Pékin) : le premier trou pour le premier point, le second pour le second.
+  const trous = arret.dialogue.flatMap((r, k) => (r.trou ? [k] : []))
+  const i = trous[Math.max(0, arret.grammaire.indexOf(n))] ?? -1
   const r = arret.dialogue[i]
   useEffect(() => {
     if (exercice) window.scrollTo(0, 0)

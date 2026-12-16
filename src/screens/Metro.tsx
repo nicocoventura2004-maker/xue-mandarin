@@ -1,11 +1,11 @@
-// Le plan du métro : une ligne à la fois, ses stations de haut en bas.
+// Le plan du métro : une ville (Pékin ou Chengdu), une ligne à la fois, ses stations de haut en bas.
 import { useEffect, useRef, useState } from 'react'
 import { Tiger } from '../components/Tiger'
 import { WORD_BY_ID } from '../data/hsk3'
-import { ARRET_BY_ID, LIGNE_BY_ID, LIGNES, VILLE, type Arret, type Ligne } from '../data/metro'
-import { avancement, estFait, estOuvert, prochain, trajetDuJour } from '../lib/metro'
+import { ARRET_BY_ID, LIGNE_BY_ID, LIGNES, VILLE_BY_ID, VILLES, type Arret, type Ligne, type VilleId } from '../data/metro'
+import { avancement, estConnue, estFait, estOuvert, prochain, trajetDuJour } from '../lib/metro'
 import { joinSyllables } from '../lib/pinyin'
-import { useAppState, type AppState } from '../lib/store'
+import { setState, useAppState, type AppState } from '../lib/store'
 
 // Dessin, en pixels : trois colonnes, des virages à 45°
 const COLONNES = [26, 82, 138]
@@ -49,6 +49,7 @@ function carte(s: AppState, a: Arret, l: Ligne): { sur: string; note?: string; b
   const fait = s.stations[a.id]
   if (s.lesson?.station === a.id) return { sur: 'Leçon en cours', bouton: 'Reprendre' }
   if (fait) return { sur: `Terminée, ${fait.good} sur ${fait.total}`, bouton: 'Refaire' }
+  if (estConnue(s, a.id)) return { sur: 'Connue, d’après ton test de niveau', bouton: 'La faire quand même' }
   if (estOuvert(s, a)) return { sur: a.type === 'correspondance' ? 'Correspondance, facultative' : a.type === 'terminus' ? 'Test de la ligne' : 'Prochaine station', bouton: 'Monter' }
   if (a.type === 'correspondance') {
     const avant = a.lignes.map((id) => LIGNE_BY_ID[id]).map((x) => x.arrets[x.arrets.indexOf(a.id) - 1])
@@ -59,8 +60,19 @@ function carte(s: AppState, a: Arret, l: Ligne): { sur: string; note?: string; b
 
 export function Metro({ onStation }: { onStation: (id: string) => void }) {
   const s = useAppState()
-  const [ligneId, setLigneId] = useState(() => trajetDuJour(s)?.lignes[0] ?? LIGNES[0].id)
+  const [ligneId, setLigneId] = useState(() => {
+    const t = trajetDuJour(s)
+    return t?.ville === s.ville ? t.lignes[0] : LIGNES.find((l) => l.ville === s.ville)!.id
+  })
   const ligne = LIGNE_BY_ID[ligneId]
+  const ville = VILLE_BY_ID[ligne.ville]
+  // Changer de ville sur le plan : le trajet du jour la suit
+  const changerVille = (v: VilleId) => {
+    setState((st) => ({ ...st, ville: v }))
+    const lignes = LIGNES.filter((l) => l.ville === v)
+    setLigneId((lignes.find((l) => prochain(s, l)) ?? lignes[0]).id)
+    setChoisi(null)
+  }
   const courant = prochain(s, ligne)
   const enCours = s.lesson && ligne.arrets.includes(s.lesson.station) ? ARRET_BY_ID[s.lesson.station] : null
   const [choisi, setChoisi] = useState<string | null>(null)
@@ -81,9 +93,16 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
 
   return (
     <div className="screen metro">
+      <div className="seg big villes" role="tablist" aria-label="Villes">
+        {VILLES.map((v) => (
+          <button key={v.id} role="tab" aria-selected={v.id === ville.id} className={v.id === ville.id ? 'on' : ''} onClick={() => changerVille(v.id)}>
+            {v.nom} {v.hanzi}
+          </button>
+        ))}
+      </div>
       <header>
         <p className="muted metro-ville">
-          {VILLE.niveau} · {VILLE.nom} {VILLE.hanzi}
+          {ville.niveau} · {ville.nom} {ville.hanzi}
         </p>
         <h1 className="screen-title">{ligne.fr}</h1>
         <p className="muted">
@@ -91,7 +110,7 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
         </p>
       </header>
       <div className="lignes" role="tablist" aria-label="Lignes">
-        {LIGNES.map((l) => {
+        {LIGNES.filter((l) => l.ville === ville.id).map((l) => {
           const a = avancement(s, l)
           return (
             <button key={l.id} ref={l.id === ligneId ? puce : undefined} role="tab" aria-selected={l.id === ligneId} className={'ligne' + (l.id === ligneId ? ' on' : '')} onClick={() => { setLigneId(l.id); setChoisi(null) }}>
@@ -129,14 +148,15 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
         </svg>
         {points.map(({ arret: a, x, y }) => {
           const etat = estFait(s, a.id) ? 'fait' : a.id === courant?.id ? 'courant' : estOuvert(s, a) ? 'ouvert' : 'ferme'
+          const connue = !s.stations[a.id] && estConnue(s, a.id)
           return (
             <button
               key={a.id}
               ref={a.id === courant?.id ? repere : undefined}
-              className={`arret ${etat} ${a.type}` + (a.id === arret.id ? ' choisi' : '')}
+              className={`arret ${etat} ${a.type}` + (connue ? ' connue' : '') + (a.id === arret.id ? ' choisi' : '')}
               style={{ top: y, left: x }}
               onClick={() => setChoisi(a.id)}
-              aria-label={`${a.titre}${etat === 'fait' ? ', terminée' : etat === 'ferme' ? ', pas encore ouverte' : ''}`}
+              aria-label={`${a.titre}${connue ? ', connue' : etat === 'fait' ? ', terminée' : etat === 'ferme' ? ', pas encore ouverte' : ''}`}
             >
               <i className="rond" />
               <span className="nom">

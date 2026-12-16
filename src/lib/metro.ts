@@ -1,8 +1,8 @@
 // Leçons : ordre des stations, trajet du jour, déroulé d'une station et score.
 import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
-import { ARRET_BY_ID, ARRETS, LIGNES, type Arret, type Ligne } from '../data/metro'
-import { A_ECRIRE, inProgram } from './programme'
+import { ARRET_BY_ID, ARRETS, LIGNES, VILLES, type Arret, type Ligne, type VilleId } from '../data/metro'
+import { A_ECRIRE, villeDuMot } from './programme'
 import { markKnown, wordFacets } from './srs'
 import { bumpDay, dayKey, getState, setState, type AppState, type Lesson } from './store'
 
@@ -13,7 +13,18 @@ const TEST_TERMINUS = { mots: 7, grammaire: 3 }
 
 // ——— Plan ———
 
-export const estFait = (s: AppState, id: string) => !!s.stations[id]
+/**
+ * Station de Pékin « connue » : tous ses mots sont présumés connus d'après le test de niveau.
+ * Rien n'est enregistré : si une vérification échoue, la station redevient à faire.
+ */
+export function estConnue(s: AppState, id: string): boolean {
+  const a = ARRET_BY_ID[id]
+  const connus = s.niveau?.connus
+  return !!a && !!connus && a.ville === 'pekin' && a.words.length > 0 && a.words.every((w) => w in connus)
+}
+
+/** Faite, ou connue d'après le test de niveau : le trajet passe à la suivante. */
+export const estFait = (s: AppState, id: string) => !!s.stations[id] || estConnue(s, id)
 
 /** Arrêts dans l'ordre obligatoire : les correspondances sont facultatives. */
 const obligatoires = (l: Ligne) => l.arrets.filter((id) => ARRET_BY_ID[id].type !== 'correspondance')
@@ -37,11 +48,21 @@ export function avancement(s: AppState, l: Ligne): { faits: number; total: numbe
   return { faits: ids.filter((id) => estFait(s, id)).length, total: ids.length }
 }
 
-/** Trajet du jour : la leçon en cours, sinon la ligne la moins avancée, en changeant de ligne à chaque fois. */
+/** Ville du trajet du jour : celle choisie sur le plan, ou l'autre si elle est finie. */
+export function villeDuJour(s: AppState): VilleId {
+  const reste = (v: VilleId) => LIGNES.some((l) => l.ville === v && prochain(s, l))
+  return reste(s.ville) ? s.ville : (VILLES.find((v) => reste(v.id))?.id ?? s.ville)
+}
+
+/**
+ * Trajet du jour : la leçon en cours, sinon, dans la ville choisie, la ligne la moins avancée,
+ * en changeant de ligne à chaque fois.
+ */
 export function trajetDuJour(s: AppState): Arret | null {
   if (s.lesson && ARRET_BY_ID[s.lesson.station]) return ARRET_BY_ID[s.lesson.station]
   const derniere = Object.entries(s.stations).sort((a, b) => b[1].at - a[1].at)[0]?.[0]
-  const restantes = LIGNES.filter((l) => prochain(s, l))
+  const ville = villeDuJour(s)
+  const restantes = LIGNES.filter((l) => l.ville === ville && prochain(s, l))
   const autres = restantes.filter((l) => !ARRET_BY_ID[derniere]?.lignes.includes(l.id))
   const part = (l: Ligne) => avancement(s, l).faits / avancement(s, l).total
   const choix = (autres.length ? autres : restantes).sort((a, b) => part(a) - part(b))
@@ -122,12 +143,18 @@ const ecrivables = (arret: Arret) => [...new Set(arret.words.flatMap((id) => [..
 /**
  * Chaque caractère des 250 présent dans les stations s'apprend à écrire une seule fois, deux par station (rarement trois).
  * Les caractères présents dans peu de stations sont placés d'abord, dans la station la moins chargée.
+ * Chengdu d'abord, comme avant l'arrivée de Pékin : Pékin reçoit les caractères qui n'ont pas de place à Chengdu.
  */
 const A_ECRIRE_PAR_STATION: Record<string, string[]> = (() => {
-  const stations = ARRETS.filter((a) => a.type === 'station')
+  const chengdu = repartir(ARRETS.filter((a) => a.type === 'station' && a.ville === 'chengdu'), new Set())
+  const places = new Set(Object.values(chengdu).flat())
+  return { ...chengdu, ...repartir(ARRETS.filter((a) => a.type === 'station' && a.ville === 'pekin'), places) }
+})()
+
+function repartir(stations: Arret[], dejaPlaces: Set<string>): Record<string, string[]> {
   const out: Record<string, string[]> = Object.fromEntries(stations.map((a) => [a.id, []]))
   const ou = new Map<string, string[]>()
-  for (const a of stations) for (const c of ecrivables(a)) ou.set(c, [...(ou.get(c) ?? []), a.id])
+  for (const a of stations) for (const c of ecrivables(a)) if (!dejaPlaces.has(c)) ou.set(c, [...(ou.get(c) ?? []), a.id])
   const chars = [...ou.keys()].sort((x, y) => ou.get(x)!.length - ou.get(y)!.length)
   for (const c of chars) {
     // Deux par station ; trois seulement si le caractère n'a plus d'autre place
@@ -137,7 +164,7 @@ const A_ECRIRE_PAR_STATION: Record<string, string[]> = (() => {
   // Dans l'ordre des mots de la station
   for (const a of stations) out[a.id].sort((x, y) => ecrivables(a).indexOf(x) - ecrivables(a).indexOf(y))
   return out
-})()
+}
 
 /** Caractères à écrire d'une station : ceux des 250 qui lui reviennent. */
 export function caracteresAEcrire(arret: Arret): string[] {
@@ -287,7 +314,8 @@ export function sensCourt(w: Word): string {
 
 /** Quatre réponses dans le désordre, sans deux réponses défendables. Les mots de la station passent d'abord. */
 export function choixPour(word: Word, arret: Arret): Word[] {
-  const reserve = [...melange(arret.words.map((id) => WORD_BY_ID[id])), ...melange(WORDS.filter(inProgram))]
+  // Puis les mots de la même ville, pour rester au niveau
+  const reserve = [...melange(arret.words.map((id) => WORD_BY_ID[id])), ...melange(WORDS.filter((w) => villeDuMot(w.id) === arret.ville))]
   const out = [word]
   for (const w of reserve) {
     if (out.length === 4) break

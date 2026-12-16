@@ -32,8 +32,8 @@ export function Settings({ onNiveau }: { onNiveau: () => void }) {
         <h2>Niveaux 1 et 2</h2>
         <p className="muted small">
           {niveau
-            ? `Test fait. ${niveau.connus} mots présumés connus, dont ${niveau.verifies} vérifiés ; ${niveau.aApprendre} mots encore à ajouter aux révisions.`
-            : 'Un test de 5 minutes pour ne pas réapprendre les mots des niveaux 1 et 2 que tu connais déjà.'}
+            ? `Test fait. ${niveau.connus} mots présumés connus, dont ${niveau.verifies} vérifiés ; ${niveau.stations} stations de Pékin sur ${niveau.total} marquées connues.`
+            : 'Un test de 5 minutes : les stations de Pékin que tu connais déjà sont marquées connues, le trajet les saute.'}
         </p>
         <button className="btn btn-ghost btn-block" onClick={onNiveau}>
           {niveau ? 'Refaire le test de niveau' : 'Faire le test de niveau'}

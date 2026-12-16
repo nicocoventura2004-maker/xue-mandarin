@@ -4,8 +4,9 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
 
 ## 0. Reprendre le projet (à lire en premier)
 
-### Où on en est (16 décembre 2026, fin de journée)
-- **En ligne, tout est publié** (dernier commit publié : `f9fbddf`). Étapes 0 à 6 faites (partie 9) :
+### Où on en est (16 décembre 2026, soir)
+- **Pas encore publié : la ville de Pékin (niveaux 1 et 2) et le nouveau test de niveau.** Commits locaux, tests et `npm run verif` verts. À montrer au propriétaire, puis publier sur sa demande.
+- **En ligne** (dernier commit publié : `34248e3`). Étapes 0 à 6 faites (partie 9) :
   - révisions FSRS : un exercice par carte, la production d'abord, exercice « Quel ton entends-tu ? », 60 révisions par jour au plus ;
   - 174 stations de 3 ou 4 mots, dialogues de 4 répliques, 96 points de grammaire, 216 caractères à écrire répartis (partie 6) ;
   - 422 fiches des mots des niveaux 1 et 2 hors stations, et leur test de niveau (partie 7) ;
@@ -16,12 +17,13 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
 - **L'utilisatrice n'a pas encore accès à l'app :** aucune vraie progression à protéger pour l'instant, mais les règles de sauvegarde s'appliquent déjà.
 - **En cours : niveaux 1 et 2 en stations (demande de l'utilisatrice, validée le 16 décembre).** Trois étapes :
   1. Écran « Dans cette station » avec « Je connais déjà » (partie 6) : **en ligne depuis le 16 décembre** (commit `34248e3`).
-  2. Une ville Pékin pour les niveaux 1 et 2 : environ 425 mots (les 40 déjà à Chengdu y restent), environ 120 stations, 5 lignes, les points de grammaire officiels des niveaux 1 et 2, des dialogues avec seulement des caractères des niveaux 1 et 2, environ 1 000 sons. Un choix de ville sur le plan, les deux restent ouvertes. Montrer d'abord au propriétaire les lignes et une station type.
-  3. Le test de niveau place dans Pékin : une station dont tous les mots sont connus est marquée « connue ». Les « 5 mots à apprendre » du jour disparaissent, les vérifications restent. Changement de sauvegarde : passe par `migrate.ts`, avec un test.
+  2. Une ville Pékin pour les niveaux 1 et 2 : **fait le 16 décembre, pas encore publié** (partie 6). 422 mots (les 40 déjà à Chengdu y restent), 131 stations, 5 lignes et 5 terminus, les 148 points de grammaire officiels des niveaux 1 et 2, des dialogues avec seulement des caractères des niveaux 1 et 2, 971 sons de plus. Un choix de ville sur le plan, les deux restent ouvertes. 48 exemples de fiches trop difficiles réécrits.
+  3. Le test de niveau place dans Pékin : **fait le 16 décembre, pas encore publié** (partie 7). Finalement sans changement de sauvegarde : « connue » est calculé à partir des mots présumés connus, rien n'est enregistré.
 - **À faire ensuite, dans cet ordre :**
   1. ~~Relire les dialogues et les 422 fiches des niveaux 1 et 2~~ : fait le 16 décembre par Claude. 18 répliques corrigées (phrases maladroites, incohérences dans le dialogue, traductions approximatives), 3 exemples de fiches, et 小明 lu Xiǎo Míng. Aucune erreur de sens grave trouvée. Ces textes restent écrits et relus par IA (statut « relu ») : seule une relecture par un sinophone les rendrait plus sûrs.
-  2. Essayer sur iPhone la liste de la partie 11, puis donner l'accès à l'utilisatrice.
-  3. Après son premier test de niveau : ajuster les seuils (partie 7).
+  2. Le propriétaire regarde Pékin (une ou deux stations par ligne, le test de niveau), puis on publie.
+  3. Essayer sur iPhone la liste de la partie 11, puis donner l'accès à l'utilisatrice.
+  4. Après son premier test de niveau : ajuster les seuils (partie 7).
 - **Clé Azure :** la clé 1 est passée dans une discussion avec Claude. Le propriétaire a choisi de la garder : compte gratuit, sans passage prévu à l'offre payante. Ne plus le lui proposer.
 - **Jamais fait :** une relecture par un sinophone.
 
@@ -167,6 +169,8 @@ Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou *
 
 **Tableau de contrôle :** `sources.csv`, à ouvrir dans Excel ou Google Sheets. Une ligne par mot, exemple, phrase de grammaire et réplique de dialogue, avec chinois, pinyin, français, source et statut. `npm run sources` le refait ; un test échoue s'il n'est plus à jour.
 
+**Pékin (16 décembre), le moins sûr de tout :** 131 dialogues et 148 points de grammaire (`src/data/pekin.ts`, `src/data/grammaire12.ts`) rédigés et relus par IA, en une seule passe, sans agents de relecture. Vérifié par script et par les tests : caractères des niveaux 1 et 2 seulement (plus ceux des mots de la station), chaque mot dans son dialogue, un trou par point de grammaire, pinyin relu phrase par phrase. Limites connues : 过 après un verbe est lu « guò » et non « guo » ; les compléments de direction gardent leur ton. À faire relire en priorité, avant ou juste après la publication.
+
 **Ajouts du 16 décembre, moins sûrs que le reste :**
 - les 174 dialogues réécrits pour les nouvelles stations (rédigés et relus par IA) ;
 - les 422 fiches des niveaux 1 et 2 (section « Bases » de `hsk3.ts`), rédigées par IA puis vérifiées par un script : pinyin de la liste officielle, caractères des niveaux 1 à 3, mot présent dans l'exemple, pas de doublon. Le même modèle a écrit et relu : à faire relire en priorité.
@@ -211,11 +215,13 @@ Format d'une station : en tête de `src/data/metro.ts`. Les identifiants `matin`
 
 | Ville | Lignes | Mots nouveaux | Points de grammaire | Stations environ |
 |---|---|---|---|---|
-| HSK 1 et 2 | 5 | 500 | 148 | selon le test de niveau |
+| HSK 1 et 2, Pékin | 5 | 422 (les 40 autres sont à Chengdu) | 148 | 131 |
 | HSK 3, Chengdu | 6 | 500 | 96 | 174 |
 | HSK 4 | 7 (science et technologie en plus) | 1 000 | 95 | 165 |
 
-- On change de ville après avoir réussi les terminus, puis un test final. La mascotte prend le train.
+- **Pékin** (`src/data/pekin.ts`, même format que Chengdu) : 5 lignes, de « Moi et les autres » à « Loisirs, santé et météo ». Une station = 3 ou 4 mots et 1 point de grammaire (2 dans 17 stations, un trou par point dans le dialogue). Identifiants en `pk-`. Points de grammaire : niveau 1 numérotés 1001 à 1070, niveau 2 2001 à 2078 (`GRAMMAIRE_NIVEAU1` et `GRAMMAIRE_NIVEAU2` dans `officiel.ts`). Les 33 caractères à écrire qu'aucune station de Chengdu ne fait tracer sont tracés à Pékin.
+- **Choix de la ville :** deux onglets en haut du plan, Pékin d'abord. La ville choisie est gardée (`ville` dans `AppState`, Pékin pour une nouvelle sauvegarde, Chengdu si une station de Chengdu est déjà faite). Le trajet du jour reste dans cette ville, puis passe à l'autre quand elle est finie. Le compteur de mots de l'accueil compte les deux villes (962 mots).
+- Ensuite : on change de ville après avoir réussi les terminus, puis un test final. La mascotte prend le train.
 - Les mots des villes passées restent dans les révisions, et on peut y retourner.
 - De vraies villes chinoises. Chengdu pour le HSK 3, les autres restent à choisir.
 - Côté code : un fichier de contenu par ville. On termine HSK 3 avant de commencer HSK 4.
@@ -231,23 +237,27 @@ Révisions, 5 min. Une station, 3 à 4 min. Bilan avec la mascotte, 1 min.
 
 ## 7. Test de niveau
 
-En ligne depuis le 16 décembre, version courte : les mots à apprendre vont dans les révisions, sans stations. Code : `src/lib/niveau.ts` et `src/screens/Niveau.tsx`. Le HSK 3.0 suppose connus les mots des niveaux 1 et 2 : 422 d'entre eux ne sont dans aucune station, c'est eux que le test trie.
+Refait le 16 décembre pour Pékin, pas encore publié. Code : `src/lib/niveau.ts`, `src/screens/Niveau.tsx`, et `estConnue` dans `src/lib/metro.ts`. Le test trie les 422 mots des stations de Pékin.
 
 1. **40 mots**, environ 5 minutes : 20 de niveau 1, puis 20 de niveau 2. Elle voit le mot et choisit son sens parmi quatre, ou touche « Je ne sais pas ».
 2. **Résultat par niveau :**
    - 18 sur 20 ou plus : les autres mots du niveau sont **présumés connus** ;
    - de 12 à 17 : elle touche, dans la grille des autres mots du niveau, ceux qu'elle ne connaît pas ;
    - moins de 12 : tous les mots du niveau sont à apprendre.
-3. **Écriture :** 8 mots à tracer de mémoire, pris parmi les 34 caractères à écrire qu'aucune station ne fait tracer. Un mot mal tracé est à apprendre ; moins de 6 sur 8, tous ces mots le sont.
-4. **Chaque jour :** 5 mots à apprendre entrent dans les révisions (les mots ratés d'abord), et 5 mots présumés connus sont vérifiés au début des révisions (« Je savais » ou « Je ne savais pas »). Un mot raté devient le prochain mot à apprendre.
+3. **Écriture :** 8 mots à tracer de mémoire, parmi ceux qui font tracer un des 33 caractères des stations de Pékin. Un mot mal tracé est à apprendre ; moins de 6 sur 8, tous ces mots le sont.
+4. **Stations connues :** une station de Pékin dont tous les mots sont présumés connus (terminus compris) est **connue** : rond clair coché sur le plan, « Connue, d'après ton test de niveau » et un bouton « La faire quand même ». Le trajet du jour la saute. Si tout Pékin est connu, le trajet passe à Chengdu.
+5. **Chaque jour :** 5 mots présumés connus sont vérifiés au début des révisions (« Je savais » ou « Je ne savais pas »). Un mot raté sort des mots connus : sa station redevient à faire. Les « 5 mots à apprendre par jour » ont disparu : les mots à apprendre s'apprennent dans les stations.
 
-Le test est proposé sur l'accueil tant qu'il n'est ni fait ni remis à plus tard. Il se fait ou se refait dans les Réglages, qui affichent aussi le bilan. Les mots présumés connus ne sont pas dans `introduced` : les statistiques ne les comptent pas comme appris. Sauvegarde : champ `niveau` de `AppState`, lu par `migrate.ts`.
+« Connue » n'est pas enregistré : c'est calculé à partir du champ `niveau.connus` de la sauvegarde, qui existait déjà. Pas de changement de format, donc rien dans `migrate.ts`. Les champs `aApprendre` et `ajoutJour` restent dans la sauvegarde mais ne servent plus. Une sauvegarde qui a fait l'ancien test : ses mots ajoutés aux révisions ne marquent pas de station connue, sauf si elle refait le test (ils comptent alors comme connus).
+
+Le test est proposé sur l'accueil tant qu'il n'est ni fait ni remis à plus tard. Il se fait ou se refait dans les Réglages, qui affichent aussi le bilan (mots présumés connus, stations connues). Les mots présumés connus ne sont pas dans `introduced` : les statistiques ne les comptent pas comme appris.
+
+Vérifié dans le navigateur le 16 décembre : test fait en entier (19 et 18 sur 20, écriture passée), 118 stations sur 131 marquées connues, plan en clair et en sombre à 375 px.
 
 **Limites, à revoir après son premier test :**
-- le test vérifie la lecture (le sens), pas le pinyin ni les tons ;
+- le test vérifie la lecture (le sens), pas le pinyin ni les tons, ni la grammaire des stations sautées ;
 - la grille de tri est longue (environ 250 mots au niveau 1) ;
-- les seuils sont des estimations ;
-- un test refait le même jour ajoute 5 mots de plus aux révisions.
+- les seuils sont des estimations.
 
 ## 8. Mascotte
 
@@ -269,6 +279,7 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 | 4. Test de niveau (en ligne) | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |
 | 5. Mascotte (en ligne) | Humeurs et animations du tigre | Chaque réaction se déclenche au bon moment |
 | 6. Design (en ligne) | Écrans, icône, modes clair et sombre | Comparaison des écrans avec la maquette |
+| 7. Niveaux 1 et 2 (local, pas publié) | « Dans cette station » (en ligne), ville de Pékin, test de niveau qui marque les stations connues | Le propriétaire a regardé Pékin, publié |
 
 Le feedback passe en premier pour qu'elle puisse signaler les problèmes dès le début. Chaque étape est validée avant publication.
 
@@ -292,6 +303,7 @@ Rien de ceci n'a pu être vérifié par Claude :
 - Les boutons collés en bas de l'écran, avec la barre d'accueil de l'iPhone.
 - Une station de bout en bout : dure-t-elle vraiment environ 3 minutes ?
 - Le test de niveau en entier, et la grille de tri au doigt.
+- Le choix de ville en haut du plan, et une station de Pékin à deux points de grammaire.
 
 ## 12. Reste à décider
 
