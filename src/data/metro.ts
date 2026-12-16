@@ -26,7 +26,7 @@ const RAW = `
 没有人。你的新牙刷在桌子上。|Personne. Ta nouvelle brosse à dents est sur la table.
 我 刷完牙 就 走。|Je pars dès que je me suis brossé les dents.
 = corps|Le corps|头发 脸 嘴 牙|35
-你看，我的新头发怎么样？|Regarde, comment tu trouves ma nouvelle coiffure ?
+你看，我的头发怎么样？|Regarde, comment tu trouves mes cheveux ?
 不长不[短/长/白]，很好看。|Ni trop longs ni trop courts, c’est très joli.
 我的脸 是不是 太红了？|Est-ce que mon visage n’est pas trop rouge ?
 不红。你笑的时候，嘴很好看，牙也很白。|Non. Quand tu souris, ta bouche est jolie et tes dents sont très blanches.
@@ -44,7 +44,7 @@ const RAW = `
 你的身高是多少？|Tu mesures combien ?
 一米六。我有点儿矮，也有点儿胖。|Un mètre soixante. Je suis un peu petite, et un peu ronde aussi.
 不会啊，你看[上去/上来/下去]很好。|Pas du tout, tu as l’air très bien.
-你 真 会 说话！|Tu sais vraiment parler !
+你 真 会 说话！|Tu sais toujours quoi dire !
 = malade|Malade|感冒 发烧 舒服|48
 你怎么了？不舒服吗？|Qu’est-ce que tu as ? Tu ne te sens pas bien ?
 我感冒了，还有点儿发烧。|Je suis enrhumé, et j’ai un peu de fièvre.
@@ -118,7 +118,7 @@ const RAW = `
 = faim|J’ai faim|饿 面包 方便面|52
 我饿了，家里有面包吗？|J’ai faim, il y a du pain à la maison ?
 没有面包，只有方便面。|Pas de pain, seulement des nouilles instantanées.
-别吃 方便面 了。|Arrête de manger des nouilles instantanées.
+别吃 方便面 了。|Ne mange pas de nouilles instantanées.
 十二点了，[该/还/再]吃午饭了。|Il est midi, c’est l’heure de déjeuner.
 = faim-2|Rassasié|渴 饱 鸡|
 你还要吃鸡吗？|Tu veux encore du poulet ?
@@ -263,8 +263,8 @@ const RAW = `
 真 为你 高兴！|Je suis vraiment content pour toi !
 我也高兴[得/的/地]很！|Moi aussi, je suis très content !
 = joie-2|Bien accueilli|感到 热情 喜爱|
-你在中国感到怎么样？|Comment tu te sens en Chine ?
-很好，大家都很热情。|Très bien, tout le monde est très chaleureux.
+你在中国生活，感到开心吗？|Tu te sens heureux de vivre en Chine ?
+很开心，大家都很热情。|Oui, tout le monde est très chaleureux.
 你最 喜爱 哪个城市？|Quelle ville tu préfères ?
 我最喜爱成都。|Je préfère Chengdu.
 = tristesse|La tristesse|难过 哭 别人|59
@@ -423,7 +423,7 @@ const RAW = `
 我的电脑坏了，怎么办？|Mon ordinateur est en panne, que faire ?
 别急，我们 一起 想 办法。|Pas de panique, cherchons une solution ensemble.
 你想买一个[怎样/什么/多少]的电脑？|Quel genre d’ordinateur tu veux acheter ?
-我也回答不了，你帮我看看吧。|Je ne sais pas quoi répondre, aide-moi à regarder.
+我也不知道，你帮我看看吧。|Je ne sais pas trop, aide-moi à regarder.
 = solutions-2|Résoudre|方法 解决 回答|65
 这个问题[怎样/什么/哪个]解决？|Comment résoudre ce problème ?
 我有一个好方法。|J’ai une bonne méthode.
@@ -522,7 +522,7 @@ const RAW = `
 是我的中国朋友。|Mon ami chinois.
 你好好收着吧。|Garde-la bien.
 = banque|À la banque|银行 银行卡 服务|
-你好，我想办一张银行卡。|Bonjour, je voudrais ouvrir une carte bancaire.
+你好，我想办一张银行卡。|Bonjour, je voudrais demander une carte bancaire.
 好的，请 先 写 你的名字。|D’accord, écrivez d’abord votre nom, s’il vous plaît.
 这家银行的服务真好。|Le service de cette banque est vraiment bien.
 谢谢，欢迎再来。|Merci, au plaisir de vous revoir.
@@ -577,7 +577,7 @@ const RAW = `
 你最喜欢哪个季节？|Quelle saison préfères-tu ?
 我最喜欢春天， 春天的 花 很漂亮。|Je préfère le printemps, les fleurs du printemps sont très jolies.
 成都四季都很好。|À Chengdu, les quatre saisons sont agréables.
-对，每个季都有好吃的水果。|Oui, chaque saison a ses bons fruits.
+对，每一季都有好吃的水果。|Oui, chaque saison a ses bons fruits.
 = saisons-2|L’été et l’hiver|夏天 秋天 冬天|74
 这里的冬天冷吗？|L’hiver est froid ici ?
 不太冷，可是夏天很热。|Pas trop, mais l’été est très chaud.
@@ -592,7 +592,7 @@ const RAW = `
 最近天气变化很大。|Le temps change beaucoup ces derniers temps.
 昨天很热，今天 就 凉快 了。|Hier, il faisait très chaud, aujourd’hui il fait déjà frais.
 明天会下雪吗？|Il va neiger demain ?
-不会，可是河上已经有冰了。|Non, mais il y a déjà de la glace sur la rivière.
+不会，还没有那么冷。冬天河上才会有冰。|Non, il ne fait pas encore assez froid. C’est en hiver qu’il y a de la glace sur la rivière.
 = paysages|Les paysages|山 河 海|
 你家 附近 有 山 吗？|Il y a des montagnes près de chez toi ?
 有，山下还有一条河。|Oui, et il y a une rivière en bas de la montagne.
@@ -602,12 +602,12 @@ const RAW = `
 明天我们去爬山吧！|Allons en montagne demain !
 好啊！那边的山 很高， 草 也很多。|D’accord ! Les montagnes là-bas sont très hautes, et il y a beaucoup d’herbe.
 那边的山比这边的山[更/很/非常]高吗？|Elles sont encore plus hautes que celles d’ici ?
-对，可是也更漂亮。|Oui, mais elle est aussi plus belle.
+对，而且也更漂亮。|Oui, et elles sont aussi plus belles.
 = jardin|Au jardin|公园 花 开花 树|32
-公园里的花开花了！|Les fleurs du parc ont fleuri !
+公园里的树开花了，花很漂亮！|Les arbres du parc ont fleuri, les fleurs sont très belles !
 是吗？我们去看看吧。|Ah bon ? Allons voir.
 [我们/我的/我了]两个人一起去吧。|Allons-y tous les deux ensemble.
-好，我们 在 树下面 见。|D’accord, on se retrouve sous cet arbre-là.
+好，我们 在 树下面 见。|D’accord, on se retrouve sous l’arbre.
 = jardin-2|Le jardin|草地 花园 园|
 你家有花园吗？|Ta maison a un jardin ?
 有，我 每天 在 花园里 看书。|Oui, je lis dans le jardin tous les jours.
@@ -636,7 +636,7 @@ const RAW = `
 = lune|La lune|月亮 世界 久|36
 你看，今天的月亮真大！|Regarde, la lune est vraiment grosse aujourd’hui !
 是啊，世界上 每个 地方的人 都能 看到它。|Oui, partout dans le monde, les gens peuvent la voir.
-我看了很久，可是现在看不清楚。|Je l’ai regardée longtemps, mais là, je ne la vois pas bien.
+我们看了很久了，现在怎么看不清楚了？|On la regarde depuis longtemps, pourquoi on ne la voit plus bien ?
 别急，不一会儿[就/才/都]能看清楚了。|Patience, dans peu de temps on la verra bien.
 = lune-2|Longtemps|好久 半天 一样|
 好久不见！|Ça fait longtemps !
@@ -717,7 +717,7 @@ const RAW = `
 我哥哥会来接我，我给他带了很多礼物。|Mon frère viendra me chercher, je lui ai apporté beaucoup de cadeaux.
 = voyage|Le voyage|宾馆 游客 外地|8
 这家宾馆有很多外地游客。|Il y a beaucoup de touristes d’autres régions dans cet hôtel.
-是啊，这里的东西[都/就/才]很贵。|Oui, ici, tout est très cher.
+是啊，这里什么[都/就/才]很贵。|Oui, ici, tout est très cher.
 我们 去 别的 地方 住吧。|Allons loger ailleurs.
 好，我们走吧。|D’accord, allons-y.
 = voyage-2|Bienvenue|来自 欢迎 船|
@@ -759,7 +759,7 @@ const RAW = `
 你最近怎么样？|Comment tu vas ces derniers temps ?
 很好，我刚找到了一个新工作。|Très bien, je viens de trouver un nouveau travail.
 太好了！什么时候 开始 上班？|Super ! Tu commences quand ?
-刚刚开始，就是今天！|Ça vient juste de commencer, c’est aujourd’hui !
+今天刚刚开始！|Je viens tout juste de commencer, aujourd’hui !
 = recemment-2|Soudain|不久 突然 前天|18
 前天晚上，电突然没有了。|Avant-hier soir, il y a eu une coupure d’électricité soudaine.
 是吗？ 后来 呢？|Ah bon ? Et ensuite ?
@@ -803,8 +803,8 @@ const RAW = `
 = dates-2|Les heures|刻 除了 节|44
 现在几点？|Quelle heure est-il ?
 八点一刻。 我 九点 有 一节课。|Huit heures et quart. J’ai un cours à neuf heures.
-除了你以外，别的同学[都/还/就]去了吗？|À part toi, les autres élèves y sont tous allés ?
-对，只有我没去。|Oui, il n’y a que moi qui n’y suis pas allé.
+除了你以外，别的同学[都/还/就]有课吗？|À part toi, les autres élèves ont tous cours ?
+没有，只有我有课。|Non, il n’y a que moi qui ai cours.
 = separations|Se séparer|分开 直到 又|30
 我们 分开 已经 十年了。|Ça fait déjà dix ans qu’on s’est séparés.
 是啊，直到今天我们才又见面了。|Oui, ce n’est qu’aujourd’hui qu’on se revoit.
@@ -856,7 +856,7 @@ const RAW = `
 你会打网球吗？|Tu sais jouer au tennis ?
 不会，我只会打羽毛球。|Non, je sais seulement jouer au badminton.
 那我教你吧。 你 最好 穿 运动鞋。|Alors je vais t’apprendre. Tu ferais mieux de mettre des chaussures de sport.
-好，我把时间写[下/起/到]来。|D’accord, je note l’heure.
+好，我把你的电话写[下/起/到]来。|D’accord, je note ton numéro.
 = competition|La compétition|比赛 运动会 运动员|
 下个月 学校 有 运动会。|Le mois prochain, il y a une rencontre sportive à l’école.
 你参加什么比赛？|Tu participes à quelle épreuve ?

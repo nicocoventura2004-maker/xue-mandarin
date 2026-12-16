@@ -807,7 +807,7 @@ const RAW = `
 同学|tóng xué|camarade de classe|她是我的大学同学。|C'est une camarade de fac.||1|ia|relu
 外|wài|dehors, extérieur|门外有人。|Il y a quelqu'un derrière la porte.||1|ia|relu
 外边|wài bian|dehors|外边在下雨。|Il pleut dehors.||1|ia|relu
-玩|wán|jouer, s'amuser|周末我们去哪儿玩？|Où va-t-on se promener ce week-end ?||1|ia|relu
+玩|wán|jouer, s'amuser|周末我们去哪儿玩？|Où va-t-on s'amuser ce week-end ?||1|ia|relu
 晚|wǎn|tard|太晚了，我们回家吧。|Il est trop tard, rentrons.||1|ia|relu
 晚饭|wǎn fàn|dîner|我们七点吃晚饭。|Nous dînons à sept heures.||1|ia|relu
 晚上|wǎn shang|soir|晚上我常常看书。|Le soir, je lis souvent.||1|ia|relu
@@ -954,7 +954,7 @@ const RAW = `
 旅游|lǚ yóu|voyager (en touriste)|我们夏天去旅游。|Nous partons en voyage cet été.||2|ia|relu
 绿茶|lǜ chá|thé vert|我很喜欢喝绿茶。|J'aime beaucoup le thé vert.||2|ia|relu
 慢|màn|lent|请你说慢一点儿。|Parle plus lentement, s'il te plaît.||2|ia|relu
-没意思|méi yì si|ennuyeux, sans intérêt|这个电影很没意思。|Ce film est très ennuyeux.||2|ia|relu
+没意思|méi yì si|ennuyeux, sans intérêt|这个电影真没意思。|Ce film est vraiment ennuyeux.||2|ia|relu
 门|mén|porte|请关门。|Ferme la porte, s'il te plaît.||2|ia|relu
 门口|mén kǒu|entrée, devant la porte|我在学校门口等你。|Je t'attends devant l'école.||2|ia|relu
 门票|mén piào|billet d'entrée|公园的门票多少钱？|Combien coûte l'entrée du parc ?||2|ia|relu
@@ -969,7 +969,7 @@ const RAW = `
 跑步|pǎo bù|faire du footing|我每天早上去跑步。|Je vais courir tous les matins.||2|ia|relu
 票|piào|billet, ticket|我买了两张电影票。|J'ai acheté deux places de cinéma.||2|ia|relu
 妻子|qī zi|épouse|他的妻子是老师。|Sa femme est professeure.||2|ia|relu
-前面|qián miàn|devant|前面有一个书店。|Il y a une librairie devant.||2|ia|relu
+前面|qián miàn|devant|前面有一个书店。|Il y a une librairie un peu plus loin.||2|ia|relu
 晴|qíng|ensoleillé|明天是晴天。|Demain, il fera beau.||2|ia|relu
 球|qiú|ballon, balle|这个球是谁的？|À qui est ce ballon ?||2|ia|relu
 肉|ròu|viande|我不吃肉。|Je ne mange pas de viande.||2|ia|relu

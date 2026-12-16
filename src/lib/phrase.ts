@@ -7,7 +7,7 @@ const AUTRES = {
   时候: 'shí hou', 东西: 'dōng xi', 春节: 'Chūn jié', 法国: 'Fǎ guó', 园子: 'yuán zi', 多重: 'duō zhòng', 朋友: 'péng you', 多少: 'duō shao', 哪个: 'nǎ ge', 洗个澡: 'xǐ ge zǎo',
   一个一个: 'yí gè yí gè', 一句一句: 'yí jù yí jù', 一步一步: 'yí bù yí bù',
   中国: 'Zhōng guó', 中文: 'Zhōng wén', 汉语: 'Hàn yǔ', 汉字: 'Hàn zì', 法语: 'Fǎ yǔ', 英语: 'Yīng yǔ', 北京: 'Běi jīng', 上海: 'Shàng hǎi',
-  成都: 'Chéng dū', 小李: 'Xiǎo Lǐ', 小王: 'Xiǎo Wáng', 有空: 'yǒu kòng', 谁: 'shéi', 老王: 'Lǎo Wáng', 老李: 'Lǎo Lǐ', 老张: 'Lǎo Zhāng',
+  成都: 'Chéng dū', 小李: 'Xiǎo Lǐ', 小王: 'Xiǎo Wáng', 小明: 'Xiǎo Míng', 有空: 'yǒu kòng', 谁: 'shéi', 老王: 'Lǎo Wáng', 老李: 'Lǎo Lǐ', 老张: 'Lǎo Zhāng',
 }
 customPinyin({ ...Object.fromEntries(WORDS.filter((w) => w.hanzi.length > 1).map((w) => [w.hanzi, w.syl.join(' ')])), ...AUTRES })
 

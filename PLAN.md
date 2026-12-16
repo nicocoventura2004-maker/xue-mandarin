@@ -15,11 +15,10 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
 - **Essayé sur un vrai iPhone :** l'app s'ouvre en mode avion depuis l'icône d'accueil (16 décembre). Le reste de la partie 11 n'a pas encore été essayé.
 - **L'utilisatrice n'a pas encore accès à l'app :** aucune vraie progression à protéger pour l'instant, mais les règles de sauvegarde s'appliquent déjà.
 - **À faire ensuite, dans cet ordre :**
-  1. Relire les dialogues écrits par IA, en commençant par la première station de chaque ligne : `matin`, `famille`, `classe`, `collegues`, `saisons`, `ville`, `fetes` (dans `sources.csv`, filtrer « type » sur « dialogue »).
-  2. Relire les 422 fiches des niveaux 1 et 2 (section « Bases » de `hsk3.ts`) : écrites et relues par le même modèle.
-  3. Essayer sur iPhone la liste de la partie 11, puis donner l'accès à l'utilisatrice.
-  4. Après son premier test de niveau : ajuster les seuils (partie 7).
-- **Sécurité :** la clé 1 d'Azure est passée dans une discussion avec Claude. Le propriétaire doit la régénérer dans le portail Azure et mettre la nouvelle dans `azure.env` (jamais versionné).
+  1. ~~Relire les dialogues et les 422 fiches des niveaux 1 et 2~~ : fait le 16 décembre par Claude. 18 répliques corrigées (phrases maladroites, incohérences dans le dialogue, traductions approximatives), 3 exemples de fiches, et 小明 lu Xiǎo Míng. Aucune erreur de sens grave trouvée. Ces textes restent écrits et relus par IA (statut « relu ») : seule une relecture par un sinophone les rendrait plus sûrs.
+  2. Essayer sur iPhone la liste de la partie 11, puis donner l'accès à l'utilisatrice.
+  3. Après son premier test de niveau : ajuster les seuils (partie 7).
+- **Clé Azure :** la clé 1 est passée dans une discussion avec Claude. Le propriétaire a choisi de la garder : compte gratuit, sans passage prévu à l'offre payante. Ne plus le lui proposer.
 - **Jamais fait :** une relecture par un sinophone.
 
 ### Pour qui

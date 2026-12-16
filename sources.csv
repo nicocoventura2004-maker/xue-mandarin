@@ -1384,7 +1384,7 @@ exemple;能;你明天能来吗？;Nǐ míng tiān néng lái ma ?;Tu peux venir 
 mot;你;你;nǐ;tu, toi;IA;relu;1
 exemple;你;你今天怎么样？;Nǐ jīn tiān zěn me yàng ?;Comment vas-tu aujourd'hui ?;IA;relu;1
 mot;你好;你好;nǐhǎo;bonjour;IA;relu;1
-exemple;你好;你好！我叫小明。;Nǐ hǎo ! Wǒ jiào xiǎo míng.;Bonjour ! Je m'appelle Xiaoming.;IA;relu;1
+exemple;你好;你好！我叫小明。;Nǐ hǎo ! Wǒ jiào Xiǎo Míng.;Bonjour ! Je m'appelle Xiaoming.;IA;relu;1
 mot;你们;你们;nǐmen;vous (pluriel);IA;relu;1
 exemple;你们;你们是学生吗？;Nǐ men shì xué shēng ma ?;Vous êtes étudiants ?;IA;relu;1
 mot;年;年;nián;année, an;IA;relu;1
@@ -1516,7 +1516,7 @@ exemple;外;门外有人。;Mén wài yǒu rén.;Il y a quelqu'un derrière la p
 mot;外边;外边;wàibian;dehors;IA;relu;1
 exemple;外边;外边在下雨。;Wài bian zài xià yǔ.;Il pleut dehors.;IA;relu;1
 mot;玩;玩;wán;jouer, s'amuser;IA;relu;1
-exemple;玩;周末我们去哪儿玩？;Zhōu mò wǒ men qù nǎr wán ?;Où va-t-on se promener ce week-end ?;IA;relu;1
+exemple;玩;周末我们去哪儿玩？;Zhōu mò wǒ men qù nǎr wán ?;Où va-t-on s'amuser ce week-end ?;IA;relu;1
 mot;晚;晚;wǎn;tard;IA;relu;1
 exemple;晚;太晚了，我们回家吧。;Tài wǎn le, wǒ men huí jiā ba.;Il est trop tard, rentrons.;IA;relu;1
 mot;晚饭;晚饭;wǎnfàn;dîner;IA;relu;1
@@ -1806,7 +1806,7 @@ exemple;绿茶;我很喜欢喝绿茶。;Wǒ hěn xǐ huan hē lǜ chá.;J'aime b
 mot;慢;慢;màn;lent;IA;relu;2
 exemple;慢;请你说慢一点儿。;Qǐng nǐ shuō màn yì diǎnr.;Parle plus lentement, s'il te plaît.;IA;relu;2
 mot;没意思;没意思;méiyìsi;ennuyeux, sans intérêt;IA;relu;2
-exemple;没意思;这个电影很没意思。;Zhè ge diàn yǐng hěn méi yì si.;Ce film est très ennuyeux.;IA;relu;2
+exemple;没意思;这个电影真没意思。;Zhè ge diàn yǐng zhēn méi yì si.;Ce film est vraiment ennuyeux.;IA;relu;2
 mot;门;门;mén;porte;IA;relu;2
 exemple;门;请关门。;Qǐng guān mén.;Ferme la porte, s'il te plaît.;IA;relu;2
 mot;门口;门口;ménkǒu;entrée, devant la porte;IA;relu;2
@@ -1836,7 +1836,7 @@ exemple;票;我买了两张电影票。;Wǒ mǎi le liǎng zhāng diàn yǐng pi
 mot;妻子;妻子;qīzi;épouse;IA;relu;2
 exemple;妻子;他的妻子是老师。;Tā de qī zi shì lǎo shī.;Sa femme est professeure.;IA;relu;2
 mot;前面;前面;qiánmiàn;devant;IA;relu;2
-exemple;前面;前面有一个书店。;Qián miàn yǒu yí gè shū diàn.;Il y a une librairie devant.;IA;relu;2
+exemple;前面;前面有一个书店。;Qián miàn yǒu yí gè shū diàn.;Il y a une librairie un peu plus loin.;IA;relu;2
 mot;晴;晴;qíng;ensoleillé;IA;relu;2
 exemple;晴;明天是晴天。;Míng tiān shì qíng tiān.;Demain, il fera beau.;IA;relu;2
 mot;球;球;qiú;ballon, balle;IA;relu;2
@@ -2263,7 +2263,7 @@ dialogue;station matin-2;你今天怎么起得这么早？;Nǐ jīn tiān zěn m
 dialogue;station matin-2;我要早点儿去公司。洗手间有人吗？;Wǒ yào zǎo diǎnr qù gōng sī. Xǐ shǒu jiān yǒu rén ma ?;Je dois aller tôt au bureau. Il y a quelqu’un aux toilettes ?;IA;relu;
 dialogue;station matin-2;没有人。你的新牙刷在桌子上。;Méi yǒu rén. Nǐ de xīn yá shuā zài zhuō zi shàng.;Personne. Ta nouvelle brosse à dents est sur la table.;IA;relu;
 dialogue;station matin-2;我刷完牙就走。;Wǒ shuā wán yá jiù zǒu.;Je pars dès que je me suis brossé les dents.;IA;relu;
-dialogue;station corps;你看，我的新头发怎么样？;Nǐ kàn, wǒ de xīn tóu fa zěn me yàng ?;Regarde, comment tu trouves ma nouvelle coiffure ?;IA;relu;
+dialogue;station corps;你看，我的头发怎么样？;Nǐ kàn, wǒ de tóu fa zěn me yàng ?;Regarde, comment tu trouves mes cheveux ?;IA;relu;
 dialogue;station corps;不长不短，很好看。;Bù cháng bù duǎn, hěn hǎo kàn.;Ni trop longs ni trop courts, c’est très joli.;IA;relu;
 dialogue;station corps;我的脸是不是太红了？;Wǒ de liǎn shì bu shì tài hóng le ?;Est-ce que mon visage n’est pas trop rouge ?;IA;relu;
 dialogue;station corps;不红。你笑的时候，嘴很好看，牙也很白。;Bù hóng. Nǐ xiào de shí hou, zuǐ hěn hǎo kàn, yá yě hěn bái.;Non. Quand tu souris, ta bouche est jolie et tes dents sont très blanches.;IA;relu;
@@ -2278,7 +2278,7 @@ dialogue;station apparence;大家都说我像妈妈。;Dà jiā dōu shuō wǒ x
 dialogue;station apparence-2;你的身高是多少？;Nǐ de shēn gāo shì duō shao ?;Tu mesures combien ?;IA;relu;
 dialogue;station apparence-2;一米六。我有点儿矮，也有点儿胖。;Yì mǐ liù. Wǒ yǒu diǎnr ǎi, yě yǒu diǎnr pàng.;Un mètre soixante. Je suis un peu petite, et un peu ronde aussi.;IA;relu;
 dialogue;station apparence-2;不会啊，你看上去很好。;Bú huì a, nǐ kàn shàng qù hěn hǎo.;Pas du tout, tu as l’air très bien.;IA;relu;
-dialogue;station apparence-2;你真会说话！;Nǐ zhēn huì shuō huà !;Tu sais vraiment parler !;IA;relu;
+dialogue;station apparence-2;你真会说话！;Nǐ zhēn huì shuō huà !;Tu sais toujours quoi dire !;IA;relu;
 dialogue;station malade;你怎么了？不舒服吗？;Nǐ zěn me le ? Bù shū fu ma ?;Qu’est-ce que tu as ? Tu ne te sens pas bien ?;IA;relu;
 dialogue;station malade;我感冒了，还有点儿发烧。;Wǒ gǎn mào le, hái yǒu diǎnr fā shāo.;Je suis enrhumé, et j’ai un peu de fièvre.;IA;relu;
 dialogue;station malade;你想吃点儿东西吗？;Nǐ xiǎng chī diǎnr dōng xi ma ?;Tu veux manger un petit quelque chose ?;IA;relu;
@@ -2337,7 +2337,7 @@ dialogue;station electricite-2;对，电太贵了。;Duì, diàn tài guì le.;O
 dialogue;station electricite-2;知道了，我都关了。;Zhī dào le, wǒ dōu guān le.;Compris, j’ai tout éteint.;IA;relu;
 dialogue;station faim;我饿了，家里有面包吗？;Wǒ è le, jiā lǐ yǒu miàn bāo ma ?;J’ai faim, il y a du pain à la maison ?;IA;relu;
 dialogue;station faim;没有面包，只有方便面。;Méi yǒu miàn bāo, zhǐ yǒu fāng biàn miàn.;Pas de pain, seulement des nouilles instantanées.;IA;relu;
-dialogue;station faim;别吃方便面了。;Bié chī fāng biàn miàn le.;Arrête de manger des nouilles instantanées.;IA;relu;
+dialogue;station faim;别吃方便面了。;Bié chī fāng biàn miàn le.;Ne mange pas de nouilles instantanées.;IA;relu;
 dialogue;station faim;十二点了，该吃午饭了。;Shí èr diǎn le, gāi chī wǔ fàn le.;Il est midi, c’est l’heure de déjeuner.;IA;relu;
 dialogue;station faim-2;你还要吃鸡吗？;Nǐ hái yào chī jī ma ?;Tu veux encore du poulet ?;IA;relu;
 dialogue;station faim-2;不要了，我已经吃饱了。;Bú yào le, wǒ yǐ jīng chī bǎo le.;Non merci, j’ai déjà bien mangé.;IA;relu;
@@ -2451,8 +2451,8 @@ dialogue;station joie;你今天怎么这么开心啊？;Nǐ jīn tiān zěn me z
 dialogue;station joie;我的成绩很好，老师很满意。;Wǒ de chéng jì hěn hǎo, lǎo shī hěn mǎn yì.;J’ai de très bonnes notes, le professeur est très satisfait.;IA;relu;
 dialogue;station joie;真为你高兴！;Zhēn wèi nǐ gāo xìng !;Je suis vraiment content pour toi !;IA;relu;
 dialogue;station joie;我也高兴得很！;Wǒ yě gāo xìng de hěn !;Moi aussi, je suis très content !;IA;relu;
-dialogue;station joie-2;你在中国感到怎么样？;Nǐ zài Zhōng guó gǎn dào zěn me yàng ?;Comment tu te sens en Chine ?;IA;relu;
-dialogue;station joie-2;很好，大家都很热情。;Hěn hǎo, dà jiā dōu hěn rè qíng.;Très bien, tout le monde est très chaleureux.;IA;relu;
+dialogue;station joie-2;你在中国生活，感到开心吗？;Nǐ zài Zhōng guó shēng huó, gǎn dào kāi xīn ma ?;Tu te sens heureux de vivre en Chine ?;IA;relu;
+dialogue;station joie-2;很开心，大家都很热情。;Hěn kāi xīn, dà jiā dōu hěn rè qíng.;Oui, tout le monde est très chaleureux.;IA;relu;
 dialogue;station joie-2;你最喜爱哪个城市？;Nǐ zuì xǐ ài nǎ ge chéng shì ?;Quelle ville tu préfères ?;IA;relu;
 dialogue;station joie-2;我最喜爱成都。;Wǒ zuì xǐ ài Chéng dū.;Je préfère Chengdu.;IA;relu;
 dialogue;station tristesse;她怎么哭起来了？;Tā zěn me kū qǐ lái le ?;Pourquoi elle s’est mise à pleurer ?;IA;relu;
@@ -2578,7 +2578,7 @@ dialogue;station memoire-2;你每天记五个字吧。;Nǐ měi tiān jì wǔ g�
 dialogue;station solutions;我的电脑坏了，怎么办？;Wǒ de diàn nǎo huài le, zěn me bàn ?;Mon ordinateur est en panne, que faire ?;IA;relu;
 dialogue;station solutions;别急，我们一起想办法。;Bié jí, wǒ men yì qǐ xiǎng bàn fǎ.;Pas de panique, cherchons une solution ensemble.;IA;relu;
 dialogue;station solutions;你想买一个怎样的电脑？;Nǐ xiǎng mǎi yí gè zěn yàng de diàn nǎo ?;Quel genre d’ordinateur tu veux acheter ?;IA;relu;
-dialogue;station solutions;我也回答不了，你帮我看看吧。;Wǒ yě huí dá bù liǎo, nǐ bāng wǒ kàn kan ba.;Je ne sais pas quoi répondre, aide-moi à regarder.;IA;relu;
+dialogue;station solutions;我也不知道，你帮我看看吧。;Wǒ yě bù zhī dào, nǐ bāng wǒ kàn kan ba.;Je ne sais pas trop, aide-moi à regarder.;IA;relu;
 dialogue;station solutions-2;这个问题怎样解决？;Zhè ge wèn tí zěn yàng jiě jué ?;Comment résoudre ce problème ?;IA;relu;
 dialogue;station solutions-2;我有一个好方法。;Wǒ yǒu yí gè hǎo fāng fǎ.;J’ai une bonne méthode.;IA;relu;
 dialogue;station solutions-2;什么方法？快回答我！;Shén me fāng fǎ ? Kuài huí dá wǒ !;Quelle méthode ? Réponds-moi vite !;IA;relu;
@@ -2655,7 +2655,7 @@ dialogue;station courrier-2;妈妈，我收到了一封信！;Mā ma, wǒ shōu 
 dialogue;station courrier-2;是谁写给你的？;Shì shéi xiě gěi nǐ de ?;Qui te l’a écrite ?;IA;relu;
 dialogue;station courrier-2;是我的中国朋友。;Shì wǒ de Zhōng guó péng you.;Mon ami chinois.;IA;relu;
 dialogue;station courrier-2;你好好收着吧。;Nǐ hǎo hǎo shōu zhe ba.;Garde-la bien.;IA;relu;
-dialogue;station banque;你好，我想办一张银行卡。;Nǐ hǎo, wǒ xiǎng bàn yì zhāng yín háng kǎ.;Bonjour, je voudrais ouvrir une carte bancaire.;IA;relu;
+dialogue;station banque;你好，我想办一张银行卡。;Nǐ hǎo, wǒ xiǎng bàn yì zhāng yín háng kǎ.;Bonjour, je voudrais demander une carte bancaire.;IA;relu;
 dialogue;station banque;好的，请先写你的名字。;Hǎo de, qǐng xiān xiě nǐ de míng zi.;D’accord, écrivez d’abord votre nom, s’il vous plaît.;IA;relu;
 dialogue;station banque;这家银行的服务真好。;Zhè jiā yín háng de fú wù zhēn hǎo.;Le service de cette banque est vraiment bien.;IA;relu;
 dialogue;station banque;谢谢，欢迎再来。;Xiè xie, huān yíng zài lái.;Merci, au plaisir de vous revoir.;IA;relu;
@@ -2698,7 +2698,7 @@ dialogue;station parcours-2;然后我就来这儿了。;Rán hòu wǒ jiù lái 
 dialogue;station saisons;你最喜欢哪个季节？;Nǐ zuì xǐ huan nǎ ge jì jié ?;Quelle saison préfères-tu ?;IA;relu;
 dialogue;station saisons;我最喜欢春天，春天的花很漂亮。;Wǒ zuì xǐ huan chūn tiān, chūn tiān de huā hěn piào liang.;Je préfère le printemps, les fleurs du printemps sont très jolies.;IA;relu;
 dialogue;station saisons;成都四季都很好。;Chéng dū sì jì dōu hěn hǎo.;À Chengdu, les quatre saisons sont agréables.;IA;relu;
-dialogue;station saisons;对，每个季都有好吃的水果。;Duì, měi gè jì dōu yǒu hǎo chī de shuǐ guǒ.;Oui, chaque saison a ses bons fruits.;IA;relu;
+dialogue;station saisons;对，每一季都有好吃的水果。;Duì, měi yí jì dōu yǒu hǎo chī de shuǐ guǒ.;Oui, chaque saison a ses bons fruits.;IA;relu;
 dialogue;station saisons-2;这里的冬天冷吗？;Zhè lǐ de dōng tiān lěng ma ?;L’hiver est froid ici ?;IA;relu;
 dialogue;station saisons-2;不太冷，可是夏天很热。;Bú tài lěng, kě shì xià tiān hěn rè.;Pas trop, mais l’été est très chaud.;IA;relu;
 dialogue;station saisons-2;那秋天怎么样？;Nà qiū tiān zěn me yàng ?;Et l’automne ?;IA;relu;
@@ -2710,7 +2710,7 @@ dialogue;station temps;很大，你多穿点儿衣服。;Hěn dà, nǐ duō chu�
 dialogue;station temps-2;最近天气变化很大。;Zuì jìn tiān qì biàn huà hěn dà.;Le temps change beaucoup ces derniers temps.;IA;relu;
 dialogue;station temps-2;昨天很热，今天就凉快了。;Zuó tiān hěn rè, jīn tiān jiù liáng kuai le.;Hier, il faisait très chaud, aujourd’hui il fait déjà frais.;IA;relu;
 dialogue;station temps-2;明天会下雪吗？;Míng tiān huì xià xuě ma ?;Il va neiger demain ?;IA;relu;
-dialogue;station temps-2;不会，可是河上已经有冰了。;Bú huì, kě shì hé shàng yǐ jīng yǒu bīng le.;Non, mais il y a déjà de la glace sur la rivière.;IA;relu;
+dialogue;station temps-2;不会，还没有那么冷。冬天河上才会有冰。;Bú huì, hái méi yǒu nà me lěng. Dōng tiān hé shàng cái huì yǒu bīng.;Non, il ne fait pas encore assez froid. C’est en hiver qu’il y a de la glace sur la rivière.;IA;relu;
 dialogue;station paysages;你家附近有山吗？;Nǐ jiā fù jìn yǒu shān ma ?;Il y a des montagnes près de chez toi ?;IA;relu;
 dialogue;station paysages;有，山下还有一条河。;Yǒu, shān xià hái yǒu yì tiáo hé.;Oui, et il y a une rivière en bas de la montagne.;IA;relu;
 dialogue;station paysages;我家附近只有海。;Wǒ jiā fù jìn zhǐ yǒu hǎi.;Près de chez moi, il n’y a que la mer.;IA;relu;
@@ -2718,11 +2718,11 @@ dialogue;station paysages;那你经常去海边吧？;Nà nǐ jīng cháng qù h
 dialogue;station paysages-2;明天我们去爬山吧！;Míng tiān wǒ men qù pá shān ba !;Allons en montagne demain !;IA;relu;
 dialogue;station paysages-2;好啊！那边的山很高，草也很多。;Hǎo a ! Nà biān de shān hěn gāo, cǎo yě hěn duō.;D’accord ! Les montagnes là-bas sont très hautes, et il y a beaucoup d’herbe.;IA;relu;
 dialogue;station paysages-2;那边的山比这边的山更高吗？;Nà biān de shān bǐ zhè biān de shān gèng gāo ma ?;Elles sont encore plus hautes que celles d’ici ?;IA;relu;
-dialogue;station paysages-2;对，可是也更漂亮。;Duì, kě shì yě gèng piào liang.;Oui, mais elle est aussi plus belle.;IA;relu;
-dialogue;station jardin;公园里的花开花了！;Gōng yuán lǐ de huā kāi huā le !;Les fleurs du parc ont fleuri !;IA;relu;
+dialogue;station paysages-2;对，而且也更漂亮。;Duì, ér qiě yě gèng piào liang.;Oui, et elles sont aussi plus belles.;IA;relu;
+dialogue;station jardin;公园里的树开花了，花很漂亮！;Gōng yuán lǐ de shù kāi huā le, huā hěn piào liang !;Les arbres du parc ont fleuri, les fleurs sont très belles !;IA;relu;
 dialogue;station jardin;是吗？我们去看看吧。;Shì ma ? Wǒ men qù kàn kan ba.;Ah bon ? Allons voir.;IA;relu;
 dialogue;station jardin;我们两个人一起去吧。;Wǒ men liǎng gè rén yì qǐ qù ba.;Allons-y tous les deux ensemble.;IA;relu;
-dialogue;station jardin;好，我们在树下面见。;Hǎo, wǒ men zài shù xià miàn jiàn.;D’accord, on se retrouve sous cet arbre-là.;IA;relu;
+dialogue;station jardin;好，我们在树下面见。;Hǎo, wǒ men zài shù xià miàn jiàn.;D’accord, on se retrouve sous l’arbre.;IA;relu;
 dialogue;station jardin-2;你家有花园吗？;Nǐ jiā yǒu huā yuán ma ?;Ta maison a un jardin ?;IA;relu;
 dialogue;station jardin-2;有，我每天在花园里看书。;Yǒu, wǒ měi tiān zài huā yuán lǐ kàn shū.;Oui, je lis dans le jardin tous les jours.;IA;relu;
 dialogue;station jardin-2;花园里有草地吗？;Huā yuán lǐ yǒu cǎo dì ma ?;Il y a une pelouse dans le jardin ?;IA;relu;
@@ -2745,7 +2745,7 @@ dialogue;station ferme-2;它在找东西吃。;Tā zài zhǎo dōng xi chī.;Il 
 dialogue;station ferme-2;我们别动，看看它。;Wǒ men bié dòng, kàn kan tā.;Ne bougeons pas, regardons-le.;IA;relu;
 dialogue;station lune;你看，今天的月亮真大！;Nǐ kàn, jīn tiān de yuè liang zhēn dà !;Regarde, la lune est vraiment grosse aujourd’hui !;IA;relu;
 dialogue;station lune;是啊，世界上每个地方的人都能看到它。;Shì a, shì jiè shàng měi gè dì fang de rén dōu néng kàn dào tā.;Oui, partout dans le monde, les gens peuvent la voir.;IA;relu;
-dialogue;station lune;我看了很久，可是现在看不清楚。;Wǒ kàn le hěn jiǔ, kě shì xiàn zài kàn bù qīng chu.;Je l’ai regardée longtemps, mais là, je ne la vois pas bien.;IA;relu;
+dialogue;station lune;我们看了很久了，现在怎么看不清楚了？;Wǒ men kàn le hěn jiǔ le, xiàn zài zěn me kàn bù qīng chu le ?;On la regarde depuis longtemps, pourquoi on ne la voit plus bien ?;IA;relu;
 dialogue;station lune;别急，不一会儿就能看清楚了。;Bié jí, bù yí huìr jiù néng kàn qīng chu le.;Patience, dans peu de temps on la verra bien.;IA;relu;
 dialogue;station lune-2;好久不见！;Hǎo jiǔ bú jiàn !;Ça fait longtemps !;IA;relu;
 dialogue;station lune-2;是啊，我等了你半天。;Shì a, wǒ děng le nǐ bàn tiān.;Oui, je t’ai attendu un bon moment.;IA;relu;
@@ -2808,7 +2808,7 @@ dialogue;station avion-2;明天早上。;Míng tiān zǎo shang.;Demain matin.;I
 dialogue;station avion-2;到了以后，谁去机场接你？;Dào le yǐ hòu, shéi qù jī chǎng jiē nǐ ?;Une fois arrivé, qui viendra te chercher à l’aéroport ?;IA;relu;
 dialogue;station avion-2;我哥哥会来接我，我给他带了很多礼物。;Wǒ gē ge huì lái jiē wǒ, wǒ gěi tā dài le hěn duō lǐ wù.;Mon frère viendra me chercher, je lui ai apporté beaucoup de cadeaux.;IA;relu;
 dialogue;station voyage;这家宾馆有很多外地游客。;Zhè jiā bīn guǎn yǒu hěn duō wài dì yóu kè.;Il y a beaucoup de touristes d’autres régions dans cet hôtel.;IA;relu;
-dialogue;station voyage;是啊，这里的东西都很贵。;Shì a, zhè lǐ de dōng xi dōu hěn guì.;Oui, ici, tout est très cher.;IA;relu;
+dialogue;station voyage;是啊，这里什么都很贵。;Shì a, zhè lǐ shén me dōu hěn guì.;Oui, ici, tout est très cher.;IA;relu;
 dialogue;station voyage;我们去别的地方住吧。;Wǒ men qù bié de dì fang zhù ba.;Allons loger ailleurs.;IA;relu;
 dialogue;station voyage;好，我们走吧。;Hǎo, wǒ men zǒu ba.;D’accord, allons-y.;IA;relu;
 dialogue;station voyage-2;欢迎你们来成都！;Huān yíng nǐ men lái Chéng dū !;Bienvenue à Chengdu !;IA;relu;
@@ -2842,7 +2842,7 @@ dialogue;station infos-2;下雨的话，就不比赛了。;Xià yǔ de huà, ji�
 dialogue;station recemment;你最近怎么样？;Nǐ zuì jìn zěn me yàng ?;Comment tu vas ces derniers temps ?;IA;relu;
 dialogue;station recemment;很好，我刚找到了一个新工作。;Hěn hǎo, wǒ gāng zhǎo dào le yí gè xīn gōng zuò.;Très bien, je viens de trouver un nouveau travail.;IA;relu;
 dialogue;station recemment;太好了！什么时候开始上班？;Tài hǎo le ! Shén me shí hou kāi shǐ shàng bān ?;Super ! Tu commences quand ?;IA;relu;
-dialogue;station recemment;刚刚开始，就是今天！;Gāng gāng kāi shǐ, jiù shì jīn tiān !;Ça vient juste de commencer, c’est aujourd’hui !;IA;relu;
+dialogue;station recemment;今天刚刚开始！;Jīn tiān gāng gāng kāi shǐ !;Je viens tout juste de commencer, aujourd’hui !;IA;relu;
 dialogue;station recemment-2;前天晚上，电突然没有了。;Qián tiān wǎn shang, diàn tū rán méi yǒu le.;Avant-hier soir, il y a eu une coupure d’électricité soudaine.;IA;relu;
 dialogue;station recemment-2;是吗？后来呢？;Shì ma ? Hòu lái ne ?;Ah bon ? Et ensuite ?;IA;relu;
 dialogue;station recemment-2;不久就有电了，可是我一直没睡好。;Bù jiǔ jiù yǒu diàn le, kě shì wǒ yì zhí méi shuì hǎo.;L’électricité est revenue peu après, mais je n’ai pas bien dormi de toute la nuit.;IA;relu;
@@ -2877,8 +2877,8 @@ dialogue;station dates;后年。我前年去过一次。;Hòu nián. Wǒ qián n
 dialogue;station dates;真好！;Zhēn hǎo !;Super !;IA;relu;
 dialogue;station dates-2;现在几点？;Xiàn zài jǐ diǎn ?;Quelle heure est-il ?;IA;relu;
 dialogue;station dates-2;八点一刻。我九点有一节课。;Bā diǎn yí kè. Wǒ jiǔ diǎn yǒu yì jié kè.;Huit heures et quart. J’ai un cours à neuf heures.;IA;relu;
-dialogue;station dates-2;除了你以外，别的同学都去了吗？;Chú le nǐ yǐ wài, bié de tóng xué dōu qù le ma ?;À part toi, les autres élèves y sont tous allés ?;IA;relu;
-dialogue;station dates-2;对，只有我没去。;Duì, zhǐ yǒu wǒ méi qù.;Oui, il n’y a que moi qui n’y suis pas allé.;IA;relu;
+dialogue;station dates-2;除了你以外，别的同学都有课吗？;Chú le nǐ yǐ wài, bié de tóng xué dōu yǒu kè ma ?;À part toi, les autres élèves ont tous cours ?;IA;relu;
+dialogue;station dates-2;没有，只有我有课。;Méi yǒu, zhǐ yǒu wǒ yǒu kè.;Non, il n’y a que moi qui ai cours.;IA;relu;
 dialogue;station separations;我们分开已经十年了。;Wǒ men fēn kāi yǐ jīng shí nián le.;Ça fait déjà dix ans qu’on s’est séparés.;IA;relu;
 dialogue;station separations;是啊，直到今天我们才又见面了。;Shì a, zhí dào jīn tiān wǒ men cái yòu jiàn miàn le.;Oui, ce n’est qu’aujourd’hui qu’on se revoit.;IA;relu;
 dialogue;station separations;我很想你，可是我没有时间来看你。;Wǒ hěn xiǎng nǐ, kě shì wǒ méi yǒu shí jiān lái kàn nǐ.;Tu m’as beaucoup manqué, mais je n’avais pas le temps de venir te voir.;IA;relu;
@@ -2918,7 +2918,7 @@ dialogue;station sport;对，我们周末去那儿打球。;Duì, wǒ men zhōu 
 dialogue;station sport-2;你会打网球吗？;Nǐ huì dǎ wǎng qiú ma ?;Tu sais jouer au tennis ?;IA;relu;
 dialogue;station sport-2;不会，我只会打羽毛球。;Bú huì, wǒ zhǐ huì dǎ yǔ máo qiú.;Non, je sais seulement jouer au badminton.;IA;relu;
 dialogue;station sport-2;那我教你吧。你最好穿运动鞋。;Nà wǒ jiāo nǐ ba. Nǐ zuì hǎo chuān yùn dòng xié.;Alors je vais t’apprendre. Tu ferais mieux de mettre des chaussures de sport.;IA;relu;
-dialogue;station sport-2;好，我把时间写下来。;Hǎo, wǒ bǎ shí jiān xiě xià lái.;D’accord, je note l’heure.;IA;relu;
+dialogue;station sport-2;好，我把你的电话写下来。;Hǎo, wǒ bǎ nǐ de diàn huà xiě xià lái.;D’accord, je note ton numéro.;IA;relu;
 dialogue;station competition;下个月学校有运动会。;Xià gè yuè xué xiào yǒu yùn dòng huì.;Le mois prochain, il y a une rencontre sportive à l’école.;IA;relu;
 dialogue;station competition;你参加什么比赛？;Nǐ cān jiā shén me bǐ sài ?;Tu participes à quelle épreuve ?;IA;relu;
 dialogue;station competition;跑步。我想当一个运动员。;Pǎo bù. Wǒ xiǎng dāng yí gè yùn dòng yuán.;La course. Je veux devenir sportif.;IA;relu;
