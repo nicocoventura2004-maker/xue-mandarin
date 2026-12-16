@@ -21,7 +21,7 @@ function lecture(zh: string, i: number): string | undefined {
       if (/^[了第]/.test(apres)) return 'dé'
       return /([我你他她您们]|今天|明天|也|都|就)$/.test(avant) ? 'děi' : 'de'
     case '地':
-      return !/^[图方铁点上]/.test(apres) && /(一.一.|(.)\2|认真|高兴)$/.test(avant) ? 'de' : undefined
+      return !/^[图方铁点上]/.test(apres) && /(一.+一.+|(.)\2|认真|高兴)$/.test(avant) ? 'de' : undefined
     case '还':
       return /^(给|你|我|书|钱|了)/.test(apres) && !/^(了解)/.test(apres) ? 'huán' : undefined
     case '长':
@@ -44,7 +44,7 @@ function lecture(zh: string, i: number): string | undefined {
       return 'méi'
     case '过':
       // Après un verbe, l'expérience passée (去过, 吃过) se lit sans ton ; 过来, 过河 gardent guò.
-      return /[看去吃见喝坐来养诉骑找学听用做住玩写读买试说问到]$/.test(avant) && !/^[来去河马年节日]/.test(apres) ? 'guo' : undefined
+      return /[看去吃见喝坐来养诉骑找学听用做住玩写读买试说问到]$/.test(avant) && !/^([来去河年节日]|马路)/.test(apres) ? 'guo' : undefined
   }
 }
 

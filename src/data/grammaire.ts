@@ -63,13 +63,13 @@ g(3, 'Les points cardinaux et 中间',
   '东, 南, 西, 北 sont l’est, le sud, l’ouest et le nord. Avec 边, ils indiquent un côté : 东边, à l’est. Avec 方, ils désignent une région : 北方, le nord du pays. 中间 veut dire « au milieu, entre ».',
   [['我家在城市的东边。', 'J’habite dans l’est de la ville.'],
    ['我坐在爸爸和妈妈中间。', 'Je suis assis entre papa et maman.']],
-  ['中国的＿方冬天很冷。', ['北', '前', '里'], 'Dans le nord de la Chine, l’hiver est très froid.'])
+  ['中国的＿边冬天很冷。', ['北', '前', '里'], 'Dans le nord de la Chine, l’hiver est très froid.'])
 
 // Verbes
 g(4, 'Les verbes de besoin et de devoir',
   'Ces verbes se placent devant un autre verbe. 需要 : avoir besoin de. 应该 et 该 : devoir (conseil) ; 该……了 veut dire « il est temps de ». 得{děi} : être obligé de, à l’oral. 愿意 : vouloir bien, accepter.',
   [['你病了，应该多休息。', 'Tu es malade, tu devrais te reposer davantage.'],
-   ['我很愿意帮助你。', 'Je veux bien t’aider.']],
+   ['你不需要来。', 'Tu n’as pas besoin de venir.']],
   ['已经十二点了，你＿睡觉了。', ['该', '愿意', '会'], 'Il est déjà minuit, tu devrais aller te coucher.'])
 
 g(5, 'Les verbes séparables (verbe et objet)',
@@ -113,20 +113,20 @@ g(11, '别的 et 其他',
   '别的 se place devant un nom : « un autre, d’autres » (别的菜). 其他 désigne « les autres » d’un groupe déjà connu (其他同学, les autres élèves).',
   [['你还想吃别的菜吗？', 'Tu veux manger un autre plat ?'],
    ['其他同学都回家了。', 'Les autres élèves sont tous rentrés chez eux.']],
-  ['除了汉语，你还会说＿语言吗？', ['别的', '别人', '咱们'], 'À part le chinois, tu parles d’autres langues ?'])
+  ['你还想买＿东西吗？', ['别的', '别人', '咱们'], 'Tu veux acheter autre chose ?'])
 
 // Classificateurs
 g(12, 'Les classificateurs des noms',
   'Entre un nombre et un nom, on met un classificateur choisi selon le nom. 把 : objets à poignée (伞, 椅子). 双 : paires (鞋). 张 : objets plats (纸, 桌子). 辆 : véhicules. 节 : cours. 封 : lettres. 页 : pages. 句 : phrases. 层 : étages. 所 : écoles. 头 : gros animaux. Pour les mesures : 公斤 (kilo), 斤 (demi-kilo), 米 (mètre), 刻 (quart d’heure), 角 ou 毛 (dixième de yuan).',
-  [['我买了一双新鞋。', 'J’ai acheté une nouvelle paire de chaussures.'],
-   ['门口有一辆出租车。', 'Il y a un taxi devant la porte.']],
+  [['我买了一件新衣服。', 'J’ai acheté un nouveau vêtement.'],
+   ['桌子上有一本书。', 'Il y a un livre sur la table.']],
   ['我今天上午有两＿汉语课。', ['节', '张', '把'], 'Ce matin, j’ai deux cours de chinois.'])
 
 g(13, 'Les récipients comme classificateurs : 碗 et 盘',
   'Un récipient peut servir de classificateur pour ce qu’il contient : 一碗米饭 (un bol de riz), 一盘饺子 (une assiette de raviolis).',
   [['我要一碗面条。', 'Je voudrais un bol de nouilles.'],
    ['他一个人吃了一盘饺子。', 'Il a mangé une assiette de raviolis à lui tout seul.']],
-  ['服务员，再来一＿米饭！', ['碗', '本', '件'], 'Serveur, encore un bol de riz !'])
+  ['妈妈，再来一＿米饭！', ['碗', '本', '件'], 'Maman, encore un bol de riz !'])
 
 g(14, 'Les classificateurs d’actions : 口, 回, 遍, 声',
   'Ils se placent après le verbe et comptent les actions. 口 : une bouchée, une gorgée. 回 : une fois (oral). 遍 : une fois du début à la fin. 声 : un cri, un appel.',
@@ -137,20 +137,20 @@ g(14, 'Les classificateurs d’actions : 口, 回, 遍, 声',
 g(15, 'Le classificateur répété : 个个, 张张',
   'Un classificateur répété veut dire « chacun, tous sans exception ». Il se place devant le verbe, souvent avec 都.',
   [['这些苹果个个都很甜。', 'Ces pommes sont toutes très sucrées.'],
-   ['她的照片张张都很漂亮。', 'Ses photos sont toutes très belles.']],
-  ['我们班的同学＿都很努力。', ['个个', '张张', '本本'], 'Dans notre classe, tous les élèves travaillent dur.'])
+   ['这些书本本都很好看。', 'Ces livres sont tous très bien.']],
+  ['我们班的同学＿都很喜欢学习。', ['个个', '张张', '本本'], 'Dans notre classe, tous les élèves aiment étudier.'])
 
 // Adverbes
 g(16, 'Les adverbes de degré',
   'Ils se placent devant un adjectif. 比较 : assez. 挺……的 : plutôt (oral). 特别 : particulièrement. 有些 : un peu (souvent négatif). 更 et 还 : encore plus, dans une comparaison. 极 : extrêmement ; à l’oral, il se met surtout après l’adjectif, avec 了 : 好极了.',
-  [['今天挺冷的。', 'Il fait plutôt froid aujourd’hui.'],
-   ['这个问题比较难。', 'Cette question est assez difficile.']],
+  [['今天非常冷。', 'Il fait très froid aujourd’hui.'],
+   ['这件衣服太大了。', 'Ce vêtement est trop grand.']],
   ['这件衣服很好看，那件＿好看。', ['更', '比', '得'], 'Ce vêtement est joli, celui-là est encore plus joli.'])
 
 g(17, 'Les adverbes de quantité',
   '一共 : en tout. 只 et 就 : seulement. 只是 : c’est juste que. 一块儿 : ensemble. 到处 : partout. Ils se placent devant le verbe.',
   [['这些东西一共多少钱？', 'Combien coûtent ces choses en tout ?'],
-   ['春天到了，公园里到处都是花。', 'Le printemps est là, il y a des fleurs partout dans le parc.']],
+   ['我们三个人一共有一百块钱。', 'À nous trois, nous avons cent yuans en tout.']],
   ['我们班＿有二十个学生。', ['一共', '到处', '一块儿'], 'Notre classe compte vingt élèves en tout.'])
 
 g(18, 'Les adverbes de temps',
@@ -168,7 +168,7 @@ g(19, 'Les adverbes de fréquence',
 g(20, '一边 : en même temps',
   '一边……一边…… relie deux actions faites en même temps par la même personne.',
   [['他一边吃饭一边看手机。', 'Il regarde son téléphone en mangeant.'],
-   ['我喜欢一边听音乐一边写作业。', 'J’aime faire mes devoirs en écoutant de la musique.']],
+   ['我喜欢一边吃饭一边看电视。', 'J’aime regarder la télé en mangeant.']],
   ['孩子们一边唱歌，＿跳舞。', ['一边', '又', '也'], 'Les enfants chantent en dansant.'])
 
 g(21, 'Les adverbes de probabilité et d’obligation',
@@ -210,9 +210,9 @@ g(26, '为了 et 为 : le but et la cause',
 
 g(27, '把 et 被',
   '把 place l’objet devant le verbe pour dire ce qu’on en fait : 我把作业做完了. Le verbe ne reste pas seul : il est suivi d’un résultat, d’une direction ou de 了. 被 forme le passif : l’objet devient sujet et 被 introduit l’auteur de l’action.',
-  [['我把作业做完了。', 'J’ai fini mes devoirs.'],
-   ['我的自行车被朋友借走了。', 'Mon vélo a été emprunté par un ami.']],
-  ['我的蛋糕＿弟弟吃了！', ['被', '把', '对'], 'Mon gâteau a été mangé par mon petit frère !'])
+  [['我把饭吃完了。', 'J’ai fini mon repas.'],
+   ['我的书被朋友拿走了。', 'Mon livre a été pris par un ami.']],
+  ['我的苹果＿弟弟吃了！', ['被', '把', '对'], 'Ma pomme a été mangée par mon petit frère !'])
 
 g(28, '根据 : d’après, selon',
   '根据 indique sur quoi on s’appuie : une information, une règle, un document.',
@@ -225,7 +225,7 @@ g(29, '或 et 或者 : ou',
   '或者 (ou 或, plus écrit) veut dire « ou » dans une phrase affirmative. Dans une question, on utilise 还是.',
   [['我们可以坐地铁或者打车去。', 'On peut y aller en métro ou en taxi.'],
    ['你今天或明天来都可以。', 'Tu peux venir aujourd’hui ou demain.']],
-  ['我周末常常看书＿看电影。', ['或者', '还是', '但是'], 'Le week-end, je lis souvent ou je regarde des films.'])
+  ['星期天我在家看书＿看电影。', ['或者', '还是', '但是'], 'Le dimanche, je lis ou je regarde un film à la maison.'])
 
 g(30, 'Les mots qui relient deux phrases',
   '可是 et 可 : mais. 然后 : ensuite. 如果 : si. 不但……而且 : non seulement… mais aussi. 只要 : du moment que. 只有 : seulement si. 可是, 然后 et 而且 se placent en tête de la partie de phrase qu’ils introduisent. 如果, 只要, 只有 et 不但 peuvent aussi venir juste après le sujet : 他不但会说汉语，而且会说法语.',
@@ -254,15 +254,15 @@ g(33, 'Le verbe suivi d’un complément',
 
 g(34, 'Un par un : 一个一个',
   'Nombre et classificateur répétés deux fois, suivis de 地, veulent dire « un par un, petit à petit » : 一个一个地, 一步一步地.',
-  [['老师一句一句地教我们。', 'Le professeur nous enseigne phrase par phrase.'],
+  [['老师一个字一个字地教我们。', 'Le professeur nous enseigne caractère par caractère.'],
    ['学汉语要一步一步地来。', 'Le chinois, ça s’apprend pas à pas.']],
   ['同学们一个＿地走进教室。', ['一个', '个个', '一些'], 'Les élèves entrent dans la classe un par un.'])
 
 g(35, '不A不B : ni trop A ni trop B',
   'Avec deux adjectifs contraires, 不A不B veut dire « ni trop A ni trop B », donc juste comme il faut.',
-  [['这件衣服不大不小，正合适。', 'Ce vêtement n’est ni trop grand ni trop petit, il est parfait.'],
+  [['这件衣服不大不小，很好。', 'Ce vêtement n’est ni trop grand ni trop petit, c’est bien.'],
    ['今天不冷不热，很舒服。', 'Aujourd’hui il ne fait ni trop froid ni trop chaud, c’est agréable.']],
-  ['这碗饭不多不＿，正好。', ['少', '多', '好'], 'Il n’y a ni trop ni trop peu de riz dans ce bol, c’est parfait.'])
+  ['这些水果不多不＿，我们吃吧。', ['少', '多', '好'], 'Il n’y a ni trop ni trop peu de fruits, mangeons-les.'])
 
 g(36, '不一会儿 : peu après',
   '不一会儿 veut dire « peu de temps après, en un rien de temps ». On le place en tête de phrase ou devant le verbe, souvent avec 就.',
@@ -290,27 +290,27 @@ g(39, '越来越 : de plus en plus',
 
 g(40, '看起来 : avoir l’air',
   '看起来 veut dire « avoir l’air, sembler », d’après ce qu’on voit.',
-  [['这个蛋糕看起来很好吃。', 'Ce gâteau a l’air délicieux.'],
+  [['这个菜看起来很好吃。', 'Ce plat a l’air délicieux.'],
    ['你看起来有点儿累。', 'Tu as l’air un peu fatigué.']],
   ['他今天看＿很高兴。', ['起来', '上来', '下去'], 'Il a l’air très content aujourd’hui.'])
 
 g(41, '看上去 : avoir l’air',
   '看上去 a le même sens que 看起来 : « avoir l’air », d’après l’apparence.',
   [['她看上去只有二十岁。', 'Elle a l’air d’avoir seulement vingt ans.'],
-   ['这道题看上去很难，其实很简单。', 'Cet exercice a l’air difficile, mais en fait il est très simple.']],
-  ['这个房间看＿很干净。', ['上去', '出来', '下去'], 'Cette pièce a l’air très propre.'])
+   ['他看上去很累。', 'Il a l’air très fatigué.']],
+  ['这个房间看＿很大。', ['上去', '出来', '下去'], 'Cette pièce a l’air très grande.'])
 
 g(42, '一般来说 : en général',
   '一般来说 se place en tête de phrase et veut dire « en général, d’habitude ».',
-  [['一般来说，南方比北方热。', 'En général, le sud est plus chaud que le nord.'],
+  [['一般来说，晚上不要吃太多。', 'En général, il ne faut pas trop manger le soir.'],
    ['一般来说，我晚上十一点睡觉。', 'En général, je me couche à onze heures du soir.']],
-  ['一般＿，早上锻炼比较好。', ['来说', '看来', '起来'], 'En général, c’est mieux de faire du sport le matin.'])
+  ['一般＿，早上跑步很好。', ['来说', '看来', '起来'], 'En général, c’est bien de courir le matin.'])
 
 g(43, '不怎么样 : pas terrible',
   '不怎么样 veut dire « pas terrible, pas fameux ». C’est une façon polie de dire que quelque chose n’est pas bon.',
   [['这个电影不怎么样。', 'Ce film n’est pas terrible.'],
    ['那家饭馆的菜不怎么样。', 'Les plats de ce restaurant ne sont pas fameux.']],
-  ['大家都说这本书好，可是我觉得＿。', ['不怎么样', '怎么样', '不怎么'], 'Tout le monde dit que ce livre est bien, mais moi, je ne le trouve pas terrible.'])
+  ['大家都说这本书好，但是我觉得＿。', ['不怎么样', '怎么样', '不怎么'], 'Tout le monde dit que ce livre est bien, mais moi, je ne le trouve pas terrible.'])
 
 // Structures fixes
 g(44, '除了……以外 : à part',
@@ -322,18 +322,18 @@ g(44, '除了……以外 : à part',
 g(45, '从……起 : à partir de',
   '从 + moment + 起 veut dire « à partir de ce moment ».',
   [['从明天起，我每天早上跑步。', 'À partir de demain, je cours tous les matins.'],
-   ['从那天起，我们成了好朋友。', 'À partir de ce jour, nous sommes devenus de bons amis.']],
+   ['从那天起，我们就是好朋友了。', 'À partir de ce jour, nous sommes devenus de bons amis.']],
   ['从下个月＿，我要开始学游泳。', ['起', '到', '去'], 'À partir du mois prochain, je vais commencer à apprendre à nager.'])
 
 g(46, '对……来说 : pour quelqu’un',
   '对 + personne + 来说 veut dire « pour cette personne, de son point de vue ».',
-  [['对我来说，汉字比较难。', 'Pour moi, les caractères sont assez difficiles.'],
-   ['这个机会对他来说很重要。', 'Cette occasion est très importante pour lui.']],
-  ['＿老人来说，身体健康最重要。', ['对', '给', '向'], 'Pour les personnes âgées, la santé est ce qui compte le plus.'])
+  [['对我来说，汉字很难。', 'Pour moi, les caractères sont difficiles.'],
+   ['对他来说，学汉语很有意思。', 'Pour lui, apprendre le chinois, c’est très intéressant.']],
+  ['＿我来说，数学太难了。', ['对', '给', '向'], 'Pour moi, les maths sont trop difficiles.'])
 
 g(47, '一……也不 : pas un seul',
   '一 + classificateur + nom, puis 也 ou 都 + 不 ou 没, veut dire « pas un seul ».',
-  [['我一句汉语也不会说。', 'Je ne sais pas dire une seule phrase en chinois.'],
+  [['我一个汉字也不会写。', 'Je ne sais pas écrire un seul caractère chinois.'],
    ['冰箱里一个苹果都没有了。', 'Il n’y a plus une seule pomme dans le frigo.']],
   ['今天我太忙了，一口水＿没喝。', ['也', '很', '就'], 'Aujourd’hui j’étais trop occupé, je n’ai pas bu une gorgée d’eau.'])
 
@@ -357,9 +357,9 @@ g(50, '以前, 以后 : avant, après',
 
 g(51, 'X什么啊 : pas du tout X',
   'On reprend le mot que l’autre vient de dire, puis on ajoute 什么啊 pour le contester : 贵什么啊, « cher, tu parles ! ».',
-  [['贵什么啊，才十块钱。', 'Cher, tu parles ! C’est seulement dix yuans.'],
-   ['难什么啊，我五分钟就做完了。', 'Difficile, tu parles ! Je l’ai fini en cinq minutes.']],
-  ['A：这件衣服太贵了！B：贵＿啊，才五十块。', ['什么', '怎么', '多少'], 'A : Ce vêtement est trop cher ! B : Cher, tu parles ! Il coûte seulement cinquante yuans.'])
+  [['贵什么啊，只要十块钱。', 'Cher, tu parles ! C’est seulement dix yuans.'],
+   ['远什么啊，走路五分钟就到了。', 'Loin, tu parles ! C’est à cinq minutes à pied.']],
+  ['A：这件衣服太贵了！B：贵＿啊，只要五十块。', ['什么', '怎么', '多少'], 'A : Ce vêtement est trop cher ! B : Cher, tu parles ! Il coûte seulement cinquante yuans.'])
 
 g(52, '该……了 : c’est l’heure de',
   '该 + verbe + 了 veut dire « c’est le moment de, il est temps de ».',
@@ -371,14 +371,14 @@ g(53, '在……上, 在……下, 在……中',
   '在……上 : dans un domaine (在学习上, pour les études). 在……下 : sous une condition (在老师的帮助下, avec l’aide du professeur). 在……中 : pendant, au cours de (在比赛中).',
   [['在学习上，他给了我很多帮助。', 'Pour les études, il m’a beaucoup aidé.'],
    ['在老师的帮助下，我的汉语进步很快。', 'Avec l’aide du professeur, mon chinois a vite progressé.']],
-  ['在这次比赛＿，我认识了很多新朋友。', ['中', '下', '外'], 'Pendant cette compétition, je me suis fait beaucoup de nouveaux amis.'])
+  ['在这次旅游＿，我认识了很多新朋友。', ['中', '下', '外'], 'Pendant ce voyage, je me suis fait beaucoup de nouveaux amis.'])
 
 // Parties de la phrase
 g(54, 'Un verbe ou un adjectif comme sujet',
   'Un verbe ou un adjectif peut être le sujet d’une phrase, sans rien ajouter : 哭没有用, pleurer ne sert à rien.',
   [['哭没有用。', 'Pleurer ne sert à rien.'],
    ['多运动对身体好。', 'Bouger beaucoup, c’est bon pour la santé.']],
-  ['＿是一种很好的运动。', ['游泳', '在游泳', '游泳了'], 'La natation est un très bon sport.'])
+  ['＿是很好的运动。', ['游泳', '在游泳', '游泳了'], 'La natation est un très bon sport.'])
 
 g(55, 'Une petite phrase comme sujet',
   'Un groupe sujet + verbe ou sujet + adjectif peut servir de sujet à toute la phrase : 身体健康最重要, être en bonne santé est le plus important.',
@@ -408,24 +408,24 @@ g(58, 'Le résultat : 出, 起, 下',
 g(59, 'Le début d’une action : 上, 起来',
   'Après un verbe, 起来 marque le début d’une action : 笑起来, se mettre à rire. Avec un objet, on le place au milieu : 下起雨来. 上 marque aussi un début : 喜欢上, se mettre à aimer.',
   [['孩子们听了，都笑了起来。', 'En entendant ça, les enfants se sont mis à rire.'],
-   ['他来北京以后，喜欢上了中国菜。', 'Après son arrivée à Pékin, il s’est mis à aimer la cuisine chinoise.']],
+   ['他来中国后，喜欢上了中国菜。', 'Après son arrivée en Chine, il s’est mis à aimer la cuisine chinoise.']],
   ['外面下＿雨来了，我们回家吧。', ['起', '上', '去'], 'Il commence à pleuvoir dehors, rentrons.'])
 
 g(60, 'La suite d’une action : 下去, 下来',
   '下去 : continuer, à partir de maintenant (学下去, continuer d’apprendre). 下来 : continuer jusqu’à maintenant (坚持下来, avoir tenu bon).',
   [['学汉语不容易，但是我会学下去。', 'Le chinois n’est pas facile, mais je vais continuer.'],
-   ['跑步很累，可是他坚持了下来。', 'Courir est fatigant, mais il a tenu bon.']],
-  ['这个故事很有意思，请你讲＿。', ['下去', '上去', '过来'], 'Cette histoire est très intéressante, continue de la raconter.'])
+   ['跑步很累，但是他坚持了下来。', 'Courir est fatigant, mais il a tenu bon.']],
+  ['你说得很好，请说＿。', ['下去', '上去', '过来'], 'Tu parles très bien, continue.'])
 
 g(61, 'Pouvoir ou ne pas pouvoir : 得 et 不',
   'Verbe + 得 + résultat : on peut. Verbe + 不 + résultat : on ne peut pas. 听得懂, pouvoir comprendre en écoutant ; 看不清楚, ne pas voir nettement.',
-  [['老师说的话你听得懂吗？', 'Tu comprends ce que dit le professeur ?'],
-   ['字太小，我看不清楚。', 'Les caractères sont trop petits, je ne vois pas bien.']],
+  [['老师说的你听得懂吗？', 'Tu comprends ce que dit le professeur ?'],
+   ['字太小，我看不见。', 'Les caractères sont trop petits, je ne les vois pas.']],
   ['菜太多了，我们两个人吃不＿。', ['完', '见', '开'], 'Il y a trop de plats, à deux nous n’arriverons pas à tout finir.'])
 
 g(62, 'Adjectif + 得很 : très',
   'Adjectif + 得很 veut dire « très ». C’est surtout oral.',
-  [['这个地方安静得很。', 'Cet endroit est très calme.'],
+  [['这家饭馆的菜好吃得很。', 'Les plats de ce restaurant sont délicieux.'],
    ['他最近忙得很。', 'Il est très occupé ces temps-ci.']],
   ['这件衣服便宜＿很。', ['得', '的', '地'], 'Ce vêtement est très bon marché.'])
 
@@ -444,7 +444,7 @@ g(64, 'Le temps écoulé depuis une action',
 // Types de phrases
 g(65, 'Les questions avec 怎样 + verbe',
   '怎样 + verbe pose une question sur la manière : « comment faire ? ».',
-  [['怎样才能学好汉语？', 'Comment faire pour bien apprendre le chinois ?'],
+  [['怎样学好汉语？', 'Comment bien apprendre le chinois ?'],
    ['这个字怎样写？', 'Comment s’écrit ce caractère ?']],
   ['请问，这个菜＿做？', ['怎样', '什么', '哪个'], 'Excusez-moi, comment prépare-t-on ce plat ?'])
 
@@ -457,32 +457,32 @@ g(66, '不是……吗 : n’est-ce pas ?',
 g(67, '把 : mettre quelque chose quelque part',
   'Sujet + 把 + objet + verbe + 在 ou 到 + lieu : on déplace l’objet vers un endroit.',
   [['请把书放在桌子上。', 'Pose le livre sur la table, s’il te plaît.'],
-   ['我们把桌子搬到外面了。', 'Nous avons porté la table dehors.']],
+   ['我把箱子放在门口了。', 'J’ai posé la caisse devant la porte.']],
   ['请把你的名字写＿这儿。', ['在', '了', '给'], 'Écris ton nom ici, s’il te plaît.'])
 
 g(68, '把 : donner quelque chose à quelqu’un',
   'Sujet + 把 + objet + verbe + 给 + personne : on donne, prête ou envoie l’objet à quelqu’un. Avec le verbe 给 lui-même, on dit simplement 把书给我.',
-  [['我把礼物送给了老师。', 'J’ai offert le cadeau au professeur.'],
+  [['我把那本书送给了老师。', 'J’ai offert ce livre au professeur.'],
    ['他把那本书借给我了。', 'Il m’a prêté ce livre.']],
-  ['我已经把照片发＿你了。', ['给', '在', '到'], 'Je t’ai déjà envoyé les photos.'])
+  ['我已经把书还＿你了。', ['给', '在', '到'], 'Je t’ai déjà rendu le livre.'])
 
 g(69, '把 : le résultat de l’action',
   'Sujet + 把 + objet + verbe + résultat : on dit ce que l’action a fait à l’objet. Le verbe ne reste jamais seul après 把.',
-  [['我已经把作业做完了。', 'J’ai déjà fini mes devoirs.'],
-   ['请把门关上。', 'Ferme la porte, s’il te plaît.']],
+  [['我已经把房间打扫干净了。', 'J’ai déjà fini de nettoyer la chambre.'],
+   ['请把桌子打扫干净。', 'Nettoie la table, s’il te plaît.']],
   ['你把衣服洗＿了吗？', ['干净', '很干净', '干净得'], 'Tu as bien lavé les vêtements ?'])
 
 g(70, '被 avec l’auteur de l’action',
   'Sujet + 被 + auteur + verbe + autre élément : le sujet subit l’action. Le verbe est suivi d’un résultat ou de 了.',
   [['我的手机被弟弟拿走了。', 'Mon téléphone a été pris par mon petit frère.'],
    ['蛋糕被小猫吃了。', 'Le gâteau a été mangé par le chaton.']],
-  ['我的词典＿同学借走了。', ['被', '把', '从'], 'Mon dictionnaire a été emprunté par un camarade.'])
+  ['我的书＿同学拿走了。', ['被', '把', '从'], 'Mon livre a été pris par un camarade.'])
 
 g(71, '被 sans l’auteur de l’action',
   'On peut dire 被 + verbe sans préciser qui a fait l’action, quand on ne le sait pas ou que ça n’a pas d’importance.',
   [['桌子上的水果被吃完了。', 'Les fruits sur la table ont été mangés.'],
    ['他被送到医院了。', 'Il a été emmené à l’hôpital.']],
-  ['我的自行车被＿了。', ['骑走', '走骑', '骑着'], 'Quelqu’un est parti avec mon vélo.'])
+  ['我的书被＿了。', ['拿走', '走拿', '拿着'], 'Quelqu’un est parti avec mon livre.'])
 
 g(72, 'Verbe + 着 + verbe : en faisant',
   'Verbe 1 + 着 + verbe 2 : la première action accompagne la seconde. 笑着说, dire en souriant.',
@@ -505,7 +505,7 @@ g(74, 'A跟B一样 : pareil',
 g(75, 'A跟B一样 + adjectif : aussi… que',
   'A跟B一样 + adjectif veut dire « A est aussi… que B ».',
   [['弟弟跟哥哥一样高。', 'Le petit frère est aussi grand que le grand frère.'],
-   ['坐地铁跟坐公交车一样方便。', 'Le métro est aussi pratique que le bus.']],
+   ['坐地铁跟坐公交车一样快。', 'Le métro est aussi rapide que le bus.']],
   ['这个房间＿那个房间一样大。', ['跟', '比', '对'], 'Cette pièce est aussi grande que celle-là.'])
 
 g(76, 'A不比B : pas plus… que',
@@ -522,13 +522,13 @@ g(77, '比 : arriver plus tôt, manger plus…',
 
 g(78, 'Quelqu’un ou quelque chose apparaît',
   'Lieu + verbe + direction ou résultat (+ 了) + quantité + personne ou chose : quelqu’un ou quelque chose apparaît à cet endroit. Ce qui apparaît est nouveau, donc on dit 一个, 两个, jamais 这个.',
-  [['前面开过来一辆出租车。', 'Un taxi arrive devant nous.'],
+  [['前面走过来一个人。', 'Quelqu’un arrive devant nous.'],
    ['我们班来了一个新同学。', 'Un nouvel élève est arrivé dans notre classe.']],
   ['教室里走进来＿学生。', ['两个', '这两个', '那两个'], 'Deux élèves entrent dans la classe.'])
 
 g(79, 'Quelqu’un ou quelque chose disparaît',
   'Lieu + verbe + résultat + 了 + quantité + personne ou chose : quelqu’un ou quelque chose quitte cet endroit.',
-  [['树上飞走了一只鸟。', 'Un oiseau s’est envolé de l’arbre.'],
+  [['楼上搬走了一家人。', 'Une famille a déménagé de l’étage.'],
    ['我们班走了两个同学。', 'Deux élèves ont quitté notre classe.']],
   ['我们公司＿了三个人。', ['走', '走着', '在'], 'Trois personnes ont quitté notre entreprise.'])
 
@@ -536,7 +536,7 @@ g(80, '是……的 pour insister sur un avis',
   '是 + avis + 的 renforce ce qu’on pense : on affirme avec conviction.',
   [['这个问题是很简单的。', 'Cette question est vraiment très simple.'],
    ['学好汉语是不难的。', 'Bien apprendre le chinois, ce n’est vraiment pas difficile.']],
-  ['多听多说对学汉语是很有帮助＿。', ['的', '了', '吗'], 'Écouter et parler beaucoup, ça aide vraiment à apprendre le chinois.'])
+  ['多听多说对学汉语是很有用＿。', ['的', '了', '吗'], 'Écouter et parler beaucoup, c’est vraiment utile pour apprendre le chinois.'])
 
 g(81, 'Le verbe répété',
   'Quand un verbe a un objet et un complément de manière (avec 得), on répète le verbe : verbe + objet + verbe + 得 + complément (唱歌唱得很好). Pour une durée, on peut aussi répéter le verbe : 打篮球打了两个小时.',
@@ -549,11 +549,11 @@ g(82, '先……再 ou 然后 : d’abord, ensuite',
   '先 annonce la première action, 再 ou 然后 la suivante.',
   [['我们先吃饭，然后去看电影。', 'On mange d’abord, ensuite on va voir un film.'],
    ['你先写作业，再玩手机。', 'Fais d’abord tes devoirs, ensuite tu joueras sur ton téléphone.']],
-  ['我先去银行，＿去超市。', ['再', '又', '才'], 'Je vais d’abord à la banque, ensuite au supermarché.'])
+  ['我先去教室，＿回家。', ['再', '又', '才'], 'Je vais d’abord en classe, ensuite je rentre.'])
 
 g(83, '或者……或者…… : soit… soit…',
   '或者A，或者B veut dire « soit A, soit B ».',
-  [['周末我或者看书，或者去公园。', 'Le week-end, soit je lis, soit je vais au parc.'],
+  [['周末我或者看书，或者去看电影。', 'Le week-end, soit je lis, soit je vais au cinéma.'],
    ['你或者今天来，或者明天来，都可以。', 'Tu peux venir soit aujourd’hui, soit demain.']],
   ['晚饭我们或者吃饺子，＿吃面条。', ['或者', '还是', '和'], 'Au dîner, on mange soit des raviolis, soit des nouilles.'])
 
@@ -565,15 +565,15 @@ g(84, '一会儿……一会儿…… : tantôt… tantôt…',
 
 g(85, '又……又…… : à la fois',
   '又A又B veut dire « à la fois A et B ». A et B sont des adjectifs ou des verbes.',
-  [['这个苹果又大又甜。', 'Cette pomme est à la fois grosse et sucrée.'],
-   ['她又聪明又努力。', 'Elle est à la fois intelligente et travailleuse.']],
+  [['这个苹果又大又好吃。', 'Cette pomme est à la fois grosse et délicieuse.'],
+   ['她又高又漂亮。', 'Elle est à la fois grande et jolie.']],
   ['这家饭馆的菜又便宜＿好吃。', ['又', '也', '和'], 'Les plats de ce restaurant sont à la fois bon marché et délicieux.'])
 
 g(86, '一边……一边…… : deux actions à la fois',
   '一边A，一边B relie deux actions faites en même temps par la même personne. Le sujet se place avant le premier 一边 ; après chaque 一边 vient un verbe avec son objet.',
   [['他一边工作，一边学习汉语。', 'Il apprend le chinois tout en travaillant.'],
    ['我们一边走，一边聊天。', 'Nous discutons en marchant.']],
-  ['她＿做饭，一边听音乐。', ['一边', '又', '一起'], 'Elle écoute de la musique en faisant la cuisine.'])
+  ['她＿做饭，一边唱歌。', ['一边', '又', '一起'], 'Elle chante en faisant la cuisine.'])
 
 g(87, '不但……而且…… : non seulement… mais aussi',
   '不但A，而且B veut dire « non seulement A, mais aussi B ». B va plus loin que A. Avec un seul sujet, 不但 vient après lui (他不但会说汉语) ; avec deux sujets différents, 不但 vient avant le premier (不但我喜欢，而且我妈妈也喜欢).',

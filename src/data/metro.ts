@@ -18,9 +18,9 @@ import { RAW_PEKIN } from './pekin'
 
 const RAW = `
 # 1a|1|日常生活|rì cháng shēng huó|Vie quotidienne|À la maison
-= matin|Le matin|起来 洗澡 刷|5
+= matin|Le matin|起来 洗澡 刷 牙|5
 快起来！已经七点了。|Lève-toi vite ! Il est déjà sept heures.
-我起来了。我先去洗[个/的/们]澡。|Je suis debout. Je vais d’abord prendre une douche.
+我起来了。我去洗[个/的/们]澡。|Je suis debout. Je vais prendre une douche.
 洗完澡 别 忘了 刷牙。|Après la douche, n’oublie pas de te brosser les dents.
 知道了，妈妈！|C’est compris, maman !
 = matin-2|La salle de bains|起 牙刷 洗手间|
@@ -28,14 +28,14 @@ const RAW = `
 我要早点儿去公司。洗手间有人吗？|Je dois aller tôt au bureau. Il y a quelqu’un aux toilettes ?
 没有人。你的新牙刷在桌子上。|Personne. Ta nouvelle brosse à dents est sur la table.
 我 刷完牙 就 走。|Je pars dès que je me suis brossé les dents.
-= corps|Le corps|头发 脸 嘴 牙|35
+= corps|Le corps|头发 脸 嘴|35
 你看，我的头发怎么样？|Regarde, comment tu trouves mes cheveux ?
-不长不[短/长/白]，很好看。|Ni trop longs ni trop courts, c’est très joli.
+很好看。你的脸不大不[小/大/白]，很漂亮。|Très jolis. Ton visage n’est ni trop grand ni trop petit, il est très joli.
 我的脸 是不是 太红了？|Est-ce que mon visage n’est pas trop rouge ?
 不红。你笑的时候，嘴很好看，牙也很白。|Non. Quand tu souris, ta bouche est jolie et tes dents sont très blanches.
 = corps-2|Les jambes et les pieds|耳朵 腿 脚|
 我跑了一个小时，腿和脚都很疼。|J’ai couru une heure, j’ai mal aux jambes et aux pieds.
-你 应该 好好 休息 一下。|Tu devrais bien te reposer un peu.
+你 要 好好 休息 一下。|Il faut bien te reposer un peu.
 还有，我的耳朵也有点儿疼。|Et puis, j’ai aussi un peu mal à l’oreille.
 那我们明天去看医生吧。|Alors allons voir le médecin demain.
 = apparence|L’apparence|个子 瘦 像|40
@@ -45,7 +45,7 @@ const RAW = `
 大家 都说 我像 妈妈。|Tout le monde dit que je ressemble à ma mère.
 = apparence-2|Grand ou petit|胖 矮 身高|41
 你的身高是多少？|Tu mesures combien ?
-一米六。我有点儿矮，也有点儿胖。|Un mètre soixante. Je suis un peu petite, et un peu ronde aussi.
+不高。我有点儿矮，也有点儿胖。|Pas grande. Je suis un peu petite, et un peu ronde aussi.
 不会啊，你看[上去/上来/下去]很好。|Pas du tout, tu as l’air très bien.
 你 真 会 说话！|Tu sais toujours quoi dire !
 = malade|Malade|感冒 发烧 舒服|48
@@ -55,12 +55,12 @@ const RAW = `
 不想，我一点儿也[不/很/太]想吃。|Non, je n’ai pas du tout envie de manger.
 = malade-2|La santé|疼 病人 健康|
 医生，我头很疼，晚上也睡不好。|Docteur, j’ai très mal à la tête et je dors mal la nuit.
-别担心，你不是病人，只是太累了。|Ne vous inquiétez pas, vous n’êtes pas malade, vous êtes juste trop fatigué.
-那我应该怎么做？|Alors, que dois-je faire ?
-多休息， 身体 才会 健康。|Reposez-vous davantage, c’est comme ça que vous serez en bonne santé.
+没事，你不是病人，只是太累了。|Ce n’est rien, vous n’êtes pas malade, vous êtes juste trop fatigué.
+那我要怎么做？|Alors, que dois-je faire ?
+多休息， 身体 就会 健康。|Reposez-vous davantage, et vous serez en bonne santé.
 = hopital|À l’hôpital|住院 检查 需要 应该|4
 医生，我爸爸需要住院吗？|Docteur, mon père a-t-il besoin d’être hospitalisé ?
-不[需要/应该/愿意]，可是他应该多休息。|Non, mais il devrait se reposer davantage.
+不[需要/应该/愿意]，但是他应该多休息。|Non, mais il devrait se reposer davantage.
 那他还要做什么？|Et qu’est-ce qu’il doit encore faire ?
 明天 再做 一个 检查。|Un autre examen demain.
 = hopital-2|Prendre soin|出院 照顾 愿意|
@@ -70,37 +70,37 @@ const RAW = `
 你真是一个好孩子。|Tu es vraiment un bon enfant.
 = maison|La maison|房子 屋子 楼|85
 你的新房子怎么样？|Comment est ton nouveau logement ?
-[又/也/还]大又安静。|Il est à la fois grand et calme.
+[又/也/还]大又新。|Il est à la fois grand et neuf.
 有几个屋子？|Il y a combien de pièces ?
 有三个屋子， 就在 那个 楼里。|Il y a trois pièces, c’est dans cet immeuble-là.
 = maison-2|Les étages|层 电梯 楼梯|
 你家在几层？|Tu habites à quel étage ?
-八层。可是电梯坏了。|Au huitième. Mais l’ascenseur est en panne.
+八层。但是电梯坏了。|Au huitième. Mais l’ascenseur est en panne.
 那 我们 走 楼梯 吧。|Alors prenons l’escalier.
-好，正好锻炼身体。|D’accord, ça fera de l’exercice.
-= demenager|Déménager|搬家 箱子 拿|67
+好，走路对身体好。|D’accord, marcher, c’est bon pour la santé.
+= demenager|Déménager|搬家 箱子 拿 放|67
 明天我搬家，你能来吗？|Je déménage demain, tu peux venir ?
 能。这个箱子放在哪儿？|Oui. Cette caisse, on la met où ?
 请[把/被/给]它放在我的房间里。|Mets-la dans ma chambre, s’il te plaît.
-我先 拿 这个 小箱子。|Je prends d’abord cette petite caisse.
+我 拿 这个 小箱子。|Je prends cette petite caisse.
 = demenager-2|Le canapé|搬 沙发 帮忙|27
-沙发太重了，我一个人搬不动。|Le canapé est trop lourd, je n’arrive pas à le porter seul.
-别急，我来帮忙。|Pas de panique, je viens t’aider.
-我们先 把它 搬到 门口。|Portons-le d’abord jusqu’à la porte.
+沙发太大了，我一个人搬不动。|Le canapé est trop gros, je n’arrive pas à le porter seul.
+没关系，我来帮忙。|Pas de souci, je viens t’aider.
+我们 把它 搬到 门口 吧。|Portons-le jusqu’à la porte.
 好。你的椅子[被/把/对]谁拿走了？|D’accord. Ta chaise, qui l’a prise ?
 = menage|Le ménage|打扫 干净 脏|69
 你的房间太脏了！|Ta chambre est trop sale !
 我知道，我下午打扫。|Je sais, je fais le ménage cet après-midi.
-不行，你现在就[把/被/比]房间打扫干净。|Non, tu nettoies ta chambre maintenant.
-好吧， 我 马上 就去。|Bon, j’y vais tout de suite.
+不，你现在就[把/被/比]房间打扫干净。|Non, tu nettoies ta chambre maintenant.
+好吧， 我 现在 就去。|Bon, j’y vais tout de suite.
 = menage-2|La lessive|扫 洗衣机 卫生间|
 我想洗衣服，洗衣机在哪儿？|Je veux laver des vêtements, où est la machine à laver ?
 在卫生间里，门的旁边。|Dans la salle de bains, à côté de la porte.
-卫生间的地上有水，小心点儿。|Il y a de l’eau par terre dans la salle de bains, fais attention.
-我先 把地 扫一下。|Je vais d’abord balayer un peu le sol.
+卫生间的地上有水，你慢点儿走。|Il y a de l’eau par terre dans la salle de bains, marche doucement.
+我 把地 扫一下 吧。|Je vais balayer un peu le sol.
 = cuisine|À table|碗 筷子 勺子|13
 你要筷子还是勺子？|Tu veux des baguettes ou une cuillère ?
-给我一双筷子，还有一[碗/张/条]米饭。|Donne-moi une paire de baguettes, et un bol de riz.
+给我筷子，还有一[碗/张/条]米饭。|Donne-moi des baguettes, et un bol de riz.
 我 还要 一个 勺子。|Il me faut aussi une cuillère.
 好，谢谢你。|D’accord, merci.
 = cuisine-2|Le frigo|盘子 瓶子 冰箱|
@@ -111,7 +111,7 @@ const RAW = `
 = electricite|La climatisation|空调 坏 一会儿|63
 空调坏了，房间里太热了。|La clim est en panne, il fait trop chaud dans la pièce.
 一会儿 就 有人 来看。|Quelqu’un va venir voir dans un moment.
-好。我们先出去吧，外面凉快[极/很/非常]了。|D’accord. Sortons d’abord, dehors il fait super frais.
+好。我们出去吧，外面舒服[极/很/非常]了。|D’accord. Sortons, dehors c’est super agréable.
 好啊，走吧！|Bonne idée, allons-y !
 = electricite-2|La lumière|电 灯 关|
 出门的时候，别忘了关灯。|Quand tu sors, n’oublie pas d’éteindre la lumière.
@@ -140,31 +140,31 @@ const RAW = `
 好啊！|D’accord !
 = boissons|Les boissons|饮料 矿泉水 或者|29
 你想喝什么饮料？|Qu’est-ce que tu veux boire ?
-一瓶 矿泉水 就行。|Une bouteille d’eau minérale, ça ira.
+一瓶 矿泉水 就 可以了。|Une bouteille d’eau minérale, ça ira.
 不喝茶吗？|Tu ne prends pas de thé ?
-不喝，我平时喝咖啡[或者/还是/但是]矿泉水。|Non, d’habitude je bois du café ou de l’eau minérale.
+不喝，我每天喝咖啡[或者/还是/但是]矿泉水。|Non, tous les jours je bois du café ou de l’eau minérale.
 = boissons-2|Boire un verre|啤酒 酒 或|
-这个周末一起去喝酒，好吗？|On va boire un verre ensemble ce week-end ?
-好啊，周六或周日都行。|D’accord, samedi ou dimanche, ça me va.
+这个星期一起去喝酒，好吗？|On va boire un verre ensemble cette semaine ?
+好啊，周六或周日都可以。|D’accord, samedi ou dimanche, ça me va.
 你喜欢 喝 什么酒？|Qu’est-ce que tu aimes boire comme alcool ?
 我只喝啤酒。|Je ne bois que de la bière.
 = perdu|Perdu !|不见 伞 被|70
 我的伞怎么不见了？|Comment ça se fait que mon parapluie a disparu ?
 可能[被/把/对]弟弟拿走了。|Il a peut-être été pris par mon petit frère.
 外面 正在 下雨。|Dehors, il pleut en ce moment.
-你先用我的吧。|Prends le mien en attendant.
-= perdu-2|Le sac|丢 雨衣 放 包|71
+你拿我的吧。|Prends le mien.
+= perdu-2|Le sac|丢 雨衣 包|71
 我的包丢了！|J’ai perdu mon sac !
 你把包 放在 哪儿了？|Où est-ce que tu as mis ton sac ?
 放在椅子上，跟我的雨衣一起。|Sur la chaise, avec mon imperméable.
 雨衣还在，包可能[被/把/对]拿走了。|L’imperméable est encore là, le sac a peut-être été pris.
 = preter|Emprunter et rendre|借 还 把|68
 你的书能借我看看吗？|Tu peux me prêter ton livre ?
-可以，明天[把/被/给]它还给我就行。|D’accord, il suffit que tu me le rendes demain.
+可以，明天[把/被/给]它还给我就好。|D’accord, rends-le-moi demain, ça suffit.
 我 看完 就还你。|Je te le rends dès que je l’ai fini.
-不用着急。|Pas besoin de te presser.
+你慢慢看。|Prends ton temps pour le lire.
 = preter-2|L’ordinateur|换 用 笔记本|
-我的笔记本太旧了，想换一个新的。|Mon ordinateur portable est trop vieux, je veux en changer.
+我的笔记本太慢了，想换一个新的。|Mon ordinateur portable est trop lent, je veux en changer.
 你 用了 几年了？|Tu l’as depuis combien d’années ?
 用了五年了。|Ça fait cinq ans.
 那该换了。|Alors il est temps d’en changer.
@@ -173,8 +173,8 @@ const RAW = `
 = famille|La famille|爷爷 奶奶 口 咱们|10
 你家有几口人？|Vous êtes combien dans ta famille ?
 五口人：爷爷、奶奶、爸爸、妈妈和我。|Cinq : mon grand-père, ma grand-mère, mon père, ma mère et moi.
-周末[咱们/别人/自己]一起去看你爷爷奶奶吧。|Ce week-end, allons voir tes grands-parents ensemble.
-他们 一定 很高兴。|Ils seront sûrement très contents.
+星期六[咱们/别人/自己]一起去看你爷爷奶奶吧。|Samedi, allons voir tes grands-parents ensemble.
+他们 会 很 高兴 的。|Ils seront très contents.
 = famille-2|Oncles et tantes|叔叔 阿姨 姐妹|
 你有姐妹吗？|Tu as des sœurs ?
 没有，我只有一个哥哥。|Non, j’ai seulement un grand frère.
@@ -186,30 +186,30 @@ const RAW = `
 你们 是怎么 认识的？|Comment vous vous êtes rencontrés ?
 在大学认识的。|À l’université.
 = couple-2|Mari et femme|夫妻 男人 女人|
-那对夫妻是你的邻居吗？|Ce couple, ce sont tes voisins ?
+那对夫妻是你的朋友吗？|Ce couple, ce sont tes amis ?
 对，那个男人是医生，那个女人是老师。|Oui, l’homme est médecin et la femme est professeure.
 他们 有 两个孩子。|Ils ont deux enfants.
-他们一家人都很热情。|Toute leur famille est très chaleureuse.
+他们一家人都很好。|Toute leur famille est très gentille.
 = ages|Grandir|出生 长 可爱|96
 你的女儿多大了？|Ta fille a quel âge ?
 她是 二零二二年 出生的。|Elle est née en 2022.
 她长得真快，也真可爱！|Elle grandit vraiment vite, et elle est vraiment mignonne !
 她们班有十[五六/六八/七九]个孩子，她最小。|Il y a quinze ou seize enfants dans sa classe, c’est la plus petite.
 = ages-2|Jeunes et vieux|大人 老人 年轻 老|
-公园里有很多老人。|Il y a beaucoup de personnes âgées au parc.
-对，早上大人和老人都来这里锻炼。|Oui, le matin, les adultes et les personnes âgées viennent tous faire de l’exercice ici.
+外面有很多老人。|Il y a beaucoup de personnes âgées dehors.
+对，早上大人和老人都来这里跑步。|Oui, le matin, les adultes et les personnes âgées viennent tous courir ici.
 那个 老爷爷 跑得 真快。|Ce vieux monsieur court vraiment vite.
 他看起来很年轻！|Il a l’air très jeune !
 = marche|Au marché|西瓜 斤 公斤 大概|95
-老板，这个西瓜多重？|Patron, combien pèse cette pastèque ?
+这个西瓜有几公斤？|Cette pastèque fait combien de kilos ?
 [大概/必须/马上]五公斤，就是十斤。|Environ cinq kilos, c’est-à-dire dix livres.
 我 只要 半个。|Je n’en veux que la moitié.
-好，一共十五块。|D’accord, ça fait quinze yuans en tout.
+好，半个十五块。|D’accord, la moitié fait quinze yuans.
 = marche-2|La monnaie|香蕉 毛 角|
 香蕉怎么卖？|Combien coûtent les bananes ?
 三块五角一斤，就是三块五毛。|Trois yuans cinq jiao la livre, c’est-à-dire trois yuans cinq mao.
 给我 两斤 香蕉。|Donnez-moi deux livres de bananes.
-好，一共七块。|D’accord, ça fait sept yuans en tout.
+好，两斤七块。|D’accord, deux livres, ça fait sept yuans.
 = payer|Payer|超市 一共 分|17
 你在超市买了什么？|Qu’est-ce que tu as acheté au supermarché ?
 一些水果和牛奶。|Des fruits et du lait.
@@ -222,12 +222,12 @@ const RAW = `
 好的，给你。|D’accord, voilà.
 = restaurant|Au restaurant|菜单 请客 差|43
 你觉得这家饭馆怎么样？|Tu trouves comment ce restaurant ?
-菜[不怎么样/怎么样/不怎么]，服务也很差。|Les plats ne sont pas terribles, et le service est mauvais aussi.
-可是 菜单上的菜 很便宜。|Mais les plats de la carte sont très bon marché.
+菜[不怎么样/怎么样/不怎么]，饭也很差。|Les plats ne sont pas terribles, le riz non plus.
+但是 菜单上的菜 很便宜。|Mais les plats de la carte sont très bon marché.
 那今天我请客，我们去别的饭馆吧。|Alors c’est moi qui invite aujourd’hui, allons dans un autre restaurant.
 = restaurant-2|À emporter|外卖 位 米|
 您好，请问几位？|Bonjour, vous êtes combien ?
-三位。 还有 地方吗？|Trois. Il reste de la place ?
+三位。 还有 桌子吗？|Trois. Il reste une table ?
 对不起，今天人太多了。|Désolé, il y a trop de monde aujourd’hui.
 那我们回家叫外卖吧，我想吃米饭。|Alors rentrons commander à emporter, j’ai envie de riz.
 = vetements|Les vêtements|裤子 裙子 条|12
@@ -236,7 +236,7 @@ const RAW = `
 裙子 漂亮 吗？|La jupe est jolie ?
 很漂亮，你看看。|Très jolie, regarde.
 = vetements-2|L’été|衬衫 上衣 短裤 短|
-夏天到了，我想买几条短裤。|L’été est là, je veux acheter quelques shorts.
+天热了，我想买几条短裤。|Il fait chaud, je veux acheter quelques shorts.
 我想买一件衬衫。|Moi, je veux acheter une chemise.
 这件 上衣 有点儿短。|Ce haut est un peu court.
 不短，很好看。|Il n’est pas court, il est très joli.
@@ -248,7 +248,7 @@ const RAW = `
 = essayer-2|Le manteau|合适 大衣 特别|16
 这件大衣怎么样？|Comment tu trouves ce manteau ?
 [特别/比/得]好看，也很合适。|Il est particulièrement beau, et il te va bien.
-可是 有点儿 贵。|Mais il est un peu cher.
+但是 有点儿 贵。|Mais il est un peu cher.
 不贵，比那件便宜多了。|Il n’est pas cher, il est beaucoup moins cher que l’autre.
 = couleurs|Les couleurs|黄色 蓝 别的|11
 你喜欢黄色的还是蓝的？|Tu préfères le jaune ou le bleu ?
@@ -262,14 +262,14 @@ const RAW = `
 其他的都在洗衣机里。|Les autres sont tous dans la machine à laver.
 = joie|La joie|开心 满意 啊|62
 你今天怎么这么开心啊？|Pourquoi tu es si content aujourd’hui ?
-我的成绩很好，老师很满意。|J’ai de très bonnes notes, le professeur est très satisfait.
-真 为你 高兴！|Je suis vraiment content pour toi !
+我考试考得很好，老师很满意。|J’ai très bien réussi mon examen, le professeur est très satisfait.
+太 好 了！|Génial !
 我也高兴[得/的/地]很！|Moi aussi, je suis très content !
 = joie-2|Bien accueilli|感到 热情 喜爱|
-你在中国生活，感到开心吗？|Tu te sens heureux de vivre en Chine ?
+你在中国，感到开心吗？|Tu te sens heureux en Chine ?
 很开心，大家都很热情。|Oui, tout le monde est très chaleureux.
-你最 喜爱 哪个城市？|Quelle ville tu préfères ?
-我最喜爱成都。|Je préfère Chengdu.
+你最 喜爱 吃 什么？|Qu’est-ce que tu préfères manger ?
+我最喜爱吃面条。|Je préfère les nouilles.
 = tristesse|La tristesse|难过 哭 别人|59
 她怎么哭[起来/下来/过去]了？|Pourquoi elle s’est mise à pleurer ?
 她的小狗丢了，她很难过。|Son petit chien a disparu, elle est très triste.
@@ -277,12 +277,12 @@ const RAW = `
 好，别人也在找。|D’accord, les autres cherchent aussi.
 = tristesse-2|La colère|生气 着急 急|
 你别生气了。|Ne te fâche pas.
-我能不急吗？他又迟到了。|Comment ne pas m’énerver ? Il est encore en retard.
+我能不急吗？他又来晚了。|Comment ne pas m’énerver ? Il est encore en retard.
 着急 也 没有用。|Ça ne sert à rien de s’énerver.
 好吧，我们再等十分钟。|Bon, attendons encore dix minutes.
 = peur|La peur|害怕 怕 担心|51
 我很害怕坐飞机。|J’ai très peur de prendre l’avion.
-怕[什么/怎么/多少]啊，飞机很安全。|Peur ? Pas du tout, l’avion est très sûr.
+怕[什么/怎么/多少]啊，坐飞机很快。|Peur de quoi ? L’avion, c’est rapide.
 我 还是 有点儿担心。|Je suis quand même un peu inquiète.
 别担心，我和你一起去。|Ne t’inquiète pas, j’y vais avec toi.
 = peur-2|Fais attention|放心 小心 注意|
@@ -291,15 +291,15 @@ const RAW = `
 到了 给我 打电话。|Appelle-moi quand tu seras arrivée.
 好的，再见！|D’accord, au revoir !
 = amis|Entre amis|聊天 聊 一边|86
-好久不见！咱们去喝茶聊天吧。|Ça fait longtemps ! Allons boire un thé et discuter.
+很长时间没见了！咱们去喝茶聊天吧。|Ça fait longtemps ! Allons boire un thé et discuter.
 好啊，我们可以一边喝茶，[一边/又/一起]聊。|D’accord, on peut discuter en buvant le thé.
 你想 聊 什么？|De quoi tu veux parler ?
 聊聊你的新工作。|De ton nouveau travail.
 = amis-2|Rencontres|见面 遇到 遇见|20
 你知道我今天遇到谁了吗？|Tu sais qui j’ai croisé aujourd’hui ?
 谁？|Qui ?
-小王！我[一边/一起/也]走路一边听音乐，就遇见了他。|Xiao Wang ! J’écoutais de la musique en marchant, et je suis tombé sur lui.
-我 跟他 好久 没见面了。|Ça fait longtemps que je ne l’ai pas vu.
+小王！我[一边/一起/也]走路一边打电话，就遇见了他。|Xiao Wang ! Je téléphonais en marchant, et je suis tombé sur lui.
+我 跟他 一年 没 见面 了。|Ça fait un an que je ne l’ai pas vu.
 = voisins|Les voisins|邻居 小区 安静 自己|78
 你们小区怎么样？|Comment est ta résidence ?
 很安静。昨天楼里搬来了[一个/这个/那个]新邻居。|Très calme. Hier, un nouveau voisin a emménagé dans l’immeuble.
@@ -308,7 +308,7 @@ const RAW = `
 = voisins-2|Le bruit|声音 声 难听|79
 你听，什么声音？|Écoute, c’est quoi ce bruit ?
 楼上 有人 在唱歌。|Quelqu’un chante à l’étage.
-真难听！以前楼上很安静。|C’est affreux ! Avant, c’était calme à l’étage.
+真难听！我想睡觉。|C’est affreux ! Je veux dormir.
 上个月楼上搬[走/着/在]了一家人，又搬来了一家新的。|Le mois dernier, une famille est partie de l’étage, et une nouvelle est arrivée.
 = habitudes|Les habitudes|习惯 生活 一般|42
 你习惯这里的生活了吗？|Tu t’es habitué à la vie ici ?
@@ -317,13 +317,13 @@ const RAW = `
 早上六点。|À six heures du matin.
 = habitudes-2|Toujours en retard|平时 总是 总|
 你平时几点吃早饭？|D’habitude, tu prends ton petit-déjeuner à quelle heure ?
-七点。可是我总是起晚。|À sept heures. Mais je me lève toujours en retard.
+七点。但是我总是起晚。|À sept heures. Mais je me lève toujours en retard.
 你 为什么 总起晚？|Pourquoi tu te lèves toujours en retard ?
 因为我晚上总是看手机。|Parce que je regarde toujours mon téléphone le soir.
 = weekend|Le week-end|周末 打算 一块儿|83
 这个周末你打算做什么？|Qu’est-ce que tu comptes faire ce week-end ?
-[或者/还是/和]去爬山，或者在家看书。|Soit aller en montagne, soit lire à la maison.
-我们 一块儿 去爬山吧。|Allons en montagne ensemble.
+[或者/还是/和]去看电影，或者在家看书。|Soit aller au cinéma, soit lire à la maison.
+我们 一块儿 去 看 电影 吧。|Allons au cinéma ensemble.
 好啊！|D’accord !
 = weekend-2|Les loisirs|还是 经常 爱好|
 你有什么爱好？|Qu’est-ce que tu as comme loisirs ?
@@ -334,7 +334,7 @@ const RAW = `
 # 2|2|教育情况|jiào yù qíng kuàng|Études
 = classe|La classe|班级 班 黑板|15
 你们班级有多少学生？|Combien d’élèves il y a dans votre classe ?
-三十个。我们班的同学[个个/张张/本本]都很努力。|Trente. Dans notre classe, les élèves sont tous très travailleurs.
+三十个。我们班的同学[个个/张张/本本]都很喜欢学习。|Trente. Dans notre classe, les élèves aiment tous étudier.
 你的名字 写在 黑板上 了。|Ton nom est écrit au tableau.
 因为我今天考得最好！|Parce que j’ai eu la meilleure note aujourd’hui !
 = classe-2|Garçons et filles|年级 男生 女生|
@@ -346,7 +346,7 @@ const RAW = `
 从今天[起/到/去]，我们学第五课。|À partir d’aujourd’hui, on étudie la leçon cinq.
 请大家打开课本，看课文。|Ouvrez tous votre manuel et regardez le texte.
 老师，这个句子 是 什么意思？|Professeur, que veut dire cette phrase ?
-别急，我先讲一下。|Pas de panique, je vais d’abord l’expliquer.
+别急，我来讲一下。|Pas de panique, je vais l’expliquer.
 = manuel-2|Prendre des notes|段 页 笔记|
 请看第二十页的第一段。|Regardez le premier paragraphe de la page vingt.
 老师讲的，我 都 写在 笔记里了。|Ce que le professeur a expliqué, je l’ai tout noté.
@@ -371,16 +371,16 @@ const RAW = `
 给我一张纸，还有你的铅笔。|Donne-moi une feuille, et ton crayon.
 你要做什么？|Qu’est-ce que tu vas faire ?
 我要把常用的字 一个 一个地 写下来。|Je vais écrire les caractères courants un par un.
-好办法，[一个/个个/一些]一个地记，就不会忘。|Bonne méthode : en les apprenant un par un, on ne les oublie pas.
+好，[一个/个个/一些]一个地写，就不会忘。|Bien : en les écrivant un par un, on ne les oublie pas.
 = langues|Les langues|语言 中文 外语|39
-你会说几种外语？|Tu parles combien de langues étrangères ?
-两种：法语和中文。|Deux : le français et le chinois.
+你会说几门外语？|Tu parles combien de langues étrangères ?
+一门：中文。|Une seule : le chinois.
 学中文的人越来[越/更/很]多了。|Il y a de plus en plus de gens qui apprennent le chinois.
-中文 是一种 很有意思的 语言。|Le chinois est une langue très intéressante.
+中文 是 很有意思的 语言。|Le chinois est une langue très intéressante.
 = langues-2|Progresser|对话 水平 提高|
 我想提高我的中文水平。|Je veux améliorer mon niveau de chinois.
 你可以 多听 中文 对话。|Tu peux écouter plus de dialogues en chinois.
-好主意，我每天听半个小时。|Bonne idée, j’en écouterai une demi-heure par jour.
+好，我每天听半个小时。|D’accord, j’en écouterai une demi-heure par jour.
 你会越来越好的！|Tu vas progresser de plus en plus !
 = matieres|Les matières|成绩 数学 难|46
 你的数学成绩怎么样？|Comment sont tes notes en maths ?
@@ -389,19 +389,19 @@ const RAW = `
 谢谢你！|Merci !
 = matieres-2|Histoire et sport|历史 体育 文化|
 你最喜欢哪门课？|Quelle matière préfères-tu ?
-我喜欢历史，可以了解很多文化。|J’aime l’histoire, on peut découvrir beaucoup de cultures.
+我喜欢历史，可以学到很多文化。|J’aime l’histoire, on apprend beaucoup sur les cultures.
 我 最喜欢 体育课。|Moi, je préfère le sport.
 你真爱运动！|Tu aimes vraiment le sport !
 = ecole|À l’école|校园 校长 迟到|82
 你们的校园真漂亮！|Votre campus est vraiment beau !
-谢谢！我们先去教室，[再/又/才]去图书馆。|Merci ! Allons d’abord en classe, puis à la bibliothèque.
+谢谢！我们先去教室，[再/又/才]去吃饭。|Merci ! Allons d’abord en classe, puis manger.
 快点儿，别 迟到 了。|Dépêche-toi, ne sois pas en retard.
 你看，校长在门口。|Regarde, le directeur est à la porte.
 = ecole-2|Le collège|初中 学期 室|
 你妹妹上初中了吗？|Ta petite sœur est au collège ?
 上了，这个学期她很忙。|Oui, ce semestre, elle est très occupée.
 她 今天 在家吗？|Elle est à la maison aujourd’hui ?
-不在，她在学校的音乐室练习唱歌。|Non, elle répète ses chansons dans la salle de musique de l’école.
+不在，她在学校的电脑室上课。|Non, elle a cours dans la salle informatique de l’école.
 = comprendre|Comprendre|明白 清楚 简单|33
 老师讲的你听得[懂/极/坏]吗？|Tu arrives à comprendre ce que le professeur explique ?
 听得懂，他讲得很清楚。|Oui, il explique très clairement.
@@ -409,17 +409,17 @@ const RAW = `
 我 明白 了， 谢谢！|J’ai compris, merci !
 = comprendre-2|Facile ou pas|懂得 了解 容易|
 学中文容易吗？|C’est facile d’apprendre le chinois ?
-不容易，可是很有意思。|Ce n’est pas facile, mais c’est très intéressant.
+不容易，但是很有意思。|Ce n’est pas facile, mais c’est très intéressant.
 你 了解 中国 文化吗？|Tu connais la culture chinoise ?
 了解一点儿。我懂得，学语言也要学文化。|Un peu. Je sais qu’apprendre une langue, c’est aussi apprendre une culture.
 = memoire|Se souvenir|记得 忘记 遍|14
 你还记得这个字吗？|Tu te souviens encore de ce caractère ?
 我忘记了，你再说一[遍/张/双]吧。|Je l’ai oublié, redis-le une fois.
 好，我 再说 一遍。|D’accord, je le redis une fois.
-谢谢，这次我记住了。|Merci, cette fois je l’ai retenu.
+谢谢，这次我不会忘记了。|Merci, cette fois je ne l’oublierai pas.
 = memoire-2|Un problème difficile|记 认得 难题|
 这个字你认得吗？|Tu reconnais ce caractère ?
-认得，可是我写不出来。|Je le reconnais, mais je n’arrive pas à l’écrire.
+认得，但是我写不出来。|Je le reconnais, mais je n’arrive pas à l’écrire.
 这是一个难题。|C’est un problème difficile.
 你 每天 记 五个字 吧。|Retiens cinq caractères par jour.
 = solutions|Trouver une solution|办法 怎样 怎么办|7
@@ -449,9 +449,9 @@ const RAW = `
 那我们一起去吧！|Alors allons-y ensemble !
 = vacances-2|Après les cours|放学 最后 努力|90
 你每天几点放学？|Tu finis les cours à quelle heure tous les jours ?
-四点。可是今天是最后一次考试。|À quatre heures. Mais aujourd’hui, c’est le dernier examen.
+四点。但是今天是最后一次考试。|À quatre heures. Mais aujourd’hui, c’est le dernier examen.
 你努力的话，[就/才/都]会考得很好。|Si tu fais des efforts, tu réussiras très bien.
-我 一定 会 努力的。|Je ferai sûrement des efforts.
+我 会 努力 的。|Je vais faire des efforts.
 = perseverer|Persévérer|坚持 终于 一直|60
 学了两个月，我有点儿累了。|Après deux mois d’études, je suis un peu fatigué.
 你一直学得很好，要坚持[下去/上去/过来]。|Tu as toujours bien travaillé, il faut continuer.
@@ -464,9 +464,9 @@ const RAW = `
 这样的机会不多。|Ce genre d’occasion n’est pas fréquent.
 = bibliotheque|À la bibliothèque|图书馆 故事 电子书|47
 你 经常 去 图书馆 吗？|Tu vas souvent à la bibliothèque ?
-不常去，我看电子书。|Pas souvent, je lis des livres électroniques.
+不经常去，我看电子书。|Pas souvent, je lis des livres électroniques.
 图书馆有很多故事书。|Il y a beaucoup de livres d’histoires à la bibliothèque.
-可是我一本[也/很/就]没看过。|Mais je n’en ai pas lu un seul.
+但是我一本[也/很/就]没看过。|Mais je n’en ai pas lu un seul.
 = bibliotheque-2|Ça m’intéresse|兴趣 感兴趣 看来|
 你对什么感兴趣？|Qu’est-ce qui t’intéresse ?
 我对中国历史 很 感兴趣。|L’histoire chinoise m’intéresse beaucoup.
@@ -481,14 +481,14 @@ const RAW = `
 对，我们在一个办公室工作。|Oui, on travaille dans le même bureau.
 = collegues-2|Les clients|员 客人 以外|
 今天来了很多客人。|Beaucoup de clients sont venus aujourd’hui.
-服务员 都 很忙。|Les serveurs sont tous très occupés.
-除了你以外，还有谁能来帮忙？|À part toi, qui d’autre peut venir aider ?
+店员 都 很 忙。|Les vendeurs sont tous très occupés.
+我们几个人以外，还有谁能来帮忙？|En dehors de nous, qui d’autre peut venir aider ?
 小李也能来。|Xiao Li peut venir aussi.
 = reunion|La réunion|会议 开会 会2|94
 你在哪儿？快来开会！|Tu es où ? Viens vite à la réunion !
 我下[了/着/得]车就来。|J’arrive dès que je descends du bus.
-今天的会议 很 重要。|La réunion d’aujourd’hui est très importante.
-我知道，这个会我一定参加。|Je sais, je participerai sans faute à cette réunion.
+今天的 会议 有 很多 人。|Il y a beaucoup de monde à la réunion d’aujourd’hui.
+我知道，我很快就到。|Je sais, j’arrive très vite.
 = reunion-2|C’est fini|结束 参加 刚才|
 会议什么时候结束？|La réunion se termine quand ?
 刚才 已经 结束 了。|Elle vient de se terminer.
@@ -502,7 +502,7 @@ const RAW = `
 = conges-2|Pas besoin|不用 行 不行|23
 我帮你拿箱子吧。|Je vais t’aider à porter la valise.
 [不用/没有/不是]，我自己能拿。|Pas besoin, je peux la porter seul.
-这么重， 你 一个人 不行。|Elle est si lourde, tu n’y arriveras pas seul.
+这么 大， 你 一个人 不行。|Elle est si grosse, tu n’y arriveras pas seul.
 那好吧，一起拿行吗？|Bon d’accord, on la porte ensemble, ça te va ?
 = taches|Les tâches|办 干 必须|21
 你在干什么呢？|Qu’est-ce que tu fais ?
@@ -513,9 +513,9 @@ const RAW = `
 已经十点了，我得走了。|Il est déjà dix heures, je dois y aller.
 别急，你 该 先 吃饭。|Pas si vite, tu devrais d’abord manger.
 不吃了，我马上就要上班。|Je ne mange pas, je commence le travail tout de suite.
-那你带一个面包吧。|Alors prends un pain avec toi.
+那你拿一个面包吧。|Alors prends un pain.
 = courrier|Le courrier|邮件 邮箱 发|57
-你收到我的邮件了吗？|Tu as reçu mon e-mail ?
+你看到我的邮件了吗？|Tu as vu mon e-mail ?
 没有。你 发到 哪个 邮箱 了？|Non. Tu l’as envoyé à quelle adresse ?
 我发到你公司的邮箱了。|À ta boîte mail du travail.
 等一下，我找[到/住/走]了。|Attends, je l’ai trouvé.
@@ -528,7 +528,7 @@ const RAW = `
 你好，我想办一张银行卡。|Bonjour, je voudrais demander une carte bancaire.
 好的，请 先 写 你的名字。|D’accord, écrivez d’abord votre nom, s’il vous plaît.
 这家银行的服务真好。|Le service de cette banque est vraiment bien.
-谢谢，欢迎再来。|Merci, au plaisir de vous revoir.
+谢谢，请再来。|Merci, revenez quand vous voulez.
 = banque-2|Le numéro|卡 号码 为|
 你的电话号码是多少？|Quel est votre numéro de téléphone ?
 一三九，八八六六，五五二二。|139 8866 5522.
@@ -563,7 +563,7 @@ const RAW = `
 你变了很多！|Tu as beaucoup changé !
 是吗？[为了/因为/所以]身体健康，我每天跑步。|Ah bon ? Pour être en bonne santé, je cours tous les jours.
 你 变成了 一个 运动员！|Tu es devenu un sportif !
-主要是我想多锻炼。|C’est surtout que je veux faire plus d’exercice.
+主要是我想多运动。|C’est surtout que je veux faire plus de sport.
 = parcours|Mon parcours|以前 以后 过去|50
 你以前做什么工作？|Tu faisais quel travail avant ?
 我以前是老师，过去的工作很有意思。|Avant, j’étais professeur, mon ancien travail était très intéressant.
@@ -587,7 +587,7 @@ const RAW = `
 那 秋天 怎么样？|Et l’automne ?
 秋天跟春天[一样/一起/一点儿]，不冷也不热。|L’automne, c’est pareil que le printemps, ni froid ni chaud.
 = temps|Le temps qu’il fait|太阳 风 刮|84
-今天的天气真奇怪。|Le temps est vraiment bizarre aujourd’hui.
+今天的天气怎么了？|Qu’est-ce qu’il a, le temps, aujourd’hui ?
 是啊，一会儿出太阳，[一会儿/一边/一起]刮风。|Oui, tantôt il y a du soleil, tantôt il y a du vent.
 外面的 风 大 吗？|Il y a beaucoup de vent dehors ?
 很大，你多穿点儿衣服。|Beaucoup, mets plus de vêtements.
@@ -595,11 +595,11 @@ const RAW = `
 最近天气变化很大。|Le temps change beaucoup ces derniers temps.
 昨天很热，今天 就 凉快 了。|Hier, il faisait très chaud, aujourd’hui il fait déjà frais.
 明天会下雪吗？|Il va neiger demain ?
-不会，还没有那么冷。冬天河上才会有冰。|Non, il ne fait pas encore assez froid. C’est en hiver qu’il y a de la glace sur la rivière.
+不会，还没有那么冷，外面也没有冰。|Non, il ne fait pas encore assez froid, et il n’y a pas de glace dehors.
 = paysages|Les paysages|山 河 海|
-你家 附近 有 山 吗？|Il y a des montagnes près de chez toi ?
+你家 旁边 有 山 吗？|Il y a des montagnes près de chez toi ?
 有，山下还有一条河。|Oui, et il y a une rivière en bas de la montagne.
-我家附近只有海。|Près de chez moi, il n’y a que la mer.
+我家旁边只有海。|Près de chez moi, il n’y a que la mer.
 那你经常去海边吧？|Alors tu vas souvent au bord de la mer ?
 = paysages-2|Grimper|爬 草 更|73
 明天我们去爬山吧！|Allons en montagne demain !
@@ -615,12 +615,12 @@ const RAW = `
 你家有花园吗？|Ta maison a un jardin ?
 有，我 每天 在 花园里 看书。|Oui, je lis dans le jardin tous les jours.
 花园里有草地吗？|Il y a une pelouse dans le jardin ?
-有，这个园子不大，可是很漂亮。|Oui, ce jardin n’est pas grand, mais il est très joli.
+有，这个花园不大，可是很漂亮。|Oui, ce jardin n’est pas grand, mais il est très joli.
 = animaux|Les animaux|动物 动物园 大熊猫 只1|75
 你喜欢什么动物？|Quel animal tu aimes ?
 我 最 喜欢 大熊猫。|Je préfère le panda géant.
 成都的动物园有好几只大熊猫。|Le zoo de Chengdu a plusieurs pandas géants.
-小熊猫[跟/比/对]大熊猫一样可爱吗？|Le petit panda est aussi mignon que le panda géant ?
+这只大熊猫[跟/比/对]那只一样可爱吗？|Ce panda est aussi mignon que celui-là ?
 = animaux-2|Élever un animal|养 极 常见|
 你养过小狗吗？|Tu as déjà eu un petit chien ?
 养过，我的小狗 可爱 极了。|Oui, mon petit chien était super mignon.
@@ -638,7 +638,7 @@ const RAW = `
 我们别动，看看它。|Ne bougeons pas, regardons-le.
 = lune|La lune|月亮 世界 久|36
 你看，今天的月亮真大！|Regarde, la lune est vraiment grosse aujourd’hui !
-是啊，世界上 每个 地方的人 都能 看到它。|Oui, partout dans le monde, les gens peuvent la voir.
+是啊，世界上 每个 国家的人 都能 看到它。|Oui, partout dans le monde, les gens peuvent la voir.
 我们看了很久了，现在怎么看不清楚了？|On la regarde depuis longtemps, pourquoi on ne la voit plus bien ?
 别急，不一会儿[就/才/都]能看清楚了。|Patience, dans peu de temps on la verra bien.
 = lune-2|Longtemps|好久 半天 一样|
@@ -650,11 +650,11 @@ const RAW = `
 环境 对我们 很 重要。|L’environnement est très important pour nous.
 只要大家都努力，环境[就/才/也]会变好。|Du moment que tout le monde fait des efforts, l’environnement va s’améliorer.
 我们可以做什么？|Qu’est-ce qu’on peut faire ?
-比如，少开车，多骑自行车。|Par exemple, moins conduire et faire plus de vélo.
+比如，少开车，多走路。|Par exemple, moins conduire et marcher plus.
 = environnement-2|S’entraider|以上 以下 帮助|
-这个城市有一百万人以上。|Cette ville a plus d’un million d’habitants.
+我们学校有一千人以上。|Notre école a plus de mille élèves.
 可是 十岁 以下的 孩子 不多。|Mais il n’y a pas beaucoup d’enfants de moins de dix ans.
-我们公司在帮助城里的学校。|Notre entreprise aide les écoles de la ville.
+我们公司在帮助这里的学校。|Notre entreprise aide les écoles d’ici.
 你们做得真好。|Vous faites vraiment du bon travail.
 
 # 5|5|当代社会|dāng dài shè huì|Société actuelle
@@ -662,7 +662,7 @@ const RAW = `
 你喜欢这个城市吗？|Tu aimes cette ville ?
 喜欢，市里的街都很干净。|Oui, les rues de la ville sont toutes très propres.
 你每天 怎么 去 上班？|Comment tu vas au travail tous les jours ?
-坐地铁。[地铁方便/方便地铁的/地铁的很方便]最重要。|En métro. Que le métro soit pratique, c’est le plus important.
+坐地铁。[地铁快/快地铁的/地铁的很快]最重要。|En métro. Que le métro soit rapide, c’est le plus important.
 = ville-2|Le quartier|马路 地方 附近|
 你家附近有超市吗？|Il y a un supermarché près de chez toi ?
 有，就在马路对面。|Oui, juste en face, de l’autre côté de la rue.
@@ -686,8 +686,8 @@ const RAW = `
 = points-cardinaux-2|Nord et sud|南 北 中间|3
 你家在城市的南边还是北边？|Ta maison est au sud ou au nord de la ville ?
 在中间。|Au milieu.
-中国的[北/前/里]方冬天很冷吗？|Dans le nord de la Chine, il fait très froid l’hiver ?
-对， 南方 不太 冷。|Oui. Dans le sud, il ne fait pas trop froid.
+中国的[北/前/里]边冬天很冷吗？|Dans le nord de la Chine, il fait très froid l’hiver ?
+对， 南边 不太 冷。|Oui. Dans le sud, il ne fait pas trop froid.
 = velo|À vélo|自行车 骑 汽车 辆|
 你今天骑自行车来的吗？|Tu es venu à vélo aujourd’hui ?
 对，我的 汽车 坏了。|Oui, ma voiture est en panne.
@@ -710,14 +710,14 @@ const RAW = `
 如果你饿了，[就/才/都]先去吃点儿东西吧。|Si tu as faim, va d’abord manger quelque chose.
 = avion|L’avion|起飞 护照 行李|66
 飞机几点起飞？|L’avion décolle à quelle heure ?
-三点。你的护照带了吗？|À trois heures. Tu as pris ton passeport ?
-带了，在我的 行李 里。|Oui, il est dans mes bagages.
+三点。你的护照拿了吗？|À trois heures. Tu as pris ton passeport ?
+拿了，在我的 行李 里。|Oui, il est dans mes bagages.
 你[不是/是不是/不]说要放在包里吗？|Tu n’avais pas dit que tu le mettrais dans ton sac ?
 = avion-2|Partir et accueillir|离开 带 接|
 你什么时候离开成都？|Quand est-ce que tu quittes Chengdu ?
 明天早上。|Demain matin.
 到了以后，谁 去 机场 接你？|Une fois arrivé, qui viendra te chercher à l’aéroport ?
-我哥哥会来接我，我给他带了很多礼物。|Mon frère viendra me chercher, je lui ai apporté beaucoup de cadeaux.
+我哥哥会来接我，我给他带了很多东西。|Mon frère viendra me chercher, je lui ai apporté plein de choses.
 = voyage|Le voyage|宾馆 游客 外地|8
 这家宾馆有很多外地游客。|Il y a beaucoup de touristes d’autres régions dans cet hôtel.
 是啊，这里什么[都/就/才]很贵。|Oui, ici, tout est très cher.
@@ -756,8 +756,8 @@ const RAW = `
 = infos-2|D’après les nouvelles|听说 根据 关于|28
 你听说了吗？明天要下大雨。|Tu as entendu ? Il va pleuvoir très fort demain.
 [根据/关于/对]今天的新闻，明天还会刮大风。|D’après les informations d’aujourd’hui, il y aura aussi beaucoup de vent demain.
-关于 明天的 比赛， 你 知道 什么吗？|Pour le match de demain, tu sais quelque chose ?
-下雨的话，就不比赛了。|S’il pleut, il n’y aura pas de match.
+关于 明天 爬山， 你 知道 什么吗？|Pour la randonnée de demain, tu sais quelque chose ?
+下雨的话，就不去了。|S’il pleut, on n’y va pas.
 = recemment|Récemment|最近 刚 刚刚|
 你最近怎么样？|Comment tu vas ces derniers temps ?
 很好，我刚找到了一个新工作。|Très bien, je viens de trouver un nouveau travail.

@@ -39,7 +39,7 @@ export function prochain(s: AppState, l: Ligne): Arret | null {
  * Villes dont les lignes se font dans l'ordre : la ligne 2 ouvre quand la ligne 1 est finie.
  * Chaque phrase n'y emploie que des mots déjà vus dans les stations d'avant (testé).
  */
-export const ORDRE_FIXE: VilleId[] = ['pekin']
+export const ORDRE_FIXE: VilleId[] = ['pekin', 'chengdu']
 
 /** Ligne d'avant pas encore finie, qui garde celle-ci fermée (villes à ordre fixe), sinon null. */
 export function ligneAvant(s: AppState, l: Ligne): Ligne | null {

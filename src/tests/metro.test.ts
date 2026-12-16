@@ -114,19 +114,21 @@ describe('leçon', () => {
   it('suit l’ordre : aperçu, scène, mots, caractères à écrire, grammaire, questions, tracés, phrase à remettre, scène', async () => {
     const m = await boot()
     const a = ARRET_BY_ID['matin']
-    expect(a.words).toEqual(['起来', '洗澡', '刷'])
+    expect(a.words).toEqual(['起来', '洗澡', '刷', '牙'])
     expect(m.etapes(m.getState(), a)).toEqual([
       'apercu',
       'scene',
       'mot:起来',
       'mot:洗澡',
       'mot:刷',
-      'ecrire:来',
+      'mot:牙',
+      'ecrire:牙',
       'grammaire:5',
       'ecoute:起来',
       'pinyin:洗澡',
       'retrouver:刷',
-      'trace:起来',
+      'pinyin:牙',
+      'trace:牙',
       'ordre:2',
       'fin',
     ])
@@ -209,14 +211,14 @@ describe('leçon', () => {
     m.passer()
     const steps = m.getState().lesson!.steps
     // Une question par mot (sens ou caractères), puis la grammaire
-    expect(steps).toHaveLength(4)
-    expect(steps.slice(0, 3).map((k) => k.split(':')[1]).sort()).toEqual(['刷', '洗澡', '起来'])
-    expect(steps.slice(0, 3).every((k) => /^\?(sens|retrouver):/.test(k))).toBe(true)
+    expect(steps).toHaveLength(5)
+    expect(steps.slice(0, 4).map((k) => k.split(':')[1]).sort()).toEqual(['刷', '洗澡', '牙', '起来'])
+    expect(steps.slice(0, 4).every((k) => /^\?(sens|retrouver):/.test(k))).toBe(true)
     expect(steps.at(-1)).toBe('?exercice:5')
     for (const k of steps) expect(m.lireEtape(k)?.verif, k).toBe(true)
     let fin = null
-    for (let i = 0; i < 4; i++) fin = m.avancer(0, true)
-    expect(fin).toMatchObject({ good: 4, asked: 4, reussi: true, connue: true, learned: [] })
+    for (let i = 0; i < 5; i++) fin = m.avancer(0, true)
+    expect(fin).toMatchObject({ good: 5, asked: 5, reussi: true, connue: true, learned: [] })
     const s = m.getState()
     expect(m.estFait(s, 'matin')).toBe(true)
     expect(s.lesson).toBeNull()

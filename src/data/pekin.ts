@@ -20,217 +20,217 @@ export const RAW_PEKIN = `
 你好！你是小红吗？|Bonjour ! Tu es Xiaohong ?
 是，[我/你/它]是小红。|Oui, je suis Xiaohong.
 我 是 小明。|Moi, c’est Xiaoming.
-= pk-merci|Merci et au revoir|谢谢 不客气 再见|1045
-[下/有/是]雨了，我要回家了。|Il pleut, je rentre à la maison.
-好的，这是你的书。|D’accord, voici ton livre.
-谢谢！再见！|Merci ! Au revoir !
-不客气。 明天 见！|De rien. À demain !
-= pk-pardon|Pardon|对不起 没关系 没事|1020
-对不起，我来晚了。|Pardon, je suis en retard.
-没关系，电影还[没/不/很]开始。|Ce n’est pas grave, le film n’a pas encore commencé.
-你没事吧？|Tout va bien ?
-我 没事， 谢谢！|Ça va, merci !
 = pk-qui|Qui est-ce ?|是 谁 他|1052
 他是谁？|Qui est-ce ?
-他[是/有/在]我哥哥。|C’est mon grand frère.
-他 是 老师 吗？|Il est professeur ?
-不是，他是学生。|Non, il est étudiant.
+他[是/有/在]小明。|C’est Xiaoming.
+你 是 谁？|Et toi, qui es-tu ?
+我是小红。你好！|Je suis Xiaohong. Bonjour !
 = pk-elle|Elle|她 吗 不|1047
-她是你妹妹[吗/呢/的]？|C’est ta petite sœur ?
-不是，她是我的朋友。|Non, c’est mon amie.
-她 是 中国人 吗？|Elle est chinoise ?
-是，她是中国人。|Oui, elle est chinoise.
+她是谁？|Qui est-ce ?
+她是小红。|C’est Xiaohong.
+他是小明[吗/呢/的]？|Et lui, c’est Xiaoming ?
+不， 他 不是 小明。|Non, ce n’est pas Xiaoming.
 = pk-nom|Le nom|名字 什么 请问 叫|1048
 请问，你叫[什么/谁/哪]名字？|Excuse-moi, comment tu t’appelles ?
-我叫小明。你呢？|Je m’appelle Xiaoming. Et toi ?
+我叫小明。你叫什么名字？|Je m’appelle Xiaoming. Et toi, comment tu t’appelles ?
 我 叫 小红。|Je m’appelle Xiaohong.
-你的名字很好听！|Ton prénom est très joli !
+小红，你好！|Bonjour, Xiaohong !
 = pk-rencontre|Faire connaissance|认识 高兴 很|1043
-你好，我是小红。|Bonjour, je suis Xiaohong.
-认识你很高兴！|Ravi de te connaître !
-我也[很/是/在]高兴。|Moi aussi, je suis très content.
-我们 是 朋友 了。|Maintenant, nous sommes amis.
+你认识他吗？|Tu le connais ?
+不认识。他是谁？|Non. Qui est-ce ?
+他 叫 小明。|Il s’appelle Xiaoming.
+小明，你好！认识你[很/是/在]高兴！|Bonjour, Xiaoming ! Ravie de te connaître !
+= pk-merci|Merci et au revoir|谢谢 不客气 再见 了|
+小明，你好了吗？|Xiaoming, tu es prêt ?
+好了。 谢谢 你， 小红！|Oui, je suis prêt. Merci, Xiaohong !
+不客气。再见！|De rien. Au revoir !
+再见！|Au revoir !
+= pk-pardon|Pardon|对不起 没关系 没事|1020
+对不起，你叫我了吗？|Pardon, tu m’as appelée ?
+我[没/不/很]叫你。对不起！|Non, je ne t’ai pas appelée. Désolé !
+没关系， 我 没事。|Ce n’est pas grave, tout va bien.
+好，再见！|D’accord, au revoir !
 = pk-vous|Vous|您 请 也 还1|1019
-您好！请进。|Bonjour ! Entrez, je vous prie.
-谢谢。我是小红的老师。|Merci. Je suis la professeure de Xiaohong.
-我[也/还/都]是老师！|Moi aussi, je suis professeur !
-请坐， 我 还有 好茶！|Asseyez-vous, j’ai aussi du bon thé !
+您好！请问您认识小明吗？|Bonjour ! Excusez-moi, vous connaissez Xiaoming ?
+认识，他[也/还/都]认识我。|Oui, et lui aussi me connaît.
+您 还 认识 谁？|Et vous connaissez qui d’autre ?
+我还认识小红。请叫我小高。|Je connais aussi Xiaohong. Appelez-moi Xiaogao, je vous prie.
 = pk-nous|Nous et vous|们 我们 你们|1002
-同学[们/边/个]，你们好！|Bonjour, les élèves !
-老师好！|Bonjour, professeur !
-你们 是 新 同学 吗？|Vous êtes de nouveaux élèves ?
-是，我们是新来的。|Oui, nous venons d’arriver.
+你[们/边/个]好！我是小明。|Bonjour à vous ! Je suis Xiaoming.
+你好！我们认识你！|Bonjour ! On te connaît !
+你们 认识 我 吗？|Vous me connaissez ?
+是，我们也认识小红。|Oui, et on connaît aussi Xiaohong.
 = pk-eux|Eux et elles|他们 她们 都|1016
-他们是谁？|Qui sont-ils ?
-他们[都/很/太]是我的同学。|Ce sont tous mes camarades de classe.
-她们呢？|Et elles ?
-她们 都 是 我的 朋友。|Ce sont toutes mes amies.
+你认识他们吗？|Tu les connais ?
+认识，他们[都/是/个]认识我。|Oui, ils me connaissent tous.
+她们 也 认识 你 吗？|Et elles, elles te connaissent aussi ?
+不认识。|Non.
 = pk-amis|Les amis|朋友 的 大家|1024
-这是我[的/们/吗]朋友，小明。|Voici mon ami, Xiaoming.
-大家好！|Bonjour à tous !
-你好！你是小红的同学吗？|Bonjour ! Tu es un camarade de classe de Xiaohong ?
-不是， 我 是 她的 好朋友。|Non, je suis son meilleur ami.
-= pk-pays|Les pays|中国 国 人 住|1029
-你是哪国人？|Tu viens de quel pays ?
-我是[中国/中国的/国]人。你呢？|Je suis chinoise. Et toi ?
-我 不是 中国人。|Moi, je ne suis pas chinois.
-你的汉语很好！你住在中国吗？|Ton chinois est très bon ! Tu habites en Chine ?
+大家好！我是小明。|Bonjour à tous ! Je suis Xiaoming.
+你好！你是小红[的/吗/们]朋友吗？|Bonjour ! Tu es un ami de Xiaohong ?
+是， 我 是 她的 好朋友。|Oui, je suis son meilleur ami.
+我们也是她的朋友！|Nous aussi, nous sommes ses amis !
+= pk-celui|Celui-ci, celui-là|这 这个 那个 那|2035
+这是谁的？|C’est à qui ?
+这个是我[的/了/是]，那个是小明的。|Celui-ci est à moi, celui-là à Xiaoming.
+那 是 谁的？|Et ça, c’est à qui ?
+那是小红的。|Ça, c’est à Xiaohong.
 = pk-famille|La famille|爸爸 妈妈 家人 家|1053
-你家有几口人？|Vous êtes combien dans ta famille ?
-我家[有/是/在]三口人：爸爸、妈妈和我。|Nous sommes trois : papa, maman et moi.
-你 想 你的 家人 吗？|Ta famille te manque ?
-很想。我每天给妈妈打电话。|Beaucoup. J’appelle maman tous les jours.
-= pk-freres|Frères et sœurs|哥哥 姐姐 弟弟 妹妹|1049
-你有哥哥吗？|Tu as un grand frère ?
-没有。我有一个姐姐，还有一个弟弟。|Non. J’ai une grande sœur, et aussi un petit frère.
-你[有没有/是没是/有不有]妹妹？|Et une petite sœur, tu en as une ?
-没有， 我 没有 妹妹。|Non, je n’ai pas de petite sœur.
-= pk-enfants|Les enfants|儿子 女儿 岁 个|1036
-你有孩子吗？|Tu as des enfants ?
-有， 一个 儿子， 一个 女儿。|Oui, un fils et une fille.
-他们几岁了？|Quel âge ont-ils ?
-儿子五岁，女儿[三岁/是三/三个]。|Mon fils a cinq ans, ma fille trois.
+你家[有/是/在]谁？|Qui il y a dans ta famille ?
+我家有爸爸、妈妈，还有我。|Il y a mon père, ma mère, et moi.
+你的 家人 都 好 吗？|Toute ta famille va bien ?
+都很好，谢谢！|Tout le monde va bien, merci !
 = pk-petits|Les petits|孩子 小朋友 呢|1026
 小朋友，你叫什么名字？|Mon petit, comment tu t’appelles ?
 我叫小明。你[呢/吗/的]？|Je m’appelle Xiaoming. Et toi ?
 我是小红，你妈妈的朋友。|Moi, c’est Xiaohong, une amie de ta maman.
-妈妈 和 别的 孩子 在 外边。|Maman est dehors avec les autres enfants.
-= pk-couple|En couple|男朋友 女朋友 爱|1038
-你有男朋友吗？|Tu as un petit ami ?
-有，他很爱我，每天给我[打电话/电话打/电话]。|Oui, il m’aime beaucoup, il m’appelle tous les jours.
-你 也 有 女朋友 吗？|Et toi, tu as une petite amie ?
-有，她是我的同学。|Oui, c’est une camarade de classe.
-= pk-monsieur|Monsieur et madame|先生 女士 男 女|1039
-这位先生是谁？|Qui est ce monsieur ?
-他是我们的汉语老师，一个很好[的/是/很]人。|C’est notre professeur de chinois, quelqu’un de très bien.
-那位 女士 也 是 老师 吗？|Et cette dame, elle est professeure aussi ?
-是，我们有男老师，也有女老师。|Oui, nous avons des professeurs hommes et des professeures femmes.
-= pk-animaux|Les animaux|狗 猫 它 它们|1015
-你家有狗吗？|Tu as un chien chez toi ?
-没有，我有两只猫。|Non, j’ai deux chats.
-它们 可爱 吗？|Ils sont mignons ?
-[非常/是/有]可爱！|Très mignons !
-= pk-tele|La télévision|电视 有 没有|1066
-你家有电视吗？|Vous avez une télé chez toi ?
-有，但是我没有时间看。|Oui, mais je n’ai pas le temps de la regarder.
-你 弟弟 呢？|Et ton petit frère ?
-他看电视[呢/吗/吧]。|Il est en train de regarder la télé.
-= pk-celui|Celui-ci, celui-là|这 这个 那个 那|2035
-这是谁的手机？|À qui est ce téléphone ?
-这个是我[的/了/是]，那个是小明的。|Celui-ci est à moi, celui-là à Xiaoming.
-那个 手机 很 新。|Le sien est tout neuf.
-对，他昨天买的。|Oui, il l’a acheté hier.
-= pk-aller|Aller et venir|去 来 到 回|2036
-你什么时候到？|Tu arrives quand ?
-我 明天 到。|J’arrive demain.
-明天你来我家吗？|Demain, tu viens chez moi ?
-不去了，我先回家，晚上再过去[找/在/是]你。|Non, je rentre d’abord chez moi, je passerai te voir ce soir.
+你们 都 是 好 孩子！|Vous êtes tous de gentils enfants !
 = pk-manger|Manger et boire|吃 喝 饭 给|1030
 你吃饭了吗？|Tu as mangé ?
-还没有，妈妈在给我做饭。|Pas encore, maman me prépare à manger.
-我们去[吃饭/饭吃/吃的饭]吧！|Allons manger !
-好， 我 还 想 喝 茶。|D’accord, et je veux aussi boire du thé.
-= pk-magasin|Au magasin|买 多少 钱 块|1067
-你好，这个杯子多少钱？|Bonjour, combien coûte cette tasse ?
-不贵，十八[块/岁/本]钱。|Pas cher, dix-huit yuans.
-我 想 买 两个。|J’en voudrais deux.
-好的，两个三十六块。|D’accord, les deux font trente-six yuans.
-= pk-en-train|En train de|在 正在 了 正|1017 1065
-喂，你在做什么呢？|Allô, tu fais quoi ?
-我[正在/再/正再]吃饭。你呢？|Je suis en train de manger. Et toi ?
-我吃了，现在在休息[呢/吗/吧]。|J’ai mangé, là je me repose.
-那 我 一会儿 给你 打电话。|Alors je t’appelle tout à l’heure.
+还没有。我们[吃饭/饭吃/吃的饭]吧！|Pas encore. Allons manger !
+好！ 你 喝 什么？|D’accord ! Tu bois quoi ?
+给我这个吧，谢谢！|Donne-moi ça, merci !
+= pk-aller|Aller et venir|去 来 到 回|2036
+妈妈，我到家了！|Maman, je suis rentré !
+你回来了！我们吃饭吧。|Te voilà ! On mange.
+我不吃了，我去小红家[看/在/是]她。|Je ne mange pas, je vais voir Xiaohong chez elle.
+好， 你 去 吧。|D’accord, vas-y.
+= pk-freres|Frères et sœurs|哥哥 姐姐 弟弟 妹妹|1049
+你有哥哥吗？|Tu as un grand frère ?
+没有。我有姐姐，还有弟弟。|Non. J’ai une grande sœur, et aussi un petit frère.
+你[有没有/是没是/有不有]妹妹？|Et une petite sœur, tu en as une ?
+没有， 我 没有 妹妹。|Non, je n’ai pas de petite sœur.
+= pk-pays|Les pays|中国 国 人 住|1029
+你是中国人吗？|Tu es chinoise ?
+是，我是[中国/中国的/国]人。你呢？|Oui, je suis chinoise. Et toi ?
+我 不是 中国人。|Moi, je ne suis pas chinois.
+你住哪儿？|Tu habites où ?
+= pk-couple|En couple|男朋友 女朋友 爱|1038
+你有男朋友吗？|Tu as un petit ami ?
+有，他很[爱我/我爱/爱是我]。|Oui, il m’aime beaucoup.
+你 也 有 女朋友 吗？|Et toi, tu as une petite amie ?
+有，她是中国人。|Oui, elle est chinoise.
+= pk-tele|La télévision|电视 有 没有|1066
+你家有电视吗？|Vous avez une télé chez toi ?
+有，我们都很爱看电视。你家没有吗？|Oui, on adore tous regarder la télé. Vous n’en avez pas, chez toi ?
+你 弟弟 呢？|Et ton petit frère ?
+他看电视[呢/吗/吧]。|Il est en train de regarder la télé.
 = pk-cinema|Au cinéma|电影 电影院 看|2074
 你看[过/着/了过]这个电影吗？|Tu as déjà vu ce film ?
 没看过。|Non, jamais.
 我们 去 电影院 看 吧。|Allons le voir au cinéma.
-好啊，几点的？|D’accord, à quelle heure ?
-= pk-parler|Parler|说 说话 事|1022
-你在[和/是/很]谁说话？|Avec qui tu parles ?
-小明。他有事找我。|Xiaoming. Il a quelque chose à me demander.
-他 说 什么 了？|Qu’est-ce qu’il a dit ?
-他说明天不来了。|Il dit qu’il ne vient plus demain.
+好！你请我吗？|D’accord ! C’est toi qui m’invites ?
 = pk-gouts|Ce qu’on aime|喜欢 想 觉得 知道|1005
-你喜欢喝什么？|Qu’est-ce que tu aimes boire ?
-我喜欢喝茶。现在我[想/觉得/知道]喝一杯牛奶。|J’aime le thé. Là, j’ai envie d’un verre de lait.
-你 觉得 这个 茶 怎么样？|Comment tu trouves ce thé ?
-很好喝！你知道它叫什么吗？|Il est très bon ! Tu sais comment il s’appelle ?
+你喜欢看电影吗？|Tu aimes le cinéma ?
+喜欢！我[想/觉得/知道]去看那个新电影。|Oui ! J’ai envie d’aller voir ce nouveau film.
+那个 电影 叫 什么？|Comment s’appelle ce film ?
+我不知道。我觉得是中国电影。|Je ne sais pas. Je crois que c’est un film chinois.
+= pk-parler|Parler|说 说话 事|1022
+你[和/是/很]谁说话了？|Avec qui tu as parlé ?
+小明。他有事。|Xiaoming. Il a quelque chose à me dire.
+他 说 什么 了？|Qu’est-ce qu’il a dit ?
+他说他不来了。|Il dit qu’il ne vient plus.
+= pk-en-train|En train de|在 正在 正|1017 1065
+你在家吗？|Tu es à la maison ?
+在。我[正在/再/正再]吃饭。你呢？|Oui. Je suis en train de manger. Et toi ?
+我在看电视[呢/吗/吧]。|Moi, je regarde la télé.
+我 正 想 去 你家！|Justement, je voulais aller chez toi !
+= pk-chiffres|Un, deux, trois|一 二 三 个|1011
+你有哥哥吗？|Tu as des grands frères ?
+有，我有[两/二/第二]个哥哥。|Oui, j’ai deux grands frères.
+我 有 一个哥哥， 三个妹妹！|Moi, j’ai un grand frère et trois petites sœurs !
+三个妹妹？一、二、三！我也想有妹妹！|Trois petites sœurs ? Une, deux, trois ! Moi aussi, je voudrais une petite sœur !
+= pk-numeros|Les numéros|四 五 六 七|1044
+你有弟弟妹妹吗？|Tu as des frères et sœurs plus jeunes ?
+有，弟弟[七岁/是七/七个]。|Oui, mon petit frère a sept ans.
+你 妹妹 六岁 吗？|Ta petite sœur a six ans ?
+不，她五岁。我有四个弟弟妹妹！|Non, elle a cinq ans. J’ai quatre frères et sœurs plus jeunes !
+= pk-dix|Jusqu’à dix|八 九 十|1032
+你有好朋友吗？|Tu as de bons amis ?
+有，我有[十个/个十/十个个]好朋友！|Oui, j’ai dix bons amis !
+我 也 有 九个！|Moi, j’en ai neuf !
+我哥哥有八个。|Mon grand frère en a huit.
+= pk-enfants|Les enfants|儿子 女儿 岁 两1|1036
+你有孩子吗？|Tu as des enfants ?
+有， 两个， 一个 儿子， 一个 女儿。|Oui, deux : un fils et une fille.
+他们都是小朋友吗？|Ce sont encore des petits ?
+是，儿子五岁，女儿[三岁/是三/三个]。|Oui, mon fils a cinq ans, ma fille trois.
+= pk-monsieur|Monsieur et madame|先生 女士 男 女|1039
+那个先生是谁？|Qui est ce monsieur ?
+他是我爸爸的朋友，一个很好[的/是/很]人。|C’est un ami de mon père, quelqu’un de très bien.
+那个 女士 是 谁？|Et cette dame, qui est-ce ?
+她也是我爸爸的朋友。我爸爸的朋友有男的，也有女的。|C’est aussi une amie de mon père. Mon père a des amis hommes et des amies femmes.
+= pk-animaux|Les animaux|狗 猫 它 它们|1015
+你家有狗吗？|Tu as un chien chez toi ?
+没有，我家有猫。|Non, on a des chats.
+它们 叫 什么 名字？|Comment ils s’appellent ?
+它们没有名字。我[真/是/有]喜欢它们！|Ils n’ont pas de nom. Je les adore !
 = pk-lequel|Lequel ?|哪 哪个 哪些|1008
-这三本书，你喜欢哪本？|Parmi ces trois livres, lequel tu aimes ?
-我喜欢这本。你呢，你喜欢[哪个/几个/多少]？|J’aime celui-ci. Et toi, lequel tu aimes ?
+这三个，你喜欢哪个？|Parmi ces trois-là, lequel tu aimes ?
+我喜欢这个。你呢，你喜欢[哪个/几个/多少]？|J’aime celui-ci. Et toi, lequel tu aimes ?
 我 都 喜欢！|Je les aime tous !
-哪些是你买的？|Lesquels as-tu achetés ?
+哪些是你的？|Lesquels sont à toi ?
 = pk-taille|Grand ou petit|大 小 多 少|2076
-这些苹果有的大，有的小。|Parmi ces pommes, certaines sont grosses, d’autres petites.
-你要多少？|Tu en veux combien ?
-我 要 大的。|Je veux les grosses.
-好，给你[十几个/十个几/几个十]，不少吧？|D’accord, je t’en donne une bonne dizaine, ce n’est pas rien, hein ?
+你的猫大吗？|Ton chat est grand ?
+不大，它很小。|Non, il est tout petit.
+你的 朋友 多 吗？|Tu as beaucoup d’amis ?
+不少！我有[十几个/十个几/几个十]好朋友。|Pas mal ! J’ai une bonne dizaine de bons amis.
+= pk-magasin|Au magasin|买 多少 钱 块|1067
+你好，这个多少钱？|Bonjour, combien coûte celui-ci ?
+十八[块/岁/本]钱。|Dix-huit yuans.
+我 想 买 两个。|J’en voudrais deux.
+好的，两个三十六块。|D’accord, les deux font trente-six yuans.
 = pk-tres|Très bien|非常 太 吧|2033
-这个电影怎么样？|Comment est ce film ?
-非常好看，你会喜欢[的/了/过]。|Très bien, il va te plaire.
-太好了！ 我们 去 吧。|Super ! Allons-y.
-好啊，明天见。|D’accord, à demain.
+这个电影你看过吗？|Tu as déjà vu ce film ?
+看过，非常好！|Oui, il est super bien !
+太好了！ 我们 去 吧。|Génial ! Allons-y.
+好[啊/的/吗]，我请你！|D’accord, je t’invite !
 = pk-pouvoir|Pouvoir|可以 能 要 让|1006
-我[可以/是/很]坐这儿吗？|Je peux m’asseoir ici ?
-可以，请坐。|Oui, asseyez-vous.
-你 能 帮 我 吗？|Tu peux m’aider ?
-能，你要我做什么？让我来！|Oui, tu veux que je fasse quoi ? Laisse-moi faire !
+我[可以/是/很]看看吗？|Je peux regarder ?
+可以，你看吧。|Oui, vas-y, regarde.
+你 能 来 我家 吗？|Tu peux venir chez moi ?
+能，我妈妈让我去。你要我买什么吗？|Oui, ma mère me laisse y aller. Tu veux que j’achète quelque chose ?
 = pk-apprendre|Apprendre|学 学习 汉语 会1|1004 2039
 你会说汉语吗？|Tu sais parler chinois ?
-[会/是/在]一点儿。我在学习。|Un peu. J’apprends.
-你 学了 多 长 时间？|Tu apprends depuis combien de temps ?
-一年。[学汉语/汉语学/学的汉语]很有意思！|Un an. Apprendre le chinois, c’est très intéressant !
+[会/是/在]！我在学习。|Oui ! J’apprends.
+你 在 哪儿 学？|Tu apprends où ?
+和中国朋友学。[学汉语/汉语学/学的汉语]真好！|Avec des amis chinois. Apprendre le chinois, c’est vraiment bien !
 = pk-jouer|S’amuser|玩 好玩儿 和1|1061
-星期天你做什么了？|Qu’as-tu fait dimanche ?
+你去哪儿玩了？|Où es-tu allée t’amuser ?
 我和朋友去玩了，[还/也是/都还]看了电影。|Je suis sortie avec des amis, et on a aussi vu un film.
 好玩儿 不 好玩儿？|C’était amusant ?
-很好玩儿！下次你也来吧。|Très ! La prochaine fois, viens aussi.
+很好玩儿！你也来吧！|Très ! Viens avec nous, toi aussi !
 = pk-oui|Oui, mais…|对 真 但 就|
 你是小明的妹妹吗？|Tu es la petite sœur de Xiaoming ?
 对，我就是！|Oui, c’est bien moi !
 我 认识 你哥哥， 他 真好！|Je connais ton grand frère, il est vraiment gentil !
 对，但他很少说话。|Oui, mais il parle peu.
-= pk-prenom|Nom et prénom|姓 名 姓名|2007
-您贵姓？|Quel est votre nom de famille ?
-我姓高，叫高小红。|Je m’appelle Gao, Gao Xiaohong.
-请 写 您的 姓名。|Écrivez votre nom complet, s’il vous plaît.
-好，我[自己/我们/大家]写。|D’accord, je l’écris moi-même.
 = pk-presenter|Présenter|介绍 外国 不好意思|2003
-我来介绍一下，这是我的外国朋友。|Je fais les présentations : voici mon ami étranger.
-你好！你的汉语说得真好！|Bonjour ! Tu parles vraiment bien chinois !
+我来介绍介绍，这是我的外国朋友。|Je fais les présentations : voici mon ami étranger.
+你好！你会说汉语，真好！|Bonjour ! Tu parles chinois, c’est super !
 不好意思， 我的 汉语 还 不好。|Merci, mais mon chinois n’est pas encore très bon.
 没关系。你可以[说说/说是/说的]你的国家吗？|Ce n’est rien. Tu peux nous parler un peu de ton pays ?
 = pk-garcons|Garçons et filles|男孩儿 女孩儿 小孩儿|2009
 那个小孩儿是男孩儿还是女孩儿？|Cet enfant, c’est un garçon ou une fille ?
 是女孩儿，她叫小红。|C’est une fille, elle s’appelle Xiaohong.
-她的眼睛[大大/很大大/大很]的，真漂亮！|Elle a de grands yeux, elle est vraiment jolie !
+她的猫[大大/很大大/大很]的，真好玩儿！|Son chat est tout gros, vraiment rigolo !
 是啊， 大家 都 喜欢 她。|Oui, tout le monde l’aime.
+= pk-prenom|Nom et prénom|姓 名 姓名|2007
+请问，您姓什么？|Excusez-moi, quel est votre nom de famille ?
+我姓高，叫高小红。|Je m’appelle Gao, Gao Xiaohong.
+这 是 您的 姓名 吗？|C’est bien votre nom complet ?
+对。我的名字是我[自己/我们/大家]想的！|Oui. Mon prénom, c’est moi-même qui l’ai trouvé !
 = pk-maries|Mari et femme|丈夫 妻子 笑|2031
-你见过她丈夫吗？|Tu as déjà vu son mari ?
-见[过/着/的]，他很爱笑。|Oui, il rit souvent.
+你认识她丈夫吗？|Tu connais son mari ?
+认识，我去[过/着/的]他们家。他很爱笑。|Oui, je suis déjà allé chez eux. Il rit souvent.
 他的 妻子 也 很 爱笑。|Et sa femme aussi aime rire.
-是啊，他们都很快乐。|Oui, ils sont très heureux.
+对，他们都很高兴。|Oui, ils sont toujours contents.
 = pk-anniversaire|L’anniversaire|生日 快乐 从小 小时候|2065
-生日快乐！|Joyeux anniversaire !
-谢谢！你[是/有/在]怎么知道的？|Merci ! Comment tu l’as su ?
-我们 从小 就是 朋友 啊！|On est amis depuis l’enfance !
-对，小时候我们天天一起玩。|C’est vrai, petits, on jouait ensemble tous les jours.
+生日快乐！这是给你的。|Joyeux anniversaire ! C’est pour toi.
+谢谢！这个[是/有/在]你买的吗？|Merci ! C’est toi qui l’as acheté ?
+是啊！ 我们 从小 就是 朋友！|Oui ! On est amis depuis l’enfance !
+对，小时候我们都很爱玩儿！|C’est vrai, petits, on adorait jouer !
 # p2|2|一天|yì tiān|La journée
-= pk-chiffres|Un, deux, trois|一 二 三 两1|1011
-你有哥哥吗？|Tu as des grands frères ?
-有，我有[两/二/第二]个哥哥。|Oui, j’ai deux grands frères.
-我 有 一个哥哥， 三个妹妹！|Moi, j’ai un grand frère et trois petites sœurs !
-三个妹妹？一、二、三，真好玩儿！|Trois petites sœurs ? Une, deux, trois, trop drôle !
-= pk-numeros|Les numéros|四 五 六 七|1044
-你弟弟多大？|Quel âge a ton petit frère ?
-他[七岁/是七/七个]。|Il a sept ans.
-你 妹妹 六岁 吗？|Ta petite sœur a six ans ?
-不，她五岁。我的小狗四岁！|Non, elle a cinq ans. Et mon petit chien, quatre !
-= pk-dix|Jusqu’à dix|八 九 十|1032
-这个多少钱？|Combien coûte celui-ci ?
-[十块/块十/十个块]。|Dix yuans.
-我 要 九个。|J’en veux neuf.
-九个九十块。八十块，可以吗？|Neuf, ça fait quatre-vingt-dix yuans. Quatre-vingts, ça va ?
 = pk-cent|Cent et mille|百 千 零|
 你的电视多少钱？|Combien a coûté ta télé ?
 三千块。|Trois mille yuans.
@@ -609,8 +609,8 @@ export const RAW_PEKIN = `
 很冷。|Il fait très froid.
 明天呢？ 会 热 吗？|Et demain ? Il fera chaud ?
 明天[晴天/是晴/很晴天]，不冷也不热。|Demain, grand soleil, ni froid ni chaud.
-= pk-pluie|La pluie et la neige|下雨 雨 雪|2044
-外面下雨了！|Il pleut dehors !
+= pk-pluie|La pluie et la neige|下雨 雨 雪|2044 1045
+外面[下/有/是]雨了！|Il pleut dehors !
 都下了三天雨[了/的/过]！|Ça fait déjà trois jours qu’il pleut !
 雨 也 好， 我 喜欢 雨。|La pluie, c’est bien aussi, j’aime la pluie.
 我最喜欢下雪。|Moi, ce que je préfère, c’est la neige.

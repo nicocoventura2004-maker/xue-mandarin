@@ -32,9 +32,9 @@ function g(
 
 g(1067, 'Dire un prix : 块 et 元',
   'Pour l’argent, on dit 块 à l’oral et 元 à l’écrit (sur une étiquette). On peut ajouter 钱 à la fin : 十块钱. Pour demander le prix : 多少钱？',
-  [['这本书三十五块。', 'Ce livre coûte trente-cinq yuans.'],
-   ['一杯茶十块钱。', 'Un thé coûte dix yuans.']],
-  ['这个苹果多少钱？两＿钱。', ['块', '个', '岁'], 'Combien coûte cette pomme ? Deux yuans.'])
+  [['这个三十五块。', 'Celui-ci coûte trente-cinq yuans.'],
+   ['那个十块钱。', 'Celui-là coûte dix yuans.']],
+  ['这个多少钱？两＿钱。', ['块', '个', '岁'], 'Combien coûte celui-ci ? Deux yuans.'])
 
 // ——— Ligne 1 : moi et les autres ———
 
@@ -52,166 +52,166 @@ g(1045, 'Les phrases sans sujet',
 
 g(1020, 'Dire non : 不, 没 et 不要',
   '不 nie le présent, le futur ou une habitude : 我不喝茶. 没 (ou 没有) nie une action passée ou pas encore faite : 我没吃饭, et la possession : 我没有钱. 不要 sert à interdire : 不要说话 !',
-  [['我今天不去学校。', 'Je ne vais pas à l’école aujourd’hui.'],
-   ['他昨天没来。', 'Il n’est pas venu hier.']],
-  ['我昨天＿去商店。', ['没', '不', '很'], 'Je ne suis pas allé au magasin hier.'])
+  [['我不认识他。', 'Je ne le connais pas.'],
+   ['他没叫我。', 'Il ne m’a pas appelé.']],
+  ['你叫我了吗？我＿叫你。', ['没', '不', '很'], 'Tu m’as appelé ? Non, je ne t’ai pas appelé.'])
 
 g(1052, '是 : être',
   '是 relie deux noms : A 是 B, « A est B ». Il ne se met pas devant un adjectif : on dit 他很高, pas 他是高. À la négation : 不是.',
-  [['我是中国人。', 'Je suis chinois.'],
-   ['这不是我的书。', 'Ce n’est pas mon livre.']],
-  ['她＿我的老师。', ['是', '很', '有'], 'C’est ma professeure.'])
+  [['我是小红。', 'Je suis Xiaohong.'],
+   ['他是小明。', 'Lui, c’est Xiaoming.']],
+  ['你＿小明。', ['是', '很', '有'], 'Tu es Xiaoming.'])
 
 g(1047, 'Les questions avec 吗',
   'Pour une question fermée (réponse oui ou non), on ajoute 吗 à la fin d’une phrase affirmative, sans changer l’ordre des mots. Pour répondre, on reprend le verbe : 是 ou 不是, 有 ou 没有.',
-  [['你是学生吗？', 'Tu es étudiant ?'],
-   ['你喜欢喝茶吗？', 'Tu aimes le thé ?']],
-  ['你认识他＿？', ['吗', '呢', '的'], 'Tu le connais ?'])
+  [['你是小红吗？', 'Tu es Xiaohong ?'],
+   ['你好吗？', 'Tu vas bien ?']],
+  ['你是小明＿？', ['吗', '呢', '的'], 'Tu es Xiaoming ?'])
 
 g(1048, 'Les questions avec 什么, 谁, 哪儿',
   'Avec un mot interrogatif (什么 quoi, 谁 qui, 哪儿 où, 几 ou 多少 combien), on le place là où sera la réponse, et on n’ajoute pas 吗 : 你叫什么？我叫小明。',
-  [['你想吃什么？', 'Qu’est-ce que tu veux manger ?'],
+  [['他叫什么名字？', 'Comment s’appelle-t-il ?'],
    ['他是谁？', 'Qui est-ce ?']],
-  ['这是＿的书？是我的。', ['谁', '什么', '吗'], 'À qui est ce livre ? C’est le mien.'])
+  ['请问，她是＿？', ['谁', '什么', '吗'], 'Excusez-moi, qui est-ce ?'])
 
 g(1043, 'Un adjectif comme verbe : 很高兴',
   'Un adjectif peut servir de verbe, sans 是 : 我很高兴, je suis content. On met presque toujours 很 devant ; ici, il ne veut pas vraiment dire « très ». Sans 很, la phrase sonne comme une comparaison.',
-  [['今天很冷。', 'Il fait froid aujourd’hui.'],
-   ['这个苹果很大。', 'Cette pomme est grosse.']],
-  ['我的房间＿小。', ['很', '是', '有'], 'Ma chambre est petite.'])
+  [['我很好。', 'Je vais très bien.'],
+   ['他很高兴。', 'Il est très content.']],
+  ['认识你，我＿高兴！', ['很', '是', '有'], 'Je suis très content de te connaître !'])
 
 g(1019, '也 et 还 : aussi',
   '也 se place après le sujet, devant le verbe : 我也是学生, moi aussi je suis étudiant. Jamais en début de phrase. 还 ajoute quelque chose de plus : 我要茶，还要水, je veux du thé, et aussi de l’eau.',
-  [['他喜欢猫，也喜欢狗。', 'Il aime les chats, et aussi les chiens.'],
-   ['我有一个哥哥，还有一个妹妹。', 'J’ai un grand frère, et aussi une petite sœur.']],
-  ['你去，我＿去。', ['也', '还', '都'], 'Tu y vas, moi aussi j’y vais.'])
+  [['你很高兴，我也很高兴。', 'Tu es content, moi aussi je suis content.'],
+   ['我认识小明，还认识小红。', 'Je connais Xiaoming, et aussi Xiaohong.']],
+  ['你认识他，我＿认识他。', ['也', '还', '都'], 'Tu le connais, moi aussi je le connais.'])
 
 g(1002, 'Les suffixes 们 et 边',
   '们 après un pronom ou un nom de personne forme le pluriel : 我们, 同学们. On ne le met pas après un nombre : 三个同学, pas 三个同学们. 边 après 里, 外, 前, 后… forme un mot de lieu : 外边 (dehors), 里边 (dedans).',
-  [['朋友们，我们走吧！', 'Les amis, allons-y !'],
-   ['学校外边有一个商店。', 'Il y a un magasin à l’extérieur de l’école.']],
-  ['孩子＿都在外边玩。', ['们', '边', '个'], 'Les enfants jouent tous dehors.'])
+  [['你们好！', 'Bonjour à vous !'],
+   ['我们很高兴。', 'Nous sommes très contents.']],
+  ['你＿是谁？', ['们', '边', '个'], 'Qui êtes-vous ?'])
 
 g(1016, '都 : tous',
   '都 veut dire « tous, tout ». Il se place après le sujet, juste devant le verbe, jamais devant le sujet : 我们都是学生, nous sommes tous étudiants.',
-  [['我们都喜欢喝茶。', 'Nous aimons tous le thé.'],
-   ['他的朋友都是中国人。', 'Ses amis sont tous chinois.']],
-  ['他们三个人＿很忙。', ['都', '是', '个'], 'Ils sont occupés tous les trois.'])
+  [['我们都很高兴。', 'Nous sommes tous très contents.'],
+   ['他们都认识小明。', 'Ils connaissent tous Xiaoming.']],
+  ['你们＿好吗？', ['都', '是', '个'], 'Vous allez tous bien ?'])
 
 g(1024, '的 : de, à (la possession)',
   '的 relie celui qui possède et ce qu’il possède : 我的书, mon livre ; 老师的名字, le nom du professeur. Devant un membre de la famille ou un ami proche, on peut l’enlever : 我妈妈, 我朋友.',
-  [['这是妈妈的手机。', 'C’est le téléphone de maman.'],
-   ['他的名字很好听。', 'Son nom est très joli.']],
-  ['这是谁＿书？', ['的', '吗', '们'], 'À qui est ce livre ?'])
+  [['他是我的朋友。', 'C’est mon ami.'],
+   ['我的名字叫小红。', 'Mon prénom, c’est Xiaohong.']],
+  ['他是谁＿朋友？', ['的', '吗', '们'], 'C’est l’ami de qui ?'])
 
 g(1029, 'Ce qui précise vient avant le nom',
   'En chinois, ce qui précise se place toujours avant le nom : 中国人 (une personne chinoise), 新书 (un livre neuf), 汉语老师 (un professeur de chinois). Pour la nationalité ou un mot d’une syllabe, pas de 的 : 中国人, pas 中国的人.',
-  [['他是我的汉语老师。', 'C’est mon professeur de chinois.'],
-   ['我想买新手机。', 'Je veux acheter un nouveau téléphone.']],
-  ['我想买一本＿书。', ['新', '新是', '很新'], 'Je veux acheter un livre neuf.'])
+  [['她是我的中国朋友。', 'C’est mon amie chinoise.'],
+   ['这是我的新朋友。', 'Voici mon nouvel ami.']],
+  ['他是我的＿朋友。', ['新', '新是', '很新'], 'C’est mon nouvel ami.'])
 
 g(1053, '有 : avoir, il y a',
   '有 veut dire « avoir » : 我有一个哥哥. La négation est toujours 没有, jamais 不有 : 我没有车.',
-  [['我有两个妹妹。', 'J’ai deux petites sœurs.'],
-   ['他没有手机。', 'Il n’a pas de téléphone portable.']],
-  ['我＿有时间。', ['没', '不', '很'], 'Je n’ai pas le temps.'])
+  [['我有很好的朋友。', 'J’ai de très bons amis.'],
+   ['小红有爸爸妈妈，还有我们！', 'Xiaohong a ses parents, et elle nous a aussi !']],
+  ['这个你有吗？我＿有。', ['没', '不', '很'], 'Tu as ça ? Non, je ne l’ai pas.'])
 
 g(1049, 'Oui ou non : 是不是, 有没有',
   'On peut poser une question fermée en mettant le verbe deux fois, affirmatif puis négatif : 你是不是学生？ 你有没有哥哥？ 你去不去？ Dans ce cas, pas de 吗.',
-  [['你喜欢不喜欢猫？', 'Tu aimes les chats, oui ou non ?'],
+  [['你是不是小明？', 'Tu es Xiaoming, oui ou non ?'],
    ['他是不是你的朋友？', 'C’est ton ami, oui ou non ?']],
-  ['你明天来＿来？', ['不', '没', '吗'], 'Tu viens demain, oui ou non ?'])
+  ['你来＿来？', ['不', '没', '吗'], 'Tu viens, oui ou non ?'])
 
 g(1036, 'L’âge, la date, le prix : sans verbe',
   'Pour l’âge, la date, l’heure ou un prix, le nombre peut servir de verbe, sans 是 : 我二十岁, j’ai vingt ans ; 今天星期一, aujourd’hui c’est lundi ; 这个十块, celui-ci fait dix yuans. À la négation, on remet 是 : 我不是二十岁.',
   [['我妹妹八岁。', 'Ma petite sœur a huit ans.'],
-   ['明天星期六。', 'Demain, c’est samedi.']],
-  ['你妈妈多大了？她四十＿。', ['岁', '年', '个'], 'Quel âge a ta mère ? Elle a quarante ans.'])
+   ['我哥哥二十岁。', 'Mon grand frère a vingt ans.']],
+  ['我爸爸五十＿。', ['岁', '年', '个'], 'Mon père a cinquante ans.'])
 
 g(1026, 'Les petits mots de fin : 吗, 呢, 吧, 了',
   'Ces particules se mettent à la fin de la phrase. 吗 pose une question fermée. 呢 renvoie la question : 你呢 ?, et toi ? 吧 propose ou suppose : 我们走吧, allons-y. 了 annonce un changement : 下雨了, il s’est mis à pleuvoir.',
   [['我很好，你呢？', 'Je vais bien, et toi ?'],
-   ['我们一起去吧！', 'Allons-y ensemble !']],
-  ['太晚了，我们回家＿！', ['吧', '吗', '呢'], 'Il est trop tard, rentrons à la maison !'])
+   ['你是小明吧？', 'Tu es Xiaoming, non ?']],
+  ['好＿，再见！', ['吧', '吗', '呢'], 'Bon, d’accord, au revoir !'])
 
 g(1038, 'Le complément d’objet, après le verbe',
   'Le complément d’objet se place après le verbe, comme en français : 我喝茶, je bois du thé. Le pronom aussi va après le verbe : 我爱你, je t’aime ; 我认识他, je le connais.',
-  [['我每天看书。', 'Je lis tous les jours.'],
-   ['她很喜欢她的老师。', 'Elle aime beaucoup sa professeure.']],
+  [['我爱我的家人。', 'J’aime ma famille.'],
+   ['我认识他的女朋友。', 'Je connais sa petite amie.']],
   ['我认识＿。', ['他', '他是', '是他'], 'Je le connais.'])
 
 g(1039, 'Une description + 的 + le nom',
   'Pour décrire un nom avec plus d’un mot, on met 的 entre la description et le nom : 很好的朋友, un très bon ami ; 我买的书, le livre que j’ai acheté. Un adjectif d’une syllabe se colle au nom sans 的 : 好人, 新书.',
-  [['她是一个很漂亮的女孩儿。', 'C’est une très jolie fille.'],
-   ['这是很好吃的面条儿。', 'Ce sont des nouilles délicieuses.']],
-  ['他有很多很好＿朋友。', ['的', '是', '了'], 'Il a beaucoup de très bons amis.'])
+  [['她是一个很好的妈妈。', 'C’est une très bonne mère.'],
+   ['这是一个很新的电影。', 'C’est un film très récent.']],
+  ['他有三个很好＿朋友。', ['的', '是', '了'], 'Il a trois très bons amis.'])
 
 g(1015, 'Très, trop, un peu',
   'Devant un adjectif : 很 (très, souvent faible), 非常 (extrêmement), 真 (vraiment), 太……了 (trop, ou vraiment dans une exclamation), 有点儿 (un peu, souvent pour une gêne : 有点儿贵, un peu cher).',
-  [['今天太冷了！', 'Il fait vraiment froid aujourd’hui !'],
-   ['这个有点儿贵。', 'C’est un peu cher.']],
-  ['这件衣服＿漂亮！', ['真', '是', '有'], 'Ce vêtement est vraiment joli !'])
+  [['这个电影真好！', 'Ce film est vraiment bien !'],
+   ['它们都很好。', 'Ils vont tous très bien.']],
+  ['你的猫＿好！', ['真', '是', '有'], 'Ton chat est vraiment super !'])
 
 g(1005, '想 et 要 : vouloir',
   '想 + verbe : avoir envie de (plus doux) : 我想去中国. 要 + verbe : vouloir, devoir, ou aller faire (plus décidé) : 我要回家了. 想 + une personne veut dire « penser à, manquer » : 我想妈妈, maman me manque.',
-  [['我想喝一杯茶。', 'J’aimerais boire un thé.'],
-   ['明天我要上班。', 'Demain, je dois travailler.']],
+  [['我想去中国。', 'J’aimerais aller en Chine.'],
+   ['我要回家了。', 'Je dois rentrer à la maison.']],
   ['我很＿去中国看看。', ['想', '觉得', '知道'], 'J’ai très envie d’aller voir la Chine.'])
 
 g(1008, 'Les mots pour poser une question',
   '谁 qui, 什么 quoi ou quel, 哪 + classificateur lequel (哪个, 哪本), 哪些 lesquels, 哪儿 ou 哪里 où, 几 combien (petit nombre), 多少 combien, 怎么 comment, 怎么样 comment c’est, qu’en dis-tu.',
   [['你要哪个？', 'Lequel veux-tu ?'],
-   ['你家有几口人？', 'Combien êtes-vous dans ta famille ?']],
-  ['你的手机是＿个？', ['哪', '什么', '谁'], 'Ton téléphone, c’est lequel ?'])
+   ['你喜欢哪个电影？', 'Quel film tu aimes ?']],
+  ['你的是＿个？', ['哪', '什么', '谁'], 'Le tien, c’est lequel ?'])
 
 g(2007, '自己 : soi-même',
   '自己 veut dire « soi-même ». Après un pronom, il insiste : 我自己, moi-même. Devant un verbe : 自己做, faire tout seul. 自己的 : son propre.',
-  [['这是我自己做的饭。', 'C’est un repas que j’ai fait moi-même.'],
-   ['孩子大了，可以自己去学校。', 'L’enfant a grandi, il peut aller à l’école tout seul.']],
-  ['你的事情，你＿想想吧。', ['自己', '大家', '我们'], 'C’est ton affaire, réfléchis-y toi-même.'])
+  [['这是我自己买的。', 'C’est moi-même qui l’ai acheté.'],
+   ['孩子大了，可以自己回家。', 'L’enfant a grandi, il peut rentrer tout seul.']],
+  ['你的事，你＿想想吧。', ['自己', '大家', '我们'], 'C’est ton affaire, réfléchis-y toi-même.'])
 
 g(2003, 'Redoubler le verbe : un peu',
   'Redoubler un verbe adoucit, au sens de « un peu, rapidement ». Verbe d’une syllabe : 看看 ou 看一看. Verbe de deux syllabes : 介绍介绍, 休息休息. Au passé : 看了看.',
-  [['你看看这本书吧。', 'Jette un œil à ce livre.'],
-   ['我们休息休息吧。', 'Reposons-nous un peu.']],
-  ['你来＿，这个字怎么写？', ['看看', '看是', '看的'], 'Viens regarder, comment s’écrit ce caractère ?'])
+  [['你看看这个吧。', 'Jette un œil à ça.'],
+   ['我来说说我的家。', 'Je vais parler un peu de ma famille.']],
+  ['你来＿，这是什么？', ['看看', '看是', '看的'], 'Viens voir, qu’est-ce que c’est ?'])
 
 g(2009, 'Redoubler l’adjectif',
   'Un adjectif redoublé décrit de façon vivante, souvent avec affection : 大大的眼睛, de grands yeux ; 高高兴兴, tout joyeux. On ajoute 的 (ou 地 devant un verbe), et on n’emploie plus 很 : 大大的, pas 很大大的.',
-  [['孩子们高高兴兴地回家了。', 'Les enfants sont rentrés tout joyeux.'],
-   ['这个苹果红红的，很好看。', 'Cette pomme est bien rouge, elle est belle.']],
-  ['他的个子＿的。', ['高高', '很高高', '高很'], 'Il est grand.'])
+  [['孩子们高高兴兴的。', 'Les enfants sont tout joyeux.'],
+   ['她的狗小小的，很好玩儿。', 'Son chien est tout petit, très rigolo.']],
+  ['他哥哥＿的。', ['高高', '很高高', '高很'], 'Son grand frère est très grand.'])
 
 g(2031, '过 : avoir déjà fait',
   '过 après un verbe dit qu’on a déjà vécu quelque chose, au moins une fois : 我吃过饺子, j’ai déjà mangé des raviolis. Pour la question : 你……过……吗？',
-  [['我见过你的妈妈。', 'J’ai déjà vu ta mère.'],
-   ['你喝过红茶吗？', 'Tu as déjà bu du thé noir ?']],
+  [['我去过他家。', 'Je suis déjà allé chez lui.'],
+   ['你学过汉语吗？', 'Tu as déjà appris le chinois ?']],
   ['我看＿这个电影。', ['过', '着', '的'], 'J’ai déjà vu ce film.'])
 
 g(2065, '是……的 : quand, où, comment',
   'Pour une action passée déjà connue, 是……的 met en avant le moment, le lieu ou la manière : 我是昨天来的, c’est hier que je suis venu ; 你是怎么来的？, comment es-tu venu ? 是 peut tomber, 的 reste.',
-  [['他是坐飞机来的。', 'C’est en avion qu’il est venu.'],
+  [['他是和妈妈来的。', 'C’est avec sa mère qu’il est venu.'],
    ['你是在哪儿学的汉语？', 'Où as-tu appris le chinois ?']],
-  ['我是去年来中国＿。', ['的', '了', '过'], 'C’est l’an dernier que je suis venu en Chine.'])
+  ['我是和朋友来中国＿。', ['的', '了', '过'], 'C’est avec des amis que je suis venu en Chine.'])
 
 // ——— Ligne 2 : la journée ———
 
 g(1011, 'Les nombres, et 二 ou 两',
   'On compte : 一, 二, 三… 十 ; 十一 (dix-un), 二十 (deux-dix), 九十九. 百 : cent, 千 : mille, 零 : zéro, 半 : demi. Pour compter des choses, devant un classificateur, deux se dit 两 : 两个人. On garde 二 pour compter et dans les grands nombres : 十二, 二十.',
   [['我有两个哥哥。', 'J’ai deux grands frères.'],
-   ['我的小狗两岁了。', 'Mon petit chien a deux ans.']],
-  ['她有＿个女儿。', ['两', '二', '第二'], 'Elle a deux filles.'])
+   ['他有两个姐姐。', 'Il a deux grandes sœurs.']],
+  ['她有＿个妹妹。', ['两', '二', '第二'], 'Elle a deux petites sœurs.'])
 
 g(1044, 'La phrase avec un nom pour verbe',
   'Pour la date, l’heure, l’âge, un prix ou une origine, la phrase peut se passer de verbe : 今天七号, aujourd’hui on est le 7 ; 现在三点, il est trois heures. À la négation, il faut 不是 : 今天不是七号.',
   [['我妹妹六岁。', 'Ma petite sœur a six ans.'],
-   ['这个七块钱。', 'Celui-ci coûte sept yuans.']],
+   ['我的朋友小明七岁。', 'Mon ami Xiaoming a sept ans.']],
   ['我弟弟＿。', ['七岁', '是七', '七个'], 'Mon petit frère a sept ans.'])
 
 g(1032, 'Nombre + classificateur',
   'Entre un nombre et un nom, il faut un classificateur : 三本书, trois livres ; 五个人, cinq personnes. 这 et 那 en demandent un aussi : 这本书. Sans nom après, nombre + classificateur suffit : 我要两个.',
   [['他有两个女朋友！', 'Il a deux petites amies !'],
-   ['这个多少钱？', 'Combien coûte celui-ci ?']],
+   ['我家有八个人。', 'Nous sommes huit dans ma famille.']],
   ['他有＿。', ['十个朋友', '个十朋友', '十朋友个'], 'Il a dix amis.'])
 
 g(1013, 'Le classificateur emprunté : 杯',
@@ -288,9 +288,9 @@ g(1050, 'Donner un ordre ou demander',
 
 g(1030, 'Verbe + complément',
   'Beaucoup d’actions se disent avec un verbe et son complément, toujours dans cet ordre : 吃饭 (manger un repas), 喝茶 (boire du thé), 看书 (lire). Le complément ne passe jamais avant le verbe : 吃饭, pas 饭吃.',
-  [['我喜欢看书。', 'J’aime lire.'],
-   ['我们去喝茶吧。', 'Allons boire un thé.']],
-  ['他晚上在家＿。', ['看电视', '电视看', '看的电视'], 'Le soir, il regarde la télé à la maison.'])
+  [['我吃饭了。', 'J’ai mangé.'],
+   ['你喝什么？', 'Qu’est-ce que tu bois ?']],
+  ['我们＿吧！', ['吃饭', '饭吃', '吃的饭'], 'Allons manger !'])
 
 g(2017, '常 et 经常 : souvent',
   '常, 常常 et 经常 veulent dire « souvent ». Ils se placent devant le verbe : 我常常去书店. À la négation, on dit plutôt 不常 : 我不常看电视, je ne regarde pas souvent la télé.',
@@ -336,21 +336,21 @@ g(1055, 'Il y a : lieu + 有 + chose',
 
 g(1066, '呢 : en ce moment',
   '呢 à la fin de la phrase peut dire que l’action est en cours : 他睡觉呢, il est en train de dormir. On peut le combiner avec 在 ou 正在 : 他在睡觉呢.',
-  [['妈妈做饭呢。', 'Maman est en train de faire la cuisine.'],
-   ['别说话，孩子们睡觉呢。', 'Ne parle pas, les enfants dorment.']],
-  ['你等一下，我吃饭＿。', ['呢', '吗', '吧'], 'Attends un peu, je suis en train de manger.'])
+  [['妈妈吃饭呢。', 'Maman est en train de manger.'],
+   ['孩子们看电视呢。', 'Les enfants regardent la télé.']],
+  ['我吃饭＿，你来吧！', ['呢', '吗', '吧'], 'Je suis en train de manger, viens !'])
 
 g(1017, '在 et 正在 : être en train de',
   '在 ou 正在 devant un verbe disent que l’action est en cours : 我在吃饭, je suis en train de manger. 正在 insiste sur « juste maintenant ». À la négation, on dit 没在 : 我没在看电视.',
-  [['他正在上课。', 'Il est en cours en ce moment.'],
-   ['你在做什么？', 'Qu’est-ce que tu fais ?']],
-  ['妈妈＿做饭。', ['正在', '再', '正再'], 'Maman est en train de faire la cuisine.'])
+  [['他正在看电影。', 'Il est en train de regarder un film.'],
+   ['你在说什么？', 'Qu’est-ce que tu dis ?']],
+  ['妈妈＿吃饭。', ['正在', '再', '正再'], 'Maman est en train de manger.'])
 
 g(1065, '在 ou 正在 + verbe + 呢',
   'On peut dire « en train de » deux fois dans la même phrase : 在 (ou 正在) devant le verbe, et 呢 à la fin : 我在休息呢, je suis en train de me reposer. C’est très courant à l’oral.',
-  [['他正在打电话呢。', 'Il est au téléphone en ce moment.'],
-   ['我们在上课呢。', 'Nous sommes en cours.']],
-  ['小明在睡觉＿，别说话。', ['呢', '吗', '吧'], 'Xiaoming est en train de dormir, ne parle pas.'])
+  [['他正在说话呢。', 'Il est en train de parler.'],
+   ['我们在吃饭呢。', 'Nous sommes en train de manger.']],
+  ['小明在看电视＿。', ['呢', '吗', '吧'], 'Xiaoming est en train de regarder la télé.'])
 
 g(2016, '已经, 还, 快要, 正 : le moment d’une action',
   'Ces adverbes se placent devant le verbe. 已经 : déjà (souvent avec 了). 还 : encore, toujours. 快, 快要 : bientôt. 正 : juste en ce moment. 有时候 : parfois.',
@@ -398,9 +398,9 @@ g(1012, 'Les classificateurs : 个, 本, 件, 口, 块',
 
 g(2035, 'Le nom sous-entendu : 我的, 红的',
   'Avec 的, on peut ne pas répéter le nom : 这个是我的, celui-ci est à moi ; 我要红的, je veux le rouge ; 卖东西的, celui qui vend.',
-  [['这本书是老师的。', 'Ce livre est au professeur.'],
-   ['我不要大的，我要小的。', 'Je ne veux pas le grand, je veux le petit.']],
-  ['这件衣服不是我＿。', ['的', '了', '是'], 'Ce vêtement n’est pas à moi.'])
+  [['这个不是我的，是她的。', 'Celui-ci n’est pas à moi, il est à elle.'],
+   ['那个红的是我的。', 'Le rouge, là-bas, est à moi.']],
+  ['这个不是我＿。', ['的', '了', '是'], 'Celui-ci n’est pas à moi.'])
 
 g(1054, 'Ce qu’il y a à un endroit : lieu + 是 + chose',
   'Pour dire ce qui se trouve à un endroit : le lieu, puis 是, puis la chose : 前边是学校, devant, c’est l’école. Avec 是, on sait déjà qu’il y a quelque chose et on dit ce que c’est. Avec 有, on dit qu’il y a quelque chose.',
@@ -453,8 +453,8 @@ g(1062, 'Une action finie : 了',
 g(2036, 'Deux verbes à la suite pour le même sujet',
   'Plusieurs verbes peuvent se suivre pour le même sujet, sans mot pour les relier : 过去找你, passer te voir ; 回家休息, rentrer se reposer ; 打电话问, appeler pour demander. L’ordre est celui des actions.',
   [['我回家吃饭。', 'Je rentre manger à la maison.'],
-   ['他打电话叫出租车。', 'Il appelle un taxi par téléphone.']],
-  ['下课以后，我去朋友家＿他。', ['看', '在', '是'], 'Après le cours, je vais voir mon ami chez lui.'])
+   ['你来我家吃饭吧！', 'Viens manger chez moi !']],
+  ['我去朋友家＿他。', ['看', '在', '是'], 'Je vais voir mon ami chez lui.'])
 
 g(2041, 'Et cetera : 什么的',
   '什么的 à la fin d’une liste veut dire « etc., ce genre de choses » : 我买了苹果、牛奶什么的, j’ai acheté des pommes, du lait, ce genre de choses.',
@@ -580,15 +580,15 @@ g(2038, 'Un groupe de mots qui sert de nom',
 
 g(1004, '会 et 能 : savoir, pouvoir',
   '会 + verbe : savoir faire, après l’avoir appris : 我会说汉语. 会 dit aussi « il est probable que » : 明天会下雨. 能 + verbe : pouvoir, être capable, en avoir la possibilité : 我今天不能去.',
-  [['我会做饭。', 'Je sais cuisiner.'],
-   ['你明天能来吗？', 'Tu peux venir demain ?']],
-  ['他＿说一点儿汉语。', ['会', '是', '在'], 'Il sait parler un peu chinois.'])
+  [['我妈妈会说汉语。', 'Ma mère sait parler chinois.'],
+   ['你能来我家吗？', 'Tu peux venir chez moi ?']],
+  ['他＿说汉语。', ['会', '是', '在'], 'Il sait parler chinois.'])
 
 g(2039, 'Une action comme sujet : 学汉语很有意思',
   'Un verbe et son complément peuvent former un groupe qui sert de sujet ou de complément : 学汉语很有意思, apprendre le chinois, c’est intéressant ; 我喜欢看电影, j’aime voir des films.',
-  [['每天跑步很好。', 'Courir tous les jours, c’est bien.'],
-   ['他喜欢打篮球。', 'Il aime jouer au basket.']],
-  ['＿很快乐。', ['和朋友玩', '朋友和玩', '玩和朋友'], 'Jouer avec ses amis, c’est très gai.'])
+  [['学汉语很好。', 'Apprendre le chinois, c’est bien.'],
+   ['他喜欢看电影。', 'Il aime regarder des films.']],
+  ['＿很好。', ['和朋友说汉语', '朋友和说汉语', '说汉语和朋友'], 'Parler chinois avec des amis, c’est très bien.'])
 
 g(1041, 'Combien de fois : verbe + nombre + 次',
   'Pour dire combien de fois on fait une action, on met le nombre et 次 (ou 下) après le verbe : 我去了两次, j’y suis allé deux fois. 一下 adoucit : 看一下, jeter un œil.',
@@ -616,8 +616,8 @@ g(1058, 'Deux compléments : 问你一个问题',
 
 g(1022, '和 et 对 : avec, à',
   '和 + une personne, avant le verbe : avec. 我和朋友说话, je parle avec un ami. 对 + une personne : à, envers. 他对我说, il me dit ; 老师对我们很好, le professeur est très gentil avec nous.',
-  [['我想和你一起去。', 'Je veux y aller avec toi.'],
-   ['他对我笑了笑。', 'Il m’a souri.']],
+  [['我想和你说话。', 'Je veux te parler.'],
+   ['你对他说了什么？', 'Qu’est-ce que tu lui as dit ?']],
   ['他＿我很好。', ['对', '是', '很'], 'Il est très gentil avec moi.'])
 
 g(1031, 'Un sujet et son verbe, à l’intérieur de la phrase',
@@ -652,9 +652,9 @@ g(2037, 'Inviter quelqu’un à faire : 请你吃饭',
 
 g(1006, '可以 : pouvoir (avoir le droit)',
   '可以 + verbe : avoir le droit, pouvoir, être possible. 我可以进来吗？, je peux entrer ? Pour répondre non, on dit plutôt 不行 ou 不可以. Pour demander une permission, 可以 est le mot le plus courant.',
-  [['你可以坐这儿。', 'Tu peux t’asseoir ici.'],
-   ['我可以看看吗？', 'Je peux regarder ?']],
-  ['这儿＿说话吗？', ['可以', '是', '很'], 'On peut parler ici ?'])
+  [['你可以去。', 'Tu peux y aller.'],
+   ['你可以叫我小明。', 'Tu peux m’appeler Xiaoming.']],
+  ['我＿看电视吗？', ['可以', '是', '很'], 'Je peux regarder la télé ?'])
 
 g(1037, 'Un verbe ou un adjectif comme cœur de la phrase',
   'Le cœur de la phrase est souvent un verbe (他来了) ou un adjectif (我累). Devant, on met les adverbes : 有点儿累, 非常忙, 不来. Pas de 是 devant un adjectif.',
@@ -780,15 +780,15 @@ g(2008, '这么, 那么, 这样, 那样, 每',
 
 g(1061, '……，还…… : et en plus',
   '还 relie deux actions ou deux choses, au sens de « et aussi, en plus ». Il se place devant le second verbe : 我买了苹果，还买了牛奶, j’ai acheté des pommes, et aussi du lait.',
-  [['他会说汉语，还会写汉字。', 'Il sait parler chinois, et aussi écrire les caractères.'],
-   ['我们吃了饭，还喝了茶。', 'Nous avons mangé, et aussi bu du thé.']],
-  ['我去了商店，＿去了书店。', ['还', '也是', '都还'], 'Je suis allée au magasin, et aussi à la librairie.'])
+  [['我们吃了饭，还看了电影。', 'Nous avons mangé, et aussi vu un film.'],
+   ['她有两个哥哥，还有一个妹妹。', 'Elle a deux grands frères, et aussi une petite sœur.']],
+  ['我去了小红家，＿去了小明家。', ['还', '也是', '都还'], 'Je suis allé chez Xiaohong, et aussi chez Xiaoming.'])
 
 g(2074, '过 : l’avoir déjà vécu',
   'Verbe + 过 : avoir déjà fait l’expérience de quelque chose. 我去过中国, je suis déjà allée en Chine. Négation : 没 + verbe + 过 : 我没看过, je ne l’ai jamais vu.',
-  [['我吃过这个菜。', 'J’ai déjà mangé ce plat.'],
-   ['他没坐过飞机。', 'Il n’a jamais pris l’avion.']],
-  ['你去＿那个商店吗？', ['过', '着', '了过'], 'Tu es déjà allé dans ce magasin ?'])
+  [['我看过这个电影。', 'J’ai déjà vu ce film.'],
+   ['他没去过中国。', 'Il n’est jamais allé en Chine.']],
+  ['你去＿小红家吗？', ['过', '着', '了过'], 'Tu es déjà allé chez Xiaohong ?'])
 
 g(1059, 'Deux phrases côte à côte, sans mot pour les relier',
   'Souvent, deux phrases se suivent sans « et », « mais » ou « donc » : le sens suffit. 我看见他了，他没看见我, je l’ai vu, (mais) il ne m’a pas vu. La virgule chinoise (，) les sépare.',
@@ -846,15 +846,15 @@ g(2057, '别 et 不要 : ne… pas !',
 
 g(2076, 'Environ : 几 dans un nombre',
   '几 dans un nombre veut dire « quelques » (de 2 à 9) : 十几个, une bonne dizaine (11 à 19) ; 几十个, quelques dizaines ; 几个人, quelques personnes. Ce n’est pas une question.',
-  [['教室里有二十几个学生。', 'Il y a une vingtaine d’élèves dans la classe.'],
-   ['我买了几本书。', 'J’ai acheté quelques livres.']],
-  ['我等了他十＿分钟。', ['几', '多少', '个'], 'Je l’ai attendu une bonne dizaine de minutes.'])
+  [['我们家有十几个人。', 'Nous sommes une bonne dizaine dans ma famille.'],
+   ['我看了几个电影。', 'J’ai vu quelques films.']],
+  ['他有三十＿个朋友。', ['几', '多少', '个'], 'Il a une trentaine d’amis.'])
 
 g(2033, 'Les petits mots de fin : 的, 啊, 吧, 呢',
   'À la fin d’une phrase : 的 rend sûr (他会来的, il viendra, c’est sûr) ; 啊 rend plus vivant (好啊 !, d’accord !) ; 吧 suppose (你是小红吧？, tu es Xiaohong, non ?) ; 呢 insiste (还早呢 !, il est encore tôt !).',
-  [['他会来的。', 'Il viendra, c’est sûr.'],
-   ['你是新来的同学吧？', 'Tu es le nouveau, non ?']],
-  ['别忘了，明天他会来＿。', ['的', '了', '过'], 'N’oublie pas, il viendra demain, c’est sûr.'])
+  [['我们去吃饭吧。', 'Allons manger.'],
+   ['他是中国人啊！', 'Ah, il est chinois !']],
+  ['我们去吃饭＿！', ['吧', '吗', '呢'], 'Allons manger !'])
 
 g(2054, 'Un peu plus : adjectif + 一点儿',
   'Après un adjectif, 一点儿 veut dire « un peu plus » : 小一点儿, un peu plus petit ; 便宜一点儿, un peu moins cher. Attention : 有点儿 se met avant l’adjectif et se plaint (有点儿大, un peu trop grand).',
