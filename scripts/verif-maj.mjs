@@ -149,14 +149,27 @@ try {
   await pause(800)
   controle('hors ligne : caractères au pinceau', (await js(`document.querySelectorAll('.station .brush path').length`)) > 0)
   await photo('station')
+  // Les étapes « Écrire » demandent un vrai tracé au doigt : on les retire, puis on reprend la station
+  await js(`(() => { const s = JSON.parse(localStorage['xue:v2']); s.lesson.steps = s.lesson.steps.filter((e) => !e.startsWith('ecrire:')); localStorage['xue:v2'] = JSON.stringify(s) })()`)
+  await ouvrir()
+  await onglet(1)
+  await js(`document.querySelector('.quai-btn').click()`)
+  await pause(800)
   const bilan = await js(`(async () => {
     const pause = (ms) => new Promise((r) => setTimeout(r, ms))
-    const clic = (t) => [...document.querySelectorAll('button')].find((b) => b.textContent.includes(t))?.click()
+    const clic = (t) => { const b = [...document.querySelectorAll('button')].find((b) => b.textContent.includes(t)); b?.click(); return !!b }
     let i = 0
     for (; i < 80 && document.querySelector('.session-main'); i++) {
       const m = document.querySelector('.session-main')
       if (m.querySelector('.intro-actions')) clic('on pratique')
-      else if (m.querySelector('.station')) clic('Continuer')
+      else if (m.querySelector('.ordre-bloc')) {
+        for (const b of m.querySelectorAll('.ordre-bloc:not(:disabled)')) b.click()
+        await pause(100)
+        clic('Vérifier')
+        await pause(300)
+        document.querySelector('.result .btn-primary')?.click()
+      }
+      else if (m.querySelector('.station')) clic('Découvrir') || clic('compris') || clic('Continuer')
       else if (m.querySelector('.gram')) clic('toi')
       else { m.querySelector('.choice')?.click(); clic('Je ne sais pas'); clic('Montre-moi'); await pause(300); document.querySelector('.result .btn-primary')?.click() }
       await pause(450)

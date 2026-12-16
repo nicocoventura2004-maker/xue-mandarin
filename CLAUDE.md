@@ -8,6 +8,7 @@ PWA en français pour apprendre le mandarin HSK 3 sur iPhone. Vite, React, TypeS
 - `npm run typecheck` puis `npm run build`
 - `npm run phrases` : toutes les phrases chinoises avec leur pinyin, à relire (`npm run phrases -- 得` pour filtrer)
 - `npm run voix` : fait les sons Azure qui manquent dans `public/audio` (clé dans `azure.env`, jamais versionné). À relancer après tout changement de texte chinois, sinon un test échoue
+- `npm run sources` : refait `sources.csv`, le tableau de contrôle des sources (une ligne par mot, exemple, phrase de grammaire et réplique). À relancer après tout changement de contenu, sinon un test échoue
 - `npm run verif` : avant de publier, simule dans Chrome la mise à jour depuis la version en ligne, le hors ligne et les petits écrans
 
 Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests passent.
@@ -15,13 +16,14 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 ## Fichiers clés
 - `src/data/hsk3.ts` : mots, une ligne par mot, format décrit en tête du fichier
 - `src/data/officiel.ts` : listes officielles (500 mots, 250 caractères à écrire, 96 points de grammaire), ne pas modifier à la main
-- `src/data/grammaire.ts` : les 96 points de grammaire ; `src/lib/programme.ts` : mots au programme et caractères à tracer
+- `src/data/grammaire.ts` : les 96 points de grammaire ; `src/lib/programme.ts` : mots au programme (niveau 3, plus les mots des niveaux 1 et 2 placés dans une station) et caractères à tracer
 - `src/data/metro.ts` : lignes, stations et dialogues (format en tête du fichier) ; `src/lib/metro.ts` : trajet du jour, étapes d'une station, score
 - `src/screens/Metro.tsx` : plan ; `src/screens/Lesson.tsx` : déroulé d'une station ; `src/screens/Session.tsx` : révisions seulement
 - `src/lib/phrase.ts` : pinyin des phrases entières, avec les exceptions (得, 地, 还…). Toute nouvelle phrase est à relire avec son pinyin
 - `src/lib/store.ts` : état et sauvegarde (localStorage, clé `xue:v2`)
 - `src/lib/migrate.ts` : lecture des anciennes sauvegardes
 - `src/lib/srs.ts` : révisions (FSRS) et file de la session
+- `src/lib/niveau.ts` et `src/screens/Niveau.tsx` : test de niveau des niveaux 1 et 2, mots à apprendre et vérifications du jour (voir `PLAN.md`, partie 7)
 - `src/lib/audio.ts` : voix Azure, liste des textes lus, nom des fichiers son ; `src/lib/speech.ts` : lecture (son enregistré, sinon voix du téléphone), cache hors ligne, reconnaissance vocale
 - `src/lib/update.ts` : mises à jour automatiques, jamais pendant une session ou une station
 - `src/exercises/`, `src/screens/` : exercices et pages

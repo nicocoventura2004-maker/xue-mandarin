@@ -1,12 +1,18 @@
 # Plan Xué 学
 
-Version du 15 décembre 2026. Ce fichier dit où en est le projet, ce qui est décidé et ce qui reste à faire. `CLAUDE.md` donne les commandes, les fichiers et les règles. Les deux se tiennent à jour à chaque étape.
+Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est décidé et ce qui reste à faire. `CLAUDE.md` donne les commandes, les fichiers et les règles. Les deux se tiennent à jour à chaque étape.
 
 ## 0. Reprendre le projet (à lire en premier)
 
 ### Où on en est
-- **En ligne :** étapes 0 à 3, 5 et 6 (voir partie 9). L'app a les révisions, 87 stations de métro, 96 points de grammaire, le mode silencieux, le bouton feedback et le tigre animé.
-- **À faire ensuite :** l'étape 4, le test de niveau (partie 7). Son principe est proposé, pas encore validé : le faire valider avant de coder.
+- **En ligne :** étapes 0 à 3, 5 et 6 (voir partie 9) : révisions, 87 stations de métro, 96 points de grammaire, mode silencieux, bouton feedback, tigre animé.
+- **Fait la nuit du 15 au 16 décembre, en commits locaux, pas encore publié :**
+  - 174 stations de 3 ou 4 mots, dialogues de 4 répliques, nouveau déroulé partout (partie 6) ; la démo `?demo` est retirée ;
+  - révisions : un exercice par carte, la production d'abord, exercice « Quel ton entends-tu ? » ;
+  - 422 fiches des mots des niveaux 1 et 2 qui manquaient, avec leurs sons ;
+  - test de niveau, version courte (partie 7) ;
+  - tableau de contrôle des sources, `sources.csv` (partie 5).
+- **À faire ensuite :** relire les dialogues et les nouvelles fiches (partie 5), essayer sur iPhone, puis publier avec l'accord du propriétaire.
 - **Jamais fait :** les essais sur un vrai iPhone (partie 11) et une relecture par un sinophone.
 
 ### Pour qui
@@ -48,7 +54,7 @@ Le propriétaire colle le rapport. Chaque entrée indique la page, le mot, l'exe
 - **Étages chinois :** 八层 est le septième étage français.
 - **« Montre-moi » compte comme une erreur.** Une question ratée ne revient qu'une fois dans une station, sinon on pouvait rester coincé.
 - **Effets React :** ne pas renvoyer le résultat de `scrollTo`, certains navigateurs donnent une promesse que React refuse.
-- **Git sous Windows** affiche des avertissements LF/CRLF : sans conséquence.
+- **Git sous Windows** affiche des avertissements LF/CRLF : sans conséquence. Seule exception, `sources.csv` est marqué `-text` dans `.gitattributes`, car un test le compare octet par octet.
 
 ## 1. Objectif
 
@@ -146,23 +152,35 @@ L'app est hébergée sur GitHub Pages, qui n'a pas de serveur. Un script Google 
 
 **Limite :** des agents basés sur le même modèle peuvent faire la même erreur. Pour la réduire, les sources écrites passent avant l'avis d'une IA. Un modèle différent (par exemple DeepSeek) n'était pas disponible pour cette relecture. Pour le pinyin, la liste officielle l'emporte sur l'avis des relecteurs. Si un sinophone est disponible un jour, 50 phrases au hasard donneront une bonne idée de la qualité.
 
-Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou **douteux**. Résultat de l'étape 2 : 69 fiches corrigées après relecture (phrases trop difficiles, tournures traduites mot à mot, étages chinois mal convertis), 5 exercices de grammaire ambigus refaits. Les 87 dialogues des stations sont rédigés par IA pour l'app, puis relus par un second agent : 25 corrigés. Un feedback « Chinois faux » remet la fiche en vérification. Dans l'app, la fiche de chaque mot (Lexique) affiche sa source et son statut. Un tableau complet pour contrôle, promis au propriétaire, reste à fournir.
+Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou **douteux**. Résultat de l'étape 2 : 69 fiches corrigées après relecture (phrases trop difficiles, tournures traduites mot à mot, étages chinois mal convertis), 5 exercices de grammaire ambigus refaits. Les dialogues des stations sont rédigés par IA pour l'app, puis relus par IA. Un feedback « Chinois faux » remet la fiche en vérification. Dans l'app, la fiche de chaque mot (Lexique) affiche sa source et son statut.
+
+**Tableau de contrôle :** `sources.csv`, à ouvrir dans Excel ou Google Sheets. Une ligne par mot, exemple, phrase de grammaire et réplique de dialogue, avec chinois, pinyin, français, source et statut. `npm run sources` le refait ; un test échoue s'il n'est plus à jour.
+
+**Ajouts du 16 décembre, moins sûrs que le reste :**
+- les 174 dialogues réécrits pour les nouvelles stations (rédigés et relus par IA) ;
+- les 422 fiches des niveaux 1 et 2 (section « Bases » de `hsk3.ts`), rédigées par IA puis vérifiées par un script : pinyin de la liste officielle, caractères des niveaux 1 à 3, mot présent dans l'exemple, pas de doublon. Le même modèle a écrit et relu : à faire relire en priorité.
 
 ## 6. Leçons au format métro
 
 ### Une station = une leçon d'environ 3 minutes
-1. Un mini-dialogue de deux répliques. Le pinyin et la traduction s'affichent à la demande.
-2. Six ou sept mots, sans ceux déjà vus : sens, son, pinyin, ordre des traits, exemple. « Je le connais déjà » envoie le mot directement en révision espacée.
-3. Un ou deux points de grammaire, avec deux exemples et un exercice à trou.
-4. Une question par mot (cinq au plus) : sens, écoute, pinyin, retrouver les caractères, tracé, à tour de rôle.
-5. Les mots reviennent dans les révisions le lendemain.
+1. **La scène :** un dialogue de 4 répliques qui contient tous les mots de la station. Pinyin et traduction à la demande.
+2. **Les mots** (3 ou 4), sans ceux déjà vus : sens, son, pinyin, exemple. « Je le connais déjà » l'envoie directement en révision.
+3. **Écrire** 1 ou 2 caractères du programme d'écriture, chacun appris dans une seule station.
+4. **La grammaire** vue dans la scène : une réplique à trou.
+5. **Une question par mot**, dans un ordre fixe : écoute, pinyin, retrouver les caractères, pinyin.
+6. **Le tracé** de mémoire des mots qui ont un caractère à écrire.
+7. **Remettre une réplique dans l'ordre**, puis réécouter la scène.
+8. Les mots reviennent dans les révisions le lendemain.
 
-**Résultat :** 87 stations, 540 mots (les 500 du niveau 3 et 40 des niveaux 1 et 2) et 96 points de grammaire, chacun une seule fois. Des tests le vérifient.
+**Résultat :** 174 stations, 540 mots (les 500 du niveau 3 et 40 des niveaux 1 et 2) et 96 points de grammaire, chacun une seule fois. 216 caractères à écrire sont répartis dans les stations ; les 34 autres sont dans le test de niveau. Des tests le vérifient.
+
+Format d'une station : en tête de `src/data/metro.ts`. Les identifiants `matin`, `matin-2`… ne changent plus une fois publiés.
 
 ### Fonctionnement, pour le code
 - La leçon en cours est dans la sauvegarde (`lesson`). Chaque étape est un texte court, par exemple `dialogue`, `mot:搬家`, `grammaire:27`, `sens:拿` ou `trace:沙发`. Un `!` devant signale une question déjà ratée une fois : elle ne compte plus dans le score.
 - L'étape est enregistrée dès qu'elle est passée : fermer l'app ne fait rien perdre. Si une mise à jour retire un mot, son étape est ignorée.
 - Une station est réussie dès qu'elle est finie. Un terminus demande 7 bonnes réponses sur 10, et ne repose pas les questions ratées.
+- Révisions : un seul exercice par carte, produire avant de reconnaître (tracé, puis pinyin, oral, sens). La carte pinyin alterne « écris le pinyin » et « Quel ton entends-tu ? » ; en mode silencieux, cette question devient « Quels sont les tons de ce mot ? ». 60 révisions par jour au plus.
 - Dans une ligne, les stations s'ouvrent dans l'ordre. Une correspondance s'ouvre quand la station d'avant est faite sur les deux lignes.
 - Le trajet du jour reprend la leçon en cours, sinon choisit la ligne la moins avancée, différente de la dernière.
 - Durée des révisions : le temps choisi dans Réglages, moins 4 minutes si la station du jour n'est pas faite (3 minutes au moins).
@@ -180,7 +198,7 @@ Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou *
 | Ville | Lignes | Mots nouveaux | Points de grammaire | Stations environ |
 |---|---|---|---|---|
 | HSK 1 et 2 | 5 | 500 | 148 | selon le test de niveau |
-| HSK 3, Chengdu | 6 | 500 | 96 | 87 |
+| HSK 3, Chengdu | 6 | 500 | 96 | 174 |
 | HSK 4 | 7 (science et technologie en plus) | 1 000 | 95 | 165 |
 
 - On change de ville après avoir réussi les terminus, puis un test final. La mascotte prend le train.
@@ -199,23 +217,23 @@ Révisions, 5 min. Une station, 3 à 4 min. Bilan avec la mascotte, 1 min.
 
 ## 7. Test de niveau
 
-Le test ne peut pas prouver qu'elle connaît chacun des 498 mots des niveaux 1 et 2. Il estime son niveau, puis l'app vérifie le reste petit à petit.
+Fait le 16 décembre, version courte : les mots à apprendre vont dans les révisions, sans stations. Code : `src/lib/niveau.ts` et `src/screens/Niveau.tsx`. Le HSK 3.0 suppose connus les mots des niveaux 1 et 2 : 422 d'entre eux ne sont dans aucune station, c'est eux que le test trie.
 
-1. **Échantillon de 40 mots**, environ 5 minutes : 20 de niveau 1 et 20 de niveau 2, répartis par thème et par difficulté. Elle voit le mot et choisit le sens, ou écrit le pinyin. Un bouton « Je ne sais pas » évite les réponses au hasard.
+1. **40 mots**, environ 5 minutes : 20 de niveau 1, puis 20 de niveau 2. Elle voit le mot et choisit son sens parmi quatre, ou touche « Je ne sais pas ».
 2. **Résultat par niveau :**
    - 18 sur 20 ou plus : les autres mots du niveau sont **présumés connus** ;
-   - entre 12 et 17 : elle trie rapidement les mots du niveau, « je connais » ou « à apprendre » ;
-   - moins de 12 : le niveau est ajouté aux leçons.
-3. **Vérification discrète :** 5 mots présumés connus se glissent chaque jour dans les révisions. En trois mois environ, tous les mots manquants sont passés en revue. Un mot raté rejoint les mots à apprendre.
+   - de 12 à 17 : elle touche, dans la grille des autres mots du niveau, ceux qu'elle ne connaît pas ;
+   - moins de 12 : tous les mots du niveau sont à apprendre.
+3. **Écriture :** 8 mots à tracer de mémoire, pris parmi les 34 caractères à écrire qu'aucune station ne fait tracer. Un mot mal tracé est à apprendre ; moins de 6 sur 8, tous ces mots le sont.
+4. **Chaque jour :** 5 mots à apprendre entrent dans les révisions (les mots ratés d'abord), et 5 mots présumés connus sont vérifiés au début des révisions (« Je savais » ou « Je ne savais pas »). Un mot raté devient le prochain mot à apprendre.
 
-Tout mot raté pendant le test est à apprendre, quel que soit le score. Lire et écrire étant deux choses différentes, les 250 caractères à tracer sont évalués à part. Les seuils seront ajustés après son premier test.
+Le test est proposé sur l'accueil tant qu'il n'est ni fait ni remis à plus tard. Il se fait ou se refait dans les Réglages, qui affichent aussi le bilan. Les mots présumés connus ne sont pas dans `introduced` : les statistiques ne les comptent pas comme appris. Sauvegarde : champ `niveau` de `AppState`, lu par `migrate.ts`.
 
-### Avant de coder (étape 4)
-- **À faire valider :** ce principe, et ce que fait l'app si un niveau est « ajouté aux leçons ». Créer la ville HSK 1 et 2 (environ 450 mots et 148 points de grammaire) est un gros travail de contenu. Version courte possible : mettre les mots ratés dans les révisions, sans stations.
-- **Contenu manquant :** environ 450 mots des niveaux 1 et 2 ne sont pas dans `hsk3.ts`. Liste à prendre dans [hsk-2025-data](https://github.com/chelsea6502/hsk-2025-data), puis traductions, exemples et vérification comme en partie 5. Commencer par là : sans ces fiches, ni le test ni le tri ne sont possibles.
-- **Attention :** les tests imposent que chaque mot au programme (niveaux 1 à 3, `inProgram`) soit dans une station. Il faudra distinguer les mots réservés au test.
-- **Sauvegarde :** prévoir les mots présumés connus et le résultat du test dans `AppState`, avec `migrate.ts` et un test. Ne pas les mettre dans `introduced`, sinon les statistiques et les révisions les compteraient comme appris.
-- **Réutilisable :** `WordChoice` et `PinyinCard` pour les questions, `markKnown` pour le tri, `EndScreen` pour le résultat.
+**Limites, à revoir après son premier test :**
+- le test vérifie la lecture (le sens), pas le pinyin ni les tons ;
+- la grille de tri est longue (environ 250 mots au niveau 1) ;
+- les seuils sont des estimations ;
+- un test refait le même jour ajoute 5 mots de plus aux révisions.
 
 ## 8. Mascotte
 
@@ -234,13 +252,13 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 | 1. Feedback (en ligne, à essayer sur iPhone) | Bouton, contexte, file hors ligne, tableau, rapport | Un feedback envoyé d'un vrai iPhone arrive dans le tableau et le rapport par e-mail |
 | 2. Contenu (en ligne) | 500 mots, 96 points de grammaire, sources, vérification | Aucun mot officiel manquant, chaque fiche a une source et un statut |
 | 3. Leçons et métro (en ligne) | Stations, plan, trajet du jour, mode silencieux | Une station se fait en entier hors ligne et reprend après fermeture |
-| 4. Test de niveau (**prochaine étape**) | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |
+| 4. Test de niveau (fait, pas encore publié) | Échantillon, tri, vérification discrète | Les trois cas de résultat sont testés |
 | 5. Mascotte (en ligne) | Humeurs et animations du tigre | Chaque réaction se déclenche au bon moment |
 | 6. Design (en ligne) | Écrans, icône, modes clair et sombre | Comparaison des écrans avec la maquette |
 
 Le feedback passe en premier pour qu'elle puisse signaler les problèmes dès le début. Chaque étape est validée avant publication.
 
-Après l'étape 4 : choisir la ville suivante et préparer le HSK 4 (partie 6), une fois le HSK 3 bien essayé.
+Ensuite : choisir la ville suivante et préparer le HSK 4 (partie 6), une fois le HSK 3 bien essayé.
 
 ## 10. Règles à respecter
 
@@ -259,8 +277,9 @@ Rien de ceci n'a pu être vérifié par Claude :
 - La place du bouton feedback pendant le tracé.
 - Les boutons collés en bas de l'écran, avec la barre d'accueil de l'iPhone.
 - Une station de bout en bout : dure-t-elle vraiment environ 3 minutes ?
+- Le test de niveau en entier, et la grille de tri au doigt.
 
 ## 12. Reste à décider
 
-1. Le principe du test de niveau (partie 7).
+1. Les seuils du test de niveau, après son premier test (partie 7).
 2. Quelles villes après Chengdu ?
