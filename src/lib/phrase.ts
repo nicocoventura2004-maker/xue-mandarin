@@ -39,13 +39,16 @@ function lecture(zh: string, i: number): string | undefined {
       return 'gèng'
     case '没':
       return 'méi'
+    case '过':
+      // Après un verbe, l'expérience passée (去过, 吃过) se lit sans ton ; 过来, 过河 gardent guò.
+      return /[看去吃见喝坐来养诉骑找学听用做住玩写读买试说问到]$/.test(avant) && !/^[来去河马年节日]/.test(apres) ? 'guo' : undefined
   }
 }
 
 const PUNCT: Record<string, string> = { '，': ',', '。': '.', '！': ' !', '？': ' ?', '、': ',', '：': ' :', '；': ' ;' }
 
 /** « 你好！ » → « Nǐ hǎo ! », syllabe par syllabe, en fusionnant l'erhua (哪儿 → nǎr, pas nǎ ér). */
-export function phrasePinyin(zh: string): string {
+export function phrasePinyin(zh: string, majuscules = true): string {
   const parts: string[] = []
   const all = pinyin(zh, { type: 'all' })
   for (let i = 0; i < all.length; i++) {
@@ -60,6 +63,24 @@ export function phrasePinyin(zh: string): string {
     .replace(/\s*([，。！？、：；])\s*/g, (_, p: string) => PUNCT[p] + ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/([.!?]\s+)(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase())
-  return s.charAt(0).toUpperCase() + s.slice(1)
+  if (!majuscules) return s
+  return s.replace(/([.!?]\s+)(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase()).replace(/^./, (c) => c.toUpperCase())
+}
+
+// Un petit mot de grammaire cité seul se lit le plus souvent sans ton (了 le, 过 guo…).
+const SEUL: Record<string, string> = { 了: 'le', 地: 'de', 得: 'de', 着: 'zhe', 过: 'guo', 子: 'zi' }
+
+/**
+ * Un texte français coupé en morceaux : le chinois qu'il cite, avec son pinyin, et le reste.
+ * Une autre lecture s'écrit entre accolades juste après le chinois : 得{děi}, 过{guò}.
+ */
+export function morceauxChinois(texte: string): { txt: string; py?: string }[] {
+  return texte
+    .split(/(\p{Script=Han}(?:[\p{Script=Han}，、]*\p{Script=Han})?(?:\{[^}]*\})?)/u)
+    .filter(Boolean)
+    .map((m) => {
+      const [, txt, lu] = /^(\p{Script=Han}.*?)(?:\{([^}]*)\})?$/u.exec(m) ?? []
+      if (!txt) return { txt: m }
+      return { txt, py: lu ?? SEUL[txt] ?? phrasePinyin(txt, false) }
+    })
 }

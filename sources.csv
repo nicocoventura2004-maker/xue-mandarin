@@ -38,7 +38,7 @@ exemple;老人;她把自己的位子让给了一个老人。;Tā bǎ zì jǐ de 
 mot;名人;名人;míngrén;célébrité;CFDICT;relu;3
 exemple;名人;他是我们城市的名人。;Tā shì wǒ men chéng shì de míng rén.;C'est une célébrité dans notre ville.;IA;relu;3
 mot;男人;男人;nánrén;homme;CFDICT;sourcé;3
-exemple;男人;这是我见过的最高的男人了。;Zhè shì wǒ jiàn guò de zuì gāo de nán rén le.;C'est l'homme le plus grand que j'aie jamais vu.;Tatoeba 334404;sourcé;3
+exemple;男人;这是我见过的最高的男人了。;Zhè shì wǒ jiàn guo de zuì gāo de nán rén le.;C'est l'homme le plus grand que j'aie jamais vu.;Tatoeba 334404;sourcé;3
 mot;女人;女人;nǚrén;femme;CFDICT;sourcé;3
 exemple;女人;我看见一个穿黑衣服的女人。;Wǒ kàn jiàn yí gè chuān hēi yī fu de nǚ rén.;J'ai vu une femme habillée en noir.;Tatoeba 333954;sourcé;3
 mot;咱们;咱们;zánmen;nous (toi et moi compris);CFDICT;sourcé;3
@@ -220,7 +220,7 @@ exemple;经过;我每天都经过这个公园。;Wǒ měi tiān dōu jīng guò 
 mot;离开;离开;líkāi;quitter, partir;IA;relu;3
 exemple;离开;他昨天离开了北京。;Tā zuó tiān lí kāi le Běi jīng.;Il a quitté Pékin hier.;IA;relu;3
 mot;国家;国家;guójiā;pays;IA;relu;3
-exemple;国家;你去过几个国家？;Nǐ qù guò jǐ gè guó jiā ?;Combien de pays as-tu visités ?;IA;relu;3
+exemple;国家;你去过几个国家？;Nǐ qù guo jǐ gè guó jiā ?;Combien de pays as-tu visités ?;IA;relu;3
 mot;世界;世界;shìjiè;monde;IA;relu;3
 exemple;世界;世界上有很多有意思的地方。;Shì jiè shàng yǒu hěn duō yǒu yì si de dì fang.;Il y a beaucoup d'endroits intéressants dans le monde.;IA;relu;3
 mot;黄河;黄河;Huánghé;le fleuve Jaune;IA;relu;
@@ -804,7 +804,7 @@ exemple;差不多;她差不多和你一样高。;Tā chà bu duō hé nǐ yí y�
 mot;大概;大概;dàgài;"environ ; probablement";CFDICT;sourcé;3
 exemple;大概;我大概懂了。;Wǒ dà gài dǒng le.;J'ai à peu près compris.;Tatoeba 333776;sourcé;3
 mot;到处;到处;dàochù;partout;CFDICT;sourcé;3
-exemple;到处;我到处都找过了。;Wǒ dào chù dōu zhǎo guò le.;J'ai cherché partout.;Tatoeba 1313509;sourcé;3
+exemple;到处;我到处都找过了。;Wǒ dào chù dōu zhǎo guo le.;J'ai cherché partout.;Tatoeba 1313509;sourcé;3
 mot;方法;方法;fāngfǎ;méthode, moyen;CFDICT;sourcé;3
 exemple;方法;我想那是最好的方法。;Wǒ xiǎng nà shì zuì hǎo de fāng fǎ.;Je pense que c'est la meilleure méthode.;Tatoeba 441501;sourcé;3
 mot;封;封;fēng;(classificateur des lettres);CFDICT;sourcé;3
@@ -1044,7 +1044,7 @@ exemple;或;你可以坐地铁或坐公交车来。;Nǐ kě yǐ zuò dì tiě hu
 mot;可;可;kě;mais;CFDICT;relu;3
 exemple;可;我很想去，可没有时间。;Wǒ hěn xiǎng qù, kě méi yǒu shí jiān.;J'ai très envie d'y aller, mais je n'ai pas le temps.;IA;relu;3
 mot;可是;可是;kěshì;mais;CFDICT;sourcé;3
-exemple;可是;可是你从来没告诉过我。;Kě shì nǐ cóng lái méi gào su guò wǒ.;Mais tu ne me l'as jamais dit.;Tatoeba 1138979;sourcé;3
+exemple;可是;可是你从来没告诉过我。;Kě shì nǐ cóng lái méi gào su guo wǒ.;Mais tu ne me l'as jamais dit.;Tatoeba 1138979;sourcé;3
 mot;有关;有关;yǒuguān;concernant, en rapport avec;CFDICT;sourcé;3
 exemple;有关;他写了一本有关中国的书。;Tā xiě le yì běn yǒu guān Zhōng guó de shū.;Il a écrit un livre sur la Chine.;Tatoeba 501289;sourcé;3
 mot;直到;直到;zhídào;jusqu'à;CFDICT;relu;3
@@ -1918,7 +1918,7 @@ exemple;药;你吃药了吗？;Nǐ chī yào le ma ?;Tu as pris ton médicament 
 mot;药店;药店;yàodiàn;pharmacie;IA;relu;2
 exemple;药店;药店在医院对面。;Yào diàn zài yī yuàn duì miàn.;La pharmacie est en face de l'hôpital.;IA;relu;2
 mot;已经;已经;yǐjīng;déjà;IA;relu;2
-exemple;已经;我已经吃过饭了。;Wǒ yǐ jīng chī guò fàn le.;J'ai déjà mangé.;IA;relu;2
+exemple;已经;我已经吃过饭了。;Wǒ yǐ jīng chī guo fàn le.;J'ai déjà mangé.;IA;relu;2
 mot;一起;一起;yìqǐ;ensemble;IA;relu;2
 exemple;一起;我们一起去吧。;Wǒ men yì qǐ qù ba.;Allons-y ensemble.;IA;relu;2
 mot;意思;意思;yìsi;"sens ; intérêt";IA;relu;2
@@ -2042,9 +2042,9 @@ grammaire (exercice);point 2003;你来看看，这个字怎么写？;Nǐ lái k�
 grammaire;point 2009;孩子们高高兴兴地回家了。;Hái zi men gāo gāo xìng xìng de huí jiā le.;Les enfants sont rentrés tout joyeux.;IA;relu;
 grammaire;point 2009;这个苹果红红的，很好看。;Zhè ge píng guǒ hóng hóng de, hěn hǎo kàn.;Cette pomme est bien rouge, elle est belle.;IA;relu;
 grammaire (exercice);point 2009;他的个子高高的。;Tā de gè zi gāo gāo de.;Il est grand.;IA;relu;
-grammaire;point 2031;我见过你的妈妈。;Wǒ jiàn guò nǐ de mā ma.;J’ai déjà vu ta mère.;IA;relu;
-grammaire;point 2031;你喝过红茶吗？;Nǐ hē guò hóng chá ma ?;Tu as déjà bu du thé noir ?;IA;relu;
-grammaire (exercice);point 2031;我看过这个电影。;Wǒ kàn guò zhè ge diàn yǐng.;J’ai déjà vu ce film.;IA;relu;
+grammaire;point 2031;我见过你的妈妈。;Wǒ jiàn guo nǐ de mā ma.;J’ai déjà vu ta mère.;IA;relu;
+grammaire;point 2031;你喝过红茶吗？;Nǐ hē guo hóng chá ma ?;Tu as déjà bu du thé noir ?;IA;relu;
+grammaire (exercice);point 2031;我看过这个电影。;Wǒ kàn guo zhè ge diàn yǐng.;J’ai déjà vu ce film.;IA;relu;
 grammaire;point 2065;他是坐飞机来的。;Tā shì zuò fēi jī lái de.;C’est en avion qu’il est venu.;IA;relu;
 grammaire;point 2065;你是在哪儿学的汉语？;Nǐ shì zài nǎr xué de Hàn yǔ ?;Où as-tu appris le chinois ?;IA;relu;
 grammaire (exercice);point 2065;我是去年来中国的。;Wǒ shì qù nián lái Zhōng guó de.;C’est l’an dernier que je suis venu en Chine.;IA;relu;
@@ -2283,7 +2283,7 @@ grammaire;point 2071;他一下课就回家。;Tā yí xià kè jiù huí jiā.;D
 grammaire;point 2071;我一看就懂了。;Wǒ yí kàn jiù dǒng le.;J’ai compris dès que j’ai regardé.;IA;relu;
 grammaire (exercice);point 2071;我一起床就喝咖啡。;Wǒ yì qǐ chuáng jiù hē kā fēi.;Dès que je me lève, je bois un café.;IA;relu;
 grammaire;point 2045;苹果我买了。;Píng guǒ wǒ mǎi le.;Les pommes, je les ai achetées.;IA;relu;
-grammaire;point 2045;这本书我看过。;Zhè běn shū wǒ kàn guò.;Ce livre, je l’ai déjà lu.;IA;relu;
+grammaire;point 2045;这本书我看过。;Zhè běn shū wǒ kàn guo.;Ce livre, je l’ai déjà lu.;IA;relu;
 grammaire (exercice);point 2045;饭我已经做好了。;Fàn wǒ yǐ jīng zuò hǎo le.;Le repas, je l’ai déjà préparé.;IA;relu;
 grammaire;point 2012;我买了一包茶。;Wǒ mǎi le yì bāo chá.;J’ai acheté un paquet de thé.;IA;relu;
 grammaire;point 2012;他拿了两包东西。;Tā ná le liǎng bāo dōng xi.;Il a pris deux paquets.;IA;relu;
@@ -2339,9 +2339,9 @@ grammaire (exercice);point 2008;每个学生都有一本书。;Měi gè xué sh�
 grammaire;point 1061;他会说汉语，还会写汉字。;Tā huì shuō Hàn yǔ, hái huì xiě Hàn zì.;Il sait parler chinois, et aussi écrire les caractères.;IA;relu;
 grammaire;point 1061;我们吃了饭，还喝了茶。;Wǒ men chī le fàn, hái hē le chá.;Nous avons mangé, et aussi bu du thé.;IA;relu;
 grammaire (exercice);point 1061;我去了商店，还去了书店。;Wǒ qù le shāng diàn, hái qù le shū diàn.;Je suis allée au magasin, et aussi à la librairie.;IA;relu;
-grammaire;point 2074;我吃过这个菜。;Wǒ chī guò zhè ge cài.;J’ai déjà mangé ce plat.;IA;relu;
-grammaire;point 2074;他没坐过飞机。;Tā méi zuò guò fēi jī.;Il n’a jamais pris l’avion.;IA;relu;
-grammaire (exercice);point 2074;你去过那个商店吗？;Nǐ qù guò nà ge shāng diàn ma ?;Tu es déjà allé dans ce magasin ?;IA;relu;
+grammaire;point 2074;我吃过这个菜。;Wǒ chī guo zhè ge cài.;J’ai déjà mangé ce plat.;IA;relu;
+grammaire;point 2074;他没坐过飞机。;Tā méi zuò guo fēi jī.;Il n’a jamais pris l’avion.;IA;relu;
+grammaire (exercice);point 2074;你去过那个商店吗？;Nǐ qù guo nà ge shāng diàn ma ?;Tu es déjà allé dans ce magasin ?;IA;relu;
 grammaire;point 1059;你去，我不去。;Nǐ qù, wǒ bú qù.;"Toi, tu y vas ; moi, non.";IA;relu;
 grammaire;point 1059;天冷了，多穿点儿衣服。;Tiān lěng le, duō chuān diǎnr yī fu.;Il fait froid, couvre-toi bien.;IA;relu;
 grammaire (exercice);point 1059;我叫他，他没听见。;Wǒ jiào tā, tā méi tīng jiàn.;Je l’ai appelé, il n’a pas entendu.;IA;relu;
@@ -2390,7 +2390,7 @@ grammaire (exercice);point 2020;都九点了，快起床！;Dōu jiǔ diǎn le, 
 grammaire;point 2059;你弟弟有你高吗？;Nǐ dì di yǒu nǐ gāo ma ?;Ton petit frère est aussi grand que toi ?;IA;relu;
 grammaire;point 2059;这个孩子有桌子那么高了。;Zhè ge hái zi yǒu zhuō zi nà me gāo le.;Cet enfant est déjà aussi grand que la table.;IA;relu;
 grammaire (exercice);point 2059;妹妹已经有妈妈那么高了。;Mèi mei yǐ jīng yǒu mā ma nà me gāo le.;Ma petite sœur est déjà aussi grande que maman.;IA;relu;
-grammaire;point 2013;我来过两次中国。;Wǒ lái guò liǎng cì Zhōng guó.;Je suis venue deux fois en Chine.;IA;relu;
+grammaire;point 2013;我来过两次中国。;Wǒ lái guo liǎng cì Zhōng guó.;Je suis venue deux fois en Chine.;IA;relu;
 grammaire;point 2013;他一天喝三次茶。;Tā yì tiān hē sān cì chá.;Il boit du thé trois fois par jour.;IA;relu;
 grammaire (exercice);point 2013;这个电影我看了三次。;Zhè ge diàn yǐng wǒ kàn le sān cì.;J’ai vu ce film trois fois.;IA;relu;
 grammaire;point 2068;你是坐火车还是坐飞机？;Nǐ shì zuò huǒ chē hái shi zuò fēi jī ?;Tu prends le train ou l’avion ?;IA;relu;
@@ -2423,9 +2423,9 @@ grammaire (exercice);point 3;中国的北方冬天很冷。;Zhōng guó de běi 
 grammaire;point 4;你病了，应该多休息。;Nǐ bìng le, yīng gāi duō xiū xi.;Tu es malade, tu devrais te reposer davantage.;IA;relu;
 grammaire;point 4;我很愿意帮助你。;Wǒ hěn yuàn yì bāng zhù nǐ.;Je veux bien t’aider.;IA;relu;
 grammaire (exercice);point 4;已经十二点了，你该睡觉了。;Yǐ jīng shí èr diǎn le, nǐ gāi shuì jiào le.;Il est déjà minuit, tu devrais aller te coucher.;IA;relu;
-grammaire;point 5;我们只见过一次面。;Wǒ men zhǐ jiàn guò yí cì miàn.;Nous ne nous sommes vus qu’une fois.;IA;relu;
+grammaire;point 5;我们只见过一次面。;Wǒ men zhǐ jiàn guo yí cì miàn.;Nous ne nous sommes vus qu’une fois.;IA;relu;
 grammaire;point 5;他洗了澡就睡觉了。;Tā xǐ le zǎo jiù shuì jiào le.;Il a pris sa douche et il s’est couché.;IA;relu;
-grammaire (exercice);point 5;我和她已经三年没见过面了。;Wǒ hé tā yǐ jīng sān nián méi jiàn guò miàn le.;Elle et moi, ça fait trois ans qu’on ne s’est pas vus.;IA;relu;
+grammaire (exercice);point 5;我和她已经三年没见过面了。;Wǒ hé tā yǐ jīng sān nián méi jiàn guo miàn le.;Elle et moi, ça fait trois ans qu’on ne s’est pas vus.;IA;relu;
 grammaire;point 6;这个门我打不开。;Zhè ge mén wǒ dǎ bù kāi.;Je n’arrive pas à ouvrir cette porte.;IA;relu;
 grammaire;point 6;字太小了，我看不见。;Zì tài xiǎo le, wǒ kàn bú jiàn.;Les caractères sont trop petits, je ne les vois pas.;IA;relu;
 grammaire (exercice);point 6;这个箱子我打不开，你能帮我吗？;Zhè ge xiāng zi wǒ dǎ bù kāi, nǐ néng bāng wǒ ma ?;Je n’arrive pas à ouvrir cette valise, tu peux m’aider ?;IA;relu;
@@ -2435,7 +2435,7 @@ grammaire (exercice);point 7;你想找一个怎样的工作？;Nǐ xiǎng zhǎo 
 grammaire;point 8;这个问题谁都会回答。;Zhè ge wèn tí shéi dōu huì huí dá.;Tout le monde sait répondre à cette question.;IA;relu;
 grammaire;point 8;你想吃什么就吃什么。;Nǐ xiǎng chī shén me jiù chī shén me.;Mange ce que tu veux.;IA;relu;
 grammaire (exercice);point 8;周末我哪儿都不想去，只想在家休息。;Zhōu mò wǒ nǎr dōu bù xiǎng qù, zhǐ xiǎng zài jiā xiū xi.;Ce week-end, je ne veux aller nulle part, je veux juste me reposer à la maison.;IA;relu;
-grammaire;point 9;我好像在哪儿见过他。;Wǒ hǎo xiàng zài nǎr jiàn guò tā.;J’ai l’impression de l’avoir vu quelque part.;IA;relu;
+grammaire;point 9;我好像在哪儿见过他。;Wǒ hǎo xiàng zài nǎr jiàn guo tā.;J’ai l’impression de l’avoir vu quelque part.;IA;relu;
 grammaire;point 9;你饿了吧？先吃点儿什么。;Nǐ è le ba ? Xiān chī diǎnr shén me.;Tu as faim, non ? Mange d’abord quelque chose.;IA;relu;
 grammaire (exercice);point 9;妈妈生日快到了，我想买点儿什么送给她。;Mā ma shēng rì kuài dào le, wǒ xiǎng mǎi diǎnr shén me sòng gěi tā.;C’est bientôt l’anniversaire de maman, je veux lui acheter quelque chose.;IA;relu;
 grammaire;point 10;别人都走了，只有他还在。;Bié rén dōu zǒu le, zhǐ yǒu tā hái zài.;Les autres sont tous partis, il n’y a plus que lui.;IA;relu;
@@ -2542,7 +2542,7 @@ grammaire;point 43;那家饭馆的菜不怎么样。;Nà jiā fàn guǎn de cài
 grammaire (exercice);point 43;大家都说这本书好，可是我觉得不怎么样。;Dà jiā dōu shuō zhè běn shū hǎo, kě shì wǒ jué de bù zěn me yàng.;Tout le monde dit que ce livre est bien, mais moi, je ne le trouve pas terrible.;IA;relu;
 grammaire;point 44;除了汉语以外，他还会说法语。;Chú le Hàn yǔ yǐ wài, tā hái huì shuō Fǎ yǔ.;En plus du chinois, il parle aussi français.;IA;relu;
 grammaire;point 44;除了小王，大家都来了。;Chú le Xiǎo Wáng, dà jiā dōu lái le.;Tout le monde est venu, sauf Xiao Wang.;IA;relu;
-grammaire (exercice);point 44;除了我以外，别的同学都去过上海。;Chú le wǒ yǐ wài, bié de tóng xué dōu qù guò Shàng hǎi.;À part moi, tous les autres élèves sont allés à Shanghai.;IA;relu;
+grammaire (exercice);point 44;除了我以外，别的同学都去过上海。;Chú le wǒ yǐ wài, bié de tóng xué dōu qù guo Shàng hǎi.;À part moi, tous les autres élèves sont allés à Shanghai.;IA;relu;
 grammaire;point 45;从明天起，我每天早上跑步。;Cóng míng tiān qǐ, wǒ měi tiān zǎo shang pǎo bù.;À partir de demain, je cours tous les matins.;IA;relu;
 grammaire;point 45;从那天起，我们成了好朋友。;Cóng nà tiān qǐ, wǒ men chéng le hǎo péng you.;À partir de ce jour, nous sommes devenus de bons amis.;IA;relu;
 grammaire (exercice);point 45;从下个月起，我要开始学游泳。;Cóng xià gè yuè qǐ, wǒ yào kāi shǐ xué yóu yǒng.;À partir du mois prochain, je vais commencer à apprendre à nager.;IA;relu;
@@ -2606,7 +2606,7 @@ grammaire (exercice);point 64;我们已经认识十年了。;Wǒ men yǐ jīng r
 grammaire;point 65;怎样才能学好汉语？;Zěn yàng cái néng xué hǎo Hàn yǔ ?;Comment faire pour bien apprendre le chinois ?;IA;relu;
 grammaire;point 65;这个字怎样写？;Zhè ge zì zěn yàng xiě ?;Comment s’écrit ce caractère ?;IA;relu;
 grammaire (exercice);point 65;请问，这个菜怎样做？;Qǐng wèn, zhè ge cài zěn yàng zuò ?;Excusez-moi, comment prépare-t-on ce plat ?;IA;relu;
-grammaire;point 66;你不是去过上海吗？;Nǐ bú shì qù guò Shàng hǎi ma ?;Tu n’es pas déjà allé à Shanghai ?;IA;relu;
+grammaire;point 66;你不是去过上海吗？;Nǐ bú shì qù guo Shàng hǎi ma ?;Tu n’es pas déjà allé à Shanghai ?;IA;relu;
 grammaire;point 66;明天不是星期六吗？;Míng tiān bú shì xīng qī liù ma ?;Demain, ce n’est pas samedi ?;IA;relu;
 grammaire (exercice);point 66;你不是说今天不来吗？怎么来了？;Nǐ bú shì shuō jīn tiān bù lái ma ? Zěn me lái le ?;Tu n’avais pas dit que tu ne venais pas aujourd’hui ? Pourquoi es-tu venu ?;IA;relu;
 grammaire;point 67;请把书放在桌子上。;Qǐng bǎ shū fàng zài zhuō zi shàng.;Pose le livre sur la table, s’il te plaît.;IA;relu;
@@ -2795,8 +2795,8 @@ dialogue;station pk-garcons;那个小孩儿是男孩儿还是女孩儿？;Nà ge
 dialogue;station pk-garcons;是女孩儿，她叫小红。;Shì nǚ háir, tā jiào Xiǎo Hóng.;C’est une fille, elle s’appelle Xiaohong.;IA;relu;
 dialogue;station pk-garcons;她的眼睛大大的，真漂亮！;Tā de yǎn jing dà dà de, zhēn piào liang !;Elle a de grands yeux, elle est vraiment jolie !;IA;relu;
 dialogue;station pk-garcons;是啊，大家都喜欢她。;Shì a, dà jiā dōu xǐ huan tā.;Oui, tout le monde l’aime.;IA;relu;
-dialogue;station pk-maries;你见过她丈夫吗？;Nǐ jiàn guò tā zhàng fu ma ?;Tu as déjà vu son mari ?;IA;relu;
-dialogue;station pk-maries;见过，他很爱笑。;Jiàn guò, tā hěn ài xiào.;Oui, il rit souvent.;IA;relu;
+dialogue;station pk-maries;你见过她丈夫吗？;Nǐ jiàn guo tā zhàng fu ma ?;Tu as déjà vu son mari ?;IA;relu;
+dialogue;station pk-maries;见过，他很爱笑。;Jiàn guo, tā hěn ài xiào.;Oui, il rit souvent.;IA;relu;
 dialogue;station pk-maries;他的妻子也很爱笑。;Tā de qī zi yě hěn ài xiào.;Et sa femme aussi aime rire.;IA;relu;
 dialogue;station pk-maries;是啊，他们都很快乐。;Shì a, tā men dōu hěn kuài lè.;Oui, ils sont très heureux.;IA;relu;
 dialogue;station pk-anniversaire;生日快乐！;Shēng rì kuài lè !;Joyeux anniversaire !;IA;relu;
@@ -3139,8 +3139,8 @@ dialogue;station pk-jouer;星期天你做什么了？;Xīng qī tiān nǐ zuò s
 dialogue;station pk-jouer;我和朋友去玩了，还看了电影。;Wǒ hé péng you qù wán le, hái kàn le diàn yǐng.;Je suis sortie avec des amis, et on a aussi vu un film.;IA;relu;
 dialogue;station pk-jouer;好玩儿不好玩儿？;Hǎo wánr bù hǎo wánr ?;C’était amusant ?;IA;relu;
 dialogue;station pk-jouer;很好玩儿！下次你也来吧。;Hěn hǎo wánr ! Xià cì nǐ yě lái ba.;Très ! La prochaine fois, viens aussi.;IA;relu;
-dialogue;station pk-cinema;你看过这个电影吗？;Nǐ kàn guò zhè ge diàn yǐng ma ?;Tu as déjà vu ce film ?;IA;relu;
-dialogue;station pk-cinema;没看过。;Méi kàn guò.;Non, jamais.;IA;relu;
+dialogue;station pk-cinema;你看过这个电影吗？;Nǐ kàn guo zhè ge diàn yǐng ma ?;Tu as déjà vu ce film ?;IA;relu;
+dialogue;station pk-cinema;没看过。;Méi kàn guo.;Non, jamais.;IA;relu;
 dialogue;station pk-cinema;我们去电影院看吧。;Wǒ men qù diàn yǐng yuàn kàn ba.;Allons le voir au cinéma.;IA;relu;
 dialogue;station pk-cinema;好啊，几点的？;Hǎo a, jǐ diǎn de ?;D’accord, à quelle heure ?;IA;relu;
 dialogue;station pk-voir;你看见小明了吗？;Nǐ kàn jiàn Xiǎo Míng le ma ?;Tu as vu Xiaoming ?;IA;relu;
@@ -3578,7 +3578,7 @@ dialogue;station perseverer-2;这样的机会不多。;Zhè yàng de jī huì b�
 dialogue;station bibliotheque;你经常去图书馆吗？;Nǐ jīng cháng qù tú shū guǎn ma ?;Tu vas souvent à la bibliothèque ?;IA;relu;
 dialogue;station bibliotheque;不常去，我看电子书。;Bù cháng qù, wǒ kàn diàn zǐ shū.;Pas souvent, je lis des livres électroniques.;IA;relu;
 dialogue;station bibliotheque;图书馆有很多故事书。;Tú shū guǎn yǒu hěn duō gù shi shū.;Il y a beaucoup de livres d’histoires à la bibliothèque.;IA;relu;
-dialogue;station bibliotheque;可是我一本也没看过。;Kě shì wǒ yì běn yě méi kàn guò.;Mais je n’en ai pas lu un seul.;IA;relu;
+dialogue;station bibliotheque;可是我一本也没看过。;Kě shì wǒ yì běn yě méi kàn guo.;Mais je n’en ai pas lu un seul.;IA;relu;
 dialogue;station bibliotheque-2;你对什么感兴趣？;Nǐ duì shén me gǎn xìng qù ?;Qu’est-ce qui t’intéresse ?;IA;relu;
 dialogue;station bibliotheque-2;我对中国历史很感兴趣。;Wǒ duì Zhōng guó lì shǐ hěn gǎn xìng qù.;L’histoire chinoise m’intéresse beaucoup.;IA;relu;
 dialogue;station bibliotheque-2;看来你的兴趣很多。;Kàn lái nǐ de xìng qù hěn duō.;On dirait que tu as beaucoup de centres d’intérêt.;IA;relu;
@@ -3699,8 +3699,8 @@ dialogue;station animaux;你喜欢什么动物？;Nǐ xǐ huan shén me dòng w�
 dialogue;station animaux;我最喜欢大熊猫。;Wǒ zuì xǐ huan dà xióng māo.;Je préfère le panda géant.;IA;relu;
 dialogue;station animaux;成都的动物园有好几只大熊猫。;Chéng dū de dòng wù yuán yǒu hǎo jǐ zhī dà xióng māo.;Le zoo de Chengdu a plusieurs pandas géants.;IA;relu;
 dialogue;station animaux;小熊猫跟大熊猫一样可爱吗？;Xiǎo xióng māo gēn dà xióng māo yí yàng kě ài ma ?;Le petit panda est aussi mignon que le panda géant ?;IA;relu;
-dialogue;station animaux-2;你养过小狗吗？;Nǐ yǎng guò xiǎo gǒu ma ?;Tu as déjà eu un petit chien ?;IA;relu;
-dialogue;station animaux-2;养过，我的小狗可爱极了。;Yǎng guò, wǒ de xiǎo gǒu kě ài jí le.;Oui, mon petit chien était super mignon.;IA;relu;
+dialogue;station animaux-2;你养过小狗吗？;Nǐ yǎng guo xiǎo gǒu ma ?;Tu as déjà eu un petit chien ?;IA;relu;
+dialogue;station animaux-2;养过，我的小狗可爱极了。;Yǎng guo, wǒ de xiǎo gǒu kě ài jí le.;Oui, mon petit chien était super mignon.;IA;relu;
 dialogue;station animaux-2;在中国，养狗的人多吗？;Zài Zhōng guó, yǎng gǒu de rén duō ma ?;En Chine, il y a beaucoup de gens qui ont un chien ?;IA;relu;
 dialogue;station animaux-2;很多，这是很常见的。;Hěn duō, zhè shì hěn cháng jiàn de.;Beaucoup, c’est très courant.;IA;relu;
 dialogue;station ferme;你奶奶家有牛吗？;Nǐ nǎi nai jiā yǒu niú ma ?;Il y a des vaches chez ta grand-mère ?;IA;relu;
@@ -3841,7 +3841,7 @@ dialogue;station entraide-2;我心里很高兴。;Wǒ xīn lǐ hěn gāo xìng.;
 dialogue;station entraide-2;你受到了很多帮助，这跟你的努力也有关。;Nǐ shòu dào le hěn duō bāng zhù, zhè gēn nǐ de nǔ lì yě yǒu guān.;Tu as reçu beaucoup d’aide, et c’est aussi lié à tes efforts.;IA;relu;
 dialogue;station dates;我们后天见吧。;Wǒ men hòu tiān jiàn ba.;Voyons-nous après-demain.;IA;relu;
 dialogue;station dates;好。你什么时候去中国？;Hǎo. Nǐ shén me shí hou qù Zhōng guó ?;D’accord. Tu pars en Chine quand ?;IA;relu;
-dialogue;station dates;后年。我前年去过一次。;Hòu nián. Wǒ qián nián qù guò yí cì.;Dans deux ans. J’y suis allé une fois il y a deux ans.;IA;relu;
+dialogue;station dates;后年。我前年去过一次。;Hòu nián. Wǒ qián nián qù guo yí cì.;Dans deux ans. J’y suis allé une fois il y a deux ans.;IA;relu;
 dialogue;station dates;真好！;Zhēn hǎo !;Super !;IA;relu;
 dialogue;station dates-2;现在几点？;Xiàn zài jǐ diǎn ?;Quelle heure est-il ?;IA;relu;
 dialogue;station dates-2;八点一刻。我九点有一节课。;Bā diǎn yí kè. Wǒ jiǔ diǎn yǒu yì jié kè.;Huit heures et quart. J’ai un cours à neuf heures.;IA;relu;
@@ -3904,8 +3904,8 @@ dialogue;station nord-sud-2;有很多不同。;Yǒu hěn duō bù tóng.;Il y a 
 dialogue;station nord-sud-2;新年呢？;Xīn nián ne ?;Et le Nouvel An ?;IA;relu;
 dialogue;station nord-sud-2;新年差不多，大家都很高兴。;Xīn nián chà bu duō, dà jiā dōu hěn gāo xìng.;Le Nouvel An, c’est à peu près pareil, tout le monde est content.;IA;relu;
 dialogue;station regions;中国是一个很大的国家。;Zhōng guó shì yí gè hěn dà de guó jiā.;La Chine est un très grand pays.;IA;relu;
-dialogue;station regions;你去过东北吗？;Nǐ qù guò dōng běi ma ?;Tu es déjà allé dans le Nord-Est ?;IA;relu;
-dialogue;station regions;没去过，我只去过东南。;Méi qù guò, wǒ zhǐ qù guò dōng nán.;Non, je ne suis allé que dans le Sud-Est.;IA;relu;
+dialogue;station regions;你去过东北吗？;Nǐ qù guo dōng běi ma ?;Tu es déjà allé dans le Nord-Est ?;IA;relu;
+dialogue;station regions;没去过，我只去过东南。;Méi qù guo, wǒ zhǐ qù guo dōng nán.;Non, je ne suis allé que dans le Sud-Est.;IA;relu;
 dialogue;station regions;我的那本新书里有很多东南的照片。;Wǒ de nà běn xīn shū lǐ yǒu hěn duō dōng nán de zhào piàn.;Mon nouveau livre a beaucoup de photos du Sud-Est.;IA;relu;
 dialogue;station regions-2;成都在中国的西南。;Chéng dū zài Zhōng guó de xī nán.;Chengdu est dans le sud-ouest de la Chine.;IA;relu;
 dialogue;station regions-2;那西北呢？;Nà xī běi ne ?;Et le Nord-Ouest ?;IA;relu;

@@ -58,9 +58,17 @@ function carte(s: AppState, a: Arret, l: Ligne): { sur: string; note?: string; b
   return { sur: 'Pas encore ouverte', note: `D’abord : ${prochain(s, l)?.titre}` }
 }
 
+// Dernière ligne regardée et station touchée, pour retrouver le plan comme on l'a laissé
+// en revenant d'une autre page. Gardées tant que l'app reste ouverte.
+let vu: { ligne: string; choisi: string | null; faites: number } | null = null
+
 export function Metro({ onStation }: { onStation: (id: string) => void }) {
   const s = useAppState()
+  const faites = Object.keys(s.stations).length
+  // Une station finie depuis : on garde la ligne si elle a encore une station à faire, pas la station touchée.
+  const garde = vu && LIGNE_BY_ID[vu.ligne]?.ville === s.ville && (vu.faites === faites || prochain(s, LIGNE_BY_ID[vu.ligne])) ? vu : null
   const [ligneId, setLigneId] = useState(() => {
+    if (garde) return garde.ligne
     const t = trajetDuJour(s)
     return t?.ville === s.ville ? t.lignes[0] : LIGNES.find((l) => l.ville === s.ville)!.id
   })
@@ -75,7 +83,10 @@ export function Metro({ onStation }: { onStation: (id: string) => void }) {
   }
   const courant = prochain(s, ligne)
   const enCours = s.lesson && ligne.arrets.includes(s.lesson.station) ? ARRET_BY_ID[s.lesson.station] : null
-  const [choisi, setChoisi] = useState<string | null>(null)
+  const [choisi, setChoisi] = useState<string | null>(() => (garde?.faites === faites ? garde.choisi : null))
+  useEffect(() => {
+    vu = { ligne: ligneId, choisi, faites }
+  }, [ligneId, choisi, faites])
   const arret = (choisi && ligne.arrets.includes(choisi) ? ARRET_BY_ID[choisi] : null) ?? enCours ?? courant ?? ARRET_BY_ID[ligne.arrets[0]]
   const { points, hauteur } = placer(ligne, courant?.id)
   const iCourant = courant ? ligne.arrets.indexOf(courant.id) : points.length - 1

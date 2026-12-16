@@ -528,14 +528,14 @@ g(2049, 'Verbe + 来 ou 去 : vers moi ou loin de moi',
    ['他已经回去了。', 'Il est déjà rentré.']],
   ['外面冷，快进＿吧！', ['来', '去', '到'], 'Il fait froid dehors, entre vite !'])
 
-g(2050, 'Verbe + 上, 下, 进, 出, 回, 过',
-  'Après un verbe, 上 (monter), 下 (descendre), 进 (entrer), 出 (sortir), 回 (revenir), 过 (passer) disent dans quelle direction va l’action : 坐下, s’asseoir ; 走进教室, entrer dans la classe ; 跑出门, sortir en courant.',
+g(2050, 'Verbe + direction : 走进, 坐下',
+  'Après un verbe, 上 (monter), 下 (descendre), 进 (entrer), 出 (sortir), 回 (revenir), 过{guò} (passer) disent dans quelle direction va l’action : 坐下, s’asseoir ; 走进教室, entrer dans la classe ; 跑出门, sortir en courant.',
   [['他走进了商店。', 'Il est entré dans le magasin.'],
    ['请你坐下。', 'Assieds-toi, s’il te plaît.']],
   ['他跑＿了教室。', ['出', '在', '是'], 'Il est sorti de la classe en courant.'])
 
 g(2051, 'Verbe + 出去, 下来, 过来…',
-  'On peut combiner les deux : direction (上, 下, 进, 出, 回, 过, 起) puis 来 (vers moi) ou 去 (loin de moi). 跑出去, sortir en courant (loin de moi) ; 走过来, venir par ici ; 坐下来, s’asseoir.',
+  'On peut combiner les deux : direction (上, 下, 进, 出, 回, 过{guò}, 起) puis 来 (vers moi) ou 去 (loin de moi). 跑出去, sortir en courant (loin de moi) ; 走过来, venir par ici ; 坐下来, s’asseoir.',
   [['孩子们跑出去了。', 'Les enfants sont sortis en courant.'],
    ['你走过来吧。', 'Viens par ici.']],
   ['他从楼上走＿了。', ['下来', '来下', '下到'], 'Il est descendu de l’étage.'])

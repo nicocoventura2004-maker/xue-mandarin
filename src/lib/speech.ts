@@ -87,8 +87,13 @@ function noterSonManquant(texte: string, voix: string) {
   }
 }
 
+// Les sons Azure finissent par environ 0,55 s de blanc. Dans un dialogue, on coupe ce blanc
+// pour que la réplique suivante arrive aussitôt, comme dans une vraie conversation.
+const BLANC_FIN = 0.45
+const PAUSE_REPLIQUES = 150
+
 /** Joue le son enregistré ; renvoie false s'il n'existe pas ou ne peut pas être lu. */
-async function jouerEnregistre(texte: string, voix: string, n: number, rate: number): Promise<boolean> {
+async function jouerEnregistre(texte: string, voix: string, n: number, rate: number, coupeFin = 0): Promise<boolean> {
   const l = getLecteur()
   if (!l) return false
   if (!estConnu(texte, voix)) {
@@ -102,14 +107,21 @@ async function jouerEnregistre(texte: string, voix: string, n: number, rate: num
   if (urlEnCours) URL.revokeObjectURL(urlEnCours)
   urlEnCours = URL.createObjectURL(son)
   return new Promise((resolve) => {
+    let suivi: ReturnType<typeof setInterval> | undefined
     const fin = (ok: boolean) => {
       if (finEnCours !== fin) return
       finEnCours = null
+      clearInterval(suivi)
       l.onended = l.onerror = null
       resolve(ok)
     }
     finEnCours = fin
     l.onended = () => fin(true)
+    // Fin du son sans son blanc : on passe à la suite dès que la voix s'arrête.
+    if (coupeFin)
+      suivi = setInterval(() => {
+        if (l.duration > coupeFin && !l.paused && l.duration - l.currentTime <= coupeFin) fin(true)
+      }, 40)
     l.onerror = () => fin(false)
     l.src = urlEnCours!
     // Safari remet la vitesse à zéro à chaque changement de source : la régler après.
@@ -185,11 +197,11 @@ function parler(text: string, rate: number): Promise<void> {
 // ——— Lecture ———
 
 /** Lit un texte : le son enregistré s'il existe, sinon la voix du téléphone. Interrompt la lecture précédente. */
-export function speak(text: string, voix = VOIX): Promise<void> {
+export function speak(text: string, voix = VOIX, coupeFin = 0): Promise<void> {
   stopSpeaking()
   const n = jeton
   const vitesse = getState().settings.rate
-  return jouerEnregistre(text, voix, n, vitesse).then((ok) => (ok || n !== jeton ? undefined : parler(text, vitesse)))
+  return jouerEnregistre(text, voix, n, vitesse, coupeFin).then((ok) => (ok || n !== jeton ? undefined : parler(text, vitesse)))
 }
 
 /** Lit plusieurs textes à la suite, avec une courte pause (dialogue d'une station). */
@@ -197,11 +209,12 @@ export async function speakAll(textes: (string | Son)[]) {
   for (const [i, t] of textes.entries()) {
     if (i) {
       const n = jeton
-      await new Promise((r) => setTimeout(r, 600))
+      await new Promise((r) => setTimeout(r, PAUSE_REPLIQUES))
       if (n !== jeton) return
     }
     const n = jeton + 1
-    await (typeof t === 'string' ? speak(t) : speak(t.texte, t.voix))
+    const coupe = i < textes.length - 1 ? BLANC_FIN : 0
+    await (typeof t === 'string' ? speak(t, VOIX, coupe) : speak(t.texte, t.voix, coupe))
     if (n !== jeton) return
   }
 }

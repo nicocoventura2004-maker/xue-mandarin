@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '../components/icons'
 import { StrokeWriter, type QuizResult } from '../components/StrokeWriter'
 import { Tiger } from '../components/Tiger'
-import { Brush, Phrase } from '../components/ui'
+import { AvecPinyin, Brush, Phrase } from '../components/ui'
 import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID, WORDS } from '../data/hsk3'
 import { LIGNE_BY_ID, type Arret } from '../data/metro'
@@ -59,7 +59,7 @@ export function Apercu({ arret, onStart, onSkip }: { arret: Arret; onStart: () =
       </ul>
       {arret.grammaire.length > 0 && (
         <p className="apercu-ligne">
-          <strong>Grammaire :</strong> {arret.grammaire.map((n) => POINT_BY_N[n].titre).join(' ; ')}
+          <strong>Grammaire :</strong> <AvecPinyin texte={arret.grammaire.map((n) => POINT_BY_N[n].titre).join(' ; ')} />
         </p>
       )}
       {ecrire.length > 0 && (

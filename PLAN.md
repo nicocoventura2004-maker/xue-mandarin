@@ -5,8 +5,18 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
 ## 0. Reprendre le projet (à lire en premier)
 
 ### Où on en est (16 décembre 2026, soir)
-- **Pas encore publié : la ville de Pékin (niveaux 1 et 2) et le nouveau test de niveau.** Commits locaux, tests et `npm run verif` verts. À montrer au propriétaire, puis publier sur sa demande.
-- **En ligne** (dernier commit publié : `34248e3`). Étapes 0 à 6 faites (partie 9) :
+- **En ligne depuis le 16 décembre : Pékin (niveaux 1 et 2) et le nouveau test de niveau** (commit `da67893`).
+- **Pas encore publié (16 décembre, soir), retours du propriétaire :**
+  - dialogues : le blanc d'environ 0,55 s à la fin des sons Azure est coupé entre deux répliques, pause ramenée de 600 à 150 ms (`speakAll`, `src/lib/speech.ts`) ;
+  - plan du métro : il garde la ligne et la station regardées quand on revient d'une autre page (`vu` dans `Metro.tsx`) ;
+  - fiches de grammaire : chaque mot chinois cité dans le titre ou l'explication est suivi de son pinyin (`AvecPinyin`, `morceauxChinois` dans `phrase.ts`). Une lecture particulière s'écrit entre accolades : `得{děi}`, `过{guò}` ;
+  - pinyin : 过 après un verbe (去过, 吃过) est maintenant lu « guo ».
+- **Décidé le 16 décembre, à faire (grosse étape) :** une phrase ne doit utiliser que des mots déjà vus.
+  1. Pékin : les lignes se font dans l'ordre (la ligne 2 s'ouvre quand la ligne 1 est finie) et le trajet du jour ne change plus de ligne. Chaque réplique, exemple de grammaire et exemple de fiche n'utilise que les mots des stations d'avant et ceux de la station. Seule la ligne 1 peut faire exception au tout début.
+  2. Ajouter les 36 mots officiels des niveaux 1 et 2 qui manquaient (好, 叫, 家, 给, 对, 多, 那, 就, 从, 每, 跟, 但…) : la liste officielle avait été lue sans les mots présents à plusieurs niveaux (colonne `levelName` du type « 一级（二级） »). À corriger aussi dans `officiel.ts`.
+  3. Puis Chengdu, même règle : mots des niveaux 1 et 2, plus ceux des stations de Chengdu déjà faites, lignes dans l'ordre.
+  - Mesure (script `scripts/_vus.mjs`, ordre du fichier) : 936 phrases sur 1 242 à Pékin et 770 sur 1 428 à Chengdu ont au moins un mot pas encore vu.
+- **En ligne avant Pékin** (commit `34248e3`). Étapes 0 à 6 faites (partie 9) :
   - révisions FSRS : un exercice par carte, la production d'abord, exercice « Quel ton entends-tu ? », 60 révisions par jour au plus ;
   - 174 stations de 3 ou 4 mots, dialogues de 4 répliques, 96 points de grammaire, 216 caractères à écrire répartis (partie 6) ;
   - 422 fiches des mots des niveaux 1 et 2 hors stations, et leur test de niveau (partie 7) ;

@@ -67,7 +67,7 @@ g(3, 'Les points cardinaux et 中间',
 
 // Verbes
 g(4, 'Les verbes de besoin et de devoir',
-  'Ces verbes se placent devant un autre verbe. 需要 : avoir besoin de. 应该 et 该 : devoir (conseil) ; 该……了 veut dire « il est temps de ». 得 (děi) : être obligé de, à l’oral. 愿意 : vouloir bien, accepter.',
+  'Ces verbes se placent devant un autre verbe. 需要 : avoir besoin de. 应该 et 该 : devoir (conseil) ; 该……了 veut dire « il est temps de ». 得{děi} : être obligé de, à l’oral. 愿意 : vouloir bien, accepter.',
   [['你病了，应该多休息。', 'Tu es malade, tu devrais te reposer davantage.'],
    ['我很愿意帮助你。', 'Je veux bien t’aider.']],
   ['已经十二点了，你＿睡觉了。', ['该', '愿意', '会'], 'Il est déjà minuit, tu devrais aller te coucher.'])

@@ -1,7 +1,7 @@
 // Petits composants d'affichage partagés.
 import { useMemo, type ReactNode } from 'react'
 import type { Word } from '../data/hsk3'
-import { phrasePinyin } from '../lib/phrase'
+import { morceauxChinois, phrasePinyin } from '../lib/phrase'
 import { joinSyllables, toneOf } from '../lib/pinyin'
 import { speak } from '../lib/speech'
 import { useStrokes } from '../lib/strokes'
@@ -106,6 +106,24 @@ export function Phrase({ zh, fr, marks = [], open = true, voix }: { zh: string; 
         </>
       )}
     </div>
+  )
+}
+
+/** Texte français qui cite du chinois (explication de grammaire) : chaque mot chinois suivi de son pinyin. */
+export function AvecPinyin({ texte }: { texte: string }) {
+  const morceaux = useMemo(() => morceauxChinois(texte), [texte])
+  return (
+    <>
+      {morceaux.map((m, i) =>
+        m.py ? (
+          <span key={i} className="cite-zh">
+            <span lang="zh-CN">{m.txt}</span> <span className="cite-py">{m.py}</span>
+          </span>
+        ) : (
+          m.txt
+        ),
+      )}
+    </>
   )
 }
 

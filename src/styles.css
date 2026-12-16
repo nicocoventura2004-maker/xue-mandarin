@@ -2652,3 +2652,12 @@ h2 {
   /* Place pour la bulle de feedback en haut à droite */
   width: calc(100% - 50px);
 }
+
+/* Chinois cité dans une explication de grammaire, suivi de son pinyin */
+.cite-zh {
+  white-space: nowrap;
+}
+.cite-py {
+  font: italic 400 0.85em var(--serif);
+  color: var(--ink-2);
+}

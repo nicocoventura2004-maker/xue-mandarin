@@ -4,7 +4,7 @@ import { bilan, EndScreen } from '../components/EndScreen'
 import { FeedbackButton } from '../components/Feedback'
 import { Icon } from '../components/icons'
 import { SilentButton } from '../components/SilentButton'
-import { Brush, Phrase } from '../components/ui'
+import { AvecPinyin, Brush, Phrase } from '../components/ui'
 import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID } from '../data/hsk3'
 import { ARRET_BY_ID, LIGNE_BY_ID, type Arret } from '../data/metro'
@@ -201,14 +201,18 @@ function Grammaire({ n, arret, onDone }: { n: number; arret: Arret; onDone: (ok:
   return (
     <div className="card gram">
       <div className="intro-badge">Grammaire</div>
-      <h1>{p.titre}</h1>
+      <h1>
+        <AvecPinyin texte={p.titre} />
+      </h1>
       {r && (
         <>
           <div className="section-label">Dans la scène</div>
           <Phrase zh={r.zh} fr={r.fr} marks={r.trou ? [r.trou.choix[0]] : []} voix={voixReplique(i)} />
         </>
       )}
-      <p className="gram-txt">{p.explication}</p>
+      <p className="gram-txt">
+        <AvecPinyin texte={p.explication} />
+      </p>
       {p.exemples.map((e) => (
         <Phrase key={e.zh} zh={e.zh} fr={e.fr} />
       ))}
