@@ -1,0 +1,2 @@
+# Le tableau des sources est comparé octet par octet dans un test : fins de ligne gardées telles quelles
+sources.csv -text

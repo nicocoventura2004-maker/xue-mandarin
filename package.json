@@ -12,7 +12,8 @@
     "test": "vitest run",
     "verif": "node scripts/verif-maj.mjs",
     "phrases": "node scripts/phrases.mjs",
-    "voix": "node scripts/voix.mjs"
+    "voix": "node scripts/voix.mjs",
+    "sources": "node scripts/sources.mjs"
   },
   "keywords": [],
   "author": "",
