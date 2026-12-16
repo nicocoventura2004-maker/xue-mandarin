@@ -2,7 +2,7 @@
 // v1 : identifiants w001, w002… selon la position du mot. v2 : identifiants stables (le mot).
 import { LEGACY_IDS } from '../data/legacy-ids'
 import { ARRET_BY_ID } from '../data/metro'
-import type { AppState, SCard } from './store'
+import type { AppState, Niveau, SCard } from './store'
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 
@@ -35,10 +35,24 @@ export function migrate(data: unknown, defaults: AppState): AppState {
     stations: isObject(saved.stations) ? saved.stations : {},
     // Une leçon en cours dont la station n'existe plus (ancienne démo) est oubliée
     lesson: isObject(saved.lesson) && Array.isArray(saved.lesson.steps) && typeof saved.lesson.station === 'string' && saved.lesson.station in ARRET_BY_ID ? saved.lesson : null,
+    niveau: lireNiveau(saved.niveau),
     settings: {
       ...defaults.settings,
       ...saved.settings,
       facets: { ...defaults.settings.facets, ...saved.settings?.facets },
     },
+  }
+}
+
+/** Test de niveau : gardé s'il est lisible, sinon oublié (il peut être refait). Absent avant décembre 2026. */
+function lireNiveau(x: unknown): Niveau | null {
+  if (!isObject(x) || !isObject(x.connus) || !Array.isArray(x.aApprendre) || typeof x.date !== 'string') return null
+  return {
+    date: x.date,
+    scores: isObject(x.scores) ? (x.scores as Niveau['scores']) : null,
+    connus: x.connus as Record<string, string>,
+    aApprendre: x.aApprendre.filter((id): id is string => typeof id === 'string'),
+    ajoutJour: typeof x.ajoutJour === 'string' ? x.ajoutJour : '',
+    verifs: isObject(x.verifs) && typeof x.verifs.jour === 'string' && typeof x.verifs.n === 'number' ? { jour: x.verifs.jour, n: x.verifs.n } : { jour: '', n: 0 },
   }
 }

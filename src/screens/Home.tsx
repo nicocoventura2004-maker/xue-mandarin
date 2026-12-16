@@ -5,12 +5,13 @@ import { Tiger } from '../components/Tiger'
 import { Brush, Hanzi } from '../components/ui'
 import { SilentButton } from '../components/SilentButton'
 import { stationAujourdhui, trajetDuJour } from '../lib/metro'
+import { reporterTest } from '../lib/niveau'
 import { dueItems, progress } from '../lib/srs'
 import { dayKey, FACET_INFO, FACETS, streak, useAppState } from '../lib/store'
 
 const DAYS = ['D', 'L', 'M', 'M', 'J', 'V', 'S']
 
-export function Home({ onStart, onStation, onSettings }: { onStart: () => void; onStation: (id: string) => void; onSettings: () => void }) {
+export function Home({ onStart, onStation, onSettings, onNiveau }: { onStart: () => void; onStation: (id: string) => void; onSettings: () => void; onNiveau: () => void }) {
   const s = useAppState()
   const due = dueItems(s)
   const station = trajetDuJour(s)
@@ -84,6 +85,20 @@ export function Home({ onStart, onStation, onSettings }: { onStart: () => void; 
       </div>
 
       <div className="home-more">
+        {s.niveau === null && (
+          <section className="niveau-carte">
+            <h2>Tu connais déjà un peu de chinois ?</h2>
+            <p>Un test de 5 minutes sur les niveaux 1 et 2. Les mots que tu sais déjà ne te seront pas réappris.</p>
+            <div className="niveau-btns">
+              <button className="btn btn-ghost" onClick={reporterTest}>
+                Plus tard
+              </button>
+              <button className="btn btn-primary" onClick={onNiveau}>
+                Faire le test
+              </button>
+            </div>
+          </section>
+        )}
         {due.length > 0 && (
           <section>
             <h2>À revoir</h2>

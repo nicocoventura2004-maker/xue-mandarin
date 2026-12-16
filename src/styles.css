@@ -2530,7 +2530,7 @@ h2 {
 /* Tons : quel ton entends-tu ? */
 .ton-q { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 12px 0 4px; min-height: 120px; justify-content: center; }
 .ton-syllabes { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
-.ton-syl { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; padding: 10px 8px; border-radius: 14px; border: 2px solid var(--line, #e5ddd0); background: var(--card, #fff); color: inherit; font: inherit; }
+.ton-syl { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; padding: 10px 8px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: inherit; font: inherit; }
 .ton-syl.ton-actif { border-color: var(--c-pinyin, #3b82c4); }
 .ton-syl.ton-ok { border-color: var(--good, #2e9b5f); }
 .ton-syl.ton-faux { border-color: var(--bad, #d2453b); }
@@ -2539,5 +2539,22 @@ h2 {
 .ton-courbe { stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; }
 .ton-courbe circle { fill: currentColor; stroke: none; }
 .ton-touches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
-.ton-touche { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0 8px; border-radius: 12px; border: 1px solid var(--line, #e5ddd0); background: var(--card, #fff); color: inherit; font: inherit; font-size: 13px; }
+.ton-touche { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; font-size: 13px; }
 .ton-touche:active { transform: scale(0.96); }
+
+/* Test de niveau */
+.niveau-carte { background: var(--surface); border-radius: 18px; padding: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+.niveau-carte h2 { margin: 0 0 6px; color: var(--ink); }
+.niveau-carte p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+.niveau-btns, .verif-btns { display: flex; gap: 10px; }
+.niveau-btns .btn, .verif-btns .btn { flex: 1; }
+.niveau-intro { align-items: center; text-align: center; }
+.niveau-intro ul { text-align: left; padding-left: 20px; margin: 8px 0; line-height: 1.5; }
+.niveau-intro p { margin: 6px 0; }
+.niveau-note { text-align: center; color: var(--ink-2); font-size: 14px; margin: 4px 0 10px; }
+.link-btn { background: none; border: 0; color: var(--accent); text-decoration: underline; font: inherit; padding: 0; }
+.tri-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; overflow-y: auto; max-height: 52vh; padding: 2px; }
+.tri-mot { font-size: 22px; padding: 10px 4px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: inherit; }
+.tri-mot.on { border-color: var(--bad); background: var(--accent-soft); color: var(--bad); text-decoration: line-through; }
+.tri-mot.long { font-size: 16px; white-space: nowrap; }
+.tri-ok { margin-top: 12px; }

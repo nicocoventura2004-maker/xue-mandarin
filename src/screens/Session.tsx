@@ -13,6 +13,7 @@ import { SpeakCard } from '../exercises/SpeakCard'
 import { ToneCard } from '../exercises/ToneCard'
 import { stationAujourdhui, trajetDuJour } from '../lib/metro'
 import { dueItems, exercicePinyin, review, Rating, type Grade, type QueueItem } from '../lib/srs'
+import { verificationsDuJour, verifier } from '../lib/niveau'
 import { bumpDay, cardKey, FACET_INFO, getState, requestPersistence, useAppState } from '../lib/store'
 
 const GRADE_NAMES: Record<number, string> = { [Rating.Again]: 'À revoir', [Rating.Hard]: 'Difficile', [Rating.Good]: 'Bien', [Rating.Easy]: 'Facile' }
@@ -22,12 +23,17 @@ const MIN_STATION = 4
 /** Au-delà de ce nombre de cartes en attente, on révise avant d'apprendre du nouveau. */
 const BEAUCOUP = 60
 
-type Item = QueueItem & { uid: number }
+/** `verif` : mot présumé connu à vérifier (test de niveau), sans carte de révision. */
+type Item = QueueItem & { uid: number; verif?: boolean }
 let uidSeq = 1
-const tag = (q: QueueItem): Item => ({ ...q, uid: uidSeq++ })
+const tag = (q: QueueItem & { verif?: boolean }): Item => ({ ...q, uid: uidSeq++ })
 
 export function Session({ onExit, onStation }: { onExit: () => void; onStation: (id: string) => void }) {
-  const [queue, setQueue] = useState<Item[]>(() => dueItems(getState()).map(tag))
+  // Les vérifications du jour d'abord : cinq mots au plus, vite faits
+  const [queue, setQueue] = useState<Item[]>(() => {
+    const s = getState()
+    return [...verificationsDuJour(s).map((wordId) => tag({ wordId, facet: 'read', verif: true })), ...dueItems(s).map(tag)]
+  })
   const [budget, setBudget] = useState(() => {
     const s = getState()
     return Math.max(3, s.settings.minutes - (stationAujourdhui(s) ? 0 : MIN_STATION)) * 60_000
@@ -78,6 +84,13 @@ export function Session({ onExit, onStation }: { onExit: () => void; onStation: 
 
   function onGrade(g: Grade) {
     if (!current) return
+    if (current.verif) {
+      logAction(`vérification ${g >= Rating.Good ? 'sue' : 'ratée'} (${current.wordId})`)
+      verifier(current.wordId, g >= Rating.Good)
+      setTally((t) => ({ cards: t.cards + 1, good: t.good + (g >= Rating.Good ? 1 : 0) }))
+      advance(queue.slice(1))
+      return
+    }
     logAction(`note ${GRADE_NAMES[g]} (${current.wordId}, ${FACET_INFO[current.facet].label})`)
     const next = review(cardKey(current.wordId, current.facet), g)
     setTally((t) => ({ cards: t.cards + 1, good: t.good + (g >= Rating.Good ? 1 : 0) }))
@@ -169,7 +182,7 @@ export function Session({ onExit, onStation }: { onExit: () => void; onStation: 
         <FeedbackButton />
       </header>
       <main className="session-main" key={current.uid}>
-        {current.facet === 'read' && <ReadCard word={word} cardKey={key} onGrade={onGrade} />}
+        {current.facet === 'read' && <ReadCard word={word} cardKey={key} onGrade={onGrade} verif={current.verif} />}
         {current.facet === 'pinyin' &&
           (exercicePinyin(getState(), key) === 'tons' ? (
             <ToneCard word={word} cardKey={key} onGrade={onGrade} />

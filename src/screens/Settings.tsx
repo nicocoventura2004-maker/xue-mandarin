@@ -3,10 +3,12 @@ import { PHRASE_ESSAI } from '../lib/audio'
 import { canRecognize, canSpeak, speak } from '../lib/speech'
 import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback, VERSION } from '../lib/feedback'
 import { canSend, sendReport } from '../lib/feedbackSend'
+import { bilanNiveau } from '../lib/niveau'
 import { exportState, FACET_INFO, FACETS, importState, resetState, setState, useAppState, type Settings as S } from '../lib/store'
 
-export function Settings() {
+export function Settings({ onNiveau }: { onNiveau: () => void }) {
   const s = useAppState()
+  const niveau = bilanNiveau(s)
   const set = (patch: Partial<S>) => setState((st) => ({ ...st, settings: { ...st.settings, ...patch } }))
   const file = useRef<HTMLInputElement>(null)
   const [note, setNote] = useState('')
@@ -24,6 +26,18 @@ export function Settings() {
   return (
     <div className="screen settings">
       <h1 className="screen-title">Réglages</h1>
+
+      <section className="panel">
+        <h2>Niveaux 1 et 2</h2>
+        <p className="muted small">
+          {niveau
+            ? `Test fait. ${niveau.connus} mots présumés connus, dont ${niveau.verifies} vérifiés ; ${niveau.aApprendre} mots encore à ajouter aux révisions.`
+            : 'Un test de 5 minutes pour ne pas réapprendre les mots des niveaux 1 et 2 que tu connais déjà.'}
+        </p>
+        <button className="btn btn-ghost btn-block" onClick={onNiveau}>
+          {niveau ? 'Refaire le test de niveau' : 'Faire le test de niveau'}
+        </button>
+      </section>
 
       <section className="panel">
         <h2>Session quotidienne</h2>

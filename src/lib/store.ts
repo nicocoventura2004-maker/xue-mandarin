@@ -58,6 +58,21 @@ export type Lesson = {
   ms: number
 }
 
+/** Test de niveau (voir lib/niveau.ts). Les mots présumés connus ne sont pas dans `introduced`. */
+export type Niveau = {
+  /** date du test, vide s'il a été remis à plus tard */
+  date: string
+  scores: { mots1: number; mots2: number; ecriture: number; ecritureTotal: number } | null
+  /** mot présumé connu -> date de sa vérification, vide tant qu'il n'est pas vérifié */
+  connus: Record<string, string>
+  /** mots à apprendre, ajoutés aux révisions quelques-uns par jour */
+  aApprendre: string[]
+  /** dernier jour d'ajout de mots à apprendre */
+  ajoutJour: string
+  /** vérifications faites ce jour-là */
+  verifs: { jour: string; n: number }
+}
+
 export type AppState = {
   version: 2
   cards: Record<string, SCard>
@@ -67,6 +82,7 @@ export type AppState = {
   settings: Settings
   stations: Record<string, StationDone>
   lesson: Lesson | null
+  niveau: Niveau | null
 }
 
 const KEY = 'xue:v2'
@@ -85,7 +101,7 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 
 function fresh(): AppState {
-  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, stations: {}, lesson: null }
+  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, stations: {}, lesson: null, niveau: null }
 }
 
 function load(): AppState {

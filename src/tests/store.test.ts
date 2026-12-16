@@ -59,7 +59,7 @@ describe('sauvegarde', () => {
   it('complète une sauvegarde d’avant les leçons, et garde les stations faites', async () => {
     const avant = { version: 2, cards: { '阿姨:read': card(1) }, introduced: { 阿姨: '2026-12-01' }, days: {}, settings: v1().settings }
     const { getState, importState } = await boot({ 'xue:v2': JSON.stringify(avant) })
-    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false }, stations: {}, lesson: null })
+    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false }, stations: {}, lesson: null, niveau: null })
     const lesson = { station: 'corps', steps: ['dialogue'], done: 0, good: 0, asked: 0, learned: [], ms: 0 }
     const apres = { ...avant, stations: { matin: { at: 5, good: 5, total: 6 } }, lesson }
     importState(JSON.stringify(apres))
@@ -203,5 +203,96 @@ describe('programme officiel', () => {
     setState((s) => ({ ...s, settings: { ...s.settings, facets: { read: false, pinyin: false, trace: true, speak: false } } }))
     introduce('阿姨')
     expect(wordLevel(getState(), '阿姨')).toBe(1)
+  })
+})
+
+describe('test de niveau', () => {
+  async function bootNiveau() {
+    const b = await boot()
+    const n = await import('../lib/niveau')
+    const h = await import('../data/hsk3')
+    return { ...b, ...n, ...h }
+  }
+  const reponses = (ids: string[], bons: number) => Object.fromEntries(ids.map((id, i) => [id, i < bons]))
+
+  it('pose 20 mots par niveau, hors stations, avec quatre sens différents', async () => {
+    const { getState, tirerTest, inProgram } = { ...(await bootNiveau()), ...(await import('../lib/programme')) }
+    const { questions, ecriture } = tirerTest(getState())
+    expect(questions.filter((q) => q.word.level === '1')).toHaveLength(20)
+    expect(questions.filter((q) => q.word.level === '2')).toHaveLength(20)
+    expect(questions.filter((q) => inProgram(q.word))).toEqual([])
+    for (const q of questions) {
+      expect(q.choix.map((w) => w.id)).toContain(q.word.id)
+      expect(new Set(q.choix.map((w) => w.fr.split(' ; ')[0])).size).toBe(4)
+    }
+    expect(ecriture.length).toBe(8)
+  })
+
+  it('range les mots selon le score de chaque niveau', async () => {
+    const { getState, tirerTest, classer, restants, candidats } = await bootNiveau()
+    const { questions } = tirerTest(getState())
+    const n1 = questions.filter((q) => q.word.level === '1').map((q) => q.word.id)
+    const n2 = questions.filter((q) => q.word.level === '2').map((q) => q.word.id)
+    // Niveau 1 : 18 sur 20, le reste est présumé connu. Niveau 2 : 14 sur 20, elle trie.
+    const mots = { ...reponses(n1, 18), ...reponses(n2, 14) }
+    const tri2 = restants(getState(), '2', mots).slice(0, 3).map((w) => w.id)
+    const r = classer(getState(), { mots, tri: { '2': tri2 }, ecriture: {} })
+    expect(r.scores).toMatchObject({ mots1: 18, mots2: 14 })
+    // Ratés d'abord, puis les mots triés « à apprendre »
+    expect(r.aApprendre.slice(0, 8).sort()).toEqual([...n1.slice(18), ...n2.slice(14)].sort())
+    expect(r.aApprendre.slice(8)).toEqual(tri2)
+    const tous = [...candidats(getState(), '1'), ...candidats(getState(), '2')].map((w) => w.id)
+    expect(Object.keys(r.connus).length + r.aApprendre.length).toBe(tous.length)
+    // Moins de 12 : tout le niveau est à apprendre
+    const faible = classer(getState(), { mots: { ...reponses(n1, 20), ...reponses(n2, 5) }, tri: {}, ecriture: {} })
+    expect(faible.aApprendre).toHaveLength(candidats(getState(), '2').length - 5)
+  })
+
+  it('fait apprendre l’écriture ratée, et tout le reste sous le seuil', async () => {
+    const { getState, tirerTest, classer, motsEcriture } = await bootNiveau()
+    const { questions, ecriture } = tirerTest(getState())
+    // Tous les mots posés sont sus : seule l'écriture décide
+    const mots = reponses(questions.map((q) => q.word.id), 40)
+    const bien = classer(getState(), { mots, tri: {}, ecriture: reponses(ecriture.map((w) => w.id), 7) })
+    expect(bien.aApprendre).toEqual([ecriture[7].id])
+    const mal = classer(getState(), { mots, tri: {}, ecriture: reponses(ecriture.map((w) => w.id), 2) })
+    expect(motsEcriture(getState()).filter((w) => !mal.aApprendre.includes(w.id)).map((w) => w.id).sort()).toEqual(
+      ecriture.slice(0, 2).map((w) => w.id).sort(),
+    )
+  })
+
+  it('ajoute 5 mots à apprendre par jour et vérifie 5 mots présumés connus', async () => {
+    const { getState, setState, tirerTest, enregistrerTest, ajouterMotsDuJour, verificationsDuJour, verifier, dayKey } = await bootNiveau()
+    const { questions } = tirerTest(getState())
+    enregistrerTest({ mots: reponses(questions.map((q) => q.word.id), 30), tri: {}, ecriture: {} })
+    const avant = getState().niveau!
+    expect(Object.keys(getState().introduced)).toHaveLength(5)
+    expect(avant.ajoutJour).toBe(dayKey())
+    ajouterMotsDuJour()
+    expect(Object.keys(getState().introduced)).toHaveLength(5)
+    // Le lendemain, 5 de plus
+    setState((s) => ({ ...s, niveau: { ...s.niveau!, ajoutJour: '2000-01-01' } }))
+    ajouterMotsDuJour()
+    expect(Object.keys(getState().introduced)).toHaveLength(10)
+    expect(getState().niveau!.aApprendre).toHaveLength(avant.aApprendre.length - 5)
+    const v = verificationsDuJour(getState())
+    expect(v).toHaveLength(5)
+    verifier(v[0], true)
+    verifier(v[1], false)
+    expect(getState().niveau!.connus[v[0]]).toBe(dayKey())
+    expect(getState().niveau!.connus[v[1]]).toBeUndefined()
+    expect(getState().niveau!.aApprendre[0]).toBe(v[1])
+    expect(verificationsDuJour(getState())).toHaveLength(3)
+  })
+
+  it('garde le test de niveau dans la sauvegarde, et oublie un test illisible', async () => {
+    const { getState, importState, exportState, tirerTest, enregistrerTest } = await bootNiveau()
+    const { questions } = tirerTest(getState())
+    enregistrerTest({ mots: reponses(questions.map((q) => q.word.id), 40), tri: {}, ecriture: {} })
+    const sauvegarde = exportState()
+    importState(sauvegarde)
+    expect(getState().niveau).toEqual(JSON.parse(sauvegarde).niveau)
+    importState(JSON.stringify({ ...JSON.parse(sauvegarde), niveau: { connus: 'abîmé' } }))
+    expect(getState().niveau).toBeNull()
   })
 })
