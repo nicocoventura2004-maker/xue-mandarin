@@ -350,7 +350,7 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
   const r = arret.dialogue[ligne]
   const voix = voixReplique(ligne)
   const silent = useAppState().settings.silent
-  const recognize = canRecognize()
+  const [recognize, setRecognize] = useState(canRecognize)
   const [phase, setPhase] = useState<'idle' | 'listening' | 'done'>('idle')
   const [verdict, setVerdict] = useState<Verdict | null>(null)
   const [heard, setHeard] = useState('')
@@ -375,31 +375,31 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
   async function start() {
     setError('')
     setVerdict(null)
-    setPhase('listening')
     stopSpeaking()
-    try {
-      recording.current = await startRecording()
-    } catch {
-      recording.current = null
-    }
+    // Sans reconnaissance : on s'enregistre, puis on compare avec le modèle
     if (!recognize) {
+      setPhase('listening')
+      recording.current = await startRecording()
       if (!recording.current) {
         setError('Micro indisponible. Autorise le micro dans les réglages du navigateur.')
         setPhase('idle')
       }
       return
     }
+    // La reconnaissance démarre tout de suite, dans le toucher, sans enregistrer en même temps :
+    // sur iPhone, les deux se disputent le micro et la reconnaissance n'entend rien
     const l = listen()
     listening.current = l
+    setPhase('listening')
     try {
       const alts = await l.result
-      const url = await recording.current?.stop()
-      recording.current = null
-      if (url) setMyAudio(url)
       const v = judgePhrase(alts, r.zh)
       setHeard(v.heard)
       if (v.status === 'silence') {
-        setError('Je n’ai rien entendu. Appuie, puis parle juste après.')
+        const encore = canRecognize()
+        setRecognize(encore)
+        // Reconnaissance muette : le texte sous le micro explique l'enregistrement
+        setError(encore ? 'Je n’ai rien entendu. Appuie, puis parle juste après.' : '')
         setPhase('idle')
         return
       }
@@ -407,15 +407,13 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
         v.status === 'correct'
           ? { tone: 'good', title: 'Bien dit !', grade: Rating.Good }
           : v.status === 'tone'
-            ? { tone: 'mid', title: 'Presque !', detail: 'Réécoute le modèle et compare avec ta voix.', grade: Rating.Good }
+            ? { tone: 'mid', title: 'Presque !', detail: 'Réécoute le modèle et redis-la.', grade: Rating.Good }
             : { tone: 'bad', title: 'Pas tout à fait', detail: 'Écoute le modèle, puis réessaie.', grade: Rating.Good },
       )
       setPhase('done')
     } catch (e) {
-      await recording.current?.stop()
-      recording.current = null
       const msg = (e as Error).message
-      setError(msg === 'not-allowed' || msg === 'service-not-allowed' ? 'Accès au micro refusé. Autorise-le dans Réglages › Safari › Micro.' : 'La reconnaissance vocale n’a pas marché. Réessaie.')
+      setError(msg === 'not-allowed' || msg === 'service-not-allowed' ? 'Accès au micro refusé. Autorise-le dans Réglages › Safari › Micro, et la reconnaissance vocale dans Réglages › Général › Clavier › Dictée.' : 'La reconnaissance vocale n’a pas marché. Réessaie.')
       setPhase('idle')
     }
   }
@@ -474,7 +472,7 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
             <Icon name="mic" size={38} />
           </button>
           <div className="mic-label">{phase === 'listening' ? 'Je t’écoute…' : 'Appuie et répète la phrase'}</div>
-          {!recognize && <p className="muted small center">La reconnaissance vocale n’est pas disponible ici : enregistre-toi et compare avec le modèle.</p>}
+          {!recognize && <p className="muted small center">La reconnaissance vocale ne marche pas ici : appuie sur le micro, dis la phrase, appuie encore, puis compare avec le modèle.</p>}
           {error && <p className="error small center">{error}</p>}
           <div className="speak-alt">
             <button className="link-btn" onClick={onDone}>

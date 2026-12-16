@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Word } from '../data/hsk3'
 import { Hanzi, Pinyin } from '../components/ui'
 import { Icon } from '../components/icons'
-import { canRecognize, judgeSpeech, listen, speak, startRecording, type Listening, type Recording } from '../lib/speech'
+import { canRecognize, judgeSpeech, listen, speak, startRecording, stopSpeaking, type Listening, type Recording } from '../lib/speech'
 import { FACET_INFO } from '../lib/store'
 import { Rating, type Grade } from '../lib/srs'
 import { GradeBar, Prompt, ResultPanel, type Verdict } from './common'
@@ -12,7 +12,7 @@ import { noteState } from '../lib/feedback'
 type Phase = 'idle' | 'listening' | 'done'
 
 export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; cardKey: string; onGrade: (g: Grade) => void; onSkip: () => void }) {
-  const recognize = canRecognize()
+  const [recognize, setRecognize] = useState(canRecognize)
   const [phase, setPhase] = useState<Phase>('idle')
   const [verdict, setVerdict] = useState<Verdict | null>(null)
   const [heard, setHeard] = useState<string>('')
@@ -39,10 +39,10 @@ export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; card
 
   async function start() {
     setError('')
-    setPhase('listening')
-    speechSynthesis?.cancel?.()
-    // Enregistre en parallèle pour pouvoir se réécouter (ignoré si le navigateur refuse)
+    stopSpeaking()
+    // Sans reconnaissance : on s'enregistre pour se réécouter, puis on se note
     if (!recognize) {
+      setPhase('listening')
       recording.current = await startRecording()
       if (!recording.current) {
         setError('Micro indisponible. Autorise le micro dans les réglages du navigateur.')
@@ -50,22 +50,20 @@ export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; card
       }
       return
     }
-    try {
-      recording.current = await startRecording()
-    } catch {
-      recording.current = null
-    }
+    // La reconnaissance démarre tout de suite, dans le toucher, sans enregistrer en même temps :
+    // sur iPhone, les deux se disputent le micro et la reconnaissance n'entend rien
     const l = listen()
     listening.current = l
+    setPhase('listening')
     try {
       const alts = await l.result
-      const url = await recording.current?.stop()
-      recording.current = null
-      if (url) setMyAudio(url)
       const v = judgeSpeech(alts, word.hanzi, word.syl)
       setHeard(v.heard ? `${v.heard} (${v.heardPinyin})` : '')
       if (v.status === 'silence') {
-        setError('Je n’ai rien entendu. Appuie et parle juste après.')
+        const encore = canRecognize()
+        setRecognize(encore)
+        // Reconnaissance muette : le texte sous le micro explique l'enregistrement
+        setError(encore ? 'Je n’ai rien entendu. Appuie et parle juste après.' : '')
         setPhase('idle')
         return
       }
@@ -73,16 +71,14 @@ export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; card
       setTries(n)
       if (v.status === 'correct') setVerdict({ tone: 'good', title: 'Bien prononcé !', grade: n === 1 && !peeked ? Rating.Good : Rating.Hard, detail: peeked ? 'Avec le modèle écouté avant.' : undefined })
       else if (v.status === 'tone')
-        setVerdict({ tone: 'mid', title: 'Syllabes reconnues, tons à travailler', detail: 'Réécoute le modèle et compare avec ton enregistrement.', grade: Rating.Hard })
+        setVerdict({ tone: 'mid', title: 'Syllabes reconnues, tons à travailler', detail: 'Réécoute le modèle et redis-le.', grade: Rating.Hard })
       else setVerdict({ tone: 'bad', title: 'Ce n’est pas ce que j’ai compris', detail: 'Écoute le modèle, puis réessaie.', grade: Rating.Again })
       setPhase('done')
     } catch (e) {
-      await recording.current?.stop()
-      recording.current = null
       const msg = (e as Error).message
       setError(
         msg === 'not-allowed' || msg === 'service-not-allowed'
-          ? 'Accès au micro refusé. Autorise-le dans Réglages › Safari › Micro.'
+          ? 'Accès au micro refusé. Autorise-le dans Réglages › Safari › Micro, et la dictée dans Réglages › Général › Clavier.'
           : 'La reconnaissance vocale n’a pas marché. Réessaie.',
       )
       setPhase('idle')
@@ -159,7 +155,7 @@ export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; card
           <div className="mic-label">{phase === 'listening' ? 'Je t’écoute…' : 'Appuie et prononce le mot'}</div>
           {!recognize && (
             <p className="muted small center">
-              La reconnaissance vocale n’est pas disponible ici : enregistre-toi, compare avec le modèle et note-toi.
+              La reconnaissance vocale ne marche pas ici : appuie sur le micro, dis le mot, appuie encore, compare avec le modèle et note-toi.
             </p>
           )}
           {error && <p className="error small center">{error}</p>}

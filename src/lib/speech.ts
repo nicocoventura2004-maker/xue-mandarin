@@ -241,7 +241,7 @@ type SR = {
   start(): void
   stop(): void
   abort(): void
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal?: boolean }> }) => void) | null
   onerror: ((e: { error: string }) => void) | null
   onend: (() => void) | null
 }
@@ -251,42 +251,104 @@ function SRClass(): (new () => SR) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
 }
 
+/**
+ * Écoutes de suite sans aucun résultat. Au bout de deux, la reconnaissance est jugée muette pour cette
+ * ouverture de l'app (cela arrive sur iPhone, surtout depuis l'icône d'accueil) : on s'enregistre et on compare.
+ */
+let muettes = 0
+export const MUETTE_APRES = 2
+
 export function canRecognize() {
-  return typeof window !== 'undefined' && !!SRClass()
+  return typeof window !== 'undefined' && !!SRClass() && muettes < MUETTE_APRES
 }
 
 export type Listening = { stop(): void; result: Promise<string[]> }
 
-/** Écoute l'utilisateur ; renvoie les transcriptions candidates. */
+/** Après la dernière syllabe entendue, on attend ce temps puis on juge. */
+const FIN_SILENCE = 1300
+/** Au-delà, l'écoute s'arrête d'elle-même. */
+const ECOUTE_MAX = 9000
+
+/**
+ * Écoute l'utilisateur ; renvoie les transcriptions candidates.
+ * À appeler directement dans le toucher (sans attendre avant) : sinon l'iPhone refuse ou n'écoute pas.
+ * Les résultats provisoires sont gardés : Safari sur iPhone ne donne pas toujours de résultat final.
+ */
 export function listen(): Listening {
   const Cls = SRClass()
   if (!Cls) return { stop() {}, result: Promise.reject(new Error('unsupported')) }
   const rec = new Cls()
   rec.lang = 'zh-CN'
-  rec.interimResults = false
+  rec.interimResults = true
   rec.maxAlternatives = 5
   rec.continuous = false
+  let alts: string[] = []
+  let fini = false
+  let silence: ReturnType<typeof setTimeout> | undefined
+  let limite: ReturnType<typeof setTimeout> | undefined
+  let terminer: () => void = () => {}
+  let echec: (e: Error) => void = () => {}
   const result = new Promise<string[]>((resolve, reject) => {
-    let done = false
-    rec.onresult = (e) => {
-      const out: string[] = []
-      for (let i = 0; i < e.results.length; i++) {
-        const r = e.results[i]
-        for (let j = 0; j < r.length; j++) out.push(r[j].transcript.trim())
+    echec = reject
+    terminer = () => {
+      if (fini) return
+      fini = true
+      clearTimeout(silence)
+      clearTimeout(limite)
+      muettes = alts.length ? 0 : muettes + 1
+      try {
+        rec.abort()
+      } catch {
+        /* déjà arrêtée */
       }
-      done = true
-      resolve(out.filter(Boolean))
+      resolve(alts)
+    }
+    rec.onresult = (e) => {
+      // Toute la phrase : le meilleur de chaque morceau, et les variantes du dernier
+      const res = Array.from(e.results)
+      const debut = res.slice(0, -1).map((r) => r[0]?.transcript ?? '').join('')
+      const dernier = res[res.length - 1]
+      const out = dernier ? Array.from(dernier).map((a) => (debut + a.transcript).trim()) : []
+      if (out.some(Boolean)) alts = out.filter(Boolean)
+      clearTimeout(silence)
+      silence = setTimeout(terminer, res.every((r) => r.isFinal) ? 0 : FIN_SILENCE)
     }
     rec.onerror = (e) => {
-      done = true
+      if (fini) return
+      // Rien dit, ou écoute coupée : on juge ce qu'on a
+      if (e.error === 'no-speech' || e.error === 'aborted') return terminer()
+      fini = true
+      clearTimeout(silence)
+      clearTimeout(limite)
       reject(new Error(e.error))
     }
+    // Fin de l'écoute : on laisse un instant au dernier résultat
     rec.onend = () => {
-      if (!done) resolve([])
+      clearTimeout(silence)
+      silence = setTimeout(terminer, 300)
     }
   })
-  rec.start()
-  return { stop: () => rec.stop(), result }
+  limite = setTimeout(() => terminer(), ECOUTE_MAX)
+  try {
+    rec.start()
+  } catch (e) {
+    fini = true
+    clearTimeout(limite)
+    echec(new Error((e as Error).name || 'start'))
+  }
+  return {
+    // Toucher le micro pendant l'écoute : on juge ce qui a été entendu
+    stop: () => {
+      try {
+        rec.stop()
+      } catch {
+        /* déjà arrêtée */
+      }
+      clearTimeout(silence)
+      silence = setTimeout(terminer, 600)
+    },
+    result,
+  }
 }
 
 export type SpeechVerdict = {
