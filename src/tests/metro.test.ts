@@ -75,11 +75,12 @@ async function boot(saved: Record<string, string> = {}) {
 beforeEach(() => vi.unstubAllGlobals())
 
 describe('leçon', () => {
-  it('suit l’ordre : scène, mots, caractères à écrire, grammaire, questions, tracés, phrase à remettre, scène', async () => {
+  it('suit l’ordre : aperçu, scène, mots, caractères à écrire, grammaire, questions, tracés, phrase à remettre, scène', async () => {
     const m = await boot()
     const a = ARRET_BY_ID['matin']
     expect(a.words).toEqual(['起来', '洗澡', '刷'])
     expect(m.etapes(m.getState(), a)).toEqual([
+      'apercu',
       'scene',
       'mot:起来',
       'mot:洗澡',
@@ -162,6 +163,45 @@ describe('leçon', () => {
       expect(fin!.reussi).toBe(reussi)
       expect(m.estFait(m.getState(), 'terminus-6')).toBe(reussi)
     }
+  })
+
+  it('valide une station connue après la vérification rapide, sans toucher aux mots déjà vus', async () => {
+    const m = await boot()
+    m.introduce('起来')
+    const avant = m.getState().cards[m.cardKey('起来', 'read')]
+    m.ouvrir('matin')
+    m.passer()
+    const steps = m.getState().lesson!.steps
+    // Une question par mot (sens ou caractères), puis la grammaire
+    expect(steps).toHaveLength(4)
+    expect(steps.slice(0, 3).map((k) => k.split(':')[1]).sort()).toEqual(['刷', '洗澡', '起来'])
+    expect(steps.slice(0, 3).every((k) => /^\?(sens|retrouver):/.test(k))).toBe(true)
+    expect(steps.at(-1)).toBe('?exercice:5')
+    for (const k of steps) expect(m.lireEtape(k)?.verif, k).toBe(true)
+    let fin = null
+    for (let i = 0; i < 4; i++) fin = m.avancer(0, true)
+    expect(fin).toMatchObject({ good: 4, asked: 4, reussi: true, connue: true, learned: [] })
+    const s = m.getState()
+    expect(m.estFait(s, 'matin')).toBe(true)
+    expect(s.lesson).toBeNull()
+    expect(s.introduced['洗澡']).toBeTruthy()
+    expect(s.cards[m.cardKey('洗澡', 'read')].due).toBeGreaterThan(Date.now() + 86_400_000)
+    expect(s.cards[m.cardKey('起来', 'read')]).toEqual(avant)
+  })
+
+  it('fait la station en entier après une erreur pendant la vérification rapide', async () => {
+    const m = await boot()
+    m.ouvrir('matin')
+    m.passer()
+    m.avancer(0, true)
+    expect(m.avancer(0, false)).toBeNull()
+    const l = m.getState().lesson!
+    expect(l.steps.slice(0, 3)).toEqual(['rate', 'scene', 'mot:起来'])
+    expect(l.steps).not.toContain('apercu')
+    expect(l.steps.some((k) => k.startsWith('?'))).toBe(false)
+    expect(l).toMatchObject({ good: 0, asked: 0 })
+    expect(m.estFait(m.getState(), 'matin')).toBe(false)
+    expect(m.getState().introduced['洗澡']).toBeUndefined()
   })
 
   it('garde le meilleur score quand on refait une station', async () => {

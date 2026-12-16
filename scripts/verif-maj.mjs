@@ -147,6 +147,10 @@ try {
   await photo('metro')
   await js(`document.querySelector('.quai-btn').click()`)
   await pause(800)
+  await photo('apercu')
+  // L'aperçu de la station, puis la scène
+  await js(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Commencer').click()`)
+  await pause(800)
   controle('hors ligne : caractères au pinceau', (await js(`document.querySelectorAll('.station .brush path').length`)) > 0)
   await photo('station')
   // Les étapes « Écrire » demandent un vrai tracé au doigt : on les retire, puis on reprend la station
@@ -169,7 +173,7 @@ try {
         await pause(300)
         document.querySelector('.result .btn-primary')?.click()
       }
-      else if (m.querySelector('.station')) clic('Découvrir') || clic('compris') || clic('Continuer')
+      else if (m.querySelector('.station')) clic('Commencer') || clic('Découvrir') || clic('compris') || clic('Continuer')
       else if (m.querySelector('.gram')) clic('toi')
       else { m.querySelector('.choice')?.click(); clic('Je ne sais pas'); clic('Montre-moi'); await pause(300); document.querySelector('.result .btn-primary')?.click() }
       await pause(450)

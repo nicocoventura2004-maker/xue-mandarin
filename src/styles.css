@@ -2562,3 +2562,70 @@ h2 {
 /* Réglages : état hors ligne */
 .hl-alerte { color: var(--bad); font-weight: 600; }
 .hl-liste { margin: 8px 0 12px; padding-left: 18px; line-height: 1.6; word-break: break-word; }
+
+/* ——— Aperçu d'une station ——— */
+.apercu-mots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.apercu-mots li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'hz py vu' 'hz fr vu';
+  column-gap: 14px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.apercu-hz {
+  grid-area: hz;
+  font: 400 26px/1.1 var(--serif);
+}
+.apercu-py {
+  grid-area: py;
+  font-style: italic;
+  color: var(--ink-2);
+}
+.apercu-fr {
+  grid-area: fr;
+}
+.apercu-vu {
+  grid-area: vu;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.apercu-ligne {
+  margin: 0;
+}
+.apercu-ecrire {
+  font: 400 22px/1 var(--serif);
+  color: var(--accent);
+}
+.apercu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0 calc(16px + var(--safe-bottom));
+  margin-bottom: calc(-16px - var(--safe-bottom));
+  background: var(--bg);
+  box-shadow: 0 -14px 14px var(--bg);
+}
+.apercu-actions .btn-ghost {
+  border: 1.5px solid var(--outline);
+}
+.apercu-actions p {
+  margin: 0;
+  text-align: center;
+}
+.rate-hero {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}

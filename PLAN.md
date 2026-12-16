@@ -14,6 +14,10 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
   - bloc « Hors ligne » dans les Réglages : dit si l'app s'ouvre en mode avion.
 - **Essayé sur un vrai iPhone :** l'app s'ouvre en mode avion depuis l'icône d'accueil (16 décembre). Le reste de la partie 11 n'a pas encore été essayé.
 - **L'utilisatrice n'a pas encore accès à l'app :** aucune vraie progression à protéger pour l'instant, mais les règles de sauvegarde s'appliquent déjà.
+- **En cours : niveaux 1 et 2 en stations (demande de l'utilisatrice, validée le 16 décembre).** Trois étapes :
+  1. Écran « Dans cette station » avec « Je connais déjà » (partie 6) : **fait, en commit local, pas encore publié.**
+  2. Une ville Pékin pour les niveaux 1 et 2 : environ 425 mots (les 40 déjà à Chengdu y restent), environ 120 stations, 5 lignes, les points de grammaire officiels des niveaux 1 et 2, des dialogues avec seulement des caractères des niveaux 1 et 2, environ 1 000 sons. Un choix de ville sur le plan, les deux restent ouvertes. Montrer d'abord au propriétaire les lignes et une station type.
+  3. Le test de niveau place dans Pékin : une station dont tous les mots sont connus est marquée « connue ». Les « 5 mots à apprendre » du jour disparaissent, les vérifications restent. Changement de sauvegarde : passe par `migrate.ts`, avec un test.
 - **À faire ensuite, dans cet ordre :**
   1. ~~Relire les dialogues et les 422 fiches des niveaux 1 et 2~~ : fait le 16 décembre par Claude. 18 répliques corrigées (phrases maladroites, incohérences dans le dialogue, traductions approximatives), 3 exemples de fiches, et 小明 lu Xiǎo Míng. Aucune erreur de sens grave trouvée. Ces textes restent écrits et relus par IA (statut « relu ») : seule une relecture par un sinophone les rendrait plus sûrs.
   2. Essayer sur iPhone la liste de la partie 11, puis donner l'accès à l'utilisatrice.
@@ -170,6 +174,9 @@ Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou *
 ## 6. Leçons au format métro
 
 ### Une station = une leçon d'environ 3 minutes
+0. **Dans cette station :** les mots (caractères, pinyin, sens), la grammaire en une ligne et les caractères à écrire. Deux boutons :
+   - « Commencer » : la station normale ;
+   - « Je connais déjà » : une vérification rapide, une question par mot (sens ou caractères) et l'exercice de grammaire. Tout juste : la station est validée et ses mots pas encore vus partent en révision, sans y toucher s'ils y sont déjà. Une erreur : un écran « On la fait ensemble », puis la station en entier.
 1. **La scène :** un dialogue de 4 répliques qui contient tous les mots de la station. Pinyin et traduction à la demande.
 2. **Les mots** (3 ou 4), sans ceux déjà vus : sens, son, pinyin, exemple. « Je le connais déjà » l'envoie directement en révision.
 3. **Écrire** 1 ou 2 caractères du programme d'écriture, chacun appris dans une seule station.
@@ -184,7 +191,7 @@ Chaque fiche affiche sa source et son statut : **sourcé**, **relu par IA** ou *
 Format d'une station : en tête de `src/data/metro.ts`. Les identifiants `matin`, `matin-2`… ne changent plus une fois publiés.
 
 ### Fonctionnement, pour le code
-- La leçon en cours est dans la sauvegarde (`lesson`). Chaque étape est un texte court, par exemple `dialogue`, `mot:搬家`, `grammaire:27`, `sens:拿` ou `trace:沙发`. Un `!` devant signale une question déjà ratée une fois : elle ne compte plus dans le score.
+- La leçon en cours est dans la sauvegarde (`lesson`). Chaque étape est un texte court, par exemple `dialogue`, `mot:搬家`, `grammaire:27`, `sens:拿` ou `trace:沙发`. Un `!` devant signale une question déjà ratée une fois : elle ne compte plus dans le score. Un `?` devant signale une question de la vérification rapide : elle ne touche pas aux révisions. `apercu` est l'écran « Dans cette station », `rate` l'écran après une erreur de vérification. Pas de changement de format de sauvegarde : les étapes restent des textes.
 - L'étape est enregistrée dès qu'elle est passée : fermer l'app ne fait rien perdre. Si une mise à jour retire un mot, son étape est ignorée.
 - Une station est réussie dès qu'elle est finie. Un terminus demande 7 bonnes réponses sur 10, et ne repose pas les questions ratées.
 - Révisions : un seul exercice par carte, produire avant de reconnaître (tracé, puis pinyin, oral, sens). La carte pinyin alterne « écris le pinyin » et « Quel ton entends-tu ? » ; en mode silencieux, cette question devient « Quels sont les tons de ce mot ? ». 60 révisions par jour au plus.

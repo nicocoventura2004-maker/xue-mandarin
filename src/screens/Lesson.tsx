@@ -9,12 +9,12 @@ import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID } from '../data/hsk3'
 import { ARRET_BY_ID, LIGNE_BY_ID, type Arret } from '../data/metro'
 import { GapChoice, TrouChoice, WordChoice } from '../exercises/ChoiceCard'
-import { EcrireCard, FinScene, OrdreCard, Scene } from '../exercises/StationCards'
+import { Apercu, EcrireCard, FinScene, OrdreCard, Rate, Scene } from '../exercises/StationCards'
 import { IntroCard } from '../exercises/IntroCard'
 import { PinyinCard } from '../exercises/PinyinCard'
 import { TraceCard } from '../exercises/TraceCard'
 import { logAction, setPage, useFeedbackOpen } from '../lib/feedback'
-import { avancer, lireEtape, retirerMot, SEUIL, trajetDuJour, type Fin } from '../lib/metro'
+import { avancer, lireEtape, passer, retirerMot, SEUIL, trajetDuJour, type Fin } from '../lib/metro'
 import { joinSyllables } from '../lib/pinyin'
 import { voixReplique } from '../lib/audio'
 import { autoSpeak } from '../lib/speech'
@@ -88,6 +88,17 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
       </header>
       <main className="session-main" key={uid}>
         {etape.kind === 'dialogue' && <Dialogue arret={arret} onNext={() => suite()} />}
+        {etape.kind === 'apercu' && (
+          <Apercu
+            arret={arret}
+            onStart={() => suite()}
+            onSkip={() => {
+              logAction('je connais déjà la station')
+              passer()
+            }}
+          />
+        )}
+        {etape.kind === 'rate' && <Rate onNext={() => suite()} />}
         {etape.kind === 'scene' && <Scene arret={arret} onNext={() => suite()} />}
         {etape.kind === 'ecrire' && <EcrireCard char={etape.char} arret={arret} onDone={() => suite()} />}
         {etape.kind === 'ordre' && <OrdreCard arret={arret} ligne={etape.ligne} onDone={suite} />}
@@ -120,7 +131,8 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
               arret={arret}
               type={etape.type}
               onDone={(ok) => {
-                review(cardKey(etape.word.id, 'read'), ok ? Rating.Good : Rating.Again)
+                // Vérification rapide : rien dans les révisions, la fin de la vérification s'en charge
+                if (!etape.verif) review(cardKey(etape.word.id, 'read'), ok ? Rating.Good : Rating.Again)
                 suite(ok)
               }}
             />
@@ -213,7 +225,9 @@ function Arrivee({ fin, onExit, onStation }: { fin: Fin; onExit: () => void; onS
     ? `${fin.good} sur ${fin.asked} : il en faut ${Math.ceil(fin.asked * SEUIL)} pour passer`
     : arret.type === 'terminus'
       ? `Ligne terminée : ${LIGNE_BY_ID[arret.lignes[0]].fr}`
-      : `Station terminée : ${arret.titre}`
+      : fin.connue
+        ? `Station validée : ${arret.titre}. Ses mots passent en révision.`
+        : `Station terminée : ${arret.titre}`
   return (
     <EndScreen
       hanzi={fin.reussi ? '到站了' : '加油'}

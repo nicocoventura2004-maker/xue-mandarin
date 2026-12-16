@@ -4,11 +4,12 @@ import { Icon } from '../components/icons'
 import { StrokeWriter, type QuizResult } from '../components/StrokeWriter'
 import { Tiger } from '../components/Tiger'
 import { Brush, Phrase } from '../components/ui'
+import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID, WORDS } from '../data/hsk3'
 import { LIGNE_BY_ID, type Arret } from '../data/metro'
 import { voixReplique } from '../lib/audio'
 import { noteState } from '../lib/feedback'
-import { melange } from '../lib/metro'
+import { caracteresAEcrire, melange, sensCourt } from '../lib/metro'
 import { joinSyllables, toneOf } from '../lib/pinyin'
 import { autoSpeak, canSpeak, speakAll, stopSpeaking } from '../lib/speech'
 import { Rating } from '../lib/srs'
@@ -25,6 +26,74 @@ function Repliques({ arret, open }: { arret: Arret; open: boolean }) {
       {arret.dialogue.map((r, i) => (
         <Phrase key={r.zh} zh={r.zh} fr={r.fr} marks={motsDe(arret)} open={open} voix={voixReplique(i)} />
       ))}
+    </div>
+  )
+}
+
+/** 0. Ce que la station apprend, et « Je connais déjà » pour la passer après une vérification rapide. */
+export function Apercu({ arret, onStart, onSkip }: { arret: Arret; onStart: () => void; onSkip: () => void }) {
+  const { introduced } = useAppState()
+  const ecrire = caracteresAEcrire(arret)
+  const ligne = LIGNE_BY_ID[arret.lignes[0]]
+  return (
+    <div className="card station apercu">
+      <div className="station-head">
+        <p className="muted small">
+          Ligne {ligne.code} · {ligne.fr}
+        </p>
+        <h1>{arret.titre}</h1>
+      </div>
+      <div className="section-label">Dans cette station</div>
+      <ul className="apercu-mots">
+        {arret.words.map((id) => {
+          const w = WORD_BY_ID[id]
+          return (
+            <li key={id}>
+              <span className="apercu-hz">{w.hanzi}</span>
+              <span className="apercu-py">{joinSyllables(w.syl)}</span>
+              <span className="apercu-fr">{sensCourt(w)}</span>
+              {introduced[id] && <span className="apercu-vu">déjà vu</span>}
+            </li>
+          )
+        })}
+      </ul>
+      {arret.grammaire.length > 0 && (
+        <p className="apercu-ligne">
+          <strong>Grammaire :</strong> {arret.grammaire.map((n) => POINT_BY_N[n].titre).join(' ; ')}
+        </p>
+      )}
+      {ecrire.length > 0 && (
+        <p className="apercu-ligne">
+          <strong>À écrire :</strong> <span className="apercu-ecrire">{ecrire.join(' ')}</span>
+        </p>
+      )}
+      <div className="spacer" />
+      <div className="apercu-actions">
+        <button className="btn btn-primary btn-block" onClick={onStart}>
+          Commencer
+        </button>
+        <button className="btn btn-ghost btn-block" onClick={onSkip}>
+          Je connais déjà
+        </button>
+        <p className="muted small">Une question par mot{arret.grammaire.length ? ' et une de grammaire' : ''}. Tout juste : la station est validée. Une erreur : on la fait ensemble.</p>
+      </div>
+    </div>
+  )
+}
+
+/** Après une erreur pendant la vérification rapide. */
+export function Rate({ onNext }: { onNext: () => void }) {
+  return (
+    <div className="card station">
+      <div className="rate-hero">
+        <Tiger mood="curieux" size={120} />
+      </div>
+      <h1>On la fait ensemble</h1>
+      <p className="muted center">Pas tout à fait connue : on reprend la station depuis le début. Ça prend environ 3 minutes.</p>
+      <div className="spacer" />
+      <button className="btn btn-primary btn-block" onClick={onNext}>
+        Continuer
+      </button>
     </div>
   )
 }

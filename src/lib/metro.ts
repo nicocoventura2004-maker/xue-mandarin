@@ -3,7 +3,7 @@ import { POINT_BY_N } from '../data/grammaire'
 import { WORD_BY_ID, WORDS, type Word } from '../data/hsk3'
 import { ARRET_BY_ID, ARRETS, LIGNES, type Arret, type Ligne } from '../data/metro'
 import { A_ECRIRE, inProgram } from './programme'
-import { wordFacets } from './srs'
+import { markKnown, wordFacets } from './srs'
 import { bumpDay, dayKey, getState, setState, type AppState, type Lesson } from './store'
 
 /** Part de bonnes réponses pour réussir un terminus. */
@@ -58,14 +58,19 @@ export function stationAujourdhui(s: AppState): boolean {
 export type Question = 'sens' | 'ecoute' | 'pinyin' | 'retrouver' | 'trace'
 const QUESTIONS: Question[] = ['sens', 'ecoute', 'pinyin', 'retrouver', 'trace']
 
-/** `encore` : étape déjà ratée une fois, elle ne compte plus dans le score. */
-export type Etape = { encore: boolean } & (
+/**
+ * `encore` : étape déjà ratée une fois, elle ne compte plus dans le score.
+ * `verif` : question de la vérification rapide d'une station qu'elle dit connaître (clé qui commence par « ? »).
+ */
+export type Etape = { encore: boolean; verif?: boolean } & (
   | { kind: 'dialogue' }
   | { kind: 'mot'; word: Word }
   | { kind: 'grammaire'; n: number }
   | { kind: 'exercice'; n: number }
   | { kind: 'question'; type: Question; word: Word }
   // Déroulé d'une station
+  | { kind: 'apercu' }
+  | { kind: 'rate' }
   | { kind: 'scene' }
   | { kind: 'ecrire'; char: string }
   | { kind: 'ordre'; ligne: number }
@@ -74,9 +79,13 @@ export type Etape = { encore: boolean } & (
 
 /** Étape écrite dans la sauvegarde : « dialogue », « mot:阿姨 », « grammaire:27 », « sens:阿姨 », « !sens:阿姨 ». */
 export function lireEtape(cle: string): Etape | null {
+  if (cle.startsWith('?')) {
+    const e = lireEtape(cle.slice(1))
+    return e && { ...e, verif: true }
+  }
   const encore = cle.startsWith('!')
   const [kind, id] = cle.slice(encore ? 1 : 0).split(':')
-  if (kind === 'dialogue' || kind === 'scene' || kind === 'fin') return { encore, kind }
+  if (kind === 'dialogue' || kind === 'scene' || kind === 'fin' || kind === 'apercu' || kind === 'rate') return { encore, kind }
   if (kind === 'ecrire') return id && A_ECRIRE.has(id) ? { encore, kind, char: id } : null
   if (kind === 'ordre') return Number.isInteger(Number(id)) ? { encore, kind, ligne: Number(id) } : null
   if (kind === 'grammaire' || kind === 'exercice') return POINT_BY_N[Number(id)] ? { encore, kind, n: Number(id) } : null
@@ -148,6 +157,7 @@ function etapesStation(s: AppState, arret: Arret): string[] {
   const motsAEcrire = arret.words.filter((id) => ecrire.some((c) => WORD_BY_ID[id].hanzi.includes(c)))
   const ordre = arret.dialogue.findIndex((r) => r.blocs)
   return [
+    'apercu',
     'scene',
     ...arret.words.filter((id) => !s.introduced[id]).map((id) => `mot:${id}`),
     ...ecrire.map((c) => `ecrire:${c}`),
@@ -172,6 +182,12 @@ export function etapes(s: AppState, arret: Arret): string[] {
   return etapesStation(s, arret)
 }
 
+/** Vérification rapide d'une station qu'elle dit connaître : le sens ou les caractères de chaque mot, et la grammaire. */
+export function etapesVerif(arret: Arret): string[] {
+  const types: Question[] = ['sens', 'retrouver']
+  return [...melange(arret.words).map((id, i) => `?${types[i % 2]}:${id}`), ...arret.grammaire.map((n) => `?exercice:${n}`)]
+}
+
 // ——— Leçon en cours ———
 
 /** Ouvre une station, ou reprend la leçon en cours si c'est la même. */
@@ -186,7 +202,13 @@ export function ouvrir(id: string): Lesson {
   return lesson
 }
 
-export type Fin = { station: string; good: number; asked: number; learned: string[]; ms: number; reussi: boolean }
+/** `connue` : station validée par la vérification rapide, sans faire la leçon. */
+export type Fin = { station: string; good: number; asked: number; learned: string[]; ms: number; reussi: boolean; connue?: boolean }
+
+/** « Je connais déjà » sur l'aperçu : la leçon est remplacée par la vérification rapide. */
+export function passer() {
+  setState((s) => (s.lesson ? { ...s, lesson: { ...s.lesson, steps: etapesVerif(ARRET_BY_ID[s.lesson.station]), done: s.lesson.done + 1 } } : s))
+}
 
 /**
  * Passe à l'étape suivante et enregistre. `ok` : réponse juste ou fausse, rien si l'étape n'est pas notée.
@@ -198,6 +220,14 @@ export function avancer(ms: number, ok?: boolean, appris?: string): Fin | null {
   const [cle, ...reste] = l.steps
   const arret = ARRET_BY_ID[l.station]
   const encore = cle.startsWith('!')
+  const verif = cle.startsWith('?')
+  // Une erreur pendant la vérification rapide : on fait la station en entier
+  if (verif && ok === false) {
+    const steps = ['rate', ...etapesStation(getState(), arret).filter((k) => k !== 'apercu')]
+    bumpDay({ ms })
+    setState((s) => ({ ...s, lesson: { ...l, steps, done: l.done + 1, good: 0, asked: 0, ms: l.ms + ms } }))
+    return null
+  }
   const compte = ok !== undefined && !encore
   // Une seule seconde chance, pour ne jamais rester coincé : les révisions ramèneront le mot
   // Une question ratée revient une fois, avant la scène finale s'il y en a une
@@ -217,6 +247,8 @@ export function avancer(ms: number, ok?: boolean, appris?: string): Fin | null {
     return null
   }
   const { good, asked } = next
+  // Vérification réussie : les mots pas encore vus partent directement en révision espacée
+  if (verif) for (const id of arret.words) if (!getState().introduced[id]) markKnown(id)
   const reussi = arret.type !== 'terminus' || good / asked >= SEUIL
   setState((s) => {
     if (!reussi) return { ...s, lesson: null }
@@ -224,7 +256,7 @@ export function avancer(ms: number, ok?: boolean, appris?: string): Fin | null {
     const garde = old && old.good / Math.max(1, old.total) > good / Math.max(1, asked)
     return { ...s, lesson: null, stations: { ...s.stations, [arret.id]: garde ? { ...old, at: Date.now() } : { at: Date.now(), good, total: asked } } }
   })
-  return { station: arret.id, good, asked, learned: next.learned, ms: next.ms, reussi }
+  return { station: arret.id, good, asked, learned: next.learned, ms: next.ms, reussi, connue: verif }
 }
 
 /** Mot déjà connu : ses questions n'ont plus lieu d'être. */
