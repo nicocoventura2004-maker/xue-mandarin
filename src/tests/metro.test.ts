@@ -13,6 +13,9 @@ describe('contenu du métro', () => {
     expect(places.filter((id) => !WORD_BY_ID[id])).toEqual([])
     expect(places.filter((id, i) => places.indexOf(id) !== i)).toEqual([])
     expect([...places].sort()).toEqual(WORDS.filter(inProgram).map((w) => w.id).sort())
+    // Tout le niveau 3, et seulement des mots des niveaux 1 à 3
+    expect(WORDS.filter((w) => w.level === '3' && !places.includes(w.id)).map((w) => w.id)).toEqual([])
+    expect(places.filter((id) => !['1', '2', '3'].includes(WORD_BY_ID[id].level))).toEqual([])
   })
 
   it('place chaque point de grammaire une seule fois, au plus un par station', () => {
