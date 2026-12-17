@@ -49,7 +49,6 @@ export function Session({ onExit, onStation, choix, entrainer = false }: { onExi
     if (choix) return choix.minutes ? choix.minutes * 60_000 : Infinity
     return Math.max(3, s.settings.minutes - (stationAujourdhui(s) ? 0 : MIN_STATION)) * 60_000
   })
-  const [total] = useState(() => queue.length)
   const [elapsed, setElapsed] = useState(0)
   const [finished, setFinished] = useState(false)
   const [tally, setTally] = useState({ cards: 0, good: 0 })
@@ -146,8 +145,10 @@ export function Session({ onExit, onStation, choix, entrainer = false }: { onExi
     setFinished(false)
   }
 
-  // Sans limite de temps, la barre suit les cartes
-  const progress = budget === Infinity ? tally.cards / Math.max(1, tally.cards + queue.length, total) : Math.min(1, elapsed / budget)
+  // La barre suit les cartes faites. Avec une durée, elle avance aussi avec le temps : la plus avancée des deux
+  // (peu de cartes : les cartes ; beaucoup de cartes : la session s'arrêtera à la fin du temps)
+  const parCartes = tally.cards / Math.max(1, tally.cards + queue.length)
+  const progress = budget === Infinity ? parCartes : Math.min(1, Math.max(parCartes, elapsed / budget))
   const remaining = queue.length
   const ended = finished || !current
 

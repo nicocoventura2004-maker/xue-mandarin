@@ -6,7 +6,7 @@ import { choisirFete, sonFete } from '../lib/fete'
 import { serieAMontrer } from '../lib/serie'
 import { getState } from '../lib/store'
 import { FeedbackButton } from './Feedback'
-import { Compte, Confettis, DecorFete } from './Fete'
+import { Compte, Confettis, DecorFete, useVraiToucher } from './Fete'
 import { SummaryScenery } from './Scenery'
 import { SerieScreen } from './SerieScreen'
 import { Tiger, type Mood } from './Tiger'
@@ -42,12 +42,18 @@ export function EndScreen({
   useEffect(() => {
     if (fete) sonFete('fin')
   }, [fete])
-  const agir = (a: Action) => () => (serie !== null ? setApres(a) : a.onClick())
+  // Le dernier « Continuer » d'une carte est au même endroit que ces boutons : un double toucher ne doit pas passer
+  const toucher = useVraiToucher(400)
+  const agir = (a: Action) => (e: { detail: number }) => {
+    if (!toucher.accepte(e)) return
+    if (serie !== null) setApres(a)
+    else a.onClick()
+  }
 
   if (apres && serie !== null) return <SerieScreen n={serie} onContinue={apres.onClick} />
 
   return (
-    <div className={'summary' + (anim ? ' summary-fete' : '')}>
+    <div className={'summary' + (anim ? ' summary-fete' : '')} onPointerDown={toucher.surPose}>
       {anim && <Confettis />}
       <div className="summary-head">
         <Brush text={hanzi} size={64} />

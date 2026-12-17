@@ -1,6 +1,6 @@
 // Décor des fêtes de fin : confettis, notes de musique, étoiles, pétards, lanternes, et chiffres qui défilent.
 // Tout est en CSS (fin de styles.css, partie « Fête ») ; rien ne s'affiche si le téléphone réduit les animations.
-import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import type { Fete } from './Tiger'
 import { animationsReduites } from '../lib/fete'
 
@@ -147,4 +147,20 @@ export function FeuArtifice() {
       ))}
     </div>
   )
+}
+
+/**
+ * Protège les boutons d'un écran qui vient d'apparaître : un toucher commencé sur l'écran d'avant
+ * (double toucher, doigt resté posé) ne doit pas le valider tout seul. Un clic compte seulement
+ * si le doigt s'est posé sur ce nouvel écran, et pas avant `delai` ms. Le clavier passe toujours.
+ */
+export function useVraiToucher(delai: number) {
+  const depuis = useRef(Date.now())
+  const pose = useRef(false)
+  return {
+    surPose: () => {
+      if (Date.now() - depuis.current >= delai) pose.current = true
+    },
+    accepte: (e: { detail: number }) => e.detail === 0 || pose.current,
+  }
 }

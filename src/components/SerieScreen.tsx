@@ -3,7 +3,8 @@
 // À un palier : feu d'artifice, le tigre danse, puis la barre se remplit et annonce le palier suivant.
 import { useEffect, useState, type CSSProperties } from 'react'
 import { FeedbackButton } from './Feedback'
-import { FeuArtifice } from './Fete'
+import { FeuArtifice, useVraiToucher } from './Fete'
+import { logAction } from '../lib/feedback'
 import { Tiger } from './Tiger'
 import { getState } from '../lib/store'
 import { avancee, estPalier, marquerSerieVue, motPalier, palierPrecedent, prochainPalier, semaine } from '../lib/serie'
@@ -12,13 +13,15 @@ import { animationsReduites, sonFete } from '../lib/fete'
 export function SerieScreen({ n, onContinue }: { n: number; onContinue: () => void }) {
   const palier = estPalier(n)
   const [jours] = useState(() => semaine(getState()))
+  const toucher = useVraiToucher(700)
   useEffect(() => {
+    logAction(`série du jour montrée (${n} jour${n > 1 ? 's' : ''})`)
     marquerSerieVue()
     sonFete(palier ? 'palier' : 'serie')
   }, [palier])
 
   return (
-    <div className={'serie' + (palier ? ' serie-palier' : '')}>
+    <div className={'serie' + (palier ? ' serie-palier' : '')} onPointerDown={toucher.surPose}>
       {palier && <FeuArtifice />}
       <p className="serie-titre">{palier ? `Palier : ${n} jours !` : 'Série du jour gagnée !'}</p>
       <div className="serie-flamme">
@@ -45,7 +48,14 @@ export function SerieScreen({ n, onContinue }: { n: number; onContinue: () => vo
         ))}
       </div>
       <BarrePalier n={n} palier={palier} />
-      <button className="btn btn-primary btn-block serie-continuer" onClick={onContinue}>
+      <button
+        className="btn btn-primary btn-block serie-continuer"
+        onClick={(e) => {
+          if (!toucher.accepte(e)) return logAction('toucher ignoré sur « Continuer » (arrivé trop tôt)')
+          logAction('série : Continuer')
+          onContinue()
+        }}
+      >
         Continuer
       </button>
       <FeedbackButton floating />
