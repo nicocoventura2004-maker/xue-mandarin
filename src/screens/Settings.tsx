@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PHRASE_ESSAI } from '../lib/audio'
 import { canRecognize, canSpeak, speak } from '../lib/speech'
+import { peutNoter } from '../lib/prononciation'
 import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback, VERSION } from '../lib/feedback'
 import { canSend, sendReport } from '../lib/feedbackSend'
 import { bilanNiveau } from '../lib/niveau'
@@ -113,7 +114,8 @@ export function Settings({ onNiveau }: { onNiveau: () => void }) {
           Tester la voix
         </button>
         <p className="muted small">
-          Voix chinoise : {canSpeak() ? 'disponible' : 'indisponible'} · Reconnaissance vocale : {canRecognize() ? 'disponible' : 'indisponible ici (auto-évaluation)'}
+          Voix chinoise : {canSpeak() ? 'disponible' : 'indisponible'} · Prononciation :{' '}
+          {peutNoter() ? 'notée par Azure (Microsoft), qui reçoit l’enregistrement' : canRecognize() ? 'reconnaissance du téléphone (sans réseau)' : 'auto-évaluation'}
         </p>
       </section>
 

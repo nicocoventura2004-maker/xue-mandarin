@@ -1107,6 +1107,33 @@ h2 {
   padding: 6px;
   font-size: 14px;
 }
+/* Note d'Azure : chaque caractère en vert, orange ou rouge */
+.notes-oral {
+  margin-top: 10px;
+}
+.notes-car {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: 34px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.note-bon {
+  color: var(--good);
+}
+.note-moyen {
+  color: var(--mid);
+}
+.note-faible {
+  color: var(--bad);
+  text-decoration: underline wavy var(--bad);
+  text-underline-offset: 6px;
+}
+.mic:disabled {
+  opacity: 0.6;
+}
 .heard {
   text-align: center;
   color: var(--ink-2);

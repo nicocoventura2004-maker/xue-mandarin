@@ -1,5 +1,7 @@
 // Script Google pour Xué : reçoit les feedbacks de l'app, les range dans le tableau
 // et envoie le rapport par e-mail au propriétaire du tableau.
+// Il donne aussi à l'app un laissez-passer Azure de 10 minutes pour noter la prononciation :
+// la clé Azure reste dans les propriétés du script, jamais dans le code ni dans l'app.
 // Aucune adresse e-mail ici : le rapport part vers le compte Google qui a installé le script.
 // Mode d'emploi : apps-script/LISEZMOI.md
 
@@ -12,9 +14,49 @@ var MAX_PAR_JOUR = 100; // feedbacks acceptés par jour, contre le spam
 var MAX_RAPPORTS_PAR_JOUR = 5;
 var MAX_TEXTE = 2000;
 var MAX_CONTEXTE = 20000;
+var MAX_JETONS_PAR_JOUR = 500; // laissez-passer Azure par jour (un dure 10 minutes)
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'jeton') return reponse_(jeton_());
   return ContentService.createTextOutput('Xué : le script des feedbacks fonctionne.');
+}
+
+/**
+ * À lancer une fois dans l'éditeur (menu des fonctions › tester › Exécuter) : Google demande alors
+ * l'autorisation d'appeler Azure. Le journal doit afficher « ok: true ». Aucune clé n'y apparaît.
+ */
+function tester() {
+  var r = jeton_();
+  Logger.log(r.ok ? 'ok: true, région ' + r.region : 'ok: false, ' + r.error);
+}
+
+/**
+ * Laissez-passer Azure Speech (10 minutes) pour l'évaluation de la prononciation.
+ * Propriétés du script à remplir : AZURE_SPEECH_KEY (la clé), AZURE_SPEECH_REGION (francecentral).
+ */
+function jeton_() {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var cle = props.getProperty('AZURE_SPEECH_KEY');
+    var region = props.getProperty('AZURE_SPEECH_REGION') || 'francecentral';
+    if (!cle) return { ok: false, error: 'clé Azure absente des propriétés du script' };
+    // Un laissez-passer récent est réutilisé : Azure en garde un valable 10 minutes
+    var cache = CacheService.getScriptCache();
+    var garde = cache.get('jeton-azure');
+    if (garde) return { ok: true, jeton: garde, region: region };
+    if (!compter_('jetons', 1, MAX_JETONS_PAR_JOUR)) return { ok: false, error: 'limite du jour atteinte' };
+    var r = UrlFetchApp.fetch('https://' + region + '.api.cognitive.microsoft.com/sts/v1.0/issueToken', {
+      method: 'post',
+      headers: { 'Ocp-Apim-Subscription-Key': cle },
+      muteHttpExceptions: true,
+    });
+    if (r.getResponseCode() !== 200) return { ok: false, error: 'Azure a refusé (' + r.getResponseCode() + ')' };
+    var jeton = r.getContentText();
+    cache.put('jeton-azure', jeton, 8 * 60);
+    return { ok: true, jeton: jeton, region: region };
+  } catch (err) {
+    return { ok: false, error: String((err && err.message) || err) };
+  }
 }
 
 function doPost(e) {

@@ -1,5 +1,5 @@
 // Étapes du nouveau déroulé de station : la scène, écrire un caractère, remettre une réplique dans l'ordre, la fin.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '../components/icons'
 import { StrokeWriter, type QuizResult } from '../components/StrokeWriter'
 import { Tiger } from '../components/Tiger'
@@ -11,7 +11,9 @@ import { voixReplique } from '../lib/audio'
 import { noteState } from '../lib/feedback'
 import { caracteresAEcrire, melange, sensCourt } from '../lib/metro'
 import { joinSyllables, toneOf } from '../lib/pinyin'
-import { autoSpeak, canRecognize, canSpeak, judgePhrase, listen, speakAll, startRecording, stopSpeaking, type Listening, type Recording } from '../lib/speech'
+import { autoSpeak, canSpeak, judgePhrase, speakAll, stopSpeaking } from '../lib/speech'
+import { verdictOral } from '../lib/prononciation'
+import { NotesOral, libelleMicro, useOral } from './Oral'
 import { Rating } from '../lib/srs'
 import { FACET_INFO, useAppState } from '../lib/store'
 import { Prompt, ResultPanel, type Verdict } from './common'
@@ -343,88 +345,37 @@ export function FinScene({ arret, onNext }: { arret: Arret; onNext: () => void }
 
 /**
  * Dire une réplique de la scène : écouter le modèle, appuyer sur le micro, répéter.
- * La reconnaissance vocale juge ; sans elle, on s'enregistre et on compare. Pas compté dans le score :
+ * Azure note chaque caractère (sinon la reconnaissance du téléphone) ; sans réseau ni reconnaissance, on s'enregistre et on compare. Pas compté dans le score :
  * la reconnaissance se trompe parfois, et parler doit rester un plaisir.
  */
 export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number; onDone: () => void }) {
   const r = arret.dialogue[ligne]
   const voix = voixReplique(ligne)
   const silent = useAppState().settings.silent
-  const [recognize, setRecognize] = useState(canRecognize)
-  const [phase, setPhase] = useState<'idle' | 'listening' | 'done'>('idle')
-  const [verdict, setVerdict] = useState<Verdict | null>(null)
-  const [heard, setHeard] = useState('')
-  const [myAudio, setMyAudio] = useState<string | null>(null)
-  const [error, setError] = useState('')
-  const listening = useRef<Listening | null>(null)
-  const recording = useRef<Recording | null>(null)
+  const oral = useOral(r.zh)
+  const { mode, phase, error, note, myAudio, resultat } = oral
 
   // Le modèle d'abord
   useEffect(() => {
     if (!silent) autoSpeak([{ texte: r.zh, voix }])
   }, [r.zh])
-  useEffect(() => noteState({ reconnaissance: recognize, etape: phase, entendu: heard, erreur: error || null, resultat: verdict?.title ?? null }), [recognize, phase, heard, error, verdict])
+
+  const { verdict, heard } = juger()
+  function juger(): { verdict: Verdict | null; heard: string } {
+    if (!resultat || resultat.mode === 'enreg') return { verdict: null, heard: '' }
+    const statut = resultat.mode === 'azure' ? verdictOral(resultat.e) : { correct: 'bien', tone: 'presque', wrong: 'faux', silence: 'faux' }[judgePhrase(resultat.alts, r.zh).status]
+    const verdict: Verdict =
+      statut === 'bien'
+        ? { tone: 'good', title: 'Bien dit !', grade: Rating.Good }
+        : statut === 'presque'
+          ? { tone: 'mid', title: 'Presque !', detail: 'Réécoute le modèle et redis-la.', grade: Rating.Good }
+          : { tone: 'bad', title: 'Pas tout à fait', detail: 'Écoute le modèle, puis réessaie.', grade: Rating.Good }
+    return { verdict, heard: resultat.mode === 'azure' ? resultat.e.entendu : judgePhrase(resultat.alts, r.zh).heard }
+  }
   useEffect(
-    () => () => {
-      listening.current?.stop()
-      recording.current?.stop()
-    },
-    [],
+    () => noteState({ mode, etape: phase, entendu: heard, erreur: error || null, resultat: verdict?.title ?? null, note: resultat?.mode === 'azure' ? resultat.e.note : null }),
+    [mode, phase, heard, error, verdict?.title],
   )
-
-  async function start() {
-    setError('')
-    setVerdict(null)
-    stopSpeaking()
-    // Sans reconnaissance : on s'enregistre, puis on compare avec le modèle
-    if (!recognize) {
-      setPhase('listening')
-      recording.current = await startRecording()
-      if (!recording.current) {
-        setError('Micro indisponible. Autorise le micro dans les réglages du navigateur.')
-        setPhase('idle')
-      }
-      return
-    }
-    // La reconnaissance démarre tout de suite, dans le toucher, sans enregistrer en même temps :
-    // sur iPhone, les deux se disputent le micro et la reconnaissance n'entend rien
-    const l = listen()
-    listening.current = l
-    setPhase('listening')
-    try {
-      const alts = await l.result
-      const v = judgePhrase(alts, r.zh)
-      setHeard(v.heard)
-      if (v.status === 'silence') {
-        const encore = canRecognize()
-        setRecognize(encore)
-        // Reconnaissance muette : le texte sous le micro explique l'enregistrement
-        setError(encore ? 'Je n’ai rien entendu. Appuie, puis parle juste après.' : '')
-        setPhase('idle')
-        return
-      }
-      setVerdict(
-        v.status === 'correct'
-          ? { tone: 'good', title: 'Bien dit !', grade: Rating.Good }
-          : v.status === 'tone'
-            ? { tone: 'mid', title: 'Presque !', detail: 'Réécoute le modèle et redis-la.', grade: Rating.Good }
-            : { tone: 'bad', title: 'Pas tout à fait', detail: 'Écoute le modèle, puis réessaie.', grade: Rating.Good },
-      )
-      setPhase('done')
-    } catch (e) {
-      const msg = (e as Error).message
-      setError(msg === 'not-allowed' || msg === 'service-not-allowed' ? 'Accès au micro refusé. Autorise-le dans Réglages › Safari › Micro, et la reconnaissance vocale dans Réglages › Général › Clavier › Dictée.' : 'La reconnaissance vocale n’a pas marché. Réessaie.')
-      setPhase('idle')
-    }
-  }
-
-  async function stop() {
-    if (recognize) return listening.current?.stop()
-    const url = await recording.current?.stop()
-    recording.current = null
-    if (url) setMyAudio(url)
-    setPhase('done')
-  }
 
   return (
     <div className="card exercise speak-ex">
@@ -441,7 +392,9 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
         </>
       ) : phase === 'done' ? (
         <div className="fade-in">
+          {resultat?.mode === 'azure' && <NotesOral e={resultat.e} />}
           {heard && <div className="heard">J’ai entendu : {heard}</div>}
+          {note && <p className="muted small center">{note}</p>}
           <div className="compare">
             <button className="compare-btn" onClick={() => autoSpeak([{ texte: r.zh, voix }])}>
               <Icon name="speaker" size={18} /> Modèle
@@ -451,7 +404,7 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
                 <Icon name="play" size={18} /> Ma voix
               </button>
             )}
-            <button className="compare-btn" onClick={start}>
+            <button className="compare-btn" onClick={oral.start}>
               <Icon name="replay" size={18} /> Réessayer
             </button>
           </div>
@@ -468,11 +421,11 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
         </div>
       ) : (
         <div className="mic-zone">
-          <button className={'mic' + (phase === 'listening' ? ' mic-on' : '')} onClick={() => (phase === 'listening' ? stop() : start())} aria-label={phase === 'listening' ? 'Arrêter' : 'Parler'}>
+          <button className={'mic' + (phase === 'listening' ? ' mic-on' : '')} onClick={() => (phase === 'listening' ? oral.stop() : phase === 'idle' && oral.start())} disabled={phase === 'thinking'} aria-label={phase === 'listening' ? 'Arrêter' : 'Parler'}>
             <Icon name="mic" size={38} />
           </button>
-          <div className="mic-label">{phase === 'listening' ? 'Je t’écoute…' : 'Appuie et répète la phrase'}</div>
-          {!recognize && <p className="muted small center">La reconnaissance vocale ne marche pas ici : appuie sur le micro, dis la phrase, appuie encore, puis compare avec le modèle.</p>}
+          <div className="mic-label">{libelleMicro(phase, 'Appuie et répète la phrase')}</div>
+          {mode === 'enreg' && <p className="muted small center">La reconnaissance vocale ne marche pas ici : appuie sur le micro, dis la phrase, appuie encore, puis compare avec le modèle.</p>}
           {error && <p className="error small center">{error}</p>}
           <div className="speak-alt">
             <button className="link-btn" onClick={onDone}>

@@ -31,8 +31,8 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/components/Tiger.tsx` : mascotte (humeurs, animations en fin de `src/styles.css`) ; `src/components/Scenery.tsx` : soleil et collines
 - `src/lib/strokes.ts` : tracés des caractères ; `Brush` dans `src/components/ui.tsx` : caractères au pinceau, clé en rouge. `public/strokes.json` est généré par `scripts/copy-strokes.mjs`
 - `design/` : maquette validée et icône
-- `src/lib/feedback.ts` : feedbacks (contexte, file locale `xue:feedback`, rapport) ; `src/lib/feedbackSend.ts` : seul fichier qui envoie sur le réseau
-- `src/config.ts` : adresse du script Google des feedbacks ; `apps-script/` : ce script et son mode d'emploi
+- `src/lib/feedback.ts` : feedbacks (contexte, file locale `xue:feedback`, rapport) ; `src/lib/feedbackSend.ts` : envoi des feedbacks. Seul autre envoi : `src/lib/prononciation.ts`, qui envoie la voix à Azure pour noter la prononciation (laissez-passer donné par le script Google, ou par `azure.env` en local via `vite.config.ts`) ; `src/exercises/Oral.tsx` : oral commun aux deux cartes
+- `src/config.ts` : adresse du script Google des feedbacks et du laissez-passer Azure ; `apps-script/` : ce script et son mode d'emploi (la clé Azure va dans les propriétés du script, jamais dans le code)
 
 ## Travailler avec le propriétaire
 - Répondre en français, avec des mots simples et des phrases courtes. Donner une recommandation plutôt qu'une longue liste d'options.
