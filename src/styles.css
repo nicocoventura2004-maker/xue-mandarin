@@ -2984,3 +2984,770 @@ h2 {
   border: 1.5px solid #b5ad9d;
   padding: 0 14px;
 }
+
+/* ——— Fête de fin : le tigre, son décor, les confettis (src/components/Fete.tsx) ——— */
+.confettis {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.confettis span {
+  position: absolute;
+  top: -20px;
+  animation-name: f-confetti;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes f-confetti {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--dx), 105dvh) rotate(var(--r));
+  }
+}
+.summary-fete .summary-stat {
+  animation: f-monte 0.45s ease-out both;
+}
+@keyframes f-monte {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.fete-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fete-decor > span {
+  position: absolute;
+  line-height: 0;
+}
+
+/* Danse : il se balance, bras en l'air, et des notes s'envolent */
+.tg-f-danse .tg-all {
+  animation: f-danse 1s ease-in-out infinite;
+}
+@keyframes f-danse {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  25%,
+  75% {
+    transform: translateY(-10px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0) rotate(7deg);
+  }
+}
+.tg-f-danse .tg-arm-l,
+.tg-f-lanternes .tg-arm-l {
+  animation: f-bras-g 0.5s ease-in-out infinite alternate;
+}
+.tg-f-danse .tg-arm-r,
+.tg-f-lanternes .tg-arm-r {
+  transform-origin: 138px 168px;
+  animation: f-bras-d 0.5s ease-in-out infinite alternate;
+}
+.tg-f-lanternes .tg-arm-l,
+.tg-f-lanternes .tg-arm-r {
+  animation-duration: 1.2s;
+}
+@keyframes f-bras-g {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+@keyframes f-bras-d {
+  from {
+    transform: rotate(20deg);
+  }
+  to {
+    transform: rotate(-25deg);
+  }
+}
+.tg-f-danse .tg-head {
+  animation: f-tete 0.5s ease-in-out infinite alternate;
+}
+@keyframes f-tete {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.fd-note {
+  opacity: 0;
+  animation: f-note 2.4s ease-out infinite;
+}
+.fd-note.fd-0 {
+  left: 16%;
+  top: 55%;
+}
+.fd-note.fd-1 {
+  left: 76%;
+  top: 45%;
+  animation-delay: 0.6s;
+}
+.fd-note.fd-2 {
+  left: 24%;
+  top: 26%;
+  animation-delay: 1.2s;
+}
+.fd-note.fd-3 {
+  left: 68%;
+  top: 18%;
+  animation-delay: 1.8s;
+}
+@keyframes f-note {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) rotate(-10deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) rotate(12deg);
+  }
+}
+
+/* Pirouette : il s'accroupit, saute et tourne sur lui-même */
+.tg-f-pirouette .tg-all {
+  transform-origin: 100px 140px;
+  animation: f-pirouette 2.8s ease-in-out 0.2s infinite;
+}
+@keyframes f-pirouette {
+  0%,
+  12%,
+  68%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(8px) scale(1.06, 0.9);
+  }
+  30% {
+    transform: translateY(-50px) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-66px) scale(-1, 1);
+  }
+  50% {
+    transform: translateY(-50px) scale(1, 1);
+  }
+  60% {
+    transform: translateY(6px) scale(1.06, 0.92);
+  }
+}
+.fd-etoile {
+  opacity: 0;
+  animation: f-scintille 1.4s ease-in-out infinite;
+}
+.fd-etoile.fd-0 {
+  left: 14%;
+  top: 40%;
+}
+.fd-etoile.fd-1 {
+  left: 80%;
+  top: 30%;
+  animation-delay: 0.3s;
+}
+.fd-etoile.fd-2 {
+  left: 24%;
+  top: 12%;
+  animation-delay: 0.7s;
+}
+.fd-etoile.fd-3 {
+  left: 72%;
+  top: 62%;
+  animation-delay: 1s;
+}
+.fd-etoile.fd-4 {
+  left: 52%;
+  top: 2%;
+  animation-delay: 0.5s;
+}
+@keyframes f-scintille {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* Kung-fu : un bond, la garde, un coup de poing */
+.tg-f-kungfu .tg-all {
+  animation: f-kungfu 2s ease-in-out infinite;
+}
+@keyframes f-kungfu {
+  0%,
+  75%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(0, -20px) rotate(-6deg);
+  }
+  30% {
+    transform: translate(-4px, 4px) rotate(-3deg);
+  }
+  42%,
+  60% {
+    transform: translate(8px, 2px) rotate(6deg);
+  }
+}
+.tg-f-kungfu .tg-arm-r {
+  transform-origin: 138px 168px;
+  animation: f-coup 2s ease-in-out infinite;
+}
+@keyframes f-coup {
+  0%,
+  30%,
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+  42%,
+  60% {
+    transform: rotate(48deg);
+  }
+}
+.tg-f-kungfu .tg-arm-l {
+  animation: f-garde 2s ease-in-out infinite;
+}
+@keyframes f-garde {
+  0%,
+  30%,
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+  42%,
+  60% {
+    transform: rotate(-20deg);
+  }
+}
+.fd-choc {
+  left: 70%;
+  top: 34%;
+  opacity: 0;
+  animation: f-choc 2s ease-out infinite;
+}
+@keyframes f-choc {
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  46% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* Pétards : il sautille, les pétards se balancent et éclatent */
+.tg-f-petards .tg-all {
+  animation: f-sautille 0.7s ease-in-out infinite;
+}
+@keyframes f-sautille {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-14px) scale(0.98, 1.03);
+  }
+}
+.fd-petards {
+  top: -6px;
+  transform-origin: 50% 0;
+  animation: f-balance 1.2s ease-in-out infinite alternate;
+}
+.fd-petards.fd-0 {
+  left: 5%;
+}
+.fd-petards.fd-1 {
+  right: 5%;
+  animation-delay: -0.6s;
+}
+@keyframes f-balance {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.fd-eclat {
+  position: absolute;
+  left: -10px;
+  top: 128px;
+  opacity: 0;
+  animation: f-eclat 0.9s ease-out infinite;
+}
+.fd-1 .fd-eclat {
+  animation-delay: 0.45s;
+}
+@keyframes f-eclat {
+  0% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* Lanternes : elles tombent du ciel et se balancent, il agite les bras */
+.fd-lanterne {
+  top: 0;
+  animation: f-tombe 0.9s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+}
+.fd-lanterne > span {
+  display: block;
+  transform-origin: 50% 0;
+  animation: f-balance 1.6s ease-in-out infinite alternate;
+}
+.fd-lanterne.fd-0 {
+  left: 4%;
+  animation-delay: 0.1s;
+}
+.fd-lanterne.fd-1 {
+  left: 19%;
+  top: -16px;
+  animation-delay: 0.35s;
+}
+.fd-lanterne.fd-2 {
+  right: 19%;
+  top: -10px;
+  animation-delay: 0.25s;
+}
+.fd-lanterne.fd-3 {
+  right: 4%;
+  animation-delay: 0.5s;
+}
+.fd-lanterne.fd-1 > span,
+.fd-lanterne.fd-3 > span {
+  animation-delay: -0.8s;
+}
+@keyframes f-tombe {
+  from {
+    transform: translateY(-170px);
+  }
+}
+
+/* ——— Série du jour gagnée (src/components/SerieScreen.tsx) ——— */
+.serie {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #131211;
+  color: #f3eee2;
+  padding: calc(clamp(12px, 3dvh, 40px) + var(--safe-top)) 24px calc(16px + var(--safe-bottom));
+}
+.serie > *:not(.feux) {
+  position: relative;
+  z-index: 1;
+}
+.serie p {
+  margin: 0;
+}
+.serie .fb-float {
+  position: fixed;
+  z-index: 25;
+  background: none;
+  color: #f3eee2;
+}
+.serie-titre {
+  margin-top: auto !important;
+  font: 400 26px/1.2 var(--serif);
+  padding: 0 36px;
+  animation: f-monte 0.5s ease-out both;
+}
+.serie-flamme {
+  position: relative;
+  width: clamp(64px, 13dvh, 120px);
+  aspect-ratio: 120 / 150;
+  margin-top: clamp(6px, 2dvh, 20px);
+}
+.flamme {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: f-grandit 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s both;
+}
+@keyframes f-grandit {
+  from {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+}
+.flamme-feu {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: f-vacille 0.8s ease-in-out infinite alternate;
+}
+@keyframes f-vacille {
+  from {
+    transform: scale(0.96, 0.93) rotate(-2deg);
+  }
+  to {
+    transform: scale(1.03, 1.06) rotate(2deg);
+  }
+}
+.serie-halo {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 170%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 185, 33, 0.5), transparent 65%);
+  transform: translate(-50%, -50%);
+  animation: f-halo 1.2s ease-out 0.75s both;
+}
+@keyframes f-halo {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.serie-tigre {
+  position: absolute;
+  right: 100%;
+  bottom: -10px;
+  margin-right: 2px;
+  line-height: 0;
+}
+.serie-nombre {
+  position: relative;
+  width: 100%;
+  height: 1.1em;
+  overflow: hidden;
+  font: 400 clamp(54px, 9.5dvh, 76px) / 1.1 var(--serif);
+  color: #f5b921;
+}
+.serie-nombre span {
+  position: absolute;
+  inset: 0;
+}
+.sn-avant {
+  animation: f-sort 0.45s ease-in 0.8s both;
+}
+.sn-apres {
+  animation: f-entre 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) 0.8s both;
+}
+@keyframes f-sort {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+@keyframes f-entre {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+.serie-label {
+  margin-top: 2px !important;
+  font-size: 18px;
+  font-weight: 600;
+}
+.serie-mot {
+  max-width: 300px;
+  margin-top: 8px !important;
+  font-size: 16px;
+  color: #cfc6b4;
+  animation: f-monte 0.5s ease-out 1.1s both;
+}
+.serie-semaine {
+  display: flex;
+  gap: 8px;
+  margin: clamp(10px, 2.2dvh, 22px) 0;
+}
+.sj {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cfc6b4;
+  animation: f-monte 0.35s ease-out both;
+  animation-delay: calc(1.1s + var(--i) * 0.06s);
+}
+.sj i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #4a443b;
+}
+.sj.fait i {
+  background: #f5b921;
+  border-color: #f5b921;
+}
+.sj.futur {
+  opacity: 0.45;
+}
+.sj.auj {
+  color: #f5b921;
+}
+.sj.auj.fait i {
+  animation: f-allume 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 1.6s both;
+}
+@keyframes f-allume {
+  from {
+    background: transparent;
+    border-color: #4a443b;
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+.serie-barre {
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 18px;
+  padding: 12px 16px 14px;
+  border-radius: 18px;
+  background: #23201c;
+  text-align: left;
+  animation: f-monte 0.5s ease-out 1.6s both;
+}
+.serie-palier .serie-barre {
+  animation-delay: 2.1s;
+}
+.serie-barre.sb-suite {
+  animation: f-monte 0.45s ease-out both;
+}
+.sb-txt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-size: 15px;
+}
+.sb-txt b {
+  color: #f5b921;
+}
+.sb-reste {
+  color: #cfc6b4;
+}
+.sb-piste {
+  position: relative;
+  height: 12px;
+  margin: 18px 30px 8px 0;
+  border-radius: 6px;
+  background: #3a352e;
+}
+.sb-rempli {
+  height: 100%;
+  width: calc(var(--a) * 100%);
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ef7d16, #f5b921);
+  animation: f-remplit 1s ease-out 1.9s both;
+}
+.serie-palier .sb-rempli {
+  animation-delay: 2.4s;
+}
+.sb-suite .sb-rempli {
+  animation: none;
+}
+@keyframes f-remplit {
+  from {
+    width: calc(var(--de) * 100%);
+  }
+}
+.sb-lanterne {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  width: 34px;
+  height: 44px;
+  margin-top: -20px;
+  line-height: 0;
+  transform-origin: 50% 0;
+  animation: f-balance 1.6s ease-in-out infinite alternate;
+}
+.sb-suite .sb-lanterne {
+  animation:
+    f-arrive 0.7s cubic-bezier(0.3, 1.5, 0.6, 1) both,
+    f-balance 1.6s ease-in-out 0.7s infinite alternate;
+}
+@keyframes f-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+.sb-lanterne.sb-gagne {
+  animation:
+    f-gagne 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 3.4s both,
+    f-balance 1.6s ease-in-out 4.1s infinite alternate;
+}
+@keyframes f-gagne {
+  50% {
+    transform: scale(1.5) rotate(-8deg);
+  }
+}
+.sb-lanterne b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 4px;
+  font-size: 12.5px;
+  color: #fff;
+}
+.serie-continuer.btn {
+  max-width: 400px;
+  margin-top: auto;
+  background: #f5b921;
+  color: #131211;
+}
+.feux {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.feu {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  opacity: 0;
+  animation: f-feu 2.2s ease-out infinite;
+}
+.feu svg {
+  width: 100%;
+  height: 100%;
+}
+.feu-0 {
+  left: 2%;
+  top: 16%;
+}
+.feu-1 {
+  right: 2%;
+  top: 20%;
+  animation-delay: 0.5s;
+}
+.feu-2 {
+  left: 4%;
+  top: 48%;
+  animation-delay: 1s;
+}
+.feu-3 {
+  right: 4%;
+  top: 44%;
+  animation-delay: 1.4s;
+}
+.feu-4 {
+  right: 22%;
+  top: 30%;
+  width: 60px;
+  height: 60px;
+  animation-delay: 1.8s;
+}
+@keyframes f-feu {
+  0% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* Petits écrans (iPhone SE) : l'écran de série tient sans défiler */
+@media (max-height: 640px) {
+  .serie-titre {
+    padding: 0 28px;
+    font-size: 21px;
+  }
+  .serie-flamme {
+    width: 58px;
+  }
+  .serie-nombre {
+    font-size: 52px;
+  }
+  .serie-mot {
+    font-size: 14.5px;
+  }
+  .serie-semaine {
+    gap: 6px;
+  }
+  .sj i {
+    width: 30px;
+    height: 30px;
+  }
+  .serie-barre {
+    padding: 9px 14px 10px;
+    margin-bottom: 12px;
+  }
+  .sb-piste {
+    margin-top: 14px;
+  }
+}
+
+/* Téléphone réglé sur « Réduire les animations » : tout est calme */
+@media (prefers-reduced-motion: reduce) {
+  .confettis,
+  .fete-decor,
+  .feux {
+    display: none;
+  }
+  .tg-fete .tg-all,
+  .tg-fete .tg-arm-l,
+  .tg-fete .tg-arm-r,
+  .tg-fete .tg-head {
+    animation: none;
+  }
+  .serie *,
+  .summary-stat {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

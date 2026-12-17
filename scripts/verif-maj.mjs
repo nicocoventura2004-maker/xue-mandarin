@@ -188,7 +188,16 @@ try {
   // 3. Très petit écran
   await taille(320, 568)
   await js(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Terminer').click()`)
-  await pause(500)
+  await pause(2500)
+  // première station du jour : l'écran « Série du jour gagnée » s'affiche avant l'accueil
+  const serie = await js(`!!document.querySelector('.serie')`)
+  controle('écran de série après la station', serie)
+  if (serie) {
+    await photo('serie')
+    controle('320 px : écran de série sans défiler', (await js('document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth === 320')) === true)
+    await js(`document.querySelector('.serie-continuer').click()`)
+    await pause(500)
+  }
   const largeur = async (nom) => controle(`320 px : ${nom}`, (await js('document.documentElement.scrollWidth')) === 320)
   for (const [i, nom] of ['accueil', 'métro', 'lexique', 'progrès'].entries()) (await onglet(i), await largeur(nom))
   await onglet(0)

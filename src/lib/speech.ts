@@ -225,6 +225,17 @@ export function stopSpeaking() {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) speechSynthesis.cancel()
 }
 
+/** Petit bruitage (fête de fin, série) : le même lecteur, débloqué au premier toucher. Jamais en mode silencieux. */
+export function jouerBruitage(url: string) {
+  const l = getLecteur()
+  if (!l || getState().settings.silent) return
+  stopSpeaking()
+  l.onended = l.onerror = null
+  l.src = url
+  l.defaultPlaybackRate = l.playbackRate = 1
+  l.play().catch(() => {})
+}
+
 /** Son joué sans que l'utilisateur le demande : jamais en mode silencieux. */
 export function autoSpeak(text: string | Son[]) {
   const { autoAudio, silent } = getState().settings

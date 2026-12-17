@@ -105,6 +105,8 @@ export type AppState = {
   niveau: Niveau | null
   /** ville choisie sur le plan : le trajet du jour s'y fait (absente avant Pékin, voir migrate.ts) */
   ville: VilleId
+  /** dernier jour (AAAA-MM-JJ) où l'écran « Série du jour gagnée » a été montré, vide sinon (absent avant la fête de fin, voir migrate.ts) */
+  serieVue: string
 }
 
 // Mode admin local (?admin, npm run dev seulement) : sauvegarde à part, la vraie n'est pas touchée
@@ -125,7 +127,7 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 
 function fresh(): AppState {
-  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, stations: {}, lesson: null, niveau: null, ville: 'pekin' }
+  return { version: 2, cards: {}, introduced: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, stations: {}, lesson: null, niveau: null, ville: 'pekin', serieVue: '' }
 }
 
 function load(): AppState {

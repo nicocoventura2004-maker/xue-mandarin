@@ -182,6 +182,7 @@ export function Session({ onExit, onStation, choix, entrainer = false }: { onExi
         subtitle={entrainer ? 'Entraînement terminé' : 'Révisions terminées'}
         stats={bilan(tally.cards, tally.good, 0, elapsed, 'carte').filter((x) => x.label !== 'nouveau')}
         learned={[]}
+        fete
         primary={avant ? suite : finir}
         secondary={avant ? finir : suite}
       />

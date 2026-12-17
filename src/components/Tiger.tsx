@@ -80,7 +80,10 @@ const MOUTHS: Record<Mood, React.ReactNode> = {
   dort: <ellipse cx={100} cy={125} rx={5} ry={4} fill={K} />,
 }
 
-export function Tiger({ mood, size = 150, flame = true }: { mood: Mood; size?: number; flame?: boolean }) {
+/** Fêtes de fin (voir lib/fete.ts) : le tigre danse, tourne, fait du kung-fu… */
+export type Fete = 'danse' | 'pirouette' | 'kungfu' | 'petards' | 'lanternes'
+
+export function Tiger({ mood, size = 150, flame = true, fete }: { mood: Mood; size?: number; flame?: boolean; fete?: Fete }) {
   const [pokes, setPokes] = useState(0)
   const [cross, setCross] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -102,7 +105,7 @@ export function Tiger({ mood, size = 150, flame = true }: { mood: Mood; size?: n
   const open = m === 'curieux' || m === 'fache' || m === 'triste' || m === 'ruse'
 
   return (
-    <svg className={`tiger tg-${m}`} width={size} height={size * 1.1} viewBox="0 0 220 242" aria-hidden="true" onClick={poke}>
+    <svg className={`tiger tg-${m}${fete && !cross ? ` tg-fete tg-f-${fete}` : ''}`} width={size} height={size * 1.1} viewBox="0 0 220 242" aria-hidden="true" onClick={poke}>
       <g key={pokes} className={pokes ? 'tg-poke' : undefined}>
         <g className="tg-all">
           <g className="tg-tail">

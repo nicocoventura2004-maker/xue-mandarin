@@ -1,7 +1,14 @@
-// Écran de fin, commun aux révisions et aux stations.
+// Écran de fin, commun aux révisions et aux stations. Réussi : fête (le tigre danse, confettis, son).
+// Première fin de la journée : le bouton suivant passe d'abord par l'écran « Série du jour gagnée ».
+import { useEffect, useState } from 'react'
 import { WORD_BY_ID } from '../data/hsk3'
+import { choisirFete, sonFete } from '../lib/fete'
+import { serieAMontrer } from '../lib/serie'
+import { getState } from '../lib/store'
 import { FeedbackButton } from './Feedback'
+import { Compte, Confettis, DecorFete } from './Fete'
 import { SummaryScenery } from './Scenery'
+import { SerieScreen } from './SerieScreen'
 import { Tiger, type Mood } from './Tiger'
 import { Brush, Hanzi } from './ui'
 
@@ -16,6 +23,7 @@ export function EndScreen({
   learned,
   primary,
   secondary,
+  fete = false,
 }: {
   hanzi: string
   title: string
@@ -25,9 +33,22 @@ export function EndScreen({
   learned: string[]
   primary: Action
   secondary?: Action
+  /** réussi : on fait la fête */
+  fete?: boolean
 }) {
+  const [anim] = useState(() => (fete ? choisirFete() : undefined))
+  const [serie] = useState(() => serieAMontrer(getState()))
+  const [apres, setApres] = useState<Action | null>(null)
+  useEffect(() => {
+    if (fete) sonFete('fin')
+  }, [fete])
+  const agir = (a: Action) => () => (serie !== null ? setApres(a) : a.onClick())
+
+  if (apres && serie !== null) return <SerieScreen n={serie} onContinue={apres.onClick} />
+
   return (
-    <div className="summary">
+    <div className={'summary' + (anim ? ' summary-fete' : '')}>
+      {anim && <Confettis />}
       <div className="summary-head">
         <Brush text={hanzi} size={64} />
         <h1>{title}</h1>
@@ -36,15 +57,18 @@ export function EndScreen({
       <div className="summary-scene">
         <div className="summary-circle" />
         <SummaryScenery />
+        {anim && <DecorFete fete={anim} />}
         <div className="summary-tiger">
-          <Tiger mood={mood} size={222} />
+          <Tiger mood={mood} size={222} fete={anim} />
         </div>
       </div>
       <div className="summary-foot">
         <div className="summary-stats">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <b>{s.value}</b>
+          {stats.map((s, i) => (
+            <div key={s.label} className="summary-stat" style={{ animationDelay: `${0.3 + i * 0.15}s` }}>
+              <b>
+                <Compte valeur={s.value} delai={0.4 + i * 0.15} />
+              </b>
               <span>{s.label}</span>
             </div>
           ))}
@@ -59,11 +83,11 @@ export function EndScreen({
           </div>
         )}
         <div className="summary-actions">
-          <button className="btn btn-primary btn-block" onClick={primary.onClick}>
+          <button className="btn btn-primary btn-block" onClick={agir(primary)}>
             {primary.label}
           </button>
           {secondary && (
-            <button className="btn btn-ghost btn-block" onClick={secondary.onClick}>
+            <button className="btn btn-ghost btn-block" onClick={agir(secondary)}>
               {secondary.label}
             </button>
           )}

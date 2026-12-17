@@ -243,6 +243,7 @@ function Arrivee({ fin, onExit, onStation }: { fin: Fin; onExit: () => void; onS
       mood={fin.reussi ? 'content' : 'ruse'}
       stats={bilan(fin.asked, fin.good, fin.learned.length, fin.ms, 'question')}
       learned={fin.learned}
+      fete={fin.reussi}
       primary={{ label: 'Terminer', onClick: onExit }}
       secondary={
         fin.reussi ? next ? { label: `Station suivante : ${next.titre}`, onClick: () => onStation(next.id) } : undefined : { label: 'Réessayer', onClick: () => onStation(fin.station) }

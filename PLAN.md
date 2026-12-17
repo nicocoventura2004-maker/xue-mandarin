@@ -4,7 +4,7 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
 
 ## 0. Reprendre le projet (à lire en premier)
 
-### Où on en est (16 décembre 2026, nuit)
+### Où on en est (17 décembre 2026)
 - **En ligne depuis le 16 décembre : Pékin (niveaux 1 et 2) et le nouveau test de niveau** (commit `da67893`).
 - **En ligne depuis le 16 décembre, soir** (commit `444a974`) : pause plus courte entre les répliques, plan qui garde la ligne regardée, pinyin des mots chinois dans les fiches de grammaire (`AvecPinyin`, accolades `得{děi}`), 过 après un verbe lu « guo ».
 - **En ligne depuis le 16 décembre, nuit** (commit `7f4fff7`) : une phrase n'utilise que des mots déjà vus à Pékin, après la ligne 1 (demande du propriétaire). Détail :
@@ -21,7 +21,7 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
   5. Test : `vus.test.ts` échoue s'il reste un mot pas encore vu, à Pékin dès la deuxième station et dans tout Chengdu. Les deux sont à zéro.
   6. Pinyin relu pour les 568 phrases nouvelles ou changées : deux erreurs corrigées dans `phrase.ts` (一个字一个字地 lu « de », 见过马 lu « guo »).
   7. Pour les essais du propriétaire : « La famille » (1B) était commencée sur son téléphone. Elle reste fermée tant que la 1A n'est pas finie. L'utilisatrice n'est pas touchée (pas encore d'accès).
-- **Fait le 17 décembre, pas encore publié :**
+- **En ligne depuis le 17 décembre** (commits `f2d86eb` à `194f79b`) :
   1. Le chinois des fiches de grammaire (titre et explication) suit aussi la règle des mots déjà vus : 208 mots corrigés dans une centaine de fiches, contrôlé par `vus.ts` et testé. Quand l'exemple n'est pas encore possible, la fiche dit qu'il viendra plus loin.
   2. Dialogues : moins de blanc entre les répliques (`BLANC_FIN` 0,5 s, plus de pause ajoutée, dans `speech.ts`). Mesuré : chaque son Azure finit par 0,55 s de blanc au moins et commence par 0,18 s environ.
   3. Mode admin, seulement en local : `http://localhost:5173/?admin` ouvre toutes les stations et toutes les lignes, avec sa propre sauvegarde (`xue:admin`). Sans effet sur le site en ligne.
@@ -33,8 +33,9 @@ Version du 16 décembre 2026. Ce fichier dit où en est le projet, ce qui est d�
   9. Prononciation notée par Azure (publié avec le commit suivant `cada6b8`) : la reconnaissance de l'iPhone comprenait mal, même un mot bien dit. Maintenant on s'enregistre (arrêt seul 1,2 s après la voix, 10 s au plus), la voix est convertie en WAV 16 kHz et envoyée à l'évaluation de prononciation d'Azure, qui note chaque caractère (vert, orange, rouge). Bien dit : précision et phrase complète à 80 au moins, aucun caractère sous 60 ; presque : note de 55 au moins. Essais avec la voix modèle : 他是小明 98/100, une autre phrase 10/100 ; 是 dit « si » 21/100. Un ton faux baisse moins la note (笑 au lieu de 小 : 73/100). Les petits mots seuls au ton neutre (吗, 呢, 了, 着) sont mal notés même par la voix modèle : jugés sur le mot reconnu (`tonNeutreSeul`). Laissez-passer de 10 minutes donné par le script Google (`?action=jeton`, clé dans les propriétés du script, voir `apps-script/LISEZMOI.md`, partie 5), ou par `azure.env` en local (`/__jeton`, seulement avec `npm run dev`). Sans réseau ou sans laissez-passer : reconnaissance du téléphone, puis enregistrement et comparaison (`src/exercises/Oral.tsx`). Script Google à jour depuis le 17 décembre : laissez-passer vérifié en ligne (accepté par Azure, phrase notée 98/100). Il a fallu ajouter la liste des droits à la main (`apps-script/appsscript.json`), car Google ne demandait pas le droit d'appeler Azure. Pas encore essayé avec une vraie voix humaine sur iPhone.
   10. Premiers mots coupés (retour du propriétaire) : l'iPhone met près d'une seconde à ouvrir le micro. Le bouton reste gris avec « Attends… », puis devient rouge avec « Parle ! » quand l'enregistrement tourne vraiment (`enregistrer(pret)`, 200 ms après le début, le temps de mesurer le bruit de fond). Une prise trop courte ou illisible compte comme « rien entendu » et ne coupe plus Azure.
   11. Nouveau métro, plus joli et moins uniforme (demande du propriétaire, maquette `design/metro.html`, publié le 17 décembre, commit `8e55004`). Une couleur par ligne, comme un vrai métro, et une forme par ligne (vagues, escaliers ou serpent). En haut, le Temple du Ciel à Pékin, un panda et un piment à Chengdu. Pastilles : faite (pleine, cochée), en cours (grand rond qui bat, avec le tigre), ouverte (anneau), fermée (petit point gris), correspondance (aux deux couleurs, avec le numéro de l'autre ligne), terminus (drapeau).
-  12. Retours du propriétaire sur le métro (pas encore publié) : le bouton « Plan » (toute la ville) n'était pas clair, il est retiré. Les dessins sur le côté n'avaient pas de rapport avec les leçons : remplacés par un petit dessin à côté du nom de chaque station qui a un thème concret (bol pour « Manger et boire », panda pour « Les animaux »…), rien pour une station abstraite (« Pourquoi ? »). Liste dans `src/components/Dessins.tsx` (`DESSIN_STATION`) ; testé : seulement de vraies stations, jamais le même dessin deux fois de suite.
-  13. Nouveau Lexique (demande du propriétaire, pas encore publié). Deux onglets : « Vocabulaire » et « Grammaire » (les 244 points, pour retrouver une règle). Les onglets, la recherche et les filtres restent en haut quand on descend. Filtres : niveau HSK (1, 2, 3), vus ou pas (et « bien sus » pour les mots). Tri : par station (ordre du métro, nom de la station en titre), de A à Z (pinyin) ou par titre, « à revoir d'abord » et « derniers appris » pour les mots. Fiche d'un point : explication et exemples avec pinyin et son, la station où on l'apprend, la source. Les choix restent quand on change de page. Tout est dans `src/screens/Library.tsx`.
+  12. Retours du propriétaire sur le métro (publié le 17 décembre, commit `194f79b`) : le bouton « Plan » (toute la ville) n'était pas clair, il est retiré. Les dessins sur le côté n'avaient pas de rapport avec les leçons : remplacés par un petit dessin à côté du nom de chaque station qui a un thème concret (bol pour « Manger et boire », panda pour « Les animaux »…), rien pour une station abstraite (« Pourquoi ? »). Liste dans `src/components/Dessins.tsx` (`DESSIN_STATION`) ; testé : seulement de vraies stations, jamais le même dessin deux fois de suite.
+  13. Nouveau Lexique (demande du propriétaire, publié le 17 décembre, commit `194f79b`). Deux onglets : « Vocabulaire » et « Grammaire » (les 244 points, pour retrouver une règle). Les onglets, la recherche et les filtres restent en haut quand on descend. Filtres : niveau HSK (1, 2, 3), vus ou pas (et « bien sus » pour les mots). Tri : par station (ordre du métro, nom de la station en titre), de A à Z (pinyin) ou par titre, « à revoir d'abord » et « derniers appris » pour les mots. Fiche d'un point : explication et exemples avec pinyin et son, la station où on l'apprend, la source. Les choix restent quand on change de page. Tout est dans `src/screens/Library.tsx`.
+  14. Fêtes à la Duolingo (demande du propriétaire, publié le 17 décembre, commit qui suit `194f79b`). À la fin d'une station réussie et d'une révision : confettis, chiffres qui défilent, et le tigre fait une de 5 danses au hasard, jamais la même deux fois de suite (danse avec des notes, pirouette avec des étoiles, kung-fu, pétards, lanternes). Petit carillon fait par le code, sans fichier son, muet en mode silencieux. Après la première station ou révision du jour : écran « Série du jour gagnée ! » (flamme qui grandit, nombre de jours qui tourne, semaine du lundi au dimanche, barre vers le prochain palier avec une lanterne). Paliers : 3, 7, 14, 30, 50, 100, 150, 200, 300, 365 jours, puis chaque centaine (pas 250 : 二百五 veut dire « idiot »). Un jour de palier : feu d'artifice, tigre qui danse, message, la barre se remplit, puis repart vers le palier suivant (« Prochain palier : 14 jours, encore 7 jours »). Pas de « gel de série ». Le jour où l'écran a été montré est gardé dans la sauvegarde (`serieVue`, lu par `migrate.ts`, testé). Avec « Réduire les animations » sur l'iPhone : pas de confettis ni de danse, prochain palier affiché tout de suite. Code : `src/lib/serie.ts`, `src/lib/fete.ts`, `src/components/Fete.tsx`, `src/components/SerieScreen.tsx`, fin de `src/styles.css`. `npm run verif` passe par l'écran de série et vérifie qu'il tient à 320 × 568 sans défiler.
 - **En ligne avant Pékin** (commit `34248e3`). Étapes 0 à 6 faites (partie 9) :
   - révisions FSRS : un exercice par carte, la production d'abord, exercice « Quel ton entends-tu ? », 60 révisions par jour au plus ;
   - 174 stations de 3 ou 4 mots, dialogues de 4 répliques, 96 points de grammaire, 216 caractères à écrire répartis (partie 6) ;
@@ -298,6 +299,8 @@ Un petit tigre rouge, le signe 王 sur le front, une flamme au bout de la queue 
 - endroits : accueil, exercices, bilan, lexique vide, feedback, plan du métro, fin de station ;
 - dessin SVG animé en CSS : marche sans réseau et respecte le réglage iOS « Réduire les animations ». Il saute quand on le touche.
 
+En fin de station ou de révision réussie, il fait une de 5 danses au hasard (voir partie 0, point 14).
+
 Le personnage doit être original, et ne pas ressembler à la chouette de Duolingo.
 
 ## 9. Étapes
@@ -312,7 +315,8 @@ Le personnage doit être original, et ne pas ressembler à la chouette de Duolin
 | 5. Mascotte (en ligne) | Humeurs et animations du tigre | Chaque réaction se déclenche au bon moment |
 | 6. Design (en ligne) | Écrans, icône, modes clair et sombre | Comparaison des écrans avec la maquette |
 | 7. Niveaux 1 et 2 (en ligne) | « Dans cette station », ville de Pékin, test de niveau qui marque les stations connues | Publié le 16 décembre |
-| 8. Mots déjà vus (fait, Pékin ligne 1 et Chengdu pas encore publiés) | Lignes dans l'ordre, phrases avec seulement des mots déjà vus | Test `vus.test.ts` à zéro pour chaque ville |
+| 8. Mots déjà vus (en ligne) | Lignes dans l'ordre, phrases avec seulement des mots déjà vus | Test `vus.test.ts` à zéro pour chaque ville |
+| 9. Fêtes et série (en ligne) | Danses du tigre, confettis, écran « Série du jour gagnée », paliers | Tient à 320 px, `npm run verif` |
 
 Le feedback passe en premier pour qu'elle puisse signaler les problèmes dès le début. Chaque étape est validée avant publication.
 
@@ -337,6 +341,8 @@ Rien de ceci n'a pu être vérifié par Claude :
 - Une station de bout en bout : dure-t-elle vraiment environ 3 minutes ?
 - Le test de niveau en entier, et la grille de tri au doigt.
 - Le choix de ville en haut du plan, et une station de Pékin à deux points de grammaire.
+- Les menus de filtres et de tri du Lexique (menu de choix de l'iPhone).
+- Les fêtes de fin : fluidité des danses et des confettis, carillon (après un toucher, et muet en mode silencieux), écran de série avec la barre d'accueil.
 
 ## 12. Reste à décider
 

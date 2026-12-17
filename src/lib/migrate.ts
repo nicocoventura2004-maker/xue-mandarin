@@ -38,6 +38,8 @@ export function migrate(data: unknown, defaults: AppState): AppState {
     niveau: lireNiveau(saved.niveau),
     // Avant Pékin, il n'y avait que Chengdu : on y reste si elle y a déjà fait une station
     ville: saved.ville === 'pekin' || saved.ville === 'chengdu' ? saved.ville : dejaAChengdu(saved.stations) ? 'chengdu' : 'pekin',
+    // Écran de série : absent avant la fête de fin (décembre 2026)
+    serieVue: typeof saved.serieVue === 'string' ? saved.serieVue : '',
     settings: {
       ...defaults.settings,
       ...saved.settings,

@@ -59,7 +59,7 @@ describe('sauvegarde', () => {
   it('complète une sauvegarde d’avant les leçons, et garde les stations faites', async () => {
     const avant = { version: 2, cards: { '阿姨:read': card(1) }, introduced: { 阿姨: '2026-12-01' }, days: {}, settings: v1().settings }
     const { getState, importState } = await boot({ 'xue:v2': JSON.stringify(avant) })
-    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false, revision: { minutes: 10, quoi: { read: true, pinyin: true, trace: true, speak: true, grammaire: true }, ou: 'tout' } }, stations: {}, lesson: null, niveau: null, ville: 'pekin' })
+    expect(getState()).toEqual({ ...avant, settings: { ...avant.settings, silent: false, revision: { minutes: 10, quoi: { read: true, pinyin: true, trace: true, speak: true, grammaire: true }, ou: 'tout' } }, stations: {}, lesson: null, niveau: null, ville: 'pekin', serieVue: '' })
     const lesson = { station: 'corps', steps: ['dialogue'], done: 0, good: 0, asked: 0, learned: [], ms: 0 }
     const apres = { ...avant, stations: { matin: { at: 5, good: 5, total: 6 } }, lesson }
     importState(JSON.stringify(apres))
@@ -385,5 +385,41 @@ describe('révisions à la carte', () => {
     setEntrainement(true)
     expect(Object.values(previewIntervals(cardKey('阿姨', 'read')))).toEqual(['', '', '', ''])
     setEntrainement(false)
+  })
+})
+
+describe('série de jours', () => {
+  it('fête la série une seule fois par jour, et garde ce jour dans la sauvegarde', async () => {
+    const { getState, importState, exportState, bumpDay, dayKey } = await boot()
+    const serie = await import('../lib/serie')
+    expect(serie.serieAMontrer(getState())).toBeNull()
+    bumpDay({ reviews: 1 })
+    expect(serie.serieAMontrer(getState())).toBe(1)
+    serie.marquerSerieVue()
+    expect(serie.serieAMontrer(getState())).toBeNull()
+    expect(getState().serieVue).toBe(dayKey())
+    // Ancienne sauvegarde sans ce champ : vide ; champ abîmé : vide aussi
+    importState(JSON.stringify({ ...v1(), version: 2 }))
+    expect(getState().serieVue).toBe('')
+    importState(JSON.stringify({ ...JSON.parse(exportState()), serieVue: 42 }))
+    expect(getState().serieVue).toBe('')
+  })
+
+  it('donne le prochain palier, et la semaine du lundi au dimanche', async () => {
+    const { getState, setState } = await boot()
+    const { estPalier, prochainPalier, palierPrecedent, avancee, semaine } = await import('../lib/serie')
+    expect([1, 3, 4, 7, 13, 14, 200, 250, 365, 366, 400, 401].map(prochainPalier)).toEqual([3, 7, 7, 14, 14, 30, 300, 300, 400, 400, 500, 500])
+    expect([2, 3, 7, 250, 365, 500].map(estPalier)).toEqual([false, true, true, false, true, true])
+    expect(palierPrecedent(2)).toBe(0)
+    expect(palierPrecedent(20)).toBe(14)
+    expect(avancee(7)).toBe(0)
+    expect(avancee(10)).toBeCloseTo(3 / 7)
+    // mercredi 16 décembre 2026, 10 h : lundi 14 fait, mardi 15 non
+    const t = new Date(2026, 11, 16, 10).getTime()
+    setState((s) => ({ ...s, days: { '2026-12-14': { reviews: 3, correct: 3, ms: 1, newWords: 0 }, '2026-12-16': { reviews: 1, correct: 1, ms: 1, newWords: 0 } } }))
+    const sem = semaine(getState(), t)
+    expect(sem.map((j) => j.fait)).toEqual([true, false, true, false, false, false, false])
+    expect(sem.findIndex((j) => j.aujourdhui)).toBe(2)
+    expect(sem.map((j) => j.futur)).toEqual([false, false, false, true, true, true, true])
   })
 })
