@@ -1315,6 +1315,82 @@ h2 {
   height: 48px;
   font-size: 16px;
 }
+/* Onglets, recherche et filtres : restent en haut quand on descend */
+.lex-barre {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: calc(-6px - var(--safe-top)) -20px 0;
+  padding: calc(10px + var(--safe-top)) 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+/* Place pour la bulle de feedback en haut à droite */
+.seg.big.lex-onglets {
+  width: calc(100% - 58px);
+}
+.lex-barre .search input {
+  height: 44px;
+}
+.search-x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -8px;
+  color: var(--ink-2);
+}
+.filtres {
+  display: flex;
+  gap: 6px;
+}
+.filtres select {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 22px 0 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+.filtres select.on {
+  border-color: var(--ink);
+  background-color: var(--surface-2);
+}
+.lex-nb {
+  margin: -8px 4px -6px;
+}
+.library .lesson-head {
+  gap: 10px;
+}
+.library .lesson-head h2 {
+  font-size: 20px;
+}
+.library .lesson-head .small {
+  white-space: nowrap;
+}
+.gram-row {
+  min-height: 54px;
+}
+.gr-titre {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.sheet-body.gram {
+  padding-top: 4px;
+}
 .lesson {
   display: flex;
   flex-direction: column;
@@ -2130,27 +2206,12 @@ h2 {
   color: inherit;
   opacity: 0.8;
 }
-.ligne-plan {
-  --lc: initial;
-  --lc-t: initial;
-}
-.ligne-plan svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
 .plan {
   position: relative;
   margin: 6px 0 0;
 }
 .plan svg {
   display: block;
-}
-.plan-decor {
-  position: absolute;
-  top: 0;
-  right: -20px;
 }
 .plan-ligne {
   position: absolute;
@@ -2174,8 +2235,8 @@ h2 {
   align-items: center;
   gap: 14px;
   min-height: 52px;
-  padding-right: 8px;
-  max-width: calc(100% - 120px);
+  /* jusqu'au bord droit du plan */
+  max-width: calc(100% - var(--x, 0px) + 19px);
   transform: translate(-19px, -50%);
   text-align: left;
 }
@@ -2300,6 +2361,13 @@ h2 {
   fill: none;
   stroke: var(--ink-3);
 }
+.dessin {
+  flex: none;
+  margin-left: -6px;
+}
+.arret.ferme .dessin {
+  opacity: 0.55;
+}
 .nom {
   display: flex;
   flex-direction: column;
@@ -2323,105 +2391,6 @@ h2 {
 .arret.choisi .nom b {
   text-decoration: underline 2px var(--lc);
   text-underline-offset: 4px;
-}
-/* Plan de toute la ville */
-.plan-ville {
-  margin-top: 14px;
-}
-.pv-carte {
-  position: relative;
-}
-.pv-carte svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.pv-ligne,
-.plan-ville .lc {
-  cursor: pointer;
-}
-.pv-reste,
-.pv-fait,
-.pv-toucher {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.pv-reste {
-  stroke: var(--lc);
-  stroke-opacity: 0.3;
-  stroke-width: 10;
-}
-.pv-fait {
-  stroke: var(--lc);
-  stroke-width: 10;
-}
-.pv-toucher {
-  stroke: transparent;
-  stroke-width: 28;
-}
-.pv-lacet {
-  fill: none;
-  stroke: var(--outline);
-  stroke-width: 4;
-  stroke-dasharray: 2 8;
-  stroke-linecap: round;
-}
-.pv-corr {
-  fill: var(--bg);
-  stroke: var(--ink);
-  stroke-width: 3.5;
-}
-.pv-puce {
-  fill: var(--lc);
-  stroke: var(--bg);
-  stroke-width: 3;
-}
-.pv-code {
-  fill: var(--lc-t);
-  font-size: 12.5px;
-  font-weight: 700;
-}
-.pv-tigre {
-  position: absolute;
-  line-height: 0;
-  pointer-events: none;
-}
-.pv-legende {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
-}
-.pv-legende button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 52px;
-  padding: 7px 10px 7px 8px;
-  border-radius: 18px;
-  background: var(--surface);
-  text-align: left;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-.pv-legende b {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--lc);
-  color: var(--lc-t);
-  font-size: 13px;
-}
-.pv-legende small {
-  display: block;
-  color: var(--ink-2);
-  font-weight: 400;
-  font-size: 12.5px;
 }
 .plan-tigre {
   position: absolute;

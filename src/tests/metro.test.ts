@@ -317,3 +317,15 @@ describe('choix proposés', () => {
     expect(m.proches(WORD_BY_ID['街'], WORD_BY_ID['马路'])).toBe(true)
   })
 })
+
+describe('dessins du plan', () => {
+  it('ne donne un dessin qu’à des stations qui existent, et pas à deux stations qui se suivent', async () => {
+    const { DESSIN_STATION } = await import('../components/Dessins')
+    for (const id of Object.keys(DESSIN_STATION)) expect(ARRET_BY_ID[id]?.type, id).toBe('station')
+    for (const l of LIGNES)
+      l.arrets.forEach((id, i) => {
+        const suivant = l.arrets[i + 1]
+        if (DESSIN_STATION[id] && suivant) expect(DESSIN_STATION[suivant], `${id} puis ${suivant}`).not.toBe(DESSIN_STATION[id])
+      })
+  })
+})
