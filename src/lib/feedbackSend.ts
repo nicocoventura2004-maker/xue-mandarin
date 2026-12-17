@@ -1,4 +1,4 @@
-// Envoi des feedbacks vers le script Google (Apps Script). Seul fichier qui parle au réseau :
+// Envoi des feedbacks vers le script Google (Apps Script). Avec enLigne.ts (sauvegarde), seul fichier qui parle à ce script :
 // pour passer à un autre service (Supabase par exemple), il suffit de réécrire ce fichier.
 import { FEEDBACK_URL } from '../config'
 import { buildReport, getFeedback, logError, markReported, markSent, sinceReport, unsent, type FeedbackItem } from './feedback'
@@ -9,7 +9,7 @@ export function canSend(): boolean {
   return !!FEEDBACK_URL
 }
 
-async function post(body: unknown): Promise<{ ok: boolean; error?: string }> {
+export async function post(body: unknown): Promise<{ ok: boolean; error?: string }> {
   // Corps en texte brut : le navigateur n'envoie pas de requête préalable, ce que Google n'accepte pas.
   const r = await fetch(FEEDBACK_URL, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' })
   return (await r.json()) as { ok: boolean; error?: string }

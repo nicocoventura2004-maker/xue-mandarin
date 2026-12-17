@@ -3751,3 +3751,41 @@ h2 {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Réglages : sauvegarde en ligne */
+.enligne {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.enligne p {
+  margin: 0;
+}
+.enligne-code {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.enligne-code b {
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.enligne-recup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.enligne-recup .search {
+  background: var(--surface-2);
+}
+.enligne-recup .search input {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

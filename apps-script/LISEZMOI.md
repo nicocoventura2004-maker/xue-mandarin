@@ -54,6 +54,12 @@ elle n'est jamais dans le code ni dans l'app.
 Sans ce réglage, l'app marche quand même : l'oral passe par la reconnaissance du téléphone.
 Au plus 500 laissez-passer par jour. L'enregistrement de la voix part chez Microsoft (Azure) pour être noté.
 
+## 6. Sauvegardes en ligne
+Rien à régler : l'onglet **Sauvegardes** se crée tout seul au premier envoi. Une ligne par téléphone,
+remplacée à chaque sauvegarde : le code du téléphone, la date, la taille, puis les données en morceaux
+(entourés de « x »). Ne rien modifier à la main dans cet onglet : une sauvegarde changée ne se relit plus.
+Le code s'affiche dans les Réglages de l'app, partie « Sauvegarde ». Il sert à tout récupérer sur un autre téléphone.
+
 ## Au quotidien
 - Une ligne par feedback. La colonne **contexte** contient tout ce que l'app a noté.
 - Écrire **corrigé** ou **ignoré** dans la colonne **statut** : le feedback ne sera plus dans les rapports.

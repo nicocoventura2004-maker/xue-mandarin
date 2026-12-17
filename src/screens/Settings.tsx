@@ -6,6 +6,7 @@ import { buildReport, REPORT_THRESHOLD, sinceReport, unsent, useFeedback, VERSIO
 import { canSend, sendReport } from '../lib/feedbackSend'
 import { bilanNiveau } from '../lib/niveau'
 import { etatHorsLigne, type EtatHorsLigne } from '../lib/update'
+import { appliquerSauvegarde, chercherSauvegarde, codeLisible, peutSauvegarder, sauvegarderEnLigne, useEnLigne } from '../lib/enLigne'
 import { exportState, FACET_INFO, FACETS, importState, resetState, setState, useAppState, type Settings as S } from '../lib/store'
 
 export function Settings({ onNiveau }: { onNiveau: () => void }) {
@@ -139,7 +140,9 @@ export function Settings({ onNiveau }: { onNiveau: () => void }) {
 
       <section className="panel">
         <h2>Sauvegarde</h2>
-        <p className="muted small">Tes progrès sont stockés sur ce téléphone. Exporte-les de temps en temps.</p>
+        <p className="muted small">Tes progrès sont stockés sur ce téléphone.</p>
+        {peutSauvegarder() && <SauvegardeEnLigne />}
+        <p className="muted small">Ou dans un fichier, à garder où tu veux :</p>
         <div className="row-btns">
           <button className="btn btn-ghost" onClick={download}>
             Exporter
@@ -182,6 +185,102 @@ export function Settings({ onNiveau }: { onNiveau: () => void }) {
         Répétition espacée : FSRS · Police : Source Serif 4 (SIL Open Font License)
       </p>
       <p className="muted small center">Version {VERSION.split('+').pop()}</p>
+    </div>
+  )
+}
+
+/** Il y a combien de temps, en mots simples. */
+function ilYa(iso: string): string {
+  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000)
+  if (!(min >= 0)) return ''
+  if (min < 1) return 'à l’instant'
+  if (min < 60) return `il y a ${min} min`
+  const h = Math.round(min / 60)
+  if (h < 24) return `il y a ${h} h`
+  const j = Math.round(h / 24)
+  return `il y a ${j} jour${j > 1 ? 's' : ''}`
+}
+
+function SauvegardeEnLigne() {
+  const e = useEnLigne()
+  const [ouvert, setOuvert] = useState(false)
+  const [tape, setTape] = useState('')
+  const [cherche, setCherche] = useState(false)
+  const [note, setNote] = useState('')
+
+  const etat = e.envoi
+    ? 'Sauvegarde en cours…'
+    : e.erreur
+      ? `Sauvegarde en ligne ${e.erreur.startsWith('pas encore') ? e.erreur : 'impossible pour l’instant'}.${e.date ? ` Dernière : ${ilYa(e.date)}.` : ''}`
+      : e.date
+        ? `Sauvegardé en ligne ${ilYa(e.date)}.`
+        : 'Pas encore sauvegardé en ligne.'
+
+  async function recuperer() {
+    setNote('')
+    setCherche(true)
+    try {
+      const t = await chercherSauvegarde(tape)
+      const date = t.date ? new Date(t.date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }) : 'date inconnue'
+      const ok = confirm(
+        `Sauvegarde du ${date} : ${t.mots} mots vus, ${t.stations} stations faites, ${t.jours} jours de pratique.\n\n` +
+          'Elle va remplacer la progression de ce téléphone. Continuer ?',
+      )
+      if (ok) {
+        appliquerSauvegarde(tape, t)
+        setOuvert(false)
+        setTape('')
+        setNote('Progression récupérée.')
+      }
+    } catch (err) {
+      setNote((err as Error).message)
+    }
+    setCherche(false)
+  }
+
+  return (
+    <div className="enligne">
+      <p className="small">
+        Une copie part en ligne après chaque station et chaque révision, quand il y a du réseau.
+      </p>
+      <div className="enligne-code">
+        <span className="muted small">Code de ce téléphone</span>
+        <b>{codeLisible(e.code)}</b>
+      </div>
+      <p className="muted small">Note-le ou fais une capture : il sert à tout retrouver sur un autre téléphone.</p>
+      <p className="small">{etat}</p>
+      <div className="row-btns">
+        <button className="btn btn-ghost" disabled={e.envoi} onClick={() => void sauvegarderEnLigne(true)}>
+          Sauvegarder
+        </button>
+        <button className="btn btn-ghost" onClick={() => setOuvert(!ouvert)}>
+          Récupérer
+        </button>
+      </div>
+      {ouvert && (
+        <div className="enligne-recup">
+          <p className="muted small">Code de l’ancien téléphone :</p>
+          <div className="search">
+            <input
+              value={tape}
+              onChange={(ev) => setTape(ev.target.value)}
+              placeholder="ABCD 2345"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="go"
+              onKeyDown={(ev) => {
+                if (ev.key === 'Enter' && tape.trim() && !cherche) void recuperer()
+              }}
+            />
+          </div>
+          <button className="btn btn-primary btn-block" disabled={!tape.trim() || cherche} onClick={() => void recuperer()}>
+            {cherche ? 'Recherche…' : 'Récupérer la progression'}
+          </button>
+        </div>
+      )}
+      {note && <p className="small center">{note}</p>}
     </div>
   )
 }

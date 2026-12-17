@@ -2,6 +2,7 @@
 // Première fin de la journée : le bouton suivant passe d'abord par l'écran « Série du jour gagnée ».
 import { useEffect, useState } from 'react'
 import { WORD_BY_ID } from '../data/hsk3'
+import { sauvegarderApresSession } from '../lib/enLigne'
 import { choisirFete, sonFete } from '../lib/fete'
 import { serieAMontrer } from '../lib/serie'
 import { getState } from '../lib/store'
@@ -41,6 +42,7 @@ export function EndScreen({
   const [apres, setApres] = useState<Action | null>(null)
   useEffect(() => {
     if (fete) sonFete('fin')
+    sauvegarderApresSession()
   }, [fete])
   // Le dernier « Continuer » d'une carte est au même endroit que ces boutons : un double toucher ne doit pas passer
   const toucher = useVraiToucher(400)

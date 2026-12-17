@@ -104,6 +104,9 @@ try {
 
   await envoyer('Page.enable')
   await envoyer('Runtime.enable')
+  // Rien vers le vrai script Google (sauvegardes, feedbacks, laissez-passer) : ce n'est qu'un essai
+  await envoyer('Network.enable')
+  await envoyer('Network.setBlockedURLs', { urls: ['*script.google.com*', '*script.googleusercontent.com*'] })
   await taille(375, 667)
 
   // 1. Une progression réaliste dans l'ancienne version, puis la mise à jour

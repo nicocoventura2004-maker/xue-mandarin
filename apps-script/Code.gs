@@ -1,5 +1,7 @@
 // Script Google pour Xué : reçoit les feedbacks de l'app, les range dans le tableau
 // et envoie le rapport par e-mail au propriétaire du tableau.
+// Il garde aussi une sauvegarde de la progression de chaque téléphone (onglet « Sauvegardes »),
+// retrouvée avec le code du téléphone.
 // Il donne aussi à l'app un laissez-passer Azure de 10 minutes pour noter la prononciation :
 // la clé Azure reste dans les propriétés du script, jamais dans le code ni dans l'app.
 // Aucune adresse e-mail ici : le rapport part vers le compte Google qui a installé le script.
@@ -8,13 +10,20 @@
 var FEUILLE = 'Feedbacks';
 var COLONNES = ['id', 'date', 'type', 'page', 'mot', 'exercice', 'message', 'statut', 'contexte'];
 var TYPES = { bug: 'Bug', chinois: 'Chinois faux', pratique: 'Pas pratique', idee: 'Idée' };
-var MAX_CORPS = 200000; // taille maximale d'un envoi (caractères)
+var MAX_CORPS = 2500000; // taille maximale d'un envoi (caractères), sauvegarde comprise
+var MAX_CORPS_FEEDBACK = 200000; // taille maximale d'un envoi de feedbacks
 var MAX_PAR_ENVOI = 20;
 var MAX_PAR_JOUR = 100; // feedbacks acceptés par jour, contre le spam
 var MAX_RAPPORTS_PAR_JOUR = 5;
 var MAX_TEXTE = 2000;
 var MAX_CONTEXTE = 20000;
 var MAX_JETONS_PAR_JOUR = 500; // laissez-passer Azure par jour (un dure 10 minutes)
+var SAUVEGARDES = 'Sauvegardes';
+var CODE = /^[A-HJ-NP-Z2-9]{8}$/; // code d'un téléphone : 8 lettres ou chiffres, sans I, O, 0 ni 1
+var MAX_SAUVEGARDE = 2000000; // taille maximale d'une sauvegarde (caractères)
+var MORCEAU = 40000; // une cellule de Google Sheets garde au plus 50 000 caractères
+var MAX_SAUVEGARDES_PAR_JOUR = 400;
+var MAX_LECTURES_PAR_JOUR = 100;
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'jeton') return reponse_(jeton_());
@@ -67,7 +76,12 @@ function doPost(e) {
     var verrou = LockService.getScriptLock();
     verrou.waitLock(10000);
     try {
-      if (data.action === 'add') return reponse_(ajouter_(data.items));
+      if (data.action === 'add') {
+        if (corps.length > MAX_CORPS_FEEDBACK) return reponse_({ ok: false, error: 'envoi trop gros' });
+        return reponse_(ajouter_(data.items));
+      }
+      if (data.action === 'sauver') return reponse_(sauver_(data.code, data.donnees));
+      if (data.action === 'lire') return reponse_(lire_(data.code));
       if (data.action === 'report') return reponse_(rapport_());
       return reponse_({ ok: false, error: 'action inconnue' });
     } finally {
@@ -177,4 +191,68 @@ function formaterRapport_(lignes) {
     });
   sortie.push('Pour marquer un feedback comme traité, écris « corrigé » ou « ignoré » dans la colonne statut du tableau.');
   return sortie.join('\n');
+}
+
+function sauvegardes_() {
+  var classeur = SpreadsheetApp.getActiveSpreadsheet();
+  var f = classeur.getSheetByName(SAUVEGARDES);
+  if (!f) {
+    f = classeur.insertSheet(SAUVEGARDES);
+    f.appendRow(['code', 'date', 'taille', 'données (en morceaux)']);
+    f.setFrozenRows(1);
+  }
+  return f;
+}
+
+/** Ligne (à partir de 2) du code dans l'onglet des sauvegardes, 0 s'il n'y est pas. */
+function ligneDuCode_(f, code) {
+  var n = f.getLastRow() - 1;
+  if (n < 1) return 0;
+  var codes = f.getRange(2, 1, n, 1).getValues();
+  for (var i = 0; i < n; i++) if (codes[i][0] === code) return i + 2;
+  return 0;
+}
+
+/**
+ * Garde la sauvegarde d'un téléphone : une ligne par code, remplacée à chaque envoi.
+ * Les données sont coupées en morceaux, chacun entouré de « x » : Google Sheets ne le prend
+ * alors jamais pour un nombre, une date ou une formule, et ne retire aucune espace.
+ */
+function sauver_(code, donnees) {
+  if (typeof code !== 'string' || !CODE.test(code)) return { ok: false, error: 'code invalide' };
+  if (typeof donnees !== 'string' || !donnees.length || donnees.length > MAX_SAUVEGARDE) return { ok: false, error: 'sauvegarde invalide' };
+  if (!compter_('sauvegardes', 1, MAX_SAUVEGARDES_PAR_JOUR)) return { ok: false, error: 'limite du jour atteinte' };
+  var f = sauvegardes_();
+  var ligne = ligneDuCode_(f, code);
+  if (ligne) {
+    var largeur = f.getLastColumn();
+    if (largeur > 3) f.getRange(ligne, 4, 1, largeur - 3).clearContent();
+  } else {
+    ligne = f.getLastRow() + 1;
+  }
+  var valeurs = [code, new Date().toISOString(), donnees.length];
+  for (var i = 0; i < donnees.length; i += MORCEAU) valeurs.push('x' + donnees.slice(i, i + MORCEAU) + 'x');
+  f.getRange(ligne, 1, 1, valeurs.length).setValues([valeurs]);
+  return { ok: true, date: valeurs[1] };
+}
+
+/** Rend la sauvegarde d'un code, pour la remettre sur un téléphone. */
+function lire_(code) {
+  if (typeof code !== 'string' || !CODE.test(code)) return { ok: false, error: 'code invalide' };
+  if (!compter_('lectures', 1, MAX_LECTURES_PAR_JOUR)) return { ok: false, error: 'limite du jour atteinte' };
+  var f = sauvegardes_();
+  var ligne = ligneDuCode_(f, code);
+  if (!ligne) return { ok: false, error: 'aucune sauvegarde pour ce code' };
+  var largeur = f.getLastColumn();
+  var cellules = f.getRange(ligne, 1, 1, largeur).getValues()[0];
+  var morceaux = [];
+  for (var i = 3; i < cellules.length; i++) {
+    var m = String(cellules[i]);
+    if (m.length < 2) break;
+    morceaux.push(m.slice(1, -1));
+  }
+  var donnees = morceaux.join('');
+  if (donnees.length !== Number(cellules[2])) return { ok: false, error: 'sauvegarde abîmée' };
+  var date = cellules[1] instanceof Date ? cellules[1].toISOString() : String(cellules[1]);
+  return { ok: true, date: date, donnees: donnees };
 }
