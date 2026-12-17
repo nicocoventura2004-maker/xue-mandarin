@@ -1,5 +1,7 @@
 // Le plan du métro : une ville (Pékin ou Chengdu), une ligne à la fois, ses stations de haut en bas.
 import { useEffect, useRef, useState } from 'react'
+import { ArtVille, couleursLigne, DecorLigne, styleLigne, type Forme } from '../components/MetroDecor'
+import { PlanVille } from '../components/PlanVille'
 import { Tiger } from '../components/Tiger'
 import { WORD_BY_ID } from '../data/hsk3'
 import { ARRET_BY_ID, LIGNE_BY_ID, LIGNES, VILLE_BY_ID, VILLES, type Arret, type Ligne, type VilleId } from '../data/metro'
@@ -7,19 +9,28 @@ import { avancement, estConnue, estFait, estOuvert, ligneAvant, prochain, trajet
 import { joinSyllables } from '../lib/pinyin'
 import { setState, useAppState, type AppState } from '../lib/store'
 
-// Dessin, en pixels : trois colonnes, des virages à 45°
+// Dessin, en pixels, entre x = 26 et x = 138. Chaque ligne a sa forme (voir MetroDecor.tsx) :
+// vagues, escaliers (marches arrondies) ou serpent (virages à 45°).
 const COLONNES = [26, 82, 138]
 const SERPENT = [0, 0, 1, 2, 2, 1]
+const ESCALIER = [0, 0, 2, 2]
 const PAS = 92
 const TIGRE = 92
 const VIRAGE = 16
+const MARCHE = 34
+const ARRONDI = 22
 
 type Point = { arret: Arret; x: number; y: number }
 
-function placer(l: Ligne, courant: string | undefined): { points: Point[]; hauteur: number } {
+function colonne(forme: Forme, i: number): number {
+  if (forme === 'vague') return Math.round(82 + 56 * Math.sin(i * 0.95))
+  return COLONNES[(forme === 'escalier' ? ESCALIER : SERPENT)[i % (forme === 'escalier' ? ESCALIER : SERPENT).length]]
+}
+
+function placer(l: Ligne, forme: Forme, courant: string | undefined): { points: Point[]; hauteur: number } {
   let y = 34
   const points = l.arrets.map((id, i) => {
-    const p = { arret: ARRET_BY_ID[id], x: COLONNES[SERPENT[i % SERPENT.length]], y }
+    const p = { arret: ARRET_BY_ID[id], x: colonne(forme, i), y }
     y += PAS + (id === courant ? TIGRE : 0) // place du tigre sous la station en cours
     return p
   })
@@ -27,16 +38,36 @@ function placer(l: Ligne, courant: string | undefined): { points: Point[]; haute
 }
 
 /** Le virage se fait juste avant la station d'arrivée, pour laisser la place aux noms. */
-function trace(points: Point[]): string {
+function trace(points: Point[], forme: Forme): string {
   return points
     .map((p, i) => {
       if (!i) return `M${p.x} ${p.y}`
       const q = points[i - 1]
+      if (forme === 'vague') {
+        // courbe douce qui passe par chaque station
+        const a = points[i - 2] ?? q
+        const b = points[i + 1] ?? p
+        const r = (n: number) => Math.round(n * 10) / 10
+        return `C${r(q.x + (p.x - a.x) / 6)} ${r(q.y + (p.y - a.y) / 6)} ${r(p.x - (b.x - q.x) / 6)} ${r(p.y - (b.y - q.y) / 6)} ${p.x} ${p.y}`
+      }
+      if (p.x === q.x) return `V${p.y}`
+      if (forme === 'escalier') {
+        const m = p.y - MARCHE
+        const s = Math.sign(p.x - q.x)
+        return `V${m - ARRONDI}Q${q.x} ${m} ${q.x + s * ARRONDI} ${m}H${p.x - s * ARRONDI}Q${p.x} ${m} ${p.x} ${m + ARRONDI}V${p.y}`
+      }
       const bas = p.y - VIRAGE
-      return p.x === q.x ? `V${p.y}` : `V${bas - Math.abs(p.x - q.x)}L${p.x} ${bas}V${p.y}`
+      return `V${bas - Math.abs(p.x - q.x)}L${p.x} ${bas}V${p.y}`
     })
     .join('')
 }
+
+/** Drapeau du test de fin de ligne */
+const Drapeau = () => (
+  <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">
+    <path d="M2 15V1.5H12.5L10 5L12.5 8.5H2" />
+  </svg>
+)
 
 const sousTitre = (a: Arret, ligne: Ligne) => {
   if (a.type === 'terminus') return 'Test de la ligne'
@@ -60,9 +91,9 @@ function carte(s: AppState, a: Arret, l: Ligne): { sur: string; note?: string; b
   return { sur: 'Pas encore ouverte', note: `D’abord : ${prochain(s, l)?.titre}` }
 }
 
-// Dernière ligne regardée et station touchée, pour retrouver le plan comme on l'a laissé
-// en revenant d'une autre page. Gardées tant que l'app reste ouverte.
-let vu: { ligne: string; choisi: string | null; faites: number } | null = null
+// Dernière ligne regardée (ou le plan de la ville) et station touchée, pour retrouver le plan
+// comme on l'a laissé en revenant d'une autre page. Gardées tant que l'app reste ouverte.
+let vu: { ligne: string; choisi: string | null; faites: number; ville: boolean } | null = null
 
 export function Metro({ onStation, onReviser }: { onStation: (id: string) => void; onReviser: (id: string) => void }) {
   const s = useAppState()
@@ -83,31 +114,45 @@ export function Metro({ onStation, onReviser }: { onStation: (id: string) => voi
     setLigneId((lignes.find((l) => prochain(s, l)) ?? lignes[0]).id)
     setChoisi(null)
   }
+  // Plan de toute la ville, à la place d'une ligne
+  const [vueVille, setVueVille] = useState(() => !!garde?.ville)
+  const ouvrir = (id: string) => {
+    setLigneId(id)
+    setChoisi(null)
+    setVueVille(false)
+  }
   // Ligne fermée tant que celle d'avant n'est pas finie (Pékin) : pas de station en cours, pas de tigre
   const fermee = !!ligneAvant(s, ligne)
   const courant = fermee ? null : prochain(s, ligne)
   const enCours = s.lesson && ligne.arrets.includes(s.lesson.station) ? ARRET_BY_ID[s.lesson.station] : null
   const [choisi, setChoisi] = useState<string | null>(() => (garde?.faites === faites ? garde.choisi : null))
   useEffect(() => {
-    vu = { ligne: ligneId, choisi, faites }
-  }, [ligneId, choisi, faites])
+    vu = { ligne: ligneId, choisi, faites, ville: vueVille }
+  }, [ligneId, choisi, faites, vueVille])
   const arret = (choisi && ligne.arrets.includes(choisi) ? ARRET_BY_ID[choisi] : null) ?? enCours ?? courant ?? ARRET_BY_ID[ligne.arrets[0]]
-  const { points, hauteur } = placer(ligne, courant?.id)
+  const { forme } = styleLigne(ligne.id)
+  const { points, hauteur } = placer(ligne, forme, courant?.id)
   const iCourant = courant ? ligne.arrets.indexOf(courant.id) : fermee ? -1 : points.length - 1
   const { faits, total } = avancement(s, ligne)
   const c = carte(s, arret, ligne)
+  // Plan de la ville : la station à faire sur la ligne du trajet du jour
+  const t = trajetDuJour(s)
+  const lignesVille = LIGNES.filter((l) => l.ville === ville.id)
+  const cible = t?.ville === ville.id ? LIGNE_BY_ID[t.lignes[0]] : lignesVille.find((l) => !ligneAvant(s, l) && prochain(s, l)) ?? null
+  const arretCible = cible ? (s.lesson && cible.arrets.includes(s.lesson.station) ? ARRET_BY_ID[s.lesson.station] : prochain(s, cible)) : null
+  const quai = vueVille ? (cible && arretCible ? { arret: arretCible, ligne: cible, c: carte(s, arretCible, cible) } : null) : { arret, ligne, c }
 
   // La ligne s'ouvre sur la station en cours
   const repere = useRef<HTMLButtonElement>(null)
   const puce = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     puce.current?.scrollIntoView({ block: 'nearest', inline: 'center' })
-    if (iCourant > 2 && courant) repere.current?.scrollIntoView({ block: 'center' })
+    if (!vueVille && iCourant > 2 && courant) repere.current?.scrollIntoView({ block: 'center' })
     else window.scrollTo(0, 0)
-  }, [ligneId])
+  }, [ligneId, vueVille])
 
   return (
-    <div className="screen metro">
+    <div className="screen metro lc" style={couleursLigne(ligne.id)}>
       <div className="seg big villes" role="tablist" aria-label="Villes">
         {VILLES.map((v) => (
           <button key={v.id} role="tab" aria-selected={v.id === ville.id} className={v.id === ville.id ? 'on' : ''} onClick={() => changerVille(v.id)}>
@@ -115,20 +160,30 @@ export function Metro({ onStation, onReviser }: { onStation: (id: string) => voi
           </button>
         ))}
       </div>
-      <header>
+      <header className="metro-tete">
+        <ArtVille ville={ville.id} />
         <p className="muted metro-ville">
           {ville.niveau} · {ville.nom} {ville.hanzi}
         </p>
-        <h1 className="screen-title">{ligne.fr}</h1>
+        <h1 className="screen-title">{vueVille ? 'Le plan' : ligne.fr}</h1>
         <p className="muted">
-          Ligne {ligne.code} · {ligne.pinyin}
+          {vueVille ? `${lignesVille.length} lignes, touche une ligne pour l’ouvrir` : `Ligne ${ligne.code} · ${ligne.pinyin}`}
         </p>
       </header>
       <div className="lignes" role="tablist" aria-label="Lignes">
-        {LIGNES.filter((l) => l.ville === ville.id).map((l) => {
+        <button ref={vueVille ? puce : undefined} role="tab" aria-selected={vueVille} className={'ligne ligne-plan' + (vueVille ? ' on' : '')} onClick={() => setVueVille(true)}>
+          <b aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16">
+              <path d="M1 3.5L5.5 1.5L10.5 3.5L15 1.5V12.5L10.5 14.5L5.5 12.5L1 14.5Z M5.5 1.5V12.5 M10.5 3.5V14.5" />
+            </svg>
+          </b>
+          Plan
+        </button>
+        {lignesVille.map((l) => {
           const a = avancement(s, l)
+          const on = !vueVille && l.id === ligneId
           return (
-            <button key={l.id} ref={l.id === ligneId ? puce : undefined} role="tab" aria-selected={l.id === ligneId} className={'ligne' + (l.id === ligneId ? ' on' : '')} onClick={() => { setLigneId(l.id); setChoisi(null) }}>
+            <button key={l.id} ref={on ? puce : undefined} role="tab" aria-selected={on} className={'ligne lc' + (on ? ' on' : '')} style={couleursLigne(l.id)} onClick={() => ouvrir(l.id)}>
               <b>{l.code}</b>
               {l.branche || l.fr}
               <small>
@@ -139,43 +194,35 @@ export function Metro({ onStation, onReviser }: { onStation: (id: string) => voi
         })}
       </div>
 
+      {vueVille ? (
+        <PlanVille ville={ville.id} s={s} cible={cible?.id ?? null} onLigne={ouvrir} />
+      ) : (
+      <>
       <div className="plan" style={{ height: hauteur }}>
-        <svg className="plan-decor" width="130" height={hauteur} aria-hidden="true">
-          <defs>
-            <pattern id="m-dots" width={7} height={7} patternUnits="userSpaceOnUse">
-              <circle cx={1.8} cy={1.8} r={1.25} fill="var(--hill)" />
-              <circle cx={5.3} cy={5.3} r={1.25} fill="var(--hill)" />
-            </pattern>
-            <pattern id="m-stripes" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-              <rect width={9} height={4.6} fill="var(--hill)" />
-            </pattern>
-          </defs>
-          {Array.from({ length: Math.ceil(hauteur / 900) }, (_, i) => (
-            <g key={i} transform={`translate(0 ${i * 900})`} fill="none" strokeWidth={14} strokeLinejoin="round">
-              <path stroke="url(#m-dots)" d="M140 10H92L52 50V330L140 418" />
-              <path stroke="url(#m-stripes)" d="M140 470L104 506V760L140 796" />
-            </g>
-          ))}
-        </svg>
+        <DecorLigne ligne={ligne.id} hauteur={hauteur} />
         <svg className="plan-ligne" width="180" height={hauteur} aria-hidden="true">
-          <path className="rail" d={trace(points)} />
-          <path className="rail fait" d={trace(points.slice(0, iCourant + 1))} />
+          <path className="rail" d={trace(points, forme)} />
+          {iCourant > 0 && <path className="rail fait" d={trace(points.slice(0, iCourant + 1), forme)} />}
         </svg>
         {points.map(({ arret: a, x, y }) => {
           const etat = estFait(s, a.id) ? 'fait' : a.id === courant?.id ? 'courant' : estOuvert(s, a) ? 'ouvert' : 'ferme'
           const connue = !s.stations[a.id] && estConnue(s, a.id)
+          const autre = a.type === 'correspondance' ? a.lignes.find((id) => id !== ligne.id) : undefined
           return (
             <button
               key={a.id}
               ref={a.id === courant?.id ? repere : undefined}
-              className={`arret ${etat} ${a.type}` + (connue ? ' connue' : '') + (a.id === arret.id ? ' choisi' : '')}
-              style={{ top: y, left: x }}
+              className={`arret ${etat} ${a.type}` + (connue ? ' connue' : '') + (a.id === arret.id ? ' choisi' : '') + (autre ? ' lc2' : '')}
+              style={{ top: y, left: x, ...(autre ? couleursLigne(autre, true) : {}) }}
               onClick={() => setChoisi(a.id)}
               aria-label={`${a.titre}${connue ? ', connue' : etat === 'fait' ? ', terminée' : etat === 'ferme' ? ', pas encore ouverte' : ''}`}
             >
-              <i className="rond" />
+              <i className="rond">{a.type === 'terminus' && <Drapeau />}</i>
               <span className="nom">
-                <b>{a.titre}</b>
+                <b>
+                  {a.titre}
+                  {autre && <span className="vers">{LIGNE_BY_ID[autre].code}</span>}
+                </b>
                 <small>{sousTitre(a, ligne)}</small>
               </span>
             </button>
@@ -190,27 +237,31 @@ export function Metro({ onStation, onReviser }: { onStation: (id: string) => voi
       <p className="muted small">
         {faits} station{faits > 1 ? 's' : ''} sur {total}
       </p>
+      </>
+      )}
 
-      <div className="quai">
-        <div className="quai-txt">
-          <small>{c.sur}</small>
-          <b>{arret.titre}</b>
-          {c.note && <small>{c.note}</small>}
+      {quai && (
+        <div className="quai lc" style={couleursLigne(quai.ligne.id)}>
+          <div className="quai-txt">
+            <small>{vueVille ? `Ligne ${quai.ligne.code} · ${quai.c.sur}` : quai.c.sur}</small>
+            <b>{quai.arret.titre}</b>
+            {quai.c.note && <small>{quai.c.note}</small>}
+          </div>
+          <div className="quai-btns">
+            {/* Station faite : on peut revoir ses mots et sa grammaire */}
+            {s.stations[quai.arret.id] && quai.arret.type === 'station' && (
+              <button className="quai-btn quai-btn-2" onClick={() => onReviser(quai.arret.id)}>
+                Réviser
+              </button>
+            )}
+            {quai.c.bouton && (
+              <button className="quai-btn" onClick={() => onStation(quai.arret.id)}>
+                {quai.c.bouton}
+              </button>
+            )}
+          </div>
         </div>
-        <div className="quai-btns">
-          {/* Station faite : on peut revoir ses mots et sa grammaire */}
-          {s.stations[arret.id] && arret.type === 'station' && (
-            <button className="quai-btn quai-btn-2" onClick={() => onReviser(arret.id)}>
-              Réviser
-            </button>
-          )}
-          {c.bouton && (
-            <button className="quai-btn" onClick={() => onStation(arret.id)}>
-              {c.bouton}
-            </button>
-          )}
-        </div>
-      </div>
+      )}
     </div>
   )
 }
