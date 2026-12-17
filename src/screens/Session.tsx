@@ -6,6 +6,7 @@ import { POINT_BY_N } from '../data/grammaire'
 import { ARRET_BY_ID } from '../data/metro'
 import { AvecPinyin } from '../components/ui'
 import { GapChoice, TrouChoice } from '../exercises/ChoiceCard'
+import { preparerSons } from '../lib/fete'
 import { voixReplique } from '../lib/audio'
 import { Icon } from '../components/icons'
 import { FeedbackButton } from '../components/Feedback'
@@ -74,6 +75,7 @@ export function Session({ onExit, onStation, choix, entrainer = false }: { onExi
     logged.current = ms
   }
   useEffect(() => () => logTime(), [])
+  useEffect(() => preparerSons(), [])
 
   // Panneau feedback ouvert : la session est en pause, le temps passé ne compte pas
   const feedbackOpen = useFeedbackOpen()

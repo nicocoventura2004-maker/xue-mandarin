@@ -16,6 +16,7 @@ import { TraceCard } from '../exercises/TraceCard'
 import { logAction, setPage, useFeedbackOpen } from '../lib/feedback'
 import { avancer, lireEtape, passer, retirerMot, SEUIL, trajetDuJour, type Fin } from '../lib/metro'
 import { joinSyllables } from '../lib/pinyin'
+import { preparerSons } from '../lib/fete'
 import { voixReplique } from '../lib/audio'
 import { autoSpeak } from '../lib/speech'
 import { introduce, markKnown, Rating, review, type Grade } from '../lib/srs'
@@ -35,6 +36,7 @@ export function Lesson({ onExit, onStation }: { onExit: () => void; onStation: (
   const uid = `${lesson?.station}-${lesson?.done}-${cle}`
 
   useEffect(() => requestPersistence(), [])
+  useEffect(() => preparerSons(), [])
 
   useLayoutEffect(() => {
     depuis.current = Date.now()

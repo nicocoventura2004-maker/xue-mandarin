@@ -30,7 +30,7 @@ Chaque push sur `main` publie l'app sur GitHub Pages, si les types et les tests 
 - `src/lib/update.ts` : mises à jour automatiques, jamais pendant une session ou une station
 - `src/exercises/`, `src/screens/` : exercices et pages
 - `src/components/Tiger.tsx` : mascotte (humeurs, animations en fin de `src/styles.css`) ; `src/components/Scenery.tsx` : soleil et collines
-- `src/lib/serie.ts` : série de jours, paliers, écran montré une fois par jour (`serieVue`) ; `src/components/SerieScreen.tsx` : écran « Série du jour gagnée » ; `src/lib/fete.ts` et `src/components/Fete.tsx` : danses du tigre, confettis, carillon de fin
+- `src/lib/serie.ts` : série de jours, paliers, écran montré une fois par jour (`serieVue`) ; `src/components/SerieScreen.tsx` : écran « Série du jour gagnée » ; `src/lib/fete.ts` et `src/components/Fete.tsx` : danses du tigre, confettis ; `src/lib/sons.ts` : sons de fête (marimba, clochettes), calculés dans `sons.worker.ts`, à écouter sur `design/sons.html`
 - `src/lib/strokes.ts` : tracés des caractères ; `Brush` dans `src/components/ui.tsx` : caractères au pinceau, clé en rouge. `public/strokes.json` est généré par `scripts/copy-strokes.mjs`
 - `design/` : maquette validée et icône
 - `src/lib/feedback.ts` : feedbacks (contexte, file locale `xue:feedback`, rapport) ; `src/lib/feedbackSend.ts` : envoi des feedbacks. Seul autre envoi : `src/lib/prononciation.ts`, qui envoie la voix à Azure pour noter la prononciation (laissez-passer donné par le script Google, ou par `azure.env` en local via `vite.config.ts`) ; `src/exercises/Oral.tsx` : oral commun aux deux cartes
