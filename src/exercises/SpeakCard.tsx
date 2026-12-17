@@ -5,7 +5,7 @@ import { Hanzi, Pinyin } from '../components/ui'
 import { Icon } from '../components/icons'
 import { judgeSpeech, speak } from '../lib/speech'
 import { tonNeutreSeul, verdictOral } from '../lib/prononciation'
-import { NotesOral, libelleMicro, useOral } from './Oral'
+import { NotesOral, classeMicro, libelleMicro, useOral } from './Oral'
 import { FACET_INFO } from '../lib/store'
 import { Rating, type Grade } from '../lib/srs'
 import { GradeBar, Prompt, ResultPanel, type Verdict } from './common'
@@ -94,14 +94,14 @@ export function SpeakCard({ word, cardKey, onGrade, onSkip }: { word: Word; card
       ) : (
         <div className="mic-zone">
           <button
-            className={'mic' + (phase === 'listening' ? ' mic-on' : '')}
+            className={classeMicro(phase, oral.pret)}
             onClick={() => (phase === 'listening' ? oral.stop() : phase === 'idle' && oral.start())}
             disabled={phase === 'thinking'}
             aria-label={phase === 'listening' ? 'Arrêter' : 'Parler'}
           >
             <Icon name="mic" size={38} />
           </button>
-          <div className="mic-label">{libelleMicro(phase, 'Appuie et prononce le mot')}</div>
+          <div className="mic-label">{libelleMicro(phase, 'Appuie et prononce le mot', oral.pret)}</div>
           {mode === 'enreg' && (
             <p className="muted small center">
               La reconnaissance vocale ne marche pas ici : appuie sur le micro, dis le mot, appuie encore, compare avec le modèle et note-toi.

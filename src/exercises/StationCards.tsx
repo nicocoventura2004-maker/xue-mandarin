@@ -13,7 +13,7 @@ import { caracteresAEcrire, melange, sensCourt } from '../lib/metro'
 import { joinSyllables, toneOf } from '../lib/pinyin'
 import { autoSpeak, canSpeak, judgePhrase, speakAll, stopSpeaking } from '../lib/speech'
 import { verdictOral } from '../lib/prononciation'
-import { NotesOral, libelleMicro, useOral } from './Oral'
+import { NotesOral, classeMicro, libelleMicro, useOral } from './Oral'
 import { Rating } from '../lib/srs'
 import { FACET_INFO, useAppState } from '../lib/store'
 import { Prompt, ResultPanel, type Verdict } from './common'
@@ -421,10 +421,10 @@ export function DireCard({ arret, ligne, onDone }: { arret: Arret; ligne: number
         </div>
       ) : (
         <div className="mic-zone">
-          <button className={'mic' + (phase === 'listening' ? ' mic-on' : '')} onClick={() => (phase === 'listening' ? oral.stop() : phase === 'idle' && oral.start())} disabled={phase === 'thinking'} aria-label={phase === 'listening' ? 'Arrêter' : 'Parler'}>
+          <button className={classeMicro(phase, oral.pret)} onClick={() => (phase === 'listening' ? oral.stop() : phase === 'idle' && oral.start())} disabled={phase === 'thinking'} aria-label={phase === 'listening' ? 'Arrêter' : 'Parler'}>
             <Icon name="mic" size={38} />
           </button>
-          <div className="mic-label">{libelleMicro(phase, 'Appuie et répète la phrase')}</div>
+          <div className="mic-label">{libelleMicro(phase, 'Appuie et répète la phrase', oral.pret)}</div>
           {mode === 'enreg' && <p className="muted small center">La reconnaissance vocale ne marche pas ici : appuie sur le micro, dis la phrase, appuie encore, puis compare avec le modèle.</p>}
           {error && <p className="error small center">{error}</p>}
           <div className="speak-alt">

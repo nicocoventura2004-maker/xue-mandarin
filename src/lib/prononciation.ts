@@ -43,11 +43,15 @@ const SILENCE_FIN = 1200 // ms de silence après la voix
 const DUREE_MAX = 10_000
 const ATTENTE_MAX = 7000 // sans aucune voix
 
+const PRET_APRES = 200 // ms d'enregistrement avant « Parle ! » : le temps de mesurer le bruit de fond
+
 /**
  * Démarre l'enregistrement. À appeler dans le toucher : sur iPhone, le son doit naître d'un geste.
+ * L'iPhone met près d'une seconde à ouvrir le micro : `pret` est appelé quand l'enregistrement tourne
+ * vraiment, pour dire « Parle ! » à ce moment-là et ne pas couper les premiers mots.
  * `fini` donne la prise quand on touche le micro, après un silence qui suit la voix, ou au bout de 10 s.
  */
-export function enregistrer(): Enregistrement {
+export function enregistrer(pret?: () => void): Enregistrement {
   const Ctx = contexteAudio()!
   const ctx = new Ctx()
   void ctx.resume()
@@ -75,7 +79,8 @@ export function enregistrer(): Enregistrement {
     analyse.fftSize = 1024
     ctx.createMediaStreamSource(stream).connect(analyse)
     const buf = new Float32Array(analyse.fftSize)
-    const debut = Date.now()
+    let debut = Date.now()
+    let annonce = false
     let fond = Infinity
     let voix = 0 // dernier moment avec de la voix
     const minuteur = setInterval(() => {
@@ -84,8 +89,13 @@ export function enregistrer(): Enregistrement {
       for (const x of buf) s += x * x
       const niveau = Math.sqrt(s / buf.length)
       const t = Date.now() - debut
-      if (t < 400) fond = Math.min(fond, niveau)
-      if (niveau > Math.max(0.02, (fond === Infinity ? 0 : fond) * 3)) voix = t
+      if (t < PRET_APRES) fond = Math.min(fond, niveau)
+      else if (!annonce) {
+        annonce = true
+        pret?.()
+      }
+      // Seuil de voix : trois fois le bruit de fond, borné (si on parle trop tôt, le fond est faussé)
+      if (niveau > Math.max(0.02, Math.min(0.05, (fond === Infinity ? 0 : fond) * 3))) voix = t
       if ((voix && t - voix > SILENCE_FIN) || t > DUREE_MAX || (!voix && t > ATTENTE_MAX)) arreter()
     }, 100)
     let fait = false
@@ -100,6 +110,7 @@ export function enregistrer(): Enregistrement {
       }
     }
     rec.start()
+    debut = Date.now()
     if (demande) arreter()
     return termine
   })()
@@ -233,7 +244,10 @@ export function niveauCaractere(c: NoteCaractere): 'bon' | 'moyen' | 'faible' {
 
 /** Envoie la prise à Azure avec la phrase attendue. null : rien entendu. Lance une erreur sans réseau. */
 export async function evaluer(prise: Prise, attendu: string): Promise<Evaluation | null> {
-  const [wav, pass] = await Promise.all([versWav(prise.blob), laissezPasser()])
+  // Prise illisible (touché deux fois très vite) : comme si rien n'avait été dit, Azure reste utilisable
+  const wav = await versWav(prise.blob).catch(() => null)
+  if (!wav || wav.byteLength < 44 + 16000 * 2 * 0.3) return null
+  const pass = await laissezPasser()
   const reglages = { ReferenceText: attendu, GradingSystem: 'HundredMark', Granularity: 'Phoneme', Dimension: 'Comprehensive', EnableMiscue: true }
   const entete = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(reglages))))
   const r = await fetch(`https://${pass.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=zh-CN&format=detailed`, {

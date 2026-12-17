@@ -19,6 +19,8 @@ export function useOral(attendu: string) {
   const [recognize, setRecognize] = useState(canRecognize)
   const mode: ResultatOral['mode'] = azure ? 'azure' : recognize ? 'reco' : 'enreg'
   const [phase, setPhase] = useState<Phase>('idle')
+  // Le micro enregistre vraiment : on peut parler (l'iPhone met près d'une seconde à l'ouvrir)
+  const [pret, setPret] = useState(false)
   const [error, setError] = useState('')
   const [note, setNote] = useState('') // pourquoi il n'y a pas de note
   const [myAudio, setMyAudio] = useState<string | null>(null)
@@ -45,6 +47,7 @@ export function useOral(attendu: string) {
     setError('')
     setNote('')
     setResultat(null)
+    setPret(mode === 'reco')
     stopSpeaking()
     if (mode === 'azure') return demarrerAzure()
     if (mode === 'reco') return demarrerReco()
@@ -53,7 +56,7 @@ export function useOral(attendu: string) {
 
   // Tout démarre dans le toucher, sans attendre : sur iPhone, le micro et le son doivent naître d'un geste
   function demarrerAzure() {
-    const e = enregistrer()
+    const e = enregistrer(() => setPret(true))
     prise.current = e
     setPhase('listening')
     e.fini
@@ -111,6 +114,7 @@ export function useOral(attendu: string) {
   async function demarrerSimple() {
     setPhase('listening')
     simple.current = await startRecording()
+    setPret(!!simple.current)
     if (!simple.current) {
       setError('Micro indisponible. Autorise le micro dans les réglages du navigateur.')
       setPhase('idle')
@@ -131,12 +135,18 @@ export function useOral(attendu: string) {
     setPhase('idle')
   }
 
-  return { mode, phase, error, note, myAudio, resultat, start, stop, reset }
+  return { mode, phase, pret, error, note, myAudio, resultat, start, stop, reset }
 }
 
-/** Libellé sous le micro. */
-export function libelleMicro(phase: Phase, consigne: string) {
-  return phase === 'listening' ? 'Je t’écoute… (touche pour finir)' : phase === 'thinking' ? 'Je note…' : consigne
+/** Libellé sous le micro : « Attends… » le temps que le micro s'ouvre, puis « Parle ! ». */
+export function libelleMicro(phase: Phase, consigne: string, pret: boolean) {
+  if (phase === 'listening') return pret ? 'Parle ! (touche pour finir)' : 'Attends…'
+  return phase === 'thinking' ? 'Je note…' : consigne
+}
+
+/** Classe du bouton micro : gris pendant l'ouverture, rouge qui bat quand il enregistre. */
+export function classeMicro(phase: Phase, pret: boolean) {
+  return 'mic' + (phase === 'listening' ? (pret ? ' mic-on' : ' mic-prep') : '')
 }
 
 /** Chaque caractère coloré selon sa note : vert, orange, rouge. */

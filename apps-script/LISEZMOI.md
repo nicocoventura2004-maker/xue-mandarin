@@ -44,9 +44,12 @@ elle n'est jamais dans le code ni dans l'app.
 3. **Enregistrer les propriétés du script**.
 4. Recoller `Code.gs` s'il a changé, puis redéployer (voir « Si le script change » plus bas).
    Google redemande l'autorisation : le script appelle maintenant Azure (« se connecter à un service externe »).
-5. Autoriser l'appel à Azure : en haut de l'éditeur, choisir la fonction **tester**, puis **Exécuter**.
+5. Autoriser l'appel à Azure. Google ne le demande pas toujours seul : d'abord, **Paramètres du projet** ›
+   cocher **Afficher le fichier manifeste "appsscript.json"**, puis remplacer ce fichier par `apps-script/appsscript.json`
+   (la liste des droits du script). Ensuite, en haut de l'éditeur, choisir la fonction **tester**, puis **Exécuter**.
+   Si l'écran d'autorisation montre des cases, les cocher toutes.
    Accepter l'autorisation (« Paramètres avancés » › « Accéder à … »). Le journal doit afficher `ok: true`.
-6. Vérifier : l'adresse du script suivie de `?action=jeton` doit afficher `{"ok":true,…}`.
+6. Redéployer une nouvelle version, puis vérifier : l'adresse du script suivie de `?action=jeton` doit afficher `{"ok":true,…}`.
 
 Sans ce réglage, l'app marche quand même : l'oral passe par la reconnaissance du téléphone.
 Au plus 500 laissez-passer par jour. L'enregistrement de la voix part chez Microsoft (Azure) pour être noté.

@@ -1097,6 +1097,14 @@ h2 {
   font-weight: 700;
   color: var(--ink-2);
 }
+/* Le micro s'ouvre : bouton gris, « Attends… » ; il enregistre : rouge qui bat, « Parle ! » en rouge */
+.mic-prep {
+  background: color-mix(in srgb, var(--ink-2) 55%, transparent);
+}
+.mic-on + .mic-label {
+  color: var(--red);
+  font-size: 19px;
+}
 .speak-alt {
   display: flex;
   flex-direction: column;
