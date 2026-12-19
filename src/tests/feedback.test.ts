@@ -129,7 +129,8 @@ describe('script Google (apps-script/Code.gs)', () => {
     const props = new Map<string, string>()
     const mails: { to: string; subject: string; body: string }[] = []
     const sheet = {
-      appendRow: (r: unknown[]) => rows.push(r),
+      // Comme Google Sheets : l'apostrophe du début force le texte et n'est pas gardée
+      appendRow: (r: unknown[]) => rows.push(r.map((x) => (typeof x === 'string' && x[0] === "'" ? x.slice(1) : x))),
       setFrozenRows: () => {},
       getLastRow: () => rows.length,
       getRange: (r: number, _c: number, n: number) => ({ getValues: () => rows.slice(r - 1, r - 1 + n) }),

@@ -122,8 +122,9 @@ function compter_(nom, ajout, max) {
   return true;
 }
 
+/** Texte sûr pour une cellule : l'apostrophe empêche Google Sheets d'y lire une formule, un nombre ou une date. */
 function texte_(v, max) {
-  return String(v == null ? '' : v).slice(0, max);
+  return "'" + String(v == null ? '' : v).slice(0, max);
 }
 
 function ajouter_(items) {
@@ -134,7 +135,7 @@ function ajouter_(items) {
     connus[l[0]] = true;
   });
   var nouveaux = items.filter(function (it) {
-    return it && typeof it.id === 'string' && it.id.length <= 64 && TYPES[it.type] && !connus[it.id];
+    return it && typeof it.id === 'string' && /^[\w-]{1,64}$/.test(it.id) && TYPES[it.type] && !connus[it.id];
   });
   // Déjà reçus (renvoi après une coupure réseau) : rien à faire, mais c'est un succès
   if (!nouveaux.length) return { ok: true, ajoutes: 0 };
@@ -143,7 +144,7 @@ function ajouter_(items) {
     var ctx = it.context || {};
     var ou = ctx.where || {};
     f.appendRow([
-      it.id,
+      texte_(it.id, 64),
       texte_(it.createdAt, 30),
       TYPES[it.type],
       texte_(ou.page, 80),

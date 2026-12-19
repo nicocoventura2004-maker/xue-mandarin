@@ -7,7 +7,8 @@ function gas() {
   const onglets = new Map<string, unknown[][]>()
   const props = new Map<string, string>()
   const onglet = (cases: unknown[][]) => ({
-    appendRow: (r: unknown[]) => cases.push([...r]),
+    // Comme Google Sheets : l'apostrophe du début force le texte, et « = » sans elle serait une formule
+    appendRow: (r: unknown[]) => cases.push(r.map((x) => (typeof x !== 'string' ? x : x[0] === "'" ? x.slice(1) : x[0] === '=' ? '#FORMULE' : x))),
     setFrozenRows: () => {},
     getLastRow: () => cases.length,
     getLastColumn: () => Math.max(0, ...cases.map((l) => l.length)),
@@ -93,5 +94,18 @@ describe('sauvegardes en ligne (apps-script/Code.gs)', () => {
     g.post({ action: 'sauver', code: 'ABCD2345', donnees: 'abcdef' })
     g.onglets.get('Sauvegardes')![1][3] = 'xabcx'
     expect(g.post({ action: 'lire', code: 'ABCD2345' })).toEqual({ ok: false, error: 'sauvegarde abîmée' })
+  })
+})
+
+describe('feedbacks (apps-script/Code.gs)', () => {
+  it('range un feedback une seule fois, et un texte qui ressemble à une formule reste du texte', () => {
+    const g = gas()
+    const item = (id: string, text: string) => ({ id, type: 'chinois', text, createdAt: '2026-12-19T10:00:00.000Z', context: { where: { page: 'Station', word: '=1+1', exercise: 'écrire' } } })
+    const envoi = { action: 'add', items: [item('3f2b8c1e-1111-4222-8333-444455556666', '=IMPORTXML("x")'), item('lx2k9f3a-a1b2c3d4', 'ok'), item('=formule()', 'x')] }
+    expect(g.post(envoi)).toEqual({ ok: true, ajoutes: 2 })
+    expect(g.post(envoi)).toEqual({ ok: true, ajoutes: 0 })
+    const l = g.onglets.get('Feedbacks')!
+    expect(l).toHaveLength(3)
+    expect(l[1].slice(0, 8)).toEqual(['3f2b8c1e-1111-4222-8333-444455556666', '2026-12-19T10:00:00.000Z', 'Chinois faux', 'Station', '=1+1', 'écrire', '=IMPORTXML("x")', 'nouveau'])
   })
 })
